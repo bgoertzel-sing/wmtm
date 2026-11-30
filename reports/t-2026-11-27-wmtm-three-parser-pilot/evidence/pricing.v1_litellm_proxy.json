@@ -1,0 +1,11 @@
+{
+ "model": "claude-opus-5-5",
+ "usd_per_mtok": {
+  "input": 5.0,
+  "output": 25.0,
+  "cache_read": 0.5,
+  "cache_write": 6.25
+ },
+ "source": "litellm 1.95.0 model_prices_and_context_window_backup.json key 'claude-opus-5' (provider anthropic); no opus-5-5 key exists there, so the Opus 5 rate is used as a proxy. Check against Anthropic's published pricing before the result.",
+ "cap_usd": 10.0
+}

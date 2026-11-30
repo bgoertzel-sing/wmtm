@@ -1,0 +1,12 @@
+{
+ "model": "claude-opus-5-5",
+ "usd_per_mtok": {
+  "input": 4.0,
+  "output": 20.0,
+  "cache_read": 0.2,
+  "cache_write_5m": 5.0
+ },
+ "source": "Anthropic published Opus 5.5 pricing (as cited in review 1, 2026-11-30; same rates used in t-2026-11-23-wmtm-gateway-vs-direct). Supersedes pricing.v1_litellm_proxy.json (litellm Opus 5 proxy 5/25, never checked against published rates).",
+ "cap_usd": 22.0,
+ "cap_source": "cos answer 2 (andy on vm2, 2026-11-30): USD 22 total incl. earlier spend, hard stop"
+}
