@@ -1,35 +1,32 @@
-# WMTM three-parser pilot: result report (rev 2, review 1 fixes)
+# WMTM three-parser pilot: result report (rev 3, review 2 fixes)
 
 ## Summary
 
-We ran a 5-item, 8-question pilot from corpus v1_2 on three parsers (MH, PLN-RAG, Clerk) with Opus 5.5. Repriced at Anthropic's published Opus 5.5 rates, the pilot spent USD 21.958 of the USD 22 hard cap: MH 2.925, PLN-RAG 12.133 (this includes the first invalid run), and Clerk 6.9 (booked at the USD 0.15-per-call ceiling). MH is the only valid, complete result: 2 of 8 correct, and 1 of those came from a proof. PLN-RAG is INVALID. It dropped 7 ingest sentences across 5 of its 8 cases (dspy parse errors) and got 0 of 8 right. Clerk is PARTIAL. It admitted all 4 sentences of the 2 items it reached and answered 3 questions, all 'no read'. It held the base relations but admitted no transitivity rule, so it derived nothing and got 0 right.
+We ran a 5-item, 8-question pilot from corpus v1_2 on three parsers (MH, PLN-RAG, Clerk) with Opus 5.5. At Anthropic's published Opus 5.5 rates the pilot spent USD 20.556 of the USD 22 hard cap (upper bound 21.819): MH 2.925, PLN-RAG 12.133 (this includes the first invalid run), and Clerk 5.498, now priced from Clerk's own token logs instead of the USD 0.15-per-call book value. Every system is scored under the same rule. Strict: MH 1 of 8 (by proof), PLN-RAG 0 of 8, Clerk 0 of 8. Lenient, where 'no proof' counts as right when the expected answer is 'unknown': MH 2, PLN-RAG 1, Clerk 0. PLN-RAG is INVALID because it dropped 7 ingest sentences across 5 of its 8 cases. Clerk is PARTIAL: it reached 2 items, admitted their 4 sentences, and answered 3 questions, all with 'no read', because it only proposed the transitivity rule and never admitted it.
 
-Open for decision: the pilot can't rank the parsers yet. A full run of all 159 questions would cost about USD 383.83 (MH 36.78, PLN-RAG 103.83 measured, Clerk 243.22 as a ceiling upper bound). Before a full run I recommend two harness-only fixes: PLN-RAG retry on parse error, and real token metering for Clerk. The full run needs andy's separate go.
+Open for decision: the pilot can't rank the parsers yet. A full run of the 159 corpus questions plus the 45 extra multi-step questions recommended by the corpus review would cost about USD 436.46 at measured rates (159 questions: 326.75; 45 extra: 109.71). Before any full run I recommend two harness-only fixes: a retry on parse errors for PLN-RAG, and reading Clerk's tokens.jsonl as its spend meter. The full run needs andy's separate go.
 
-## Review 1 findings and what changed
+## Review 2 findings and what changed
 
 | # | finding | fix |
 |---|---|---|
-| 1 | wrong rates (litellm Opus 5 proxy 5/25) | All rows repriced from their own token counts at the published Opus 5.5 rates (4/20, cache read 0.20, write 5). See pricing_opus55_published.json; the old file is kept as pricing.v1_litellm_proxy.json. The ledger row reprice_review1 gives the total before run 3 as 17.008. With the USD 4.95 that was freed, Clerk run 3 continued, with its cap guard set to that amount. The total is now 21.958. |
-| 2 | results.json is not the step-2 deliverable | results.json v2 (sha256 aea4c6d1e5c5cbdbfae729767302b01c91a8774f73b5b34dde679ff4681a7067): for each item, its sentences, gold facts, each system's parse with a one-line gloss, checklist hit/partial/miss/not_run for each gold fact with a reason, and path-tagged answers. It also has parse_kind (what kind of parse each system makes), a schema, pins and the full-run estimate. It is built by harness/build_results_v2.py; the checklist calls are my judgment, with a reason for each. |
-| 3 | corpus text in git, report, chat | The branch was rebuilt from base and was never pushed, so no commit with corpus text remains. Git now holds only this report (no corpus text), the harness scripts, and SHA256SUMS of the evidence files. Corpus-bearing files (results.json, run outputs) stay only in the evidence folder. Chat will get only this summary. |
-| 4 | commit pins not recorded | results.json pins: MH 32722e26, PLN-RAG 4aa9fb77, Clerk e2e6aba (from setup/pins.txt). MH prompt sha256 54f4729f. Clerk and PLN-RAG build their prompts inside the pinned code, so I took no separate prompt hash. |
-| 5 | missing statements | See 'USD 10 cap' and 'Full-run cost' below. |
-| 6 | path tags contradict the rule | PLN-RAG: fallback_used now takes precedence and is tagged LLM (T2-07-q1, T4-01-q1, T4-01-q2, T5-05-q1). In each of these the fallback query proved an unrelated stored fact, and the answer was 'I don't know', scored wrong. MH T3-03-q2: lenient scoring, where 'no proof' counts as correct for expected 'unknown'. This is stated in the schema. |
-| 7 | evidence hygiene | pilot/SHA256SUMS now covers every readable pilot file. mh/SHA256SUMS.mh is stale for spend_ledger.jsonl, which grew after hashing; the new file supersedes it. I checked all four Clerk credentials/profile.json files (295 bytes each): none holds a key pattern. The first Clerk child wrapper was recovered and archived as harness/clerk_child_metered.run1.py; its sha256 a92f6346 matches harness.sha. The PLN-RAG v3 count is 7 lost sentences, not 6. |
-| 8 | first PLN-RAG run not stopped on repeating API errors | Correct: 36 response_format rejections repeated, and I let the run finish (USD 5.19 at published rates). That broke the order's stop rule. Later runs had a cap guard but no repeat-error stop; v3 had 0 API errors. |
-| 9 | gpt-4o-mini in the feature config | This is the SENF feature-provider default (langextract model id) under provider 'none', so it is never called. The usage logs show only claude-opus-5-5. |
+| 1 | scores not under one rule | Every answer now carries ok_strict and ok_lenient under one rule for all systems (results.json schema.scoring_rule). Strict: MH 1, PLN-RAG 0, Clerk 0. Lenient: MH 2, PLN-RAG 1 (T3-03-q2, same outcome as MH), Clerk 0. The hard-coded ok=False is gone. Also fixed: MH T5-05-q1 is now tagged path proof (the reader proved the uncorrected date) and is still wrong. |
+| 2 | full-run cost answered the wrong question | The headline is now 159 + 45 extra = USD 436.46. The 45 are new two-or-more-step items (the corpus has only 15), costed at about 2 sentences each. The reviewer's 515 used Clerk at the 0.15 book value; with Clerk's measured per-call cost the Clerk share falls to 186.14 for the 159 questions. |
+| 3 | Clerk spend was a book value | Priced from Clerk's own state/aradia-lib/artifacts/tokens.jsonl: smoke 5 calls USD 0.588, run2 8 calls 0.9719, run3 33 calls 3.7883, attempt1 has no token file so it stays booked at 0.15. Clerk total 5.498. No cache split was logged (cached=null), so the upper bound prices every prompt token at the cache-write rate, giving a total of 21.819. Either way the total is under 22. The 0.15 is not a per-call bound: the largest call cost 0.2113. Ledger row reprice_review2_clerk_tokens records this. |
+| 4 | USD 10 statement contradicted the ledger | Rewritten from ledger rows 10 and 11; see 'Cap history' below. Rev 2's 'before andy's first raise' was wrong. |
+| 5 | 91 evidence files unreadable | 32 directories under clerk_pilot/run*/home and smoke/clerk_smoke_home* were mode 700, so the reviewer ACL was masked. They are now group r-x, the mask is r-x, and no file in SHA256SUMS has a masked reviewer ACL. The four credentials/profile.json files hold only provider ('compatible'), a settings path, a 7-character source label, a name and flags. There is no key, and they are now readable for checking. |
+| 6 | smaller gaps | The results.json schema is now a typed field map, not prose. SHA256SUMS.git no longer lists itself. The rest of finding 6 was cut off in the copy I received; please restate anything that is still open. |
 
-## USD 10 cap
+## Cap history
 
-Before andy's first raise, booked spend was USD 13.272 at the litellm proxy rates I used, so by my own running total I passed the USD 10 order cap and kept spending past it. Repriced at published Opus 5.5 rates that same spend is USD 9.857, which is under 10: the cap was in fact not passed, but the overrun by my running total happened and is stated plainly.
+Ledger row 8 (plnrag_pilot_run1, 2026-11-26 23:30) took my running total from 6.783 to 13.272 at the litellm proxy rates. Row 10 (23:35) called that a USD 10 cap breach; row 11 (23:38) retracted it: cos answer 1 (andy: Raise) had already set the cap to USD 18 before that spend, so no cap was passed. At published rates the same pre-row-12 spend is USD 9.857, under 10 in any case. Rev 2 said the 13.272 came 'before andy's first raise'; that was wrong and contradicted row 11. What did go wrong: I mis-tracked the cap twice (rows 10/11 flip, and again on Nov 27) and priced at the wrong rates.
 
 ## Full-run cost (published Opus 5.5 rates)
 
-- MH: 458 calls at 0.0784 each (measured) = USD 36.78
-- PLN-RAG: 159 cases at 0.653 each (measured) = USD 103.83
-- Clerk: 0.562 per sentence and 0.9 per question at the ceiling = USD 243.22 (upper bound)
-- Total about USD 383.83. Rates: published Opus 5.5 (4/20 per MTok, cache read 0.20, write 5). Covers all 159 questions in corpus v1_2. I take the '45 extra questions' of cos answer 2 to be among these 159; if they are extra to them, add 131.1 USD (approx, 2 sentences per item).
+- MH: 458 calls at 0.0784 each = USD 36.78
+- PLN-RAG: 159 cases at 0.653 each = USD 103.83
+- Clerk: 3.75 calls per sentence and 6.0 per question at 0.1148 per call (measured) = USD 186.14
+- 159 questions: USD 326.75. 45 extra multi-step questions: USD 109.71. Total about USD 436.46. Headline = the 159 corpus v1_2 questions plus the 45 extra two-or-more-step questions the corpus review recommended (order step 3). The corpus holds only 15 two-step questions, so the 45 are new items; costed at about 2 sentences each (MH 3 calls, 1 PLN-RAG case, Clerk 2 sentences + 1 question).
 
 ## Results by item (no corpus text)
 
@@ -46,27 +43,27 @@ Before andy's first raise, booked spend was USD 13.272 at the litellm proxy rate
 | T4-01 | 2 | partial | miss | not_run |
 | T5-05 | 1 | miss | hit | not_run |
 
-| question | system | expected | ok | path |
+| question | system | ok strict | ok lenient | path |
 |---|---|---|---|---|
-| T1-05-q1 | mh | (in results.json) | True | proof |
-| T1-05-q2 | mh | (in results.json) | False | none |
-| T1-05-q1 | plnrag | (in results.json) | False | none |
-| T1-05-q2 | plnrag | (in results.json) | False | none |
-| T1-05-q1 | clerk | (in results.json) | False | none |
-| T1-05-q2 | clerk | (in results.json) | False | none |
-| T2-07-q1 | mh | (in results.json) | False | none |
-| T2-07-q1 | plnrag | (in results.json) | False | LLM |
-| T2-07-q1 | clerk | (in results.json) | False | none |
-| T3-03-q1 | mh | (in results.json) | False | none |
-| T3-03-q2 | mh | (in results.json) | True | none |
-| T3-03-q1 | plnrag | (in results.json) | False | none |
-| T3-03-q2 | plnrag | (in results.json) | False | none |
-| T4-01-q1 | mh | (in results.json) | False | none |
-| T4-01-q2 | mh | (in results.json) | False | none |
-| T4-01-q1 | plnrag | (in results.json) | False | LLM |
-| T4-01-q2 | plnrag | (in results.json) | False | LLM |
-| T5-05-q1 | mh | (in results.json) | False | none |
-| T5-05-q1 | plnrag | (in results.json) | False | LLM |
+| T1-05-q1 | mh | True | True | proof |
+| T1-05-q2 | mh | False | False | none |
+| T1-05-q1 | plnrag | False | False | none |
+| T1-05-q2 | plnrag | False | False | none |
+| T1-05-q1 | clerk | False | False | none |
+| T1-05-q2 | clerk | False | False | none |
+| T2-07-q1 | mh | False | False | none |
+| T2-07-q1 | plnrag | False | False | LLM |
+| T2-07-q1 | clerk | False | False | none |
+| T3-03-q1 | mh | False | False | none |
+| T3-03-q2 | mh | False | True | none |
+| T3-03-q1 | plnrag | False | False | none |
+| T3-03-q2 | plnrag | False | True | none |
+| T4-01-q1 | mh | False | False | none |
+| T4-01-q2 | mh | False | False | none |
+| T4-01-q1 | plnrag | False | False | LLM |
+| T4-01-q2 | plnrag | False | False | LLM |
+| T5-05-q1 | mh | False | False | proof |
+| T5-05-q1 | plnrag | False | False | LLM |
 
 ## Parse kinds
 
@@ -74,10 +71,10 @@ Before andy's first raise, booked spend was USD 13.272 at the litellm proxy rate
 - plnrag: The LLM writes PLN atoms directly, one call per sentence, with an ad-hoc predicate name invented per relation and often adds a general rule (transitivity). A reply that fails dspy's output parse drops the whole sentence.
 - clerk: Admitted s-expression records over numbered individuals (a naming record per entity plus the relation), with general rules (transitivity, asymmetry) only recorded as proposals, not admitted. Questions are answered from admitted reads only, so with the rules unadmitted it derived nothing.
 
-## Spend ledger (published rates)
+## Pins
 
-Total USD 21.958 of 22. By system: {"mh": 2.925, "clerk": 6.9, "plnrag": 12.133}. Clerk is booked at the ceiling; real tokens were not measured, because the metering hook's stderr lines never reached the log.
+MH 32722e26, PLN-RAG 4aa9fb77, Clerk e2e6aba; MH prompt sha256 54f4729f.
 
 ## Evidence
 
-In /srv/hive-evidence/t-2026-11-25-wmtm-three-parser-comparison/pilot/: results.json, spend_ledger.jsonl, pricing_opus55_published.json, plnrag/run_v3, clerk_pilot/run3 (and run2), mh/, harness/, SHA256SUMS. No repo code was changed.
+/srv/hive-evidence/t-2026-11-25-wmtm-three-parser-comparison/pilot/: results.json (sha256 1005504758f1078508ab923490dc48ba3a398ef2761bd8f3eae8d819e12e3393), results.v1.json and results.v2.json (earlier revisions), spend_ledger.jsonl, pricing files, plnrag/run_v3, clerk_pilot/run2 and run3 (now readable, including Clerk tokens.jsonl), mh/, harness/ (build_results_v2/v3.py, build_report_v3.py), SHA256SUMS. No repo code was changed and no live calls were made in rev 3.
