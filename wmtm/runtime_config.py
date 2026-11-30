@@ -189,6 +189,11 @@ SPEC = {
     "eviction_weights":    ("WMTM_EVICTION_WEIGHTS", str, "0.4,0.4,0.2", None),     # w_sti, w_util, w_lti (s7.1c)
     "derived_eviction_penalty": ("WMTM_DERIVED_EVICTION_PENALTY", float, 1.5, None),  # s10: derived composite / this
     "eviction_min_utility": ("WMTM_EVICTION_MIN_UTILITY", float, 2.0, None),      # s10/s7.1b: keep + reset age above this
+    # M-02 (S2 design part a; design s3.5/s12.1): utility measures use (echo, reasoned from), not display; off by default
+    "usefulness_signal":   ("WMTM_USEFULNESS_SIGNAL", bool, False, None),
+    "utility_display_weight": ("WMTM_UTILITY_DISPLAY_WEIGHT", float, 0.0, None),   # per display (shown_count)
+    "utility_half_life":   ("WMTM_UTILITY_HALF_LIFE", float, 20.0, None),         # ticks; recency decay of uses
+    "utility_age_penalty": ("WMTM_UTILITY_AGE_PENALTY", float, 0.02, None),       # per tick alive (s3.5 age term)
     "recall_relevance_floor": ("WMTM_RECALL_RELEVANCE_FLOOR", float, 0.1, None),  # design s8.2: recall drops score <= floor
     "recall_budget":       ("WMTM_RECALL_BUDGET", int, 10, None),         # design s8.3/s10: max new recalled items per cycle; <= 0 = no budget
     # t-2026-11-11-wmtm-spread-seeds-probe: where recall's spreading activation starts (design s3.3 / s8.1b).
