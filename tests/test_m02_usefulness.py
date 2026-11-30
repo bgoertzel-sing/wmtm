@@ -179,14 +179,21 @@ def test_automated_ticks_do_not_judge_a_pending_display(monkeypatch):
 
 # ------------------------------------------------------------------------------------------------- real api
 
-def _api_turns(tmp_path, flag, n=5):
+def _api_turns(tmp_path, flag, n=5, fresh=False):
+    """fresh=True: a new WMTM instance per turn (state restored from the state file), the pattern Iter uses live
+    and tools/m02_replay.py uses; fresh=False keeps one instance across turns."""
     if flag:
         (tmp_path / "_wmtm_flags.json").write_text(json.dumps(ON))
     q = "what is the canary codeword in the kestrel archive?"
-    m = WMTM(WMTMConfig(state_dir=tmp_path, journal=_ta.ListJournal(_ta.CANARY + _ta.DECOY), reasoner="off",
-                        use_pln=False))
+
+    def mk():
+        return WMTM(WMTMConfig(state_dir=tmp_path, journal=_ta.ListJournal(_ta.CANARY + _ta.DECOY), reasoner="off",
+                               use_pln=False))
+    m = mk()
     reply = None
     for _ in range(n):
+        if fresh:
+            m = mk()
         m.observe({"user": q, "assistant": reply})
         ctx = m.context_for(q)
         assert ctx and "zebra-quartz-41" in ctx
@@ -199,6 +206,27 @@ def test_api_displayed_only_item_gains_no_use_with_flag_on(tmp_path):
     rec, st = _api_turns(tmp_path, True)
     assert rec["use_count"] == 0 and rec["shown_count"] == 5 and rec["miss_count"] >= 4
     assert st["store"]["items"][_ta.CANARY_ID]["utility"] == 0.0
+
+
+def test_api_fresh_instance_per_turn_displayed_only_item_gains_no_use_with_flag_on(tmp_path):
+    # M-02 review 1: on the per-turn-instance path observe() ran its echo check before the flag was loaded, so the
+    # query match credited 4 uses in 5 turns.  It must behave exactly as the persistent instance does.
+    rec, st = _api_turns(tmp_path, True, fresh=True)
+    assert rec["use_count"] == 0 and rec["shown_count"] == 5 and rec["miss_count"] >= 4
+    assert st["store"]["items"][_ta.CANARY_ID]["utility"] == 0.0
+
+
+def test_api_fresh_instance_matches_persistent_instance_flag_on(tmp_path):
+    a = tmp_path / "a"; b = tmp_path / "b"; a.mkdir(); b.mkdir()
+    ra, _ = _api_turns(a, True, fresh=False)
+    rb, _ = _api_turns(b, True, fresh=True)
+    keys = ("use_count", "miss_count", "shown_count", "last_use_tick")
+    assert {k: ra.get(k) for k in keys} == {k: rb.get(k) for k in keys}
+
+
+def test_api_fresh_instance_flag_off_display_and_query_still_count_as_use(tmp_path):
+    rec, _ = _api_turns(tmp_path, False, fresh=True)
+    assert rec["use_count"] >= 5 and "shown_count" not in rec
 
 
 def test_api_flag_off_display_still_counts_as_use(tmp_path):

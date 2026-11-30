@@ -206,6 +206,10 @@ class WMTM:
                 texts.append(("response", resp))
             if len(user) >= 20:
                 texts.append(("query", user))
+            # M-02 review 1: resolve this turn's config before the echo check.  A WMTM instance created per turn
+            # (as Iter does) restores the orchestrator with utility.cfg None; without this sync, a query match
+            # would be credited as a use even with usefulness_signal on.  Flag off: cfg stays None (unchanged).
+            self._orchestrator._sync_eviction_cfg(self._flags())
             _ctx.check_response_feedback(texts, self._orchestrator.store, self._orchestrator)
         except Exception as e:
             tl.failed = True
