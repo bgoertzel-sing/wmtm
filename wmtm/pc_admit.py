@@ -343,7 +343,7 @@ def admit_on_snapshot(snapshot, cfg, now=None):
     orch.trivial_filter = trivial_filter_on(cfg)   # GAP-5: same flag as load_candidates (flag off = guard off too)
     admitted, info = orch.admit_pc_candidates(cands, info)
     new = orch.snapshot_state()
-    for k in ("store", "utility", "forgetting_log", "pc_admit"):
+    for k in ("store", "utility", "forgetting_log", "pc_admit", "writeback"):   # writeback: M-03 (ii), absent when off
         if k in new:
             snapshot[k] = new[k]
     return info

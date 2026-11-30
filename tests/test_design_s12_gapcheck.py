@@ -271,12 +271,33 @@ def _promotion_run(cycles=25):
     return orch, d, written
 
 
-@pytest.mark.xfail(strict=True, reason="GAP-4 promotion: with default flags a durable PeTTaChainer conclusion is never "
-                   "promoted to LTM (reasoner_writeback defaults to False, runtime_config.py:109; filter at "
-                   "orchestrator.py:341-343)")
-def test_s12_2_durable_derived_belief_promoted_to_ltm_default_flags():
+def _evict_by_capacity(orch, item_id):
+    """Fill WMTM with high-STI filler (as direct admits do) until item_id is pushed out by capacity overflow."""
+    n = 0
+    while item_id in orch.store:
+        orch.store.admit(f"filler-{n}", f"filler note {n}", initial_sti=1000.0)
+        n += 1
+
+
+@pytest.mark.parametrize("switch", [
+    pytest.param(False, id="default_flags", marks=pytest.mark.xfail(
+        strict=True, reason="GAP-4 promotion: with default flags a durable PeTTaChainer conclusion is never promoted "
+        "to LTM (reasoner_writeback defaults to False, runtime_config.py; filter in orchestrator._do_writeback); "
+        "M-03 (ii)/M-11 closes it behind eviction_writeback, which stays off by default")),
+    pytest.param(True, id="eviction_writeback_on"),
+])
+def test_s12_2_durable_derived_belief_promoted_to_ltm_default_flags(monkeypatch, switch):
+    """s12.2 / s7.2: a durable, used PeTTaChainer conclusion is promoted to LTM when it leaves WMTM, exactly once.
+    M-03 (ii) + M-11: with eviction_writeback on (s10: 20 cycles, utility 5.0) it passes; default flags still fail."""
+    if switch:
+        monkeypatch.setenv("WMTM_EVICTION_WRITEBACK", "1")
     orch, d, written = _promotion_run()
-    assert any(f"wmtm-derived-{d.id}" in w for w in written)
+    _evict_by_capacity(orch, d.id)                       # s7.2: the decision is made at eviction
+    for _ in range(3):
+        orch.cycle(append_fn=lambda s: written.append(s))
+    mine = [w for w in written if f"wmtm-derived-{d.id}" in w]
+    assert len(mine) == 1
+    assert "(ClusterType wmtm-derived-%s DerivedBelief)" % d.id in mine[0]
 
 
 def test_s12_2_durable_derived_belief_promoted_with_reasoner_writeback(monkeypatch):

@@ -556,7 +556,7 @@ def _one_rule_step(snapshot, items_dict, cycle, step):
     orch._cycle = cycle
     evicted = step(orch) or []
     new = orch.snapshot_state()
-    for k in ("store", "utility", "forgetting_log"):
+    for k in ("store", "utility", "forgetting_log", "writeback"):    # writeback: M-03 (ii), absent when off
         if k in new:
             snapshot[k] = new[k]
     crel = snapshot.get("context_rel")
@@ -612,7 +612,7 @@ def fast_path_automated(state_file, run_hooks=True, default_reasoner="pettachain
         if one_rule:
             # F1 §9 (review 1): the user turn's order: stale cleanup, then admission, then the cycle's forget phase.
             # Cleanup must run before admission, or a fresh conclusion is judged by the stale tiers only here.
-            items_dict = _one_rule_step(snapshot, items_dict, cycle, lambda o: o.stale_cleanup(protect=protect))
+            items_dict = _one_rule_step(snapshot, items_dict, cycle, lambda o: o.stale_cleanup(protect=protect, cfg=cfg))
 
         if admit:
             automated_admit(state_dir, snapshot, cfg, default_reasoner)
