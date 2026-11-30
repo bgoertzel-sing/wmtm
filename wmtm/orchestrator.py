@@ -264,7 +264,7 @@ class WMTMOrchestrator:
             if item is not None:
                 admitted.append(item)
                 for pid in cand.derived_from:
-                    self.utility.record_inferred_from(pid)
+                    self.utility.record_inferred_from(pid, self._cycle)   # M-02: the tick is kept only with the flag on
         self._log_capacity_evictions()
         return admitted
 
@@ -541,6 +541,11 @@ class WMTMOrchestrator:
             self.store.eviction_cfg = eviction_cfg(cfg)
         except Exception:
             self.store.eviction_cfg = None
+        try:     # M-02: the usefulness_signal settings ride on the same per-turn config read (None = flag off)
+            from .utility import usefulness_cfg
+            self.utility.cfg = usefulness_cfg(cfg if cfg is not None else {})
+        except Exception:
+            self.utility.cfg = None
 
     def forget_phase(self, cfg=None) -> list:
         """F1 §9: the one eviction/forgetting rule of a turn, shared by cycle() and the automated fast path.

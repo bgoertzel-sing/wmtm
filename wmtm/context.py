@@ -289,9 +289,20 @@ def check_response_feedback(texts_to_check, store, orchestrator):
 
     F15b thresholds: 20% distinctive-word overlap with 2+ matches, or a
     distinctive phrase substring match.
+
+    M-02 (usefulness_signal on): only a "response" echo is a use; a "query"
+    match marks the item relevant for this tick (a miss unless used).  The
+    STI boosts are unchanged.
     """
     if not texts_to_check:
         return
+    ucfg = getattr(orchestrator.utility, "cfg", None)
+
+    def credit(item, source_type):
+        if ucfg is not None and source_type != "response":
+            orchestrator.utility.mark_relevant(item.id, orchestrator._cycle)
+        else:
+            orchestrator.utility.record_use(item.id, orchestrator._cycle)
     
     for item in store.get_active_set():
         content = item.content
@@ -319,7 +330,7 @@ def check_response_feedback(texts_to_check, store, orchestrator):
             if overlap_ratio >= 0.20 and len(overlap) >= 2:
                 boost = 3.0 if source_type == "response" else 1.5
                 item.attention.boost(boost)
-                orchestrator.utility.record_use(item.id, orchestrator._cycle)
+                credit(item, source_type)
                 matched = True
                 break
             
@@ -328,7 +339,7 @@ def check_response_feedback(texts_to_check, store, orchestrator):
                 if phrase in text_lower:
                     boost = 3.0 if source_type == "response" else 1.5
                     item.attention.boost(boost)
-                    orchestrator.utility.record_use(item.id, orchestrator._cycle)
+                    credit(item, source_type)
                     matched = True
                     break
 

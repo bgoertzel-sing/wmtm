@@ -271,6 +271,8 @@ class WMTM:
             store = orch.store
             pcfg = self._flags()                          # Track P switches (cheap JSON read; {} -> SPEC defaults)
             orch._sync_eviction_cfg(pcfg)                 # M-05: recall/request/derive admissions below may overflow
+            if orch.utility.cfg is not None and user_msg:  # M-02: last turn's display is judged now (echo checked)
+                orch.utility.settle_shown(orch._cycle)
             recall_scores, stim_scores, recalled_now = {}, {}, False
             protect = _ctx.protect_settings(pcfg)
 
@@ -315,12 +317,17 @@ class WMTM:
                             it.mark_recalled(orch.cycle_count)
                         recall_scores[c.cluster_id] = c.score
                         admitted_snippets.append(c.content)
+                if orch.utility.cfg is not None:      # M-02: recalled for this request = relevant this tick
+                    for iid in recall_scores:
+                        orch.utility.mark_relevant(iid, orch._cycle)
                 t = lap("recall_s", t)
                 stim_scores = _ctx.relevance_stimulus(store, rb, user_msg, orch) or {}
                 for iid, sc in stim_scores.items():   # Track P: residents matching this request count as recalled now
                     it = store.get(iid)
                     if protect and sc > 0 and it is not None:
                         it.mark_recalled(orch.cycle_count)
+                    if orch.utility.cfg is not None and sc > 0 and it is not None:   # M-02: matched = relevant
+                        orch.utility.mark_relevant(iid, orch._cycle)
                 recalled_now = True
                 t = lap("relevance_s", t)
             if user_msg and self._budget_ok():
@@ -383,8 +390,14 @@ class WMTM:
                                                  request=user_msg)
             if context:
                 # F17: passive utility for displayed items (Track P: the items actually shown).
-                for iid in shown:
-                    orch.utility.record_use(iid, orch._cycle)
+                # M-02 (usefulness_signal on): display is counted apart from use (shown_count, weight
+                # utility_display_weight); it is judged at the next user turn (a miss unless echoed then).
+                if orch.utility.cfg is not None:
+                    for iid in shown:
+                        orch.utility.record_shown(iid, orch._cycle)
+                else:
+                    for iid in shown:
+                        orch.utility.record_use(iid, orch._cycle)
 
         except _ObserveFailed:
             pass
