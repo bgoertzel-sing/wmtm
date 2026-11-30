@@ -150,6 +150,9 @@ def main(argv=None):
         t, p = spec.split(":", 1)
         pc_runs.setdefault(int(t), []).append(p)
     pc_info = []
+    admitted, admitted_priv = [], []
+    shown_derived = {}          # derived id -> number of user turns it was displayed in
+    life = {}                   # derived id -> max age / max utility seen after a user turn while resident
 
     def inject(path, turn):
         doc = json.load(open(path))
@@ -174,8 +177,20 @@ def main(argv=None):
         for k in ("store", "utility", "forgetting_log", "writeback"):
             if k in new:
                 sn[k] = new[k]
+        before = set((sn.get("store") or {}).get("items") or {})
         info = _pca.admit_on_snapshot(sn, cfg, now=clock[0])
         json.dump(sn, open(sfile, "w"))
+        for iid, it in ((sn.get("store") or {}).get("items") or {}).items():
+            if iid in before or it.get("source_type") != "derived":
+                continue
+            prov = it.get("provenance") or {}
+            rec = {"turn": turn, "id": iid, "content_sha256": _sha(it.get("content", "")),
+                   "rules": sorted(prov["rules"].keys()) if isinstance(prov.get("rules"), dict) else prov.get("rules"),
+                   "sources": list(it.get("derived_from") or []), "stv": prov.get("stv"),
+                   "sti": round(float((it.get("attention") or {}).get("sti") or 0), 4)}
+            admitted.append(rec)
+            admitted_priv.append(dict(rec, content=it.get("content", ""), goal=prov.get("goal"), proof=prov.get("proof"),
+                                      source_text={s: _text(cl_by_id.get(s)) for s in (it.get("derived_from") or [])}))
         pc_info.append({"turn": turn, "run": os.path.relpath(path, os.path.dirname(os.path.dirname(os.path.dirname(path))))
                         if path.count("/") >= 3 else path, "admit_sha256": _sha(open(path).read()),
                         "sources": len(srcs), "recalled": recalled, "admitted": info.get("admitted"),
@@ -199,6 +214,13 @@ def main(argv=None):
         shown_last[:] = []
         m.context_for(user)
         by_id = {i.id: i for i in m.orchestrator.store.get_active_set()}
+        for iid in shown_last:
+            if iid in by_id and by_id[iid].source_type == "derived":
+                shown_derived[iid] = shown_derived.get(iid, 0) + 1
+        for iid, it in by_id.items():
+            if it.source_type == "derived":
+                lf = life.setdefault(iid, {"max_age": 0, "max_utility": 0.0})
+                lf["max_age"] = max(lf["max_age"], int(it.age)); lf["max_utility"] = max(lf["max_utility"], round(float(it.utility), 4))
         echo = [i for i in shown_last if i in by_id]
         reply = by_id[rnd.choice(echo)].content if (echo and rnd.random() < a.p_echo) else NEUTRAL
         clock[0] += 60.0
@@ -222,7 +244,8 @@ def main(argv=None):
     n_parse = sum(len(f) for _r, _d, f in os.walk(pb)) if os.path.isdir(pb) else 0
     out = {"snapshot_sha256": hashlib.sha256(snap_bytes).hexdigest(), "flags": flags, "turns": a.turns,
            "auto": a.auto, "seed": a.seed, "p_echo": a.p_echo, "start_cycle": snap.get("cycle"),
-           "end_cycle": fin.get("cycle"), "pc_runs": pc_info, "writes": writes, "decisions": decisions,
+           "end_cycle": fin.get("cycle"), "pc_runs": pc_info, "admitted": admitted,
+           "shown_derived": shown_derived, "derived_life": life, "writes": writes, "decisions": decisions,
            "eviction_order": evictions, "final": final,
            "final_writeback": {"written": wbs.get("written"), "pending": [p.get("id") for p in wbs.get("pending") or []]}
            if wbs else None,
@@ -246,7 +269,7 @@ def main(argv=None):
     if a.private_out:
         fd = os.open(a.private_out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w") as fh:
-            json.dump(private, fh)
+            json.dump({"decisions": private, "admitted": admitted_priv}, fh)
     shutil.rmtree(work, ignore_errors=True)
     return 0
 
