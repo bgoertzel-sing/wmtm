@@ -16,6 +16,10 @@ Rules (each fires only on what the parse states; no world knowledge, no guessed 
                    narrower -> less-narrow step.  Never fires across bases or for equal restriction sets.
   R3 member_link   (Member x A) stated, (Inheritance A B) stated or from R1/R2, (Member x B) not stated:
                    (Member x B).  x must be an individual (no variables).
+  R4 identity_member (p01a, only with identity=True / WMTM_CLASS_LINKS_IDENTITY) (Same x y) stated between two
+                   individuals and (Member y C) stated, (Member x C) not stated: (Member x C); both directions.
+                   Never from variables, never chained, no coreference beyond the parse's own Same atoms.
+                   Both sides must be sk_ individuals; never a pronoun mention; never across two note suffixes.
 """
 from __future__ import annotations
 import hashlib, re
@@ -23,6 +27,27 @@ import hashlib, re
 TRUTH_DEF = (1.0, 0.99)
 _TOK = re.compile(r'\(|\)|"[^"]*"|[^\s()]+')
 _UNIT = re.compile(r"^(s\d+_[a-z]+\d+)")
+
+
+# R4 guards (p01a review 1, findings 3 and 6): both sides must be sk_ individuals, neither may be a pronoun
+# mention (sk_it_1, sk_he_1, ...: a pronoun's referent is coreference, which R4 never guesses), and two symbols
+# carrying different note suffixes (__i_ep_note_<ts>) are never linked (no cross-note identity).
+_PRONOUNS = frozenset("i me my mine you your yours he him his she her hers it its we us our ours they them their "
+                      "theirs this that these those one someone something who whom which what".split())
+_SK = re.compile(r"^sk_(.+?)_\d+(?:__(.*))?$")
+_NOTE_SFX_R4 = re.compile(r"ep_note_\d{8}T\d{6}Z")
+
+
+def _r4_pair_ok(x, y):
+    if x == y:
+        return False
+    mx, my = _SK.match(x), _SK.match(y)
+    if not (mx and my):
+        return False
+    if mx.group(1) in _PRONOUNS or my.group(1) in _PRONOUNS:
+        return False
+    nx, ny = _NOTE_SFX_R4.findall(x), _NOTE_SFX_R4.findall(y)
+    return not (nx and ny and set(nx) != set(ny))
 
 
 def _parse(s):
@@ -59,10 +84,11 @@ def _stmt(rule, term, truth):
     return f"cl_{rule}__{h}", f"(: cl_{rule}__{h} {body} (STV {_num(truth[0])} {_num(truth[1])}))"
 
 
-def derive(statements):
+def derive(statements, identity=False):
     """statements: iterable of lowered statement strings of ONE note.  -> list of dicts
-    {"rule", "atom", "sources": [statement names], "units": [parse unit ids]} in a stable order."""
-    mem, inh, nb, gen, mentions = {}, {}, {}, [], {}
+    {"rule", "atom", "sources": [statement names], "units": [parse unit ids]} in a stable order.
+    identity=True (t-2026-11-26-wmtm-p01a, flag WMTM_CLASS_LINKS_IDENTITY, default off) enables R4."""
+    mem, inh, nb, gen, mentions, same = {}, {}, {}, [], {}, {}
     for s in statements:
         n = _parse(s)
         if isinstance(n, list) and len(n) == 4 and isinstance(n[1], str):
@@ -77,6 +103,8 @@ def derive(statements):
             inh.setdefault((term[1], term[2]), name)
         elif h == "NarrowBy" and len(term) == 3 and isinstance(term[1], str):
             nb.setdefault(term[1], {})[_show(term[2])] = name
+        elif h == "Same" and len(term) == 3 and all(isinstance(x, str) for x in term[1:]) and _r4_pair_ok(term[1], term[2]):
+            same.setdefault((term[1], term[2]), name)
         elif h == "Implication" and len(term) == 3:
             gen.append((name, term, tv))
     out, seen = [], set()
@@ -125,6 +153,14 @@ def derive(statements):
                 continue                      # untraceable to a parse unit: never emitted
             emit("narrow_subset", ["Inheritance", A, B], TRUTH_DEF, src)
             new_links[(A, B)] = src
+    # R4 (p01a, opt-in): a stated identity between two individuals carries each one's stated classes to the other.
+    # Only stated (Same x y) atoms from the parse; no coreference guessing, no chaining through several Same atoms.
+    if identity:
+        for (x, y), snm in sorted(same.items()):
+            for a, b in ((x, y), (y, x)):
+                for (z, C), mnm in sorted(mem.items()):
+                    if z == b and (a, C) not in mem:
+                        emit("identity_member", ["Member", a, C], TRUTH_DEF, [snm, mnm])
     # R3
     links = {k: [v] for k, v in inh.items() if not k[0].startswith("sk_")}
     links.update(new_links)
