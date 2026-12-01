@@ -1,0 +1,4 @@
+restore_test 2026-12-01T01:56:58Z src=backups/wmtm-writeback-off-20261201T0112Z/journal.metta.pre-dedupe
+c016a016699f38006fa4bb06dc33a6ed163f30eaff6a332fee4505f898a8a461  backups/wmtm-writeback-off-20261201T0112Z/journal.metta.pre-dedupe
+c016a016699f38006fa4bb06dc33a6ed163f30eaff6a332fee4505f898a8a461  /tmp/wbo-restore.6Zck/journal.metta
+cmp_identical

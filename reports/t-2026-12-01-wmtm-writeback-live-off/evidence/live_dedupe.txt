@@ -1,0 +1,8 @@
+src_sha c016a016699f38006fa4bb06dc33a6ed163f30eaff6a332fee4505f898a8a461 bytes 45009917
+dst_sha 4908541592504da488daff87b052e1fd4246834889d33fad62532192f26bbc9b bytes 10428257
+clusters_before 24579 dropped 16253 kept 8326 reconcile True
+distinct_items_dropped 329 max_copies 451
+kept_clusters_still_mentioning_enrich 0
+items_missing_original_in_this_file 0 []
+items_with_multiple_originals 0 []
+roundtrip_identical True

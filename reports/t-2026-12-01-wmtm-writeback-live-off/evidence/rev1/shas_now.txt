@@ -1,0 +1,15 @@
+c016a016699f38006fa4bb06dc33a6ed163f30eaff6a332fee4505f898a8a461  backups/wmtm-writeback-off-20261201T0112Z/journal.metta.pre-dedupe
+e8e5ab4dcc997d035cab3d71a9325bd92da436826ed4076d0d351848cbb42266  backups/wmtm-writeback-off-20261201T0112Z/wmtm_context.py.e8e5ab4d
+f9e59f7428f059f0565794ee1fb256d576d0a1e0c9bceac4f2f8f5f012216785  memory/_wmtm_flags.json
+4fab406355bdd32aa4796ae7732f4b8d358d009781f5dd963952bf6351aea64c  memory/_journal/journal.metta
+ec31c97e7af0a6a52a5c7ebe5cef74de3418bf790efe43a7e617f4ea1832e4ce  transformations/wmtm_context.py
+7acf09f1a2c648059f21a70c8a3ae6056572186da67d19cbb3e87aff5b50fbee  _wmtm_pin.py
+-rw-r-----+ 1 openclaw openclaw 1735 2026-11-16T16:15:38 memory/_wmtm_flags.json
+
+backups/wmtm-writeback-off-20261201T0112Z/:
+total 43984
+drwxr-xr-x+ 2 openclaw openclaw     4096 2026-11-30T18:14:51 .
+drwxr-xr-x+ 3 openclaw openclaw     4096 2026-11-30T18:11:24 ..
+-rw-r-----+ 1 openclaw openclaw 45009917 2026-11-30T18:09:32 journal.metta.pre-dedupe
+-rw-r--r--+ 1 openclaw openclaw     9778 2026-10-15T13:52:08 wmtm_context.py.e8e5ab4d
+2026-12-01T01:55:51Z

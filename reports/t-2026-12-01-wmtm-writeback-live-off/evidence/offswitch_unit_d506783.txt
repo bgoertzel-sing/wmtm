@@ -1,0 +1,2 @@
+d506783 append_returns None suppressed 1 file_unchanged True
+read_lines_passthrough True resolved True path True

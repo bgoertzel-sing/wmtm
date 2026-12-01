@@ -1,0 +1,24 @@
+checked 2026-12-01T07:23:25Z
+journal size 10448582 sha 0b39d937240e098c
+prefix 0..10428257 sha 4908541592504da4 (swap sha 4908541592504da4)
+tail bytes 20325
+enrich_in_tail 0
+enrich_whole_file 0
+(ClusterType ep-note-20261201T013905Z Episode)
+(ClusterType ep-note-20261201T013909Z Episode)
+(ClusterType ep-note-20261201T020546Z Episode)
+(ClusterType ep-note-20261201T022336Z Episode)
+(ClusterType ep-note-20261201T030736Z Episode)
+(ClusterType ep-note-20261201T030953Z Episode)
+(ClusterType ep-note-20261201T031309Z Episode)
+(ClusterType ep-note-20261201T035647Z Episode)
+(ClusterType ep-note-20261201T043859Z Episode)
+(ClusterType ep-note-20261201T045751Z Episode)
+(ClusterType ep-note-20261201T051549Z Episode)
+(ClusterType ep-note-20261201T053945Z Episode)
+(ClusterType ep-note-20261201T063902Z Episode)
+(ClusterType ep-note-20261201T064118Z Episode)
+watch6h samples 69 nonclean 0
+watch_extra rows 64 nonclean 0
+/srv/hive-evidence/t-2026-12-01-wmtm-writeback-live-off/watch6h.log:2026-12-01T07:19:02Z WATCH_END
+/srv/hive-evidence/t-2026-12-01-wmtm-writeback-live-off/rev1/watch_extra.log:2026-12-01T07:18:18Z WATCH_END
