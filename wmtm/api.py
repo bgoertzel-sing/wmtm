@@ -357,7 +357,7 @@ class WMTM:
                         pass
 
             if self._budget_ok():
-                orch.stale_cleanup(protect=protect, record=_ctx.setting(pcfg, "forget_one_rule"))   # F1 §9
+                orch.stale_cleanup(protect=protect, record=_ctx.setting(pcfg, "forget_one_rule"), cfg=pcfg)   # F1 §9
             if recalled_now and _ctx.setting(pcfg, "context_rank"):
                 orch.context_rel = _ctx.request_relevance(store, self._recall_bridge, user_msg, recall_scores,
                                                           stim_scores, orch.cycle_count)
