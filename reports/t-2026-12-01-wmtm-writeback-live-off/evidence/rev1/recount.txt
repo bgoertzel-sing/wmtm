@@ -1,0 +1,24 @@
+== backups/wmtm-writeback-off-20261201T0112Z/journal.metta.pre-dedupe c016a016699f3800
+clusters 24579 enrich-carrying clusters 16253 distinct items 329 derived-carrying 0
+top counts [451, 364, 276, 263, 249]
+first ['2026-09-27T01:34:55Z'] last ['2026-12-01T01:09:32Z']
+[('2026-11-18', 78), ('2026-11-19', 1835), ('2026-11-20', 734), ('2026-11-21', 2), ('2026-11-22', 903), ('2026-11-23', 22), ('2026-11-24', 665), ('2026-11-26', 1882), ('2026-11-27', 1388), ('2026-11-28', 5), ('2026-11-30', 161), ('2026-12-01', 251)]
+bytes in enrich clusters 34184633 of 44987331
+== memory/_journal/journal.metta 4fab406355bdd32a
+clusters 8328 enrich-carrying clusters 0 distinct items 0 derived-carrying 0
+top counts []
+first [] last []
+[]
+bytes in enrich clusters 0 of 10415263
+== /srv/hive-evidence/t-2026-12-01-wmtm-writeback-live-off/work/journal.prep.metta 1c6021004ec4a393
+clusters 24467 enrich-carrying clusters 16144 distinct items 328 derived-carrying 0
+top counts [447, 364, 276, 263, 249]
+first ['2026-09-27T01:34:55Z'] last ['2026-12-01T00:39:09Z']
+[('2026-11-18', 78), ('2026-11-19', 1835), ('2026-11-20', 734), ('2026-11-21', 2), ('2026-11-22', 903), ('2026-11-23', 22), ('2026-11-24', 665), ('2026-11-26', 1882), ('2026-11-27', 1388), ('2026-11-28', 5), ('2026-11-30', 161), ('2026-12-01', 142)]
+bytes in enrich clusters 33947838 of 44743348
+== /srv/hive-evidence/t-2026-12-01-wmtm-writeback-live-off/work/journal.dedup.metta e0c5d6614f4e59c1
+clusters 8323 enrich-carrying clusters 0 distinct items 0 derived-carrying 0
+top counts []
+first [] last []
+[]
+bytes in enrich clusters 0 of 10408054

@@ -1,0 +1,24 @@
+finding8 check 2026-12-01T02:02:16Z
+live procs running 'python -m wmtm' or wmtm cli:
+4124719 /usr/bin/python3 -u -m wmtm.workers.semparse_feed --dir /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/memory/_wmtm_shadow/semparse_cache/sent1 --config /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/memory/_wmtm_shadow/semparse_cache/sent1/worker_config.json
+crontab wmtm lines:
+0
+systemd user units mentioning wmtm:
+4
+callers of WMTM() in live iter tools/transformations: wmtm_context.py (ReadOnlyJournal), tools/wmtm_derive.py (derive() only -> append_pending_derive, no journal write), tools/goalchainer_decide.py (decide() removed, returns DECIDE_REMOVED string, no journal write)
+only journal write in api.py: line 338 orch.cycle(append_fn=journal.append) inside context_for()
+338:                res = orch.cycle(append_fn=lambda note: journal.append(note))
+== /home/openclaw/.config/systemd/user/parse-feed-watch.service
+2:Description=Read-only parse-feed stall check for ProtoCosmo2 (t-2026-11-15-wmtm-feed-watch, L-03)
+6:ExecStart=/usr/bin/python3 -I %h/.local/share/parse-feed-watch/feed_watch.py --state-dir /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/memory --alert
+== /home/openclaw/.config/systemd/user/parse-feed-watch.timer
+2:Description=Parse-feed stall check every 30 min (t-2026-11-15-wmtm-feed-watch)
+== /home/openclaw/.config/systemd/user/gateway-patch-guard.timer
+2:Description=Daily gateway cache patch guard (t-2026-11-11-wmtm-gateway-patch-guard)
+== /home/openclaw/.config/systemd/user/gateway-patch-guard.service
+2:Description=Daily read-only check that the gateway cache patch is still in place (t-2026-11-11-wmtm-gateway-patch-guard)
+8:ExecStart=/usr/bin/python3 /home/openclaw/backups/gateway-cache-patch-durable/guard/gateway-patch-guard.py
+workers journal-write check 2026-12-01T02:03:45Z
+== __init__.py: journal.append/PettaJournal refs: 0
+== pc_shadow.py: journal.append/PettaJournal refs: 0
+== semparse_feed.py: journal.append/PettaJournal refs: 0

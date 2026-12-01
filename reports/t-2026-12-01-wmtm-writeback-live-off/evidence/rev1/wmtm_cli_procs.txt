@@ -1,0 +1,17 @@
+4123346 /bin/sh -c E=/srv/hive-evidence/t-2026-12-01-wmtm-writeback-live-off; R=/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos; cd $E; timeout 20 find . -type f ! -name S
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/transformations/wmtm_context.py:1:"""Iter adapter for the pinned WMTM package (from wmtm-module v0.2.0-rc1 adapters/).
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/transformations/wmtm_context.py:28:from wmtm.api import WMTM, WMTMConfig
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/transformations/wmtm_context.py:228:                from wmtm.journal import PettaJournal, default_journal_dir
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/transformations/wmtm_context.py:229:                _MEM = WMTM(WMTMConfig(state_dir=_STATE_DIR,
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/transformations/wmtm_context.py.pre-sibling-skip-20261001:89:        from wmtm import WMTMStore, WMTMOrchestrator
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/transformations/wmtm_context.py.pre-sibling-skip-20261001:121:        from wmtm.recall_bridge import parse_journal, RecallB
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/transformations/wmtm_context.py.pre-multibranch-20261001T020052Z:73:        from wmtm import WMTMStore, WMTMOrchestrator
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/transformations/wmtm_context.py.pre-multibranch-20261001T020052Z:105:        from wmtm.recall_bridge import parse_journal, 
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/transformations/wmtm_context.py.pre-wmtm-pkg-switch-20261015T205208Z:89:        from wmtm import WMTMStore, WMTMOrchestrato
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/transformations/wmtm_context.py.pre-wmtm-pkg-switch-20261015T205208Z:121:        from wmtm.recall_bridge import parse_journ
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/tools/goalchainer_decide.py.pre-wmtm-pkg-switch-20261015T205208Z:27:        from wmtm import WMTMStore, WMTMOrchestrator
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/tools/goalchainer_decide.py.pre-wmtm-pkg-switch-20261015T205208Z:28:        from wmtm.recall_bridge import parse_journal, R
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/tools/wmtm_derive.py:21:from wmtm.api import WMTM, WMTMConfig
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/tools/wmtm_derive.py:27:    return WMTM(WMTMConfig(state_dir=Path(__file__).resolve().parent.parent / 'memory')).derive(not
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/tools/goalchainer_decide.py:21:from wmtm.api import WMTM, WMTMConfig
+/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/tools/goalchainer_decide.py:27:    return WMTM(WMTMConfig(state_dir=Path(__file__).resolve().parent.parent / 'memory')).dec
