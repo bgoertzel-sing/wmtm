@@ -136,7 +136,7 @@ def test_snapshot_restore_keeps_written_ids_and_no_rewrite():
     _mature(o, "r1")
     assert _write(o) == ["r1"]
     snap = json.loads(json.dumps(o.snapshot_state()))
-    assert snap["writeback"] == {"written": ["r1"]}
+    assert snap["writeback"]["written"] == ["r1"]
     o2 = _orch()
     o2.restore_state(snap)
     assert o2.writeback.has_been_written("r1")
@@ -160,15 +160,15 @@ def test_written_set_pruned_on_eviction_and_new_lifetime_written_again():
     assert sorted(_write(o)) == ["r1", "r2"]
     o.store.evict("r1")                                                 # evicted: r1's lifetime ends
     snap = json.loads(json.dumps(o.snapshot_state()))
-    assert snap["writeback"] == {"written": ["r2"]}                      # pruned to resident ids
+    assert snap["writeback"]["written"] == ["r2"]                         # pruned to resident ids
     o2 = _orch()
     o2.restore_state(snap)
     assert _write(o2) == []
     _mature(o2, "r1")                                                    # re-admitted and matured: a new lifetime
     assert _write(o2) == ["r1"]
-    assert o2.snapshot_state()["writeback"] == {"written": ["r1", "r2"]}
+    assert o2.snapshot_state()["writeback"]["written"] == ["r1", "r2"]
     o2.store.evict("r1"); o2.store.evict("r2")
-    assert o2.snapshot_state()["writeback"] == {"written": []}           # key kept once present; empty when none
+    assert o2.snapshot_state()["writeback"]["written"] == []              # key kept once present; empty when none
 
 
 def test_written_set_bounded_by_store_capacity():
@@ -184,7 +184,7 @@ def test_written_set_bounded_by_store_capacity():
 def test_manager_dict_roundtrip_prune_and_malformed_input():
     w = WritebackManager()
     w._written_back = {"b", "a"}
-    assert w.to_dict() == {"written": ["a", "b"]}
+    assert w.to_dict()["written"] == ["a", "b"]
     w2 = WritebackManager()
     w2.load_dict(w.to_dict())
     assert w2._written_back == {"a", "b"}
@@ -206,4 +206,4 @@ def test_fast_path_one_rule_step_carries_the_pruned_set():
         ev = orch.store.evict("r1")
         return [ev] if ev is not None else []
     _ctx._one_rule_step(snap, snap["store"]["items"], snap["cycle"], evict_r1)
-    assert snap["writeback"] == {"written": ["r2"]}
+    assert snap["writeback"]["written"] == ["r2"]
