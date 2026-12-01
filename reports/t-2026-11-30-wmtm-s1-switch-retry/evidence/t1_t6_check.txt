@@ -1,0 +1,6 @@
+# T1 (pin ImportError) / T6 (HTTP 429) manual check, 2026-12-01T10:14:30Z
+log: /home/openclaw/.openclaw/protocosmo2-supervisor.log, from line of '2026-12-01T03:12:06Z SWITCHED' (5555288) for 14431 lines (to monitor row 09:40:56Z)
+pattern: ^ImportError | wmtm pin.*(fail|mismatch) | pin expects | HTTP 429 | status.?429 | Too Many Requests
+hits excluding my own tool-call/grep echo lines: 0
+lines starting ImportError or pin mismatch: 0
+also: all 34 rows status ok (an ImportError would give no ok row).

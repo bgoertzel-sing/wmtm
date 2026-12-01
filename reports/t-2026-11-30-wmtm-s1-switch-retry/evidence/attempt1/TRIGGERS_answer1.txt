@@ -1,0 +1,4 @@
+Triggers per cos answer 1 (2026-11-30 16:06 PT), replacing the order's T3 and timeouts lines:
+T3: over rows since step began (>=12 rows), roll back if add_fail>0 share > 63% (fresh d506783 53% + 10 pts; ref baseline_d506783_24h.txt), or any row add_fail>=3.
+Timeouts: post-switch rows only: roll back on 2nd post-switch row with timeouts>0, or any post-switch row with timeouts>0 while load1<4.
+T1,T2,T4-T7 as in plan. Hold the switch until load1<4; re-measure every 30 min; ask again if load>4 for >6 h (i.e. after ~2026-12-01T05:06Z).
