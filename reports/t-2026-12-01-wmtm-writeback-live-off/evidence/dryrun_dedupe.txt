@@ -1,0 +1,9 @@
+DRY RUN 2026-12-01T00:42Z on a copy (work/journal.prep.metta) of live memory/_journal/journal.metta taken 00:39Z. Live journal NOT touched.
+src_sha 1c6021004ec4a3932903f2d74c9fdbd2d354d923a7dd2234455afa007c2db2b7 bytes 44765910
+dst_sha e0c5d6614f4e59c1c57d709d1ff13d0108749617ca15014a1caf763b6213ded0 bytes 10423685
+clusters_before 24467 dropped 16144 kept 8323 reconcile True
+distinct_items_dropped 328 max_copies 447 (matches journal_enrich_count.py: 16144 / 328 / top 447)
+kept_clusters_still_mentioning_enrich 0
+items_missing_original 0; items_with_multiple_originals 0 (each of 328 sources present exactly once as its original cluster)
+roundtrip_identical True (pre + kept + dropped re-interleaved == source text, so kept clusters are byte-identical)
+restore_test OK sha 1c6021004ec4a393

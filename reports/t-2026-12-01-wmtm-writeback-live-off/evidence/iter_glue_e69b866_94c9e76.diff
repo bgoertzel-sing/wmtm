@@ -1,0 +1,38 @@
+diff --git a/transformations/wmtm_context.py b/transformations/wmtm_context.py
+index e832a5b..466cc68 100644
+--- a/transformations/wmtm_context.py
++++ b/transformations/wmtm_context.py
+@@ -202,12 +202,32 @@ _MEM = None
+ _MEM_LOCK = threading.Lock()
+ 
+ 
++class _ReadOnlyJournal:
++    """Journal for WMTM with write-back off: reads pass through, append() writes nothing."""
++    def __init__(self, inner):
++        self._inner = inner
++        self.suppressed = 0
++
++    def __getattr__(self, name):
++        return getattr(self._inner, name)
++
++    def append(self, note, supersedes=None, about=None):
++        self.suppressed += 1
++        return None
++
++
+ def _mem():
+     global _MEM
+     if _MEM is None:
+         with _MEM_LOCK:
+             if _MEM is None:
+-                _MEM = WMTM(WMTMConfig(state_dir=_STATE_DIR))
++                # t-2026-12-01-wmtm-writeback-live-off: the orchestrator's active-set write-back re-appended
++                # every resident recalled item each turn (_written_back is not persisted). Its only path to the
++                # journal is append_fn -> journal.append (api.py:338), so hand WMTM a journal whose append is a
++                # no-op; reads are unchanged. Remove when the code fix (protocosmopopos) lands.
++                from wmtm.journal import PettaJournal, default_journal_dir
++                _MEM = WMTM(WMTMConfig(state_dir=_STATE_DIR,
++                                       journal=_ReadOnlyJournal(PettaJournal(default_journal_dir(_STATE_DIR)))))
+     return _MEM
+ 
+ 
