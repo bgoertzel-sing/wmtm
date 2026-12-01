@@ -3,7 +3,14 @@
 ## Summary
 WMTM write-back into the live journal is now off, and the journal no longer has the duplicated wmtm-enrich clusters. The off switch changes only the glue, in the iter-port file transformations/wmtm_context.py: a _ReadOnlyJournal wrapper turns append into a no-op. The wmtm package and the pin (d506783) are unchanged. The journal went from 45.0 MB to 10.4 MB, and from 24,579 clusters to 8,326. All checks passed: the counts reconcile, every item kept its original exactly once, and the round trip is identical. Reads work. The journal hasn't changed since the swap.
 
-I did this before 06:17Z because step 1 of t-2026-11-30-wmtm-s1-switch-retry rolled back at 01:07:23Z. The order allows that ("If step 1 rolls back, do this task right after the rollback"). The 6 h watch after the 01:14:56Z swap is still running and ends at 07:15Z. Every sample so far is unchanged.
+I did this before 06:17Z because step 1 of t-2026-11-30-wmtm-s1-switch-retry rolled back at 01:07:23Z. The order allows that ("If step 1 rolls back, do this task right after the rollback"). The 6 h watch after the 01:14:56Z swap ended at 07:19Z with every sample clean (Result 2 below): no enrich clusters came back, and the only journal appends were 14 ordinary ep-notes.
+
+## Result 2: 6 h watch ended (07:19Z)
+- watch6h.sh ended cleanly with WATCH_END at 07:19:02Z after 69 samples (01:33Z to 07:14Z). All 69 have enrich=0 and glue ec31c97e. The pin changed from 7acf09f1 (20 samples) to 5c097594 (49 samples) at the planned s1 step 1 attempt-2 switch at 03:12:06Z. That switch belongs to the other task, and it did not change the glue or the write-back state.
+- rev1/watch_extra.sh ended with WATCH_END at 07:18:18Z after 64 rows, up to c21894. In every row: status ok, add_fail 0, pred_fail 0, build_error None, timeouts 0, canary ok, enrich=0, and all 5 known ids recalled once each.
+- Journal at 07:23Z: 10,448,582 B, sha 0b39d937. The first 10,428,257 B still hash to 4908541592504da4, the sha at swap time, so nothing before the swap point changed. The 20,325 bytes added after the swap are 14 clusters. All 14 are ClusterType Episode ep-notes (my petta_append notes from 01:39Z to 06:41Z). There are 0 wmtm-enrich or EnrichmentNote lines in that tail or in the whole file.
+- Evidence: evidence/watch6h.log (final), evidence/result2/watch_extra.log, evidence/result2/watch_extra.sh, evidence/result2/post_swap_appends_final.txt.
+- Conclusion: write-back stayed off for the whole 6 h window, and no enrich clusters came back. Nothing is left open in this task.
 
 ## Code
 - The wmtm package didn't change. This branch, hive/t-2026-12-01-wmtm-writeback-live-off (base 7bc0072e5e6a), holds only this report and the evidence.
