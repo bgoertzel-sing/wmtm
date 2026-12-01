@@ -65,6 +65,12 @@ def _serve(a):
     ops = [tuple(o) for o in (spec.get("master_ops") or [])] if lo == "master_ops" else []
     h = PeTTaChainer()
     pf0, af0 = ML.apply(h, ops[:cut]) if cut else (0, 0)
+    # swipl's GC thread does not survive fork(); children then run ~2.6x slower (34 s vs 13 s, c22131).
+    # Collect in the calling thread instead, so forked children keep normal speed.
+    try:
+        petta.janus.query_once("set_prolog_flag(gc_thread, false)"); GC_THREAD = False
+    except Exception:
+        GC_THREAD = None
     path = os.path.join(a.dir, SOCK)
     try:
         os.unlink(path)
@@ -110,7 +116,7 @@ def _serve(a):
                 try: h.add_atom(st)
                 except Exception: af += 1
             out("READY " + json.dumps({"add_fail": af, "pred_fail": pf, "load_order": lo, "petta": petta.__file__,
-                                       "kb_cache": "hit", "kb_key": key[:16], "kb_prefix_ops": cut, "kb_child": os.getpid()}))
+                                       "kb_cache": "hit", "kb_key": key[:16], "kb_prefix_ops": cut, "kb_child": os.getpid(), "kb_gc_thread": GC_THREAD}))
             steps = int(req.get("steps") or 2000)
             for line in rf:
                 g = line.decode(errors="replace").strip()

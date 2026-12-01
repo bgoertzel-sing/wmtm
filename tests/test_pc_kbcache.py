@@ -72,6 +72,9 @@ def test_note_change_between_cycles_never_uses_stale_kb(tmp_path):
         r1 = _run(tmp_path, on, "c1", _spec(NOTE_A, goals=goals), True)
         r2 = _run(tmp_path, on, "c2", _spec(NOTE_B, goals=goals), True)     # note changed, base unchanged -> hit
         assert r1["status"] == r2["status"] == "ok" and r1["kb_cache"] == "miss" and r2["kb_cache"] == "hit"
+        # regression (gc_thread): swipl's GC thread does not survive fork(); the server must turn it off before forking,
+        # otherwise hits ran ~2x slower than a fresh build (probe3 c22130: 28.3 s vs 16.1 s).
+        assert r1.get("kb_gc_thread") is False and r2.get("kb_gc_thread") is False
         ok2 = {q["goal"]: q["ok"] for q in r2["queries"]}
         assert ok2 == {"(Member rex__i_a animal)": False, "(Member tom__i_b animal)": True}   # A's note is gone
         assert _answers(r1) == _answers(_run(tmp_path, off, "o1", _spec(NOTE_A, goals=goals), False))
@@ -100,3 +103,16 @@ def test_server_refuses_wrong_key(tmp_path):
         assert os.stat(tmp_path / K.SOCK).st_mode & 0o077 == 0          # owner-only socket (umask 077 at bind)
     finally:
         os.killpg(srv.pid, 9)
+
+
+@pytest.mark.skipif(not HAVE_PC, reason="vendored PeTTa / PeTTaChainer not present")
+def test_hit_child_runs_with_gc_thread_off(tmp_path):
+    """Regression: swipl's GC thread does not survive fork(); the server must set gc_thread=false before forking,
+    otherwise forked children ran ~2.6x slower (34 s vs 13 s on live c22131)."""
+    on = tmp_path / "on"; on.mkdir()
+    try:
+        _run(tmp_path, on, "g1", _spec(NOTE_A), True)
+        r = _run(tmp_path, on, "g2", _spec(NOTE_B), True)
+        assert r["status"] == "ok" and r["kb_cache"] == "hit" and r["kb_gc_thread"] is False
+    finally:
+        _stop_server(str(on))
