@@ -1,0 +1,8 @@
+measured_at 2026-11-30T23:04:10Z rows_24h 15 rows_total 213
+status {'ok': 15}
+add_fail>0 8 rate 0.533 max 1
+timeouts>0 2 skipped_budget>0 2 pred_fail>0 0 canary_fail 0
+prequery_s n 15 median 16.92 p95 21.57 max 22.142 over20 2 over30 0
+budget_s [20.0] warm_s max 16.1
+last rows: [(21680, '21:59Z', 'ok', 1, 17.721), (21684, '22:08Z', 'ok', 1, 19.462), (21687, '22:14Z', 'ok', 1, 19.67), (21688, '22:23Z', 'ok', 1, 22.142)]
+ADDENDUM 2026-12-01T00:15Z: baseline row c21703 (00:14Z, still d506783) status=canary_fail. Positive canary (Member grace person) ok in 0.325 s; the NEGATIVE canary (Member grace robot) hit timeout (2.009 s > timeout_s 2.0), so ok=False. add_fail 1, timeouts 0, warm_s 14.5. Pre-existing on d506783: canary_fail in 3 of 220 rows total (c21472, c21479, c21703). For fd48815 rows, judge a canary_fail as T-trigger per plan, but note this base rate.

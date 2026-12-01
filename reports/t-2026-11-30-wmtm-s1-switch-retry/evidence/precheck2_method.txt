@@ -1,0 +1,4 @@
+test tree: vendor/wmtm-fd48815 copy + git archive fd48815 tests tools scripts adapters (vendored package has no tests/)
+attempt4: + git archive fd48815 reports/t-2026-11-11-wmtm-induction (attempt3's 2 failures were FileNotFoundError on probe_rev3/*.metta fixtures under reports/, absent from the test tree)
+attempt4 result: 1610 passed, 79 skipped, 5 xfailed in 78.04s (0:01:18) (round 1: 1614 passed, 75 skipped, 5 xfailed; total 1694 both)
+attempt4 PASS: 1610 passed, 79 skipped, 5 xfailed, RC=0 (1694 total = round 1's 1694). The 2 attempt3 failures were missing fixtures under reports/, not code. Skip reasons: precheck2_skips.out (e.g. PETTA_PARSER/SWIPL unset).

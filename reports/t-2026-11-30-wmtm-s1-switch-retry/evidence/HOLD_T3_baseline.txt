@@ -1,0 +1,5 @@
+2026-11-30T23:04Z HOLD before the step 1 pin switch. No live change made.
+Fresh 24 h d506783 baseline (baseline_d506783_24h.txt): 15 rows, add_fail>0 in 8 (53%), max 1; timeouts>0 in 2 rows, skipped_budget>0 in 2 rows; prequery p95 21.57 s.
+The order's new T3 limit is 35%, set from a ~29% baseline. The unchanged d506783 is already at 53%, so T3 would very likely fire on fd48815 with no regression.
+Answer 3's timeouts rule (2nd row with timeouts>0) is also already met on d506783 in the last 24 h. Host load 1-min was 10-14 (m03_replay jobs from another task).
+Pre-checks 1, 2 (attempt4), 3, 6 (0 workers), 7: PASS.

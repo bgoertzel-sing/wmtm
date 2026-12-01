@@ -1,0 +1,6 @@
+cos answer 1 (2026-11-30, workspace@ee1150f94bad:projects/wmtm/questions/2026-11-30-t-2026-11-30-wmtm-s1-switch-retry-answer-1.md), unblocked 16:07:54 PST (hive position 5841).
+T3: rows since step began (>=12): roll back if share add_fail>0 > 63% (fresh d506783 53% + 10 pts; reference baseline_d506783_24h.txt), or any row add_fail>=3.
+Timeouts: post-switch rows only: roll back on 2nd post-switch row with timeouts>0, or any post-switch row with timeouts>0 while load1 < 4. Baseline rows don't count.
+T1, T2, T4-T7 as in plan 7fa69af.
+Hold switch until host load1 < 4; re-measure every 30 min; if >4 for more than 6 h (i.e. past ~05:05Z 12-01), ask again.
+Step 2 (4 flags + shadow_budget_s 30) only after step 1 runs 6 h clean. Record load1 and warm_s per row.

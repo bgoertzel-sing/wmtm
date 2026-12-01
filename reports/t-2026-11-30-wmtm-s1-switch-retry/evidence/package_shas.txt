@@ -1,0 +1,22 @@
+# package provenance, checked 2026-12-01T10:14:30Z (acceptance 1)
+before (d506783, pin 7acf09f1):
+version=0.7.0rc2
+commit=d5067832a3627c42d26fd936d968e47d036785ba
+tree=ded187141c508b5e7e3758c83c61495d5641e6e1
+2f335a0dcbed572e9fc7ba2fd3849142a43c3170d984825fbaca9bc794b6cc63  vendor/wmtm-d506783/VERSION
+b2398a1a2e22753c2e8dad5e23d3746bd7dfb803e8993f03e5e3e3c547e78fd4  vendor/wmtm-d506783/MANIFEST.sha256
+manifest_check d506783 rc=0
+after (fd48815, pin 5c097594):
+version=0.7.0rc2
+commit=fd48815e7db2ee1c69434292faae5fce4c7701ab
+tree=3174802592d6adb5605f58776640c5ff2cb5d4db
+753c3cec8ead95957648ac0217e9891a6bcac16382c540c7be18a8a69c73d60a  vendor/wmtm-fd48815/VERSION
+9b211799ab8ab286327a93137ef1d13287bffe158940cd29ac3da0acc7afc6c1  vendor/wmtm-fd48815/MANIFEST.sha256
+manifest_check fd48815 rc=0
+live pin/flags:
+5c09759482b86972dac85cf24121edce30b1ed28444f9cf669f2d8869df676a0  _wmtm_pin.py
+f9e59f7428f059f0565794ee1fb256d576d0a1e0c9bceac4f2f8f5f012216785  memory/_wmtm_flags.json
+23:WMTM_VENDOR = "wmtm-fd48815"
+24:EXPECTED_VERSION = "0.7.0rc2"
+25:EXPECTED_COMMIT = "fd48815e7db2ee1c69434292faae5fce4c7701ab"
+package reused from t-2026-11-26 (same VERSION 753c3cec / MANIFEST 9b211799 as ../t-2026-11-26-wmtm-s1-switch/redo1/), not rebuilt.

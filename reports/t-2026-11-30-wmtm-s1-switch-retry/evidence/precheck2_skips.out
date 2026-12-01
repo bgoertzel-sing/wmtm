@@ -1,0 +1,97 @@
+...............................................ss........x..x..x..xx.... [  4%]
+.........ss..........................s..............s.....ss............ [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 17%]
+........................................................................ [ 21%]
+.......................s........................sss..................... [ 25%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+........................................................................ [ 42%]
+...........................sssssssssssssssss....ssssssss...sssss...ss... [ 46%]
+...s...........s........................................................ [ 51%]
+.....................................s.................................. [ 55%]
+.........sss...........sss.............................................. [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+...................ssssss.ss............................................ [ 76%]
+.............s..............ssss..s................................s.... [ 80%]
+........................................................................ [ 85%]
+.................ssss.........................ssssss.................... [ 89%]
+........................................................................ [ 93%]
+s....................................................................... [ 97%]
+......................................                                   [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_design_s12_engine.py:98: not run: environment (vendored PeTTa / PeTTaChainer not present)
+SKIPPED [1] tests/test_design_s12_engine.py:135: not run: environment (vendored PeTTa / PeTTaChainer not present)
+SKIPPED [1] tests/test_f1_s11_subunit.py:54: vendored PeTTa / PeTTaChainer not present
+SKIPPED [1] tests/test_f1_s11_subunit.py:64: vendored PeTTa / PeTTaChainer not present
+SKIPPED [1] tests/test_f2_context_goals.py:260: WMTM_TEST_GC2_PYTHON not set
+SKIPPED [1] tests/test_f3v2_native_chain.py:66: vendored PeTTa / PeTTaChainer not present
+SKIPPED [1] tests/test_f3v2_native_chain.py:106: vendored PeTTa / PeTTaChainer not present
+SKIPPED [1] tests/test_f3v2_native_chain.py:119: vendored PeTTa / PeTTaChainer not present
+SKIPPED [1] tests/test_goals_v060.py:330: vendored PeTTa / PeTTaChainer not present
+SKIPPED [1] tests/test_goals_v2.py:372: WMTM_TEST_GC2_PYTHON not set
+SKIPPED [1] tests/test_goals_v2.py:378: WMTM_TEST_GC2_PYTHON not set
+SKIPPED [1] tests/test_goals_v2.py:394: WMTM_TEST_GC2_PYTHON not set
+SKIPPED [1] tests/test_master_loader.py:28: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:36: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:46: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:57: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:69: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:80: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:87: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:136: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:154: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:163: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:172: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:189: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:204: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:232: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:262: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:278: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:288: sph templates not set
+SKIPPED [1] tests/test_measure_parse.py:78: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_measure_parse.py:103: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_measure_parse.py:119: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_measure_parse.py:176: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_measure_parse.py:199: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_measure_parse.py:207: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [2] tests/test_measure_parse.py:228: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_measure_parse.py:287: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_measure_parse.py:316: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_measure_parse.py:336: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_measure_parse.py:359: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_measure_parse.py:375: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_measure_parse.py:434: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_measure_parse.py:462: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_name_resolve.py:53: vendored PeTTa / PeTTaChainer not present
+SKIPPED [1] tests/test_p4_rule_goals.py:52: vendored PeTTa / PeTTaChainer not present
+SKIPPED [1] tests/test_pc_admit.py:209: vendored PeTTa / PeTTaChainer not present
+SKIPPED [1] tests/test_pc_shadow.py:105: vendored PeTTa / PeTTaChainer not present
+SKIPPED [1] tests/test_pc_shadow.py:117: vendored PeTTa / PeTTaChainer not present
+SKIPPED [1] tests/test_pc_shadow.py:125: vendored PeTTa / PeTTaChainer not present
+SKIPPED [1] tests/test_pc_shadow.py:252: WMTM_PC_SHADOW_SPH_TEMPLATES not set
+SKIPPED [1] tests/test_pc_shadow.py:260: engine or sph templates not present
+SKIPPED [1] tests/test_pc_shadow.py:271: engine or sph templates not present
+SKIPPED [4] tests/test_replay_equivalence.py:114: needs git + tag v0.1.0 for the original package: Command '['git', '-C', '/home/openclaw/scratch/s1retry-pc2', 'archive', 'v0.1.0', 'wmtm']' returned non-zero exit status 128.
+SKIPPED [2] tests/test_replay_equivalence.py:127: needs git + tag v0.1.0 for the original package: Command '['git', '-C', '/home/openclaw/scratch/s1retry-pc2', 'archive', 'v0.1.0', 'wmtm']' returned non-zero exit status 128.
+SKIPPED [2] tests/test_replay_equivalence.py:150: needs git + tag v0.1.0 for the original package: Command '['git', '-C', '/home/openclaw/scratch/s1retry-pc2', 'archive', 'v0.1.0', 'wmtm']' returned non-zero exit status 128.
+SKIPPED [1] tests/test_semparse_adapter.py:269: vendored PeTTa / PeTTaChainer not present
+SKIPPED [1] tests/test_semparse_catalog.py:58: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_semparse_catalog.py:65: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_semparse_catalog.py:72: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_semparse_catalog.py:87: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_semparse_catalog.py:113: WMTM_SEMPARSE_HITL checkout not available
+SKIPPED [1] tests/test_semparse_sentence.py:309: sph templates not set
+SKIPPED [3] tests/test_trivial_filter.py:252: evidence not on this branch
+SKIPPED [1] tests/test_trivial_filter.py:268: evidence not on this branch
+SKIPPED [1] tests/test_variable_implications.py:45: sph templates not set
+SKIPPED [1] tests/test_variable_implications.py:49: sph templates not set
+SKIPPED [1] tests/test_variable_implications.py:55: sph templates not set
+SKIPPED [1] tests/test_variable_implications.py:63: sph templates not set
+SKIPPED [1] tests/test_variable_implications.py:69: sph templates not set
+SKIPPED [1] tests/test_variable_implications.py:77: sph templates not set
+SKIPPED [1] tests/test_wmtm_metta_codec.py:25: set PETTA_PARSER and SWIPL to run against real PeTTa sread
+1610 passed, 79 skipped, 5 xfailed in 38.31s

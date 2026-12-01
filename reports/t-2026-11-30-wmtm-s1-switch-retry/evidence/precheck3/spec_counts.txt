@@ -1,0 +1,1 @@
+goal_rule 105 goals 105 label_fact 907 atom_src 907 master_ops 1935

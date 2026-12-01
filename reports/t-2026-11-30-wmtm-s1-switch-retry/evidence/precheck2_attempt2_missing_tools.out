@@ -1,0 +1,28 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_feed_watch.py ___________________
+tests/test_feed_watch.py:16: in <module>
+    _spec.loader.exec_module(fw)
+<frozen importlib._bootstrap_external>:879: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1016: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1073: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/openclaw/scratch/s1retry-pc2/tests/../tools/feed_watch.py'
+_________________ ERROR collecting tests/test_measure_parse.py _________________
+tests/test_measure_parse.py:13: in <module>
+    spec.loader.exec_module(M)
+<frozen importlib._bootstrap_external>:879: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1016: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1073: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/openclaw/scratch/s1retry-pc2/tests/../tools/measure_parse.py'
+=========================== short test summary info ============================
+ERROR tests/test_feed_watch.py - FileNotFoundError: [Errno 2] No such file or...
+ERROR tests/test_measure_parse.py - FileNotFoundError: [Errno 2] No such file...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 6.72s
+RC=2
