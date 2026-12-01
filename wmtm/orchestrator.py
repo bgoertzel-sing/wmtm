@@ -121,7 +121,7 @@ class WMTMOrchestrator:
             snap["pc_admit"] = dict(self.pc_admit_state)      # rc2: consumed admit.json run (absent until one)
         if self._recall_used[1] and self._recall_used[0] == self._cycle:
             snap["recall_used"] = list(self._recall_used)       # design s8.3: this cycle's recall budget use (absent if none)
-        if self._wb_cfg is None:                                # M-03 switch off: writeback-once as on main
+        if self._wb_cfg is None and not self.writeback.at_eviction:   # M-03 switch off: writeback-once as on main
             self.writeback.prune(self.store._items)             # writeback-once: only resident ids (bounded by capacity)
         if self.writeback._written_back or self._wb_restored or self._wb_cfg is not None:
             snap["writeback"] = self.writeback.to_dict()        # writeback-once + M-03 (ii): one key, survives the per-turn restart
@@ -573,6 +573,7 @@ class WMTMOrchestrator:
             self._wb_cfg = eviction_writeback_cfg(cfg if cfg is not None else {})
         except Exception:
             self._wb_cfg = None
+        self.writeback.at_eviction = self._wb_cfg is not None   # M-03 on: the written set keeps evicted ids (no prune)
         try:     # M-02: the usefulness_signal settings ride on the same per-turn config read (None = flag off)
             from .utility import usefulness_cfg
             self.utility.cfg = usefulness_cfg(cfg if cfg is not None else {})
@@ -620,6 +621,7 @@ class WMTMOrchestrator:
                 wb = None
             if wb is not None:
                 self._wb_cfg = wb
+                self.writeback.at_eviction = True
                 self._judge_evicted(evicted)
         return evicted
 

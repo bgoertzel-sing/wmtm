@@ -255,3 +255,31 @@ def test_manager_roundtrip():
     m2 = WritebackManager()
     m2.load_dict(json.loads(json.dumps(m.to_dict())))
     assert m2._written_back == {"x", "y"} and [p["id"] for p in m2.pending] == ["z"]
+
+
+def test_written_ids_kept_by_unsynced_orchestrators_switch_on(tmp_path):
+    """Rebase onto writeback-once (t-2026-12-01-wmtm-rebase-m03-scrub): writeback-once prunes the shared written set to
+    resident ids when the switch is off.  With it on, an orchestrator that never reads the config before its snapshot
+    (the fast path's stale-cleanup step when nothing is stale) must not prune the ids M-03 wrote at eviction, or a
+    re-admitted copy is written again."""
+    from wmtm import context as ctx
+    d = tmp_path / "st"
+    d.mkdir()
+    (d / "_wmtm_flags.json").write_text(json.dumps({"eviction_writeback": True, "reasoner": "off"}))
+    orch, a, b = _setup(capacity=50)
+    orch.runtime_state_dir = str(d)
+    written = []
+    _run(orch, 22, [a.id, "s0", "s1"], written)
+    _overflow(orch, a.id)
+    _run(orch, 1, [], written)
+    assert len(_mine(written, a.id)) == 1 and a.id in orch.writeback._written_back
+    snap = json.loads(json.dumps(orch.snapshot_state()))
+    assert a.id in snap["writeback"]["written"]
+    o2 = WMTMOrchestrator(WMTMStore(capacity=50))               # restored, no config read
+    o2.restore_state(snap)
+    assert a.id in o2.snapshot_state()["writeback"]["written"]
+    (d / "_wmtm_state.json").write_text(json.dumps(snap))
+    ctx.fast_path_automated(str(d / "_wmtm_state.json"), run_hooks=False, admit=False)
+    after = json.loads((d / "_wmtm_state.json").read_text())
+    assert a.id in after["writeback"]["written"]
+    assert snap["writeback"]["pending"] == [] and after["writeback"]["pending"] == []   # M-03's format while on

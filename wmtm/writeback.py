@@ -111,6 +111,9 @@ class WritebackManager:
         # M-03 (ii) / M-11 (eviction_writeback on): decided at eviction, not yet written (no append_fn on that path,
         # e.g. the automated fast path).  Persisted with _written_back (to_dict), so each id is written once.
         self.pending: list[dict] = []
+        # True while eviction_writeback is on (set by the orchestrator's config read, persisted as the presence of the
+        # "pending" field): the written set then keeps evicted ids and is not pruned to residents.
+        self.at_eviction = False
 
     def select_candidates(self, store: WMTMStore) -> list[WritebackCandidate]:
         """Select items from the store that should be written back to LTM."""
@@ -247,9 +250,10 @@ class WritebackManager:
 
     def to_dict(self) -> dict:
         """Persisted state (orchestrator snapshot key "writeback"): the written ids, sorted; plus M-03's queue
-        ("pending") only when it is non-empty, so with eviction_writeback off the state is exactly writeback-once's."""
+        ("pending") while eviction_writeback is on or the queue is non-empty.  With the switch off the state is exactly
+        writeback-once's ({"written"} only); with it on it is M-03's ({"written", "pending"})."""
         d = {"written": sorted(self._written_back)}
-        if self.pending:
+        if self.at_eviction or self.pending:
             d["pending"] = [dict(p) for p in self.pending]
         return d
 
@@ -260,6 +264,7 @@ class WritebackManager:
         if isinstance(d.get("written"), list):
             self._written_back = {str(x) for x in d["written"]}
         if isinstance(d.get("pending"), list):
+            self.at_eviction = True      # written under eviction_writeback: keep evicted ids until a config read says off
             self.pending = [dict(p) for p in d["pending"]
                             if isinstance(p, dict) and isinstance(p.get("id"), str) and isinstance(p.get("metta"), str)]
 
