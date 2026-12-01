@@ -1,0 +1,5 @@
+negative control: the new test on the first resolution a23f51a (snapshot prune whenever this orchestrator has not read the switch); expected to fail at the o2 assertion
+/tmp/rebase-m03/ctl2/tests/test_m03_eviction_writeback.py:280: in test_written_ids_kept_by_unsynced_orchestrators_switch_on
+E   AssertionError: assert 'derived-pc_deduction-0-7a6712c9' in []
+E    +  where 'derived-pc_deduction-0-7a6712c9' = WMTMItem(id='derived-pc_deduction-0-7a6712c9', type=derived, sti=17.33, age=22).id
+1 failed, 13 deselected in 0.10s

@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: /home/openclaw/research-agent/projects/omegaclaw/rebase-m03/wmtm-wt
+configfile: pyproject.toml
+plugins: anyio-4.14.1, timeout-2.4.0, cov-7.1.0
+collecting ... collected 20 items
+
+tests/test_writeback_once.py::test_api_fresh_instance_40_turns_each_id_written_once PASSED [  5%]
+tests/test_writeback_once.py::test_negative_control_without_the_persisted_key_writes_repeat PASSED [ 10%]
+tests/test_writeback_once.py::test_api_persistent_instance_matches_fresh_instance PASSED [ 15%]
+tests/test_writeback_once.py::test_active_writeback_flag_off_writes_nothing PASSED [ 20%]
+tests/test_writeback_once.py::test_active_writeback_defaults_on PASSED   [ 25%]
+tests/test_writeback_once.py::test_snapshot_restore_keeps_written_ids_and_no_rewrite PASSED [ 30%]
+tests/test_writeback_once.py::test_snapshot_without_key_restores_and_key_absent_until_a_write PASSED [ 35%]
+tests/test_writeback_once.py::test_written_set_pruned_on_eviction_and_new_lifetime_written_again PASSED [ 40%]
+tests/test_writeback_once.py::test_written_set_bounded_by_store_capacity PASSED [ 45%]
+tests/test_writeback_once.py::test_manager_dict_roundtrip_prune_and_malformed_input PASSED [ 50%]
+tests/test_writeback_once.py::test_fast_path_one_rule_step_carries_the_pruned_set PASSED [ 55%]
+tests/test_replay_equivalence.py::test_live_scenario_identical[fresh-synthetic] PASSED [ 60%]
+tests/test_replay_equivalence.py::test_live_scenario_identical[fresh-real] SKIPPED [ 65%]
+tests/test_replay_equivalence.py::test_live_scenario_identical[single-synthetic] PASSED [ 70%]
+tests/test_replay_equivalence.py::test_live_scenario_identical[single-real] SKIPPED [ 75%]
+tests/test_replay_equivalence.py::test_writeback_scenario_identical[synthetic] PASSED [ 80%]
+tests/test_replay_equivalence.py::test_writeback_scenario_identical[real] SKIPPED [ 85%]
+tests/test_replay_equivalence.py::test_synthetic_fixture_exercises_engine PASSED [ 90%]
+tests/test_replay_equivalence.py::test_known_answer_canary[orig] PASSED  [ 95%]
+tests/test_replay_equivalence.py::test_known_answer_canary[new] PASSED   [100%]
+
+======================== 17 passed, 3 skipped in 33.34s ========================
+rc=0
