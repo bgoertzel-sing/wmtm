@@ -1,0 +1,42 @@
+backup clusters 24579 sha c016a016699f3800; live clusters 8361 sha 95300e12a4129239
+distinct wrapped items in backup 329 wrappers 16253
+wrapped items as head in live: exactly once 329; zero 0; >1 0
+wrapped items as head in backup: exactly once 329
+live clusters mentioning wmtm-enrich 0
+backup heads missing from live 16224; of which not enrich wrappers 0
+live heads not in backup (post-swap appends) 35
+  ep-note-20261201T013905Z type=Episode source=iter-experience opened=2026-12-01T01:39:05Z bytes=1442 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T013909Z type=Episode source=iter-experience opened=2026-12-01T01:39:09Z bytes=1147 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T020546Z type=Episode source=iter-experience opened=2026-12-01T02:05:46Z bytes=989 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T022336Z type=Episode source=iter-experience opened=2026-12-01T02:23:36Z bytes=1570 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T030736Z type=Episode source=iter-experience opened=2026-12-01T03:07:36Z bytes=1377 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T030953Z type=Episode source=iter-experience opened=2026-12-01T03:09:53Z bytes=1459 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T031309Z type=Episode source=iter-experience opened=2026-12-01T03:13:09Z bytes=1066 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T035647Z type=Episode source=iter-experience opened=2026-12-01T03:56:47Z bytes=1693 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T043859Z type=Episode source=iter-experience opened=2026-12-01T04:38:59Z bytes=1780 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T045751Z type=Episode source=iter-experience opened=2026-12-01T04:57:51Z bytes=1489 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T051549Z type=Episode source=iter-experience opened=2026-12-01T05:15:49Z bytes=1476 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T053945Z type=Episode source=iter-experience opened=2026-12-01T05:39:45Z bytes=1848 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T063902Z type=Episode source=iter-experience opened=2026-12-01T06:39:02Z bytes=996 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T064118Z type=Episode source=iter-experience opened=2026-12-01T06:41:18Z bytes=1657 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T072824Z type=Episode source=iter-experience opened=2026-12-01T07:28:24Z bytes=1311 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T073023Z type=Episode source=iter-experience opened=2026-12-01T07:30:23Z bytes=1993 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T080432Z type=Episode source=iter-experience opened=2026-12-01T08:04:32Z bytes=1485 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T083109Z type=Episode source=iter-experience opened=2026-12-01T08:31:09Z bytes=1124 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T083238Z type=Episode source=iter-experience opened=2026-12-01T08:32:38Z bytes=1361 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T090013Z type=Episode source=iter-experience opened=2026-12-01T09:00:13Z bytes=1170 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T094455Z type=Episode source=iter-experience opened=2026-12-01T09:44:55Z bytes=952 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T095230Z type=Episode source=iter-experience opened=2026-12-01T09:52:30Z bytes=1190 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T095407Z type=Episode source=iter-experience opened=2026-12-01T09:54:07Z bytes=1411 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T095918Z type=Episode source=iter-experience opened=2026-12-01T09:59:18Z bytes=1142 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T100038Z type=Episode source=iter-experience opened=2026-12-01T10:00:38Z bytes=904 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T100353Z type=Episode source=iter-experience opened=2026-12-01T10:03:53Z bytes=1161 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T100706Z type=Episode source=iter-experience opened=2026-12-01T10:07:06Z bytes=1240 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T101805Z type=Episode source=iter-experience opened=2026-12-01T10:18:05Z bytes=1505 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T105923Z type=Episode source=iter-experience opened=2026-12-01T10:59:23Z bytes=1118 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T110323Z type=Episode source=iter-experience opened=2026-12-01T11:03:23Z bytes=1740 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T122843Z type=Episode source=iter-experience opened=2026-12-01T12:28:43Z bytes=1578 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T135349Z type=Episode source=iter-experience opened=2026-12-01T13:53:49Z bytes=1352 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T143742Z type=Episode source=iter-experience opened=2026-12-01T14:37:42Z bytes=1082 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T160519Z type=Episode source=iter-experience opened=2026-12-01T16:05:19Z bytes=1084 nested_MemoryCluster=2 EnrichmentNote=0
+  ep-note-20261201T160732Z type=Episode source=iter-experience opened=2026-12-01T16:07:32Z bytes=1033 nested_MemoryCluster=2 EnrichmentNote=0

@@ -1,0 +1,5 @@
+user_turns_since_swap check 2026-12-01T16:50:24Z
+source: /home/openclaw/.openclaw/protocosmo2-supervisor.log from line 5550345 (swap tool call) to end
+IN FROM CHANNEL lines total: 96
+of which non-hive (human chat) channels: 0
+note: watch_extra.log user_turns_since_start (max 6) counted the string 'cite as telegram' anywhere in the log, which also matched my own tool-call text; the channel-line count above is the correct figure: 0 human user turns since the swap.

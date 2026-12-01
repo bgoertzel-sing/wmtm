@@ -1,0 +1,7 @@
+neg_ok explanation 2026-12-01T02:06:41Z
+child).  Sanity gate: canary (Member grace person) must prove and the negative control (Member grace robot) must
+not, through this exact path, else the record is marked canary_fail and no goal results are trusted.  Each RES is
+    rec["canary"] = can; rec["neg"] = neg
+    if not (can["ok"] and not neg["ok"] and not neg["timeout"]):
+=> neg is the negative control (Member grace robot). Healthy row requires neg.ok=False and neg.timeout=False. neg_ok=False in watch_extra.log is the PASS state, not a failure.
+last row neg: {'goal': '(Member grace robot)', 's': 0.73, 'timeout': False, 'ok': False, 'n': 0}
