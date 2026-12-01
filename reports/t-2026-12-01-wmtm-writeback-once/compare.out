@@ -1,0 +1,23 @@
+== R1: start cycle 20724, 40 turns x 4 cycles
+  writes   base 1059 of 58 ids (max 40 per id) | branch 61 of 58 ids (max 2 per id)
+  same ids written: True; same first-write turn and MeTTa sha256 per id: True
+  ids written more than once on the branch: 3; of those with no forgetting-log eviction in between: 0 (capacity evictions on the user-turn recall path are not logged on main; lifetimes.py checks re-creation)
+  other outputs identical (eviction_order, final, end_cycle, final_utility_records_sha256, parse_budget_files, pc_runs, decisions, admitted, shown_derived, derived_life, flags, turns, auto, seed, start_cycle, snapshot_sha256, p_echo): yes
+  final_state_sha256 base abdcd9b78f4b branch 92e8d6d3f486; state has writeback key: base False branch True; branch written ids 38 (all resident: True)
+  base vs the M-03 task's base run (t-2026-11-30): writes 1059 vs 1059, identical outputs: True
+== R2: start cycle 16228, 40 turns x 4 cycles
+  writes   base 590 of 65 ids (max 33 per id) | branch 70 of 65 ids (max 2 per id)
+  same ids written: True; same first-write turn and MeTTa sha256 per id: True
+  ids written more than once on the branch: 5; of those with no forgetting-log eviction in between: 5 (capacity evictions on the user-turn recall path are not logged on main; lifetimes.py checks re-creation)
+  other outputs identical (eviction_order, final, end_cycle, final_utility_records_sha256, parse_budget_files, pc_runs, decisions, admitted, shown_derived, derived_life, flags, turns, auto, seed, start_cycle, snapshot_sha256, p_echo): yes
+  final_state_sha256 base 8056deddef16 branch 8928796411cd; state has writeback key: base False branch True; branch written ids 23 (all resident: True)
+  base vs the M-03 task's base run (t-2026-11-30): writes 590 vs 590, identical outputs: True
+== R3: start cycle 21662, 40 turns x 4 cycles
+  writes   base 376 of 58 ids (max 23 per id) | branch 66 of 58 ids (max 2 per id)
+  same ids written: True; same first-write turn and MeTTa sha256 per id: True
+  ids written more than once on the branch: 8; of those with no forgetting-log eviction in between: 3 (capacity evictions on the user-turn recall path are not logged on main; lifetimes.py checks re-creation)
+  other outputs identical (eviction_order, final, end_cycle, final_utility_records_sha256, parse_budget_files, pc_runs, decisions, admitted, shown_derived, derived_life, flags, turns, auto, seed, start_cycle, snapshot_sha256, p_echo): yes
+  final_state_sha256 base c865d31a188c branch 01f7d9081311; state has writeback key: base False branch True; branch written ids 33 (all resident: True)
+  base vs the M-03 task's base run (t-2026-11-30): writes 376 vs 376, identical outputs: True
+RESULT: PASS: apart from the write counts and the state's writeback key, base and branch outputs are identical (repeat writes per id: see lifetimes.py)
+exit 0

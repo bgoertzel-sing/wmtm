@@ -1,0 +1,68 @@
+diff --git a/wmtm/orchestrator.py b/wmtm/orchestrator.py
+index 6ebae6f..6180157 100644
+--- a/wmtm/orchestrator.py
++++ b/wmtm/orchestrator.py
+@@ -121,8 +121,10 @@ class WMTMOrchestrator:
+             snap["pc_admit"] = dict(self.pc_admit_state)      # rc2: consumed admit.json run (absent until one)
+         if self._recall_used[1] and self._recall_used[0] == self._cycle:
+             snap["recall_used"] = list(self._recall_used)       # design s8.3: this cycle's recall budget use (absent if none)
+-        if self._wb_cfg is not None or self._wb_restored:
+-            snap["writeback"] = self.writeback.to_dict()      # M-03 (ii): written once across restarts (absent if off)
++        if self._wb_cfg is None:                                # switch off: the written set holds resident ids only
++            self.writeback.prune(self.store._items)             # writeback-once (switch on: M-03 keeps evicted ids)
++        if self._wb_cfg is not None or self._wb_restored or self.writeback._written_back:
++            snap["writeback"] = self.writeback.to_dict()      # M-03 (ii) + writeback-once: written once across restarts
+         if self.context_rel:
+             live = set(self.store._items)
+             rel = dict(self.context_rel)
+@@ -456,6 +458,8 @@ class WMTMOrchestrator:
+ 
+         v0.4: items admitted from PeTTaChainer (provenance reasoner=pettachainer) are written back only when the
+         ``reasoner_writeback`` flag is on (default off: working memory only).
++        writeback-once: each id is written at most once per item lifetime (the written set is persisted in the
++        snapshot); runtime_config ``active_writeback`` false skips the active-set write-back entirely.
+         """
+         if self._wb_cfg is not None:
+             # M-03 (ii) / M-11: decided at eviction (forget_phase / capacity drain / stale cleanup); write the queue.
+@@ -465,6 +469,9 @@ class WMTMOrchestrator:
+             return
+         if append_fn is None:
+             return
++        if not (cfg or {}).get("active_writeback", True):
++            return                       # writeback-once: runtime_config active_writeback off = no active-set write-back
++        self.writeback.prune(self.store._items)   # writeback-once: evicted ids leave the written set (new lifetime)
+         wb_candidates = self.writeback.select_candidates(self.store)
+         if not (cfg or {}).get("reasoner_writeback"):
+             wb_candidates = [c for c in wb_candidates
+diff --git a/wmtm/runtime_config.py b/wmtm/runtime_config.py
+index a99ffcd..31edb10 100644
+--- a/wmtm/runtime_config.py
++++ b/wmtm/runtime_config.py
+@@ -109,6 +109,7 @@ SPEC = {
+     # v0.4: write PeTTaChainer-admitted conclusions back to the long-term journal (derived_promotion)?  Off = they
+     # live in working memory only.  Python-PLN / tool-derived items are not affected.
+     "reasoner_writeback":  ("WMTM_REASONER_WRITEBACK", bool, False, None),
++    "active_writeback":    ("WMTM_ACTIVE_WRITEBACK", bool, True, None),   # t-2026-12-01-wmtm-writeback-once: cycle's active-set write-back to the journal (false = none)
+     # v0.4 rc2: also admit PeTTaChainer conclusions on automated (fast-path) turns
+     "reasoner_admit_on_automated": ("WMTM_REASONER_ADMIT_ON_AUTOMATED", bool, True, None),
+     "admit_log_max_bytes": ("WMTM_ADMIT_LOG_MAX_BYTES", int, 1_000_000, None),   # <shadow_dir>/admit_log.jsonl (+ .1)
+diff --git a/wmtm/writeback.py b/wmtm/writeback.py
+index 32e062c..900c822 100644
+--- a/wmtm/writeback.py
++++ b/wmtm/writeback.py
+@@ -245,6 +245,15 @@ class WritebackManager:
+             self.pending = [dict(p) for p in d["pending"]
+                             if isinstance(p, dict) and isinstance(p.get("id"), str) and isinstance(p.get("metta"), str)]
+ 
++    def prune(self, resident_ids) -> int:
++        """writeback-once: forget written ids that are no longer resident.  -> ids dropped."""
++        keep = set(resident_ids)
++        drop = self._written_back - keep
++        if drop:
++            self._written_back &= keep
++        return len(drop)
++
++
+     def has_been_written(self, item_id: str) -> bool:
+         """Check if an item has already been written back."""
+         return item_id in self._written_back

@@ -1,0 +1,21 @@
+== R1: diagnostic run identical to the plain branch run: True; ids written twice: 3; same-turn repeats: 0
+  wmtm-enrich-ep-note-20261117T222814Z written at turns 3 and 16; re-created (new lifetime) at turn(s) [8]; recorded evictions of it: 2
+  wmtm-enrich-ep-note-20261124T194318Z written at turns 3 and 16; re-created (new lifetime) at turn(s) [8]; recorded evictions of it: 2
+  wmtm-enrich-fact-petta-chem-v2-calibration written at turns 8 and 23; re-created (new lifetime) at turn(s) [15]; recorded evictions of it: 2
+== R2: diagnostic run identical to the plain branch run: True; ids written twice: 5; same-turn repeats: 0
+  wmtm-enrich-ep-note-20261103T004048Z written at turns 11 and 26; re-created (new lifetime) at turn(s) [18]; recorded evictions of it: 0
+  wmtm-enrich-ep-note-20261103T005720Z written at turns 8 and 37; re-created (new lifetime) at turn(s) [29]; recorded evictions of it: 0
+  wmtm-enrich-ep-note-20261103T010525Z written at turns 19 and 37; re-created (new lifetime) at turn(s) [29]; recorded evictions of it: 0
+  wmtm-enrich-ep-note-20261103T011824Z written at turns 19 and 37; re-created (new lifetime) at turn(s) [29]; recorded evictions of it: 0
+  wmtm-enrich-ep-note-20261115T183635Z written at turns 18 and 38; re-created (new lifetime) at turn(s) [30]; recorded evictions of it: 0
+== R3: diagnostic run identical to the plain branch run: True; ids written twice: 8; same-turn repeats: 0
+  wmtm-enrich-ep-note-20261119T001142Z written at turns 5 and 19; re-created (new lifetime) at turn(s) [8, 11]; recorded evictions of it: 0
+  wmtm-enrich-ep-note-20261119T115141Z written at turns 20 and 37; re-created (new lifetime) at turn(s) [29]; recorded evictions of it: 1
+  wmtm-enrich-ep-note-20261119T144122Z written at turns 20 and 36; re-created (new lifetime) at turn(s) [28]; recorded evictions of it: 1
+  wmtm-enrich-ep-note-20261120T010140Z written at turns 22 and 36; re-created (new lifetime) at turn(s) [28]; recorded evictions of it: 1
+  wmtm-enrich-ep-note-20261120T144352Z written at turns 20 and 38; re-created (new lifetime) at turn(s) [29]; recorded evictions of it: 1
+  wmtm-enrich-ep-note-20261122T025614Z written at turns 20 and 36; re-created (new lifetime) at turn(s) [28]; recorded evictions of it: 1
+  wmtm-enrich-ep-note-20261122T082106Z written at turns 19 and 35; re-created (new lifetime) at turn(s) [27]; recorded evictions of it: 0
+  wmtm-enrich-ep-note-20261122T181031Z written at turns 21 and 35; re-created (new lifetime) at turn(s) [27]; recorded evictions of it: 0
+RESULT: PASS: every repeat write is a new item lifetime
+exit 0
