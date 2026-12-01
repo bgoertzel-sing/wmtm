@@ -195,6 +195,14 @@ SPEC = {
     "utility_display_weight": ("WMTM_UTILITY_DISPLAY_WEIGHT", float, 0.0, None),   # per display (shown_count)
     "utility_half_life":   ("WMTM_UTILITY_HALF_LIFE", float, 20.0, None),         # ticks; recency decay of uses
     "utility_age_penalty": ("WMTM_UTILITY_AGE_PENALTY", float, 0.02, None),       # per tick alive (s3.5 age term)
+    # M-03 (ii) + M-11 (S2 design part a; design s7.2/s10): write back / promote at eviction, off by default.  On: every
+    # evicted item is judged by the writeback selector when it leaves WMTM (s10 thresholds below), PeTTaChainer
+    # conclusions included (in place of the reasoner_writeback filter); the active-set scan is not run.
+    "eviction_writeback":  ("WMTM_EVICTION_WRITEBACK", bool, False, None),
+    "writeback_min_age":   ("WMTM_WRITEBACK_MIN_AGE", int, 10, None),             # s10 writeback_survival_cycles
+    "writeback_min_utility": ("WMTM_WRITEBACK_MIN_UTILITY", float, 3.0, None),    # s10 writeback_utility_threshold
+    "promotion_min_age":   ("WMTM_PROMOTION_MIN_AGE", int, 20, None),             # s10 promotion_survival_cycles
+    "promotion_min_utility": ("WMTM_PROMOTION_MIN_UTILITY", float, 5.0, None),    # s10 promotion_utility_threshold
     "recall_relevance_floor": ("WMTM_RECALL_RELEVANCE_FLOOR", float, 0.1, None),  # design s8.2: recall drops score <= floor
     "recall_budget":       ("WMTM_RECALL_BUDGET", int, 10, None),         # design s8.3/s10: max new recalled items per cycle; <= 0 = no budget
     # t-2026-11-11-wmtm-spread-seeds-probe: where recall's spreading activation starts (design s3.3 / s8.1b).
