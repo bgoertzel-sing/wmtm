@@ -1,0 +1,1 @@
+RES {"cut": 447, "fresh_full_0": 21.61, "fresh_full_1": 19.45, "base_build": 1.68, "fork_0": 0.014, "child_apply_0": 34.26, "fork_1": 0.016, "child_apply_1": 35.58}

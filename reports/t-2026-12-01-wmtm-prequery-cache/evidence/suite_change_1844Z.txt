@@ -1,0 +1,147 @@
+........................................................................ [  4%]
+............x..x..xx.........................................s.......... [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 16%]
+........................................................................ [ 20%]
+........................................................................ [ 24%]
+sss..................................................................... [ 28%]
+........................................................................ [ 32%]
+........................................................................ [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+............................sssssssssssssssss....ssssssss...sssss...ss.. [ 48%]
+....F...........F....................................................... [ 52%]
+......................................F................................. [ 56%]
+.....F.........FF............sss........ss.............................. [ 60%]
+........................................................................ [ 64%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+................................s.s.s................................... [ 76%]
+..............................................ssss..s................... [ 80%]
+.............s.......................................................... [ 84%]
+................................................................ssssss.. [ 88%]
+........................................................................ [ 92%]
+..................s..................................................... [ 96%]
+...................................................................      [100%]
+=================================== FAILURES ===================================
+______________ test_real_engine_resolved_cross_note_fact_derives _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-openclaw/pytest-528/test_real_engine_resolved_cros0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79038bd07f10>
+
+    @pytest.mark.skipif(not HAVE_PC, reason="vendored PeTTa / PeTTaChainer not present")
+    def test_real_engine_resolved_cross_note_fact_derives(tmp_path, monkeypatch):
+        """Real PeTTaChainer: a name in note n1 and the same name in note n2 link only after resolution, and derive."""
+        import json, subprocess, sys
+        from wmtm import runtime_config as rc
+        from wmtm.store import WMTMStore
+        notes = {"n1": ['Name sk_github_1__i_n1 "GitHub"', 'Inheritance sk_github_1__i_n1 forge'],
+                 "n2": ['Name sk_github_4__i_n2 "GitHub"', 'Inheritance sk_github_4__i_n2 host',
+                        'Inheritance forge service']}
+        st = WMTMStore()
+        for k, n in enumerate(notes):
+            st.admit(n, "note " + n, source_type="recalled", initial_sti=1.0 - k * 0.01)
+        monkeypatch.setattr(pc_shadow, "_cache_lookup", lambda items, *a, **kw: {it.id: _note(it.id, notes[it.id]) for it in items})
+        cfg = dict(_CFG, name_resolve=False)
+        before = pc_shadow.build_snapshot(st, cycle=1, cfg=cfg)["goals"]
+        # before: no cross-note link (P4 rev3 keeps in-note goals about scoped witnesses sk_<x>__i_<note>)
+        assert "(Inheritance github service)" not in before and all("__i_" in g for g in before)
+        cfg["name_resolve"] = True
+        spec = pc_shadow.build_snapshot(st, cycle=1, cfg=cfg)
+        assert "(Inheritance github service)" in spec["goals"]
+        sp = tmp_path / "spec.json"; sp.write_text(json.dumps(spec)); out = tmp_path / "shadow.jsonl"
+        code = subprocess.run([sys.executable, "-m", "wmtm.workers.pc_shadow", "--spec", str(sp), "--out", str(out)],
+                              env=rc.worker_env(_CFG), cwd=rc.DIST_ROOT, timeout=120).returncode
+        rec = json.loads(out.read_text().strip().splitlines()[-1])
+>       assert code == 0 and rec["status"] == "ok" and rec["canary"]["ok"]
+E       assert (3 == 0)
+
+tests/test_name_resolve.py:77: AssertionError
+____________________ test_parsed_note_chains_on_real_engine ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79038ac7f550>
+tmp_path = PosixPath('/tmp/pytest-of-openclaw/pytest-528/test_parsed_note_chains_on_rea0')
+
+    @pytest.mark.skipif(not HAVE_PC, reason="vendored PeTTa / PeTTaChainer not present")
+    def test_parsed_note_chains_on_real_engine(monkeypatch, tmp_path):
+        spec = ps.build_snapshot(_parsed_store(monkeypatch), cycle=1)
+        sp = tmp_path / "spec.json"; sp.write_text(json.dumps(spec)); out = tmp_path / "shadow.jsonl"
+        code = subprocess.run([sys.executable, "-m", "wmtm.workers.pc_shadow", "--spec", str(sp), "--out", str(out), "--timeout", "10"],
+                              env=rc.worker_env(_CFG), cwd=rc.DIST_ROOT, timeout=300).returncode
+        rec = json.loads(out.read_text().strip().splitlines()[-1])
+>       assert code == 0 and rec["status"] == "ok" and rec["canary"]["ok"] and not rec["neg"]["ok"]
+E       assert (3 == 0)
+
+tests/test_p4_rule_goals.py:59: AssertionError
+__________ test_integration_worker_writes_admit_file_and_cycle_admits __________
+
+tmp_path = PosixPath('/tmp/pytest-of-openclaw/pytest-528/test_integration_worker_writes0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79038bd4c1c0>
+
+    @pytest.mark.skipif(not HAVE_PC, reason="vendored PeTTa / PeTTaChainer not present")
+    def test_integration_worker_writes_admit_file_and_cycle_admits(tmp_path, monkeypatch):
+        import subprocess, sys
+        import _fake_semparse; _fake_semparse.install(monkeypatch)
+        spec = pc_shadow.build_snapshot(_store(), cycle=1)
+        sp = tmp_path / "spec.json"; sp.write_text(json.dumps(spec))
+        p = subprocess.run([sys.executable, "-m", "wmtm.workers.pc_shadow", "--spec", str(sp), "--out", str(tmp_path / "shadow.jsonl")],
+                           cwd=rc.DIST_ROOT, env=rc.worker_env(_CFG), timeout=120)
+>       assert p.returncode == 0
+E       AssertionError: assert 3 == 0
+E        +  where 3 = CompletedProcess(args=['/usr/bin/python3', '-m', 'wmtm.workers.pc_shadow', '--spec', '/tmp/pytest-of-openclaw/pytest-5.../spec.json', '--out', '/tmp/pytest-of-openclaw/pytest-528/test_integration_worker_writes0/shadow.jsonl'], returncode=3).returncode
+
+tests/test_pc_admit.py:217: AssertionError
+_____________ test_note_change_between_cycles_never_uses_stale_kb ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-openclaw/pytest-528/test_note_change_between_cycle0')
+
+    @pytest.mark.skipif(not HAVE_PC, reason="vendored PeTTa / PeTTaChainer not present")
+    def test_note_change_between_cycles_never_uses_stale_kb(tmp_path):
+        goals = ["(Member rex__i_a animal)", "(Member tom__i_b animal)"]
+        on, off = tmp_path / "on", tmp_path / "off"; on.mkdir(); off.mkdir()
+        try:
+            r1 = _run(tmp_path, on, "c1", _spec(NOTE_A, goals=goals), True)
+            r2 = _run(tmp_path, on, "c2", _spec(NOTE_B, goals=goals), True)     # note changed, base unchanged -> hit
+>           assert r1["status"] == r2["status"] == "ok" and r1["kb_cache"] == "miss" and r2["kb_cache"] == "hit"
+E           AssertionError: assert ('warm_fail' == 'ok'
+E             
+E             - ok
+E             + warm_fail)
+
+tests/test_pc_kbcache.py:74: AssertionError
+__________________________ test_integration_synthetic __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-openclaw/pytest-528/test_integration_synthetic0')
+
+    @pytest.mark.skipif(not HAVE_PC, reason="vendored PeTTa / PeTTaChainer not present")
+    def test_integration_synthetic(tmp_path):
+        spec = pc_shadow.build_snapshot(_store(SYN), cycle=1)
+        rc, rec, sp = _run_worker(tmp_path, spec)
+>       assert rc == 0 and rec["status"] == "ok" and rec["canary"]["ok"] and not rec["neg"]["ok"]
+E       assert (3 == 0)
+
+tests/test_pc_shadow.py:109: AssertionError
+__________________ test_fault_timeout_is_canary_fail_not_hang __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-openclaw/pytest-528/test_fault_timeout_is_canary_f0')
+
+    @pytest.mark.skipif(not HAVE_PC, reason="vendored PeTTa / PeTTaChainer not present")
+    def test_fault_timeout_is_canary_fail_not_hang(tmp_path):
+        spec = pc_shadow.build_snapshot(_store(SYN), cycle=1)
+        t = time.time(); rc, rec, _ = _run_worker(tmp_path, spec, "--timeout", "0.0001")
+        # 120 s: proves "no hang" while leaving margin for ~20 s 202b9379 warm-up on a loaded 4-core box (review 6: 62 s at 60 s limit)
+>       assert rc == 3 and rec["status"] == "canary_fail" and rec["queries"] == [] and time.time() - t < 120
+E       AssertionError: assert (3 == 3 and 'warm_fail' == 'canary_fail'
+E         
+E         - canary_fail
+E         + warm_fail)
+
+tests/test_pc_shadow.py:122: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_name_resolve.py::test_real_engine_resolved_cross_note_fact_derives
+FAILED tests/test_p4_rule_goals.py::test_parsed_note_chains_on_real_engine - ...
+FAILED tests/test_pc_admit.py::test_integration_worker_writes_admit_file_and_cycle_admits
+FAILED tests/test_pc_kbcache.py::test_note_change_between_cycles_never_uses_stale_kb
+FAILED tests/test_pc_shadow.py::test_integration_synthetic - assert (3 == 0)
+FAILED tests/test_pc_shadow.py::test_fault_timeout_is_canary_fail_not_hang - ...
+6 failed, 1728 passed, 57 skipped, 4 xfailed in 79.12s (0:01:19)

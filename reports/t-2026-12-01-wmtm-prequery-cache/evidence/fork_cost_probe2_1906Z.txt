@@ -1,0 +1,7 @@
+2026-12-01 12:04:24,507 [INFO] Loading MeTTa library from /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/pettachainer-bdae8d7e/pettachainer/metta/petta_chainer.metta
+child1 plain 26.42
+child2 plain 25.19
+gc done
+child3 after gc 25.86
+child4 py gc.freeze 26.26
+parent tail 15.24

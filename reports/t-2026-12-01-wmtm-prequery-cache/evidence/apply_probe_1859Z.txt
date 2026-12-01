@@ -1,0 +1,91 @@
+import 0.03
+ERROR: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/abstract_domain.pl:248:
+ERROR:    catch/3: Unknown procedure: abstract_domain:begin_tests/1
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/abstract_domain.pl:248:
+Warning:    Goal (directive) failed: abstract_domain:begin_tests(abstract_domain)
+ERROR: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/abstract_domain.pl:326:
+ERROR:    catch/3: Unknown procedure: abstract_domain:end_tests/1
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/abstract_domain.pl:326:
+Warning:    Goal (directive) failed: abstract_domain:end_tests(abstract_domain)
+ERROR: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/call_summaries.pl:375:
+ERROR:    catch/3: Unknown procedure: call_summaries:begin_tests/1
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/call_summaries.pl:375:
+Warning:    Goal (directive) failed: call_summaries:begin_tests(call_summaries)
+ERROR: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/call_summaries.pl:508:
+ERROR:    catch/3: Unknown procedure: call_summaries:end_tests/1
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/call_summaries.pl:508:
+Warning:    Goal (directive) failed: call_summaries:end_tests(call_summaries)
+ERROR: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/relational_ir.pl:494:
+ERROR:    catch/3: Unknown procedure: relational_ir:begin_tests/1
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/relational_ir.pl:494:
+Warning:    Goal (directive) failed: relational_ir:begin_tests(relational_ir)
+ERROR: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/relational_ir.pl:635:
+ERROR:    catch/3: Unknown procedure: relational_ir:end_tests/1
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/relational_ir.pl:635:
+Warning:    Goal (directive) failed: relational_ir:end_tests(relational_ir)
+ERROR: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/ir_analyzer.pl:1002:
+ERROR:    catch/3: Unknown procedure: ir_analyzer:begin_tests/1
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/ir_analyzer.pl:1002:
+Warning:    Goal (directive) failed: ir_analyzer:begin_tests(ir_analyzer)
+ERROR: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/ir_analyzer.pl:1306:
+ERROR:    catch/3: Unknown procedure: ir_analyzer:end_tests/1
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/ir_analyzer.pl:1306:
+Warning:    Goal (directive) failed: ir_analyzer:end_tests(ir_analyzer)
+ERROR: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_cache.pl:275:
+ERROR:    catch/3: Unknown procedure: unified_checker_cache:begin_tests/1
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_cache.pl:275:
+Warning:    Goal (directive) failed: unified_checker_cache:begin_tests(unified_checker_cache)
+ERROR: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_cache.pl:468:
+ERROR:    catch/3: Unknown procedure: unified_checker_cache:end_tests/1
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_cache.pl:468:
+Warning:    Goal (directive) failed: unified_checker_cache:end_tests(unified_checker_cache)
+ERROR: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1175:
+ERROR:    catch/3: Unknown procedure: unified_checker_bridge:begin_tests/1
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1175:
+Warning:    Goal (directive) failed: unified_checker_bridge:begin_tests(unified_checker_bridge)
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1289:
+Warning:    Clauses of unified_checker_bridge:test/1 are not together in the source-file
+Warning:    Earlier definition at /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1177
+Warning:    Current predicate: unified_checker_bridge:test/2
+Warning:    Use :- discontiguous unified_checker_bridge:test/1. to suppress this message
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1360:
+Warning:    Clauses of unified_checker_bridge:test/2 are not together in the source-file
+Warning:    Earlier definition at /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1268
+Warning:    Current predicate: unified_checker_bridge:test/1
+Warning:    Use :- discontiguous unified_checker_bridge:test/2. to suppress this message
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1546:
+Warning:    Clauses of unified_checker_bridge:test/1 are not together in the source-file
+Warning:    Earlier definition at /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1177
+Warning:    Current predicate: unified_checker_bridge:gfp_test_retained_analysis_has_fact/3
+Warning:    Use :- discontiguous unified_checker_bridge:test/1. to suppress this message
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1558:
+Warning:    Clauses of unified_checker_bridge:test/2 are not together in the source-file
+Warning:    Earlier definition at /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1268
+Warning:    Current predicate: unified_checker_bridge:test/1
+Warning:    Use :- discontiguous unified_checker_bridge:test/2. to suppress this message
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1616:
+Warning:    Clauses of unified_checker_bridge:test/1 are not together in the source-file
+Warning:    Earlier definition at /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1177
+Warning:    Current predicate: unified_checker_bridge:test/2
+Warning:    Use :- discontiguous unified_checker_bridge:test/1. to suppress this message
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1650:
+Warning:    Clauses of unified_checker_bridge:test/2 are not together in the source-file
+Warning:    Earlier definition at /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1268
+Warning:    Current predicate: unified_checker_bridge:test/1
+Warning:    Use :- discontiguous unified_checker_bridge:test/2. to suppress this message
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1717:
+Warning:    Clauses of unified_checker_bridge:test/1 are not together in the source-file
+Warning:    Earlier definition at /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1177
+Warning:    Current predicate: unified_checker_bridge:test/2
+Warning:    Use :- discontiguous unified_checker_bridge:test/1. to suppress this message
+ERROR: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1745:
+ERROR:    catch/3: Unknown procedure: unified_checker_bridge:end_tests/1
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/petta-3681b9b/src/typecheck/unified_checker_bridge.pl:1745:
+Warning:    Goal (directive) failed: unified_checker_bridge:end_tests(unified_checker_bridge)
+2026-12-01 11:58:25,371 [INFO] Loading MeTTa library from /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/pettachainer-bdae8d7e/pettachainer/metta/petta_chainer.metta
+Warning: /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/pettachainer-bdae8d7e/pettachainer/metta/prolog/runtime_helpers.pl:6:
+Warning:    Local definition of user:(/)/3 overrides weak import from yall
+ctor 3.63
+prefix 447 0.66
+child tail 5151 25.87
+parent tail (no fork) 5151 16.01

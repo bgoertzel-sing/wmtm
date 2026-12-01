@@ -1,0 +1,4 @@
+split_probe NICED (chrt -i 0, nice 19, ionice 3) 2026-12-01T17:57:23Z same spec/method as split_probe_1756Z
+TIMING ctor 3.91 prefix 447 0.55 fails 0 0
+TIMING fork_child 3.94 {"note_ops": 1488, "apply_s": 3.41, "fails": [0, 0], "canary": true}
+ 10:57:23 up 28 days, 19:58,  4 users,  load average: 4.28, 4.53, 5.05

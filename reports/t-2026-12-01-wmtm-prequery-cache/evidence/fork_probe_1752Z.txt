@@ -1,0 +1,7 @@
+fork_probe 2026-12-01T17:52:22Z petta-3681b9b pettachainer-bdae8d7e: ctor once, then 3x fork; child adds canary atoms + queries; parent queried after
+TIMING ctor 3.54 threads 1
+TIMING fork 0 0.06 {"pos": ["(: (by cg cf) (Member grace person) (STV 1.0 0.9867109082677673))"], "neg_n": 0}
+TIMING fork 1 0.05 {"pos": ["(: (by cg cf) (Member grace person) (STV 1.0 0.9867109082677673))"], "neg_n": 0}
+TIMING fork 2 0.05 {"pos": ["(: (by cg cf) (Member grace person) (STV 1.0 0.9867109082677673))"], "neg_n": 0}
+PARENT_LEAK []
+ 10:52:22 up 28 days, 19:53,  4 users,  load average: 4.07, 4.69, 5.30
