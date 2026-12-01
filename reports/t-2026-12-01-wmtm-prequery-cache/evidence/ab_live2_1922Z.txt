@@ -1,0 +1,21 @@
+spec_c22128_r79mu3sk off rc=0 wall=46.88 load=5.10 19:15:13Z
+spec_c22128_r79mu3sk on rc=0 wall=48.85 load=5.82 19:16:01Z
+spec_c22129_9zrdadg_ off rc=0 wall=51.88 load=6.32 19:16:53Z
+spec_c22129_9zrdadg_ on rc=0 wall=42.42 load=7.09 19:17:36Z
+spec_c22130_kk178afd off rc=0 wall=67.0 load=5.99 19:18:43Z
+spec_c22130_kk178afd on rc=0 wall=32.41 load=5.97 19:19:15Z
+spec_c22131_plrsy9gi off rc=0 wall=37.29 load=6.10 19:19:52Z
+spec_c22131_plrsy9gi on rc=0 wall=36.04 load=5.23 19:20:29Z
+spec_c22133_0ha82slu off rc=0 wall=42.25 load=6.05 19:21:11Z
+spec_c22133_0ha82slu on rc=0 wall=44.92 load=6.59 19:21:56Z
+ALLDONE 19:21:56Z
+off cycle=22128 status=ok kb=None prefix_ops=None gc_thread=None add_fail=0 warm_s=19.43 prequery_s=21.005 proved=269 qsha=8aa029b2
+off cycle=22129 status=ok kb=None prefix_ops=None gc_thread=None add_fail=0 warm_s=25.75 prequery_s=27.623 proved=273 qsha=c4b881bf
+off cycle=22130 status=ok kb=None prefix_ops=None gc_thread=None add_fail=0 warm_s=46.678 prequery_s=48.302 proved=272 qsha=32e097ff
+off cycle=22131 status=ok kb=None prefix_ops=None gc_thread=None add_fail=0 warm_s=17.047 prequery_s=18.463 proved=272 qsha=32e097ff
+off cycle=22133 status=ok kb=None prefix_ops=None gc_thread=None add_fail=0 warm_s=20.038 prequery_s=22.511 proved=277 qsha=fde74c66
+on cycle=22128 status=ok kb=miss prefix_ops=447 gc_thread=False add_fail=0 warm_s=23.502 prequery_s=25.805 proved=269 qsha=8aa029b2
+on cycle=22129 status=ok kb=hit prefix_ops=447 gc_thread=False add_fail=0 warm_s=18.477 prequery_s=20.097 proved=273 qsha=c4b881bf
+on cycle=22130 status=ok kb=hit prefix_ops=447 gc_thread=False add_fail=0 warm_s=13.562 prequery_s=15.336 proved=272 qsha=32e097ff
+on cycle=22131 status=ok kb=hit prefix_ops=447 gc_thread=False add_fail=0 warm_s=15.37 prequery_s=16.675 proved=272 qsha=32e097ff
+on cycle=22133 status=ok kb=miss prefix_ops=447 gc_thread=False add_fail=0 warm_s=22.081 prequery_s=23.857 proved=277 qsha=fde74c66
