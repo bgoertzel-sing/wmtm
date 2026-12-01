@@ -130,9 +130,32 @@ def test_writeback_scenario_identical(tmp_path, orig_src, dataset):
     state = scenarios.writeback_state(state)
     steps = scenarios.live_scenario(scenarios.clock_after(state))[:5]
     res = _replay(tmp_path, orig_src, steps, state, journal, "fresh")
-    assert driver.diff_results(res["orig"], res["new"]) == []
+    # t-2026-12-01-wmtm-writeback-once (intended change): the 83ea611 glue rewrote every resident eligible item on
+    # each user turn (its written set died with the per-turn process).  The new path writes each id once and keeps the
+    # written ids in the state file.  So: outputs identical; the state differs only by the "writeback" key; the
+    # journal holds the same clusters as the original, each once.
+    diffs = driver.diff_results(res["orig"], res["new"])
+    allowed = {"memory/_wmtm_state.json", "journal_len", "journal_tail"}
+    assert all(d.split(": file ", 1)[-1][:-len(" differs")] in allowed for d in diffs if ": file " in d), diffs
+    assert not [d for d in diffs if ": file " not in d], diffs
+    for a, b in zip(res["orig"], res["new"]):
+        sa, sb = (json.loads(x["files"]["memory/_wmtm_state.json"]) for x in (a, b))
+        wb = sb.pop("writeback", None)
+        assert sa == sb
+        ia, ib = (_cluster_ids(x["files"]["journal_tail"]) for x in (a, b))
+        assert sorted(set(ia)) == sorted(ib), (ia, ib)                  # same clusters, each written once
+        if ib:
+            assert set(wb["written"]) == {i.split("-", 2)[-1] for i in ib}
     tail = res["new"][-1]["files"]["journal_tail"]
     assert tail.count(";;; BEGIN MemoryCluster") >= 1, "writeback path not exercised"
+    otail = res["orig"][-1]["files"]["journal_tail"]
+    assert otail.count(";;; BEGIN MemoryCluster") > tail.count(";;; BEGIN MemoryCluster"),         "known answer: the original glue repeats the write-back on a later user turn"
+
+
+def _cluster_ids(journal_text):
+    """MemoryCluster ids written by the WMTM write-back (wmtm-enrich-* / wmtm-derived-*), in journal order."""
+    import re
+    return re.findall(r"\(MemoryCluster (wmtm-(?:enrich|derived)-[^\s)]+)\)", journal_text or "")
 
 
 def test_synthetic_fixture_exercises_engine():
