@@ -82,7 +82,10 @@ class WritebackManager:
         self.min_utility = min_utility
         self.derived_min_utility = derived_min_utility
         self.derived_min_age = derived_min_age
-        self._written_back: set[str] = set()  # track already-written IDs
+        # Ids already written (one write per id per item lifetime).  Persisted by the orchestrator (snapshot key
+        # "writeback", to_dict/load_dict) and pruned to resident ids (prune), so it survives the per-turn restart and
+        # stays bounded by the store capacity (t-2026-12-01-wmtm-writeback-once).
+        self._written_back: set[str] = set()
 
     def select_candidates(self, store: WMTMStore) -> list[WritebackCandidate]:
         """Select items from the store that should be written back to LTM."""
@@ -153,6 +156,26 @@ class WritebackManager:
                 # Don't let one failure block others
                 continue
         return written
+
+    # ── t-2026-12-01-wmtm-writeback-once: write each item once across processes ───────────────────────────────
+
+    def prune(self, resident_ids) -> int:
+        """Forget written ids that are no longer resident (evicted: that item's lifetime is over).  -> ids dropped.
+        Keeps the set bounded by the store capacity; an item re-admitted after eviction is a new lifetime."""
+        keep = set(resident_ids)
+        drop = self._written_back - keep
+        if drop:
+            self._written_back &= keep
+        return len(drop)
+
+    def to_dict(self) -> dict:
+        """Persisted state (orchestrator snapshot key "writeback"): the written ids, sorted."""
+        return {"written": sorted(self._written_back)}
+
+    def load_dict(self, d) -> None:
+        """Restore to_dict() output (a malformed value is ignored)."""
+        if isinstance(d, dict) and isinstance(d.get("written"), list):
+            self._written_back = {str(x) for x in d["written"]}
 
     def has_been_written(self, item_id: str) -> bool:
         """Check if an item has already been written back."""

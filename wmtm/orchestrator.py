@@ -86,6 +86,7 @@ class WMTMOrchestrator:
         self.trivial_refused_n = 0
         self.context_rel = None            # Track P: relevance of items to the last real request (context.request_relevance)
         self._recall_used = [-1, 0]        # design s8.3: [cycle, new recalled items admitted in that cycle]
+        self._wb_restored = False          # writeback-once: the restored snapshot had a "writeback" key (keep writing it)
 
 
     def active_goal(self):
@@ -119,6 +120,9 @@ class WMTMOrchestrator:
             snap["pc_admit"] = dict(self.pc_admit_state)      # rc2: consumed admit.json run (absent until one)
         if self._recall_used[1] and self._recall_used[0] == self._cycle:
             snap["recall_used"] = list(self._recall_used)       # design s8.3: this cycle's recall budget use (absent if none)
+        self.writeback.prune(self.store._items)                 # writeback-once: only resident ids (bounded by capacity)
+        if self.writeback._written_back or self._wb_restored:
+            snap["writeback"] = self.writeback.to_dict()        # writeback-once: written ids survive the per-turn restart
         if self.context_rel:
             live = set(self.store._items)
             rel = dict(self.context_rel)
@@ -151,6 +155,9 @@ class WMTMOrchestrator:
             self.pc_admit_state = dict(snapshot["pc_admit"])
         if isinstance(snapshot.get("context_rel"), dict):
             self.context_rel = dict(snapshot["context_rel"])
+        if isinstance(snapshot.get("writeback"), dict):
+            self.writeback.load_dict(snapshot["writeback"])      # writeback-once: ids already written stay written
+            self._wb_restored = True
         ru = snapshot.get("recall_used")
         if isinstance(ru, (list, tuple)) and len(ru) == 2:
             try:
@@ -442,9 +449,14 @@ class WMTMOrchestrator:
 
         v0.4: items admitted from PeTTaChainer (provenance reasoner=pettachainer) are written back only when the
         ``reasoner_writeback`` flag is on (default off: working memory only).
+        writeback-once: each id is written at most once per item lifetime (the written set is persisted in the
+        snapshot); runtime_config ``active_writeback`` false skips the active-set write-back entirely.
         """
         if append_fn is None:
             return
+        if not (cfg or {}).get("active_writeback", True):
+            return                       # writeback-once: runtime_config active_writeback off = no active-set write-back
+        self.writeback.prune(self.store._items)   # writeback-once: evicted ids leave the written set (new lifetime)
         wb_candidates = self.writeback.select_candidates(self.store)
         if not (cfg or {}).get("reasoner_writeback"):
             wb_candidates = [c for c in wb_candidates

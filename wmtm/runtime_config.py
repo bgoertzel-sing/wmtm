@@ -109,6 +109,7 @@ SPEC = {
     # v0.4: write PeTTaChainer-admitted conclusions back to the long-term journal (derived_promotion)?  Off = they
     # live in working memory only.  Python-PLN / tool-derived items are not affected.
     "reasoner_writeback":  ("WMTM_REASONER_WRITEBACK", bool, False, None),
+    "active_writeback":    ("WMTM_ACTIVE_WRITEBACK", bool, True, None),   # t-2026-12-01-wmtm-writeback-once: cycle's active-set write-back to the journal (false = none)
     # v0.4 rc2: also admit PeTTaChainer conclusions on automated (fast-path) turns
     "reasoner_admit_on_automated": ("WMTM_REASONER_ADMIT_ON_AUTOMATED", bool, True, None),
     "admit_log_max_bytes": ("WMTM_ADMIT_LOG_MAX_BYTES", int, 1_000_000, None),   # <shadow_dir>/admit_log.jsonl (+ .1)

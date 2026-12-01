@@ -556,7 +556,7 @@ def _one_rule_step(snapshot, items_dict, cycle, step):
     orch._cycle = cycle
     evicted = step(orch) or []
     new = orch.snapshot_state()
-    for k in ("store", "utility", "forgetting_log"):
+    for k in ("store", "utility", "forgetting_log", "writeback"):    # writeback: written ids, pruned to residents
         if k in new:
             snapshot[k] = new[k]
     crel = snapshot.get("context_rel")
