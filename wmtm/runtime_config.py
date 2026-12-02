@@ -266,6 +266,8 @@ SPEC = {
     "contradiction_penalty": ("WMTM_CONTRADICTION_PENALTY", float, 0.5, None),            # s10 contradiction_penalty
     # ASSUMPTION (not in the design): recalled / user items carry no confidence; they count as this value.
     "contradiction_recalled_confidence": ("WMTM_CONTRADICTION_RECALLED_CONFIDENCE", float, 0.8, None),
+    # E-07 (with M-04): statement-level corrections in the journal, newer supersedes older (wmtm/corrections.py), off.
+    "statement_corrections": ("WMTM_STATEMENT_CORRECTIONS", bool, False, None),
 }
 
 
