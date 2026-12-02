@@ -429,16 +429,42 @@ def request_image(a, cfg, spec, rules, rec):
     last = max((i for i, g in enumerate(ids) if float(costs.get(g) or 0) >= thr), default=-1)
     if last < 0:
         return "none"
-    want = ids[:last + 1]   # ordered prefix up to the last expensive group (atom order changes answers, so never reorder)
+    pool = max(1, int(cfg.get("shadow_kb_note_image_pool") or 2))
+    fr = _fracs(cfg)
+    if fr == [1.0]:   # default: one image, ordered prefix up to the last expensive group (unchanged since note-diff-v2)
+        return _request_one(d, key, a, ids[:last + 1], costs, regs, pool)
+    # t-2026-12-02-wmtm-prequery-stable-order: images of several prefix lengths (shadow_kb_note_image_fracs), so a
+    # removed note late in the order still leaves a shorter image usable.  With the stable order a note group is never
+    # re-inserted before its old place, so an image that is not a prefix of this cycle can never match again: stop it.
+    if cfg.get("shadow_note_stable_order"):
+        for r in [r for r in regs if list(r.get("gids") or []) != ids[:len(r.get("gids") or [])]]:
+            _drop(d, r); regs.remove(r)
+    outs, cuts = [], sorted({min(last + 1, max(1, int(round(len(ids) * f)))) for f in fr}, reverse=True)
+    pool = max(pool, len(cuts))                 # room for every prefix length of this cycle
+    hids = {hashlib.sha256(("prefix " + " ".join(ids[:n])).encode()).hexdigest()[:16] for n in cuts}
+    for n in cuts:
+        outs.append(_request_one(d, key, a, ids[:n], costs, regs, pool, keep=hids))
+        if outs[-1].startswith("build "):       # registry appears only when the image is loaded: count it as pending
+            regs.append({"hid": outs[-1].split()[1], "ts": time.time(), "pending": True})
+    return "; ".join(outs)
+
+
+def _drop(d, r):
+    _stop(int(r["pid"]))
+    for f in ("kbimg_%s.sock" % r["hid"], "kbimg_%s.json" % r["hid"]):
+        try: os.unlink(os.path.join(d, f))
+        except OSError: pass
+
+
+def _request_one(d, key, a, want, costs, regs, pool, keep=()):
+    """Ask the base server for one image of the ordered prefix want; the oldest images go first if the pool is full
+    (never one in keep, nor one requested in this call that is still loading)."""
     hid = hashlib.sha256(("prefix " + " ".join(want)).encode()).hexdigest()[:16]
     if any(r.get("hid") == hid for r in regs):
         return "exists " + hid
-    pool = max(1, int(cfg.get("shadow_kb_note_image_pool") or 2))
-    for r in sorted(regs, key=lambda r: r.get("ts") or 0)[:max(0, len(regs) - pool + 1)]:
-        _stop(int(r["pid"]))
-        for f in ("kbimg_%s.sock" % r["hid"], "kbimg_%s.json" % r["hid"]):
-            try: os.unlink(os.path.join(d, f))
-            except OSError: pass
+    old = sorted([r for r in regs if not r.get("pending") and r.get("hid") not in keep], key=lambda r: r.get("ts") or 0)
+    for r in old[:max(0, len(regs) - pool + 1)]:
+        _drop(d, r); regs.remove(r)
     alive = _server_alive(d, key)
     if not alive or alive < 0:
         return "no_server"
@@ -450,6 +476,16 @@ def request_image(a, cfg, spec, rules, rec):
     except OSError as e:
         return "image_fail " + type(e).__name__
     return ("build %s %d" % (hid, len(want))) if line == "ACK" else "refused"
+
+
+def _fracs(cfg):
+    """shadow_kb_note_image_fracs: comma-separated prefix lengths as shares of the cycle's note groups; '' = [1.0]."""
+    try:
+        fr = sorted({float(x) for x in str(cfg.get("shadow_kb_note_image_fracs") or "").split(",") if x.strip()})
+    except ValueError:
+        fr = []
+    fr = [f for f in fr if 0.0 < f <= 1.0]
+    return fr or [1.0]
 
 
 def _cost_min(cfg):

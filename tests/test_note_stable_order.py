@@ -129,3 +129,86 @@ def test_stable_order_image_hit_matches_fresh_and_edit_never_stale(tmp_path):
         assert _answers(r3) == _answers(_run(tmp_path, off, "o3", spec(["a", "b", "c"], edit="a"), False))
     finally:
         _stop_images(str(on)); _stop_server(str(on)); shutil.rmtree(sd, ignore_errors=True)
+
+def test_image_fracs_parse_and_default():
+    assert K._fracs({}) == [1.0] and K._fracs({"shadow_kb_note_image_fracs": ""}) == [1.0]
+    assert K._fracs({"shadow_kb_note_image_fracs": "1,0.5, 0.25"}) == [0.25, 0.5, 1.0]
+    assert K._fracs({"shadow_kb_note_image_fracs": "x"}) == [1.0] and K._fracs({"shadow_kb_note_image_fracs": "0,2"}) == [1.0]
+    assert rc.resolve()["shadow_kb_note_image_fracs"] == ""
+
+
+def _fake_server(monkeypatch, cut, live):
+    """request_image against a fake base server: every request is ACKed; 'live' holds the fake image registry."""
+    import io
+    sent, stopped = [], []
+    monkeypatch.setattr(K, "cache_key", lambda *a, **k: ("k" * 64, cut))
+    monkeypatch.setattr(K, "_server_alive", lambda d, key: 12345)
+    monkeypatch.setattr(K, "_sock_ok", lambda p: True)
+    monkeypatch.setattr(K, "_reap_other_keys", lambda d, key: None)
+    monkeypatch.setattr(K, "_images", lambda d, key: [dict(r) for r in live])
+    monkeypatch.setattr(K, "_stop", lambda pid: stopped.append(pid))
+
+    class FakeSock:
+        def __init__(self, *a, **k): pass
+        def settimeout(self, t): pass
+        def connect(self, p): pass
+        def sendall(self, b): sent.append(json.loads(b.decode()))
+        def makefile(self, m): return io.BytesIO(b"ACK\n")
+        def close(self): pass
+    monkeypatch.setattr(K.socket, "socket", FakeSock)
+    return sent, stopped
+
+
+def test_request_image_fracs_builds_prefixes_and_drops_dead_images(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    spec = _ops(["a", "b", "c", "d"]); cut = K.split_point(spec["master_ops"]); g = _gids(spec)
+    import hashlib
+    h1 = hashlib.sha256(("prefix " + g[0]).encode()).hexdigest()[:16]
+    alive_ok = {"pid": 11, "key": "k" * 64, "hid": h1, "gids": g[:1], "ts": 1, "prefix": True}
+    dead = {"pid": 22, "key": "k" * 64, "hid": "bb" * 8, "gids": [g[0], "f" * 16], "ts": 2, "prefix": True}
+    sent, stopped = _fake_server(monkeypatch, cut, [alive_ok, dead])
+    a = SimpleNamespace(out=str(tmp_path / "shadow.jsonl"), spec=str(tmp_path / "s.json"), petta="p", vendor="v")
+    rec = {"kb_group_cost": {x: 1.0 for x in g}}
+    cfg = {"shadow_kb_note_image_min_s": 0.2, "shadow_kb_note_image_fracs": "0.25,0.5,1", "shadow_note_stable_order": True,
+           "shadow_kb_note_image_pool": 2}
+    st = K.request_image(a, cfg, spec, [], rec)
+    assert [s["gids"] for s in sent] == [g, g[:2]]                   # 1.0 and 0.5; 0.25 = g[:1] exists already
+    assert st.split("; ")[2] == "exists " + h1 and st.split("; ")[0].startswith("build ")
+    assert stopped == [22]                                            # not a prefix of this cycle: stopped for good
+    # default fracs: exactly one image up to the last expensive group, old eviction rule
+    sent2, stopped2 = _fake_server(monkeypatch, cut, [alive_ok, dead])
+    st2 = K.request_image(a, {"shadow_kb_note_image_min_s": 0.2, "shadow_kb_note_image_pool": 2}, spec, [], rec)
+    assert st2.startswith("build ") and ";" not in st2 and [s["gids"] for s in sent2] == [g]
+    assert stopped2 == [11]                                           # pool 2: the oldest makes room (as before)
+
+@pytest.mark.skipif(not HAVE_PC, reason="vendored PeTTa / PeTTaChainer not present")
+def test_short_prefix_image_survives_a_later_removal(tmp_path, monkeypatch):
+    """fracs: after cycle 1 (a, b, c) images of [a] and [a, b, c] exist; cycle 2 removes b, so only the [a] image is a
+    prefix: it is used (1 group reused), the full image is not, and the answers equal a fresh load."""
+    import shutil, tempfile
+    from test_pc_kbcache import _run, _answers, _wait_image, _stop_images, _stop_server, _CFG
+    import subprocess, sys
+    sd = __import__("pathlib").Path(tempfile.mkdtemp(prefix="psf", dir="/tmp"))
+    on, off = sd / "on", sd / "off"; on.mkdir(); off.mkdir()
+    goals = ["(Member x__a animal)", "(Member x__b animal)", "(Member x__c animal)"]
+    def spec(order):
+        s = _ops(order); s["goals"] = goals; return s
+    def run_img(name, sp):
+        p = tmp_path / ("%s.json" % name); p.write_text(json.dumps(sp)); out = on / "shadow.jsonl"
+        env = dict(rc.worker_env(_CFG), WMTM_PC_SHADOW_KB_CACHE="1", WMTM_PC_SHADOW_BUDGET="60",
+                   WMTM_PC_SHADOW_KB_NOTE_IMAGE="1", WMTM_PC_SHADOW_KB_NOTE_IMAGE_MIN_S="0",
+                   WMTM_PC_SHADOW_KB_NOTE_IMAGE_FRACS="0.34,1", WMTM_PC_SHADOW_NOTE_STABLE_ORDER="1")
+        subprocess.run([sys.executable, "-m", "wmtm.workers.pc_shadow", "--spec", str(p), "--out", str(out),
+                        "--timeout", "10"], env=env, cwd=rc.DIST_ROOT, timeout=300)
+        return json.loads(out.read_text().strip().splitlines()[-1])
+    try:
+        r1 = run_img("c1", spec(["a", "b", "c"]))
+        assert r1["status"] == "ok" and r1["kb_note_image_build"].count("build ") == 2, r1.get("kb_note_image_build")
+        assert len(_wait_image(str(on), n=2)) == 2
+        r2 = run_img("c2", spec(["a", "c"]))
+        assert r2["status"] == "ok" and r2.get("kb_note_image") and r2["kb_note_reused"] == 1 and r2["kb_note_applied"] == 1
+        assert _answers(r2) == _answers(_run(tmp_path, off, "o2", spec(["a", "c"]), False))
+        assert [q["ok"] for q in r2["queries"]] == [True, False, True]
+        assert len([f for f in os.listdir(on) if f.startswith("kbimg_") and f.endswith(".json")]) <= 2
+    finally:
+        _stop_images(str(on)); _stop_server(str(on)); shutil.rmtree(sd, ignore_errors=True)
