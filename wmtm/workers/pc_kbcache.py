@@ -15,7 +15,7 @@ gives the same final engine state (same ops, same order); the cut only changes h
 Bounded memory: one server per shadow_dir (one cached image) + at most one child at a time (the worker's busy guard);
 both inherit the worker's RLIMIT_AS cap.  The server exits after shadow_kb_cache_idle_s without a request.
 """
-import argparse, hashlib, json, os, signal, socket, sys, time
+import argparse, glob, hashlib, json, os, re, signal, socket, sys, time
 
 SOCK, PIDF = "kbcache.sock", "kbcache.pid"
 
@@ -82,6 +82,31 @@ def _serve(a):
     with open(os.path.join(a.dir, PIDF), "w") as fh:
         fh.write("%d %s" % (os.getpid(), key))
     print("SERVING " + key, flush=True)
+    ctx = {"key": key, "cut": cut, "lo": lo, "pf0": pf0, "af0": af0, "have": frozenset(), "hid": None,
+           "dir": a.dir, "idle": float(a.idle), "gc": GC_THREAD}
+    _loop(s, h, ctx)
+    try:
+        os.unlink(path)
+    except OSError:
+        pass
+
+
+def note_groups(ops, cut):
+    """t-2026-12-02-wmtm-prequery-note-diff-v2: the note part of a master_ops load (ops[cut:]) cut into groups, each a
+    run of pred ops plus the atoms after it (one note's load).  The id is the sha256 of the group's ops, so a note
+    whose ops change in any way is a different group; ids, never note text, leave this function."""
+    gr, cur = [], None
+    for o in ops[cut:]:
+        if cur is None or (o[0] == "pred" and cur[-1][0] == "atom"):
+            cur = []; gr.append(cur)
+        cur.append(tuple(o))
+    return [(hashlib.sha256(json.dumps([list(x) for x in g]).encode()).hexdigest()[:16], g) for g in gr]
+
+
+def _loop(s, h, ctx):
+    """Accept loop shared by the base server and note-image servers: one fork()ed child per connection, so a
+    child's atoms never reach the parent image.  Exits after ctx['idle'] seconds without a connection."""
+    s.settimeout(ctx["idle"])
     while True:
         try:
             while os.waitpid(-1, os.WNOHANG)[0]:
@@ -96,45 +121,106 @@ def _serve(a):
         if pid:
             conn.close(); continue
         s.close(); signal.signal(signal.SIGTERM, signal.SIG_DFL)
-        rf = conn.makefile("rb"); wf = conn.makefile("wb", buffering=0)
-        def out(line): wf.write((line + "\n").encode())
         try:
-            req = json.loads(rf.readline().decode())
-            if req.get("key") != key:
-                out("ERR " + json.dumps("stale")); os._exit(0)
-            sp = json.load(open(req["spec"]))
-            sops = [tuple(o) for o in (sp.get("master_ops") or [])] if lo == "master_ops" else []
-            pf, af = ML.apply(h, sops[cut:]) if lo == "master_ops" else (0, 0)
-            pf += pf0; af += af0
-            pre = []
-            if lo == "master":
-                for name in list(sp.get("positive_only") or []):
-                    try: h.set_positive_only_predicate(name)
-                    except Exception: pf += 1
-                pre = list(sp.get("master_rules") or [])
-            for st in RULES + pre + sp["atoms"] + CANARY:
-                try: h.add_atom(st)
-                except Exception: af += 1
-            out("READY " + json.dumps({"add_fail": af, "pred_fail": pf, "load_order": lo, "petta": petta.__file__,
-                                       "kb_cache": "hit", "kb_key": key[:16], "kb_prefix_ops": cut, "kb_child": os.getpid(), "kb_gc_thread": GC_THREAD}))
-            steps = int(req.get("steps") or 2000)
-            for line in rf:
-                g = line.decode(errors="replace").strip()
-                if not g: continue
-                try:
-                    r = h.query("(: $prf %s $tv)" % g, steps=steps, timeout_sec=0)
-                    r = [r] if isinstance(r, str) else list(r or [])
-                except Exception as e:
-                    out("ERR " + json.dumps(type(e).__name__)); continue
-                out("RES " + json.dumps([str(x) for x in r]))
+            _handle(conn, h, ctx)
         except Exception:
             pass
         os._exit(0)
+
+
+def _handle(conn, h, ctx):
+    import petta
+    from wmtm import master_loader as ML
+    from wmtm.workers.pc_shadow_common import RULES, CANARY
+    rf = conn.makefile("rb"); wf = conn.makefile("wb", buffering=0)
+    def out(line): wf.write((line + "\n").encode())
+    req = json.loads(rf.readline().decode())
+    key, cut, lo = ctx["key"], ctx["cut"], ctx["lo"]
+    if req.get("key") != key:
+        out("ERR " + json.dumps("stale")); return
+    if req.get("op") == "image":
+        return _become_image(conn, out, h, ctx, req)
+    sp = json.load(open(req["spec"]))
+    sops = [tuple(o) for o in (sp.get("master_ops") or [])] if lo == "master_ops" else []
+    pf = af = 0; info = {}
+    if lo == "master_ops" and (ctx["have"] or req.get("note_image")):
+        gr = note_groups(sops, cut); ids = [g for g, _ in gr]
+        if ctx["have"] and (len(set(ids)) != len(ids) or not ctx["have"] <= set(ids)):
+            out("ERR " + json.dumps("stale")); return      # image holds a group this cycle does not have
+        cost = {}
+        for gid, gops in gr:                               # same multiset of ops; image groups were loaded first
+            if gid in ctx["have"]:
+                continue
+            t = time.time(); p_, f_ = ML.apply(h, gops); pf += p_; af += f_; cost[gid] = round(time.time() - t, 4)
+        info = {"kb_note_image": ctx["hid"], "kb_note_reused": len(ctx["have"]), "kb_note_applied": len(cost),
+                "kb_group_cost": {g: c for g, c in cost.items() if c >= float(req.get("cost_min", 0.05))}}
+    elif lo == "master_ops":
+        pf, af = ML.apply(h, sops[cut:])
+    pf += ctx["pf0"]; af += ctx["af0"]
+    pre = []
+    if lo == "master":
+        for name in list(sp.get("positive_only") or []):
+            try: h.set_positive_only_predicate(name)
+            except Exception: pf += 1
+        pre = list(sp.get("master_rules") or [])
+    for st in RULES + pre + sp["atoms"] + CANARY:
+        try: h.add_atom(st)
+        except Exception: af += 1
+    rd = {"add_fail": af, "pred_fail": pf, "load_order": lo, "petta": petta.__file__, "kb_cache": "hit",
+          "kb_key": key[:16], "kb_prefix_ops": cut, "kb_child": os.getpid(), "kb_gc_thread": ctx["gc"]}
+    rd.update(info)
+    out("READY " + json.dumps(rd))
+    steps = int(req.get("steps") or 2000)
+    for line in rf:
+        g = line.decode(errors="replace").strip()
+        if not g: continue
+        try:
+            r = h.query("(: $prf %s $tv)" % g, steps=steps, timeout_sec=0)
+            r = [r] if isinstance(r, str) else list(r or [])
+        except Exception as e:
+            out("ERR " + json.dumps(type(e).__name__)); continue
+        out("RES " + json.dumps([str(x) for x in r]))
+
+
+def _become_image(conn, out, h, ctx, req):
+    """Child of the BASE server: load the requested note groups (ids from a cycle that had them) on top of the base,
+    then serve cycles from that image.  Only built from the base (no images of images)."""
+    from wmtm import master_loader as ML
+    want = set(req.get("gids") or []); hid = str(req.get("hid") or "")
+    if ctx["have"] or ctx["lo"] != "master_ops" or not want or not re.fullmatch(r"[0-9a-f]{8,64}", hid):
+        out("ERR " + json.dumps("bad_image_request")); return
+    sp = json.load(open(req["spec"]))
+    gr = note_groups([tuple(o) for o in (sp.get("master_ops") or [])], ctx["cut"]); ids = [g for g, _ in gr]
+    if len(set(ids)) != len(ids) or not want <= set(ids):
+        out("ERR " + json.dumps("bad_image_request")); return
+    out("ACK"); conn.close()
+    t = time.time(); pf = af = 0
+    for gid, gops in gr:
+        if gid in want:
+            p_, f_ = ML.apply(h, gops); pf += p_; af += f_
+    if pf or af:
+        return                                             # an image with a failed op is never served
+    sockp = os.path.join(ctx["dir"], "kbimg_%s.sock" % hid); regp = os.path.join(ctx["dir"], "kbimg_%s.json" % hid)
     try:
-        os.unlink(path)
+        os.unlink(sockp)
     except OSError:
         pass
-
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    old = os.umask(0o077); s.bind(sockp); os.umask(old); s.listen(2)
+    costs = req.get("costs") or {}
+    reg = {"pid": os.getpid(), "key": ctx["key"], "hid": hid, "gids": sorted(want),
+           "costs": {g: costs.get(g) for g in sorted(want)}, "ts": time.time(), "build_s": round(time.time() - t, 3)}
+    with open(regp + ".tmp", "w") as fh:
+        json.dump(reg, fh)
+    os.replace(regp + ".tmp", regp)
+    try:
+        _loop(s, h, dict(ctx, have=frozenset(want), hid=hid))
+    finally:
+        for f in (sockp, regp):
+            try:
+                os.unlink(f)
+            except OSError:
+                pass
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
@@ -199,14 +285,30 @@ class CachedInner:
             if not got.startswith(("SERVING " + key).encode()):
                 _stop(srv.pid); self._fail("server_fail", t); return
             built = True
-        try:
-            s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); s.connect(os.path.join(d, SOCK))
-            s.sendall((json.dumps({"key": key, "spec": os.path.abspath(a.spec), "steps": a.steps}) + "\n").encode())
-        except OSError as e:
-            self._fail("connect_fail " + type(e).__name__, t); return
-        self.p = _P(s)
-        self._readline = readline_fn
-        line = readline_fn(self, max(0.1, a.warm_timeout - (time.time() - t)))
+        socks = []
+        if cfg.get("shadow_kb_note_image") and spec.get("load_order") == "master_ops":   # note-diff-v2: note image
+            pick = pick_image(d, key, spec, cut)
+            if pick:
+                socks.append(pick)
+        socks.append((os.path.join(d, SOCK), None))
+        self._readline = readline_fn; line = None; self.img = None
+        for sockp, hid in socks:                           # an image that refuses (stale/gone) falls back to the base
+            try:
+                s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); s.connect(sockp)
+                s.sendall((json.dumps({"key": key, "spec": os.path.abspath(a.spec), "steps": a.steps,
+                                       "note_image": bool(cfg.get("shadow_kb_note_image")),
+                                       "cost_min": _cost_min(cfg)}) + "\n").encode())
+            except OSError as e:
+                line = "connect_fail " + type(e).__name__; continue
+            self.p = _P(s); self.buf = b""
+            line = readline_fn(self, max(0.1, a.warm_timeout - (time.time() - t)))
+            if (line and line.startswith("READY ")) or hid is None:
+                self.img = hid; break
+            try: s.close()
+            except OSError: pass
+            self.p = None
+        if self.p is None:
+            self._fail(line or "connect_fail", t); return
         self.warm_s = round(time.time() - t, 3)
         self.ok = bool(line and line.startswith("READY "))
         self.info = json.loads(line[6:]) if self.ok else {"warm_fail": (line or "")[:200]}
@@ -228,3 +330,87 @@ class CachedInner:
         if self.p:
             try: self.p.sock.close()
             except OSError: pass
+
+
+# ---------------------------------------------------------------- note images (t-2026-12-02-wmtm-prequery-note-diff-v2)
+def _pid_alive(pid):
+    try:
+        pid = int(pid); os.kill(pid, 0)
+        return open("/proc/%d/stat" % pid).read().rsplit(")", 1)[1].split()[0] != "Z"
+    except (OSError, ValueError, TypeError, IndexError):
+        return False
+
+
+def _images(d, key):
+    out = []
+    for f in glob.glob(os.path.join(d, "kbimg_*.json")):
+        try:
+            r = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        if r.get("key") == key and _pid_alive(r.get("pid")):
+            out.append(r)
+    return out
+
+
+def pick_image(d, key, spec, cut):
+    """The live note image (same base key) whose groups are ALL in this cycle's note groups, saving the most load
+    time; None if there is none.  A group id is a hash of the group's ops, so a changed note never matches."""
+    ids = [g for g, _ in note_groups([tuple(o) for o in (spec.get("master_ops") or [])], cut)]
+    if len(set(ids)) != len(ids):
+        return None
+    have = set(ids); best = None
+    for r in _images(d, key):
+        if not set(r.get("gids") or []) <= have:
+            continue
+        sc = sum(float((r.get("costs") or {}).get(g) or 0) for g in r["gids"])
+        if best is None or sc > best[0]:
+            best = (sc, os.path.join(d, "kbimg_%s.sock" % r["hid"]), r["hid"])
+    return best[1:] if best else None
+
+
+def request_image(a, cfg, spec, rules, rec):
+    """After a cycle: ask the base server for an image holding this cycle's EXPENSIVE note groups (measured load
+    time >= shadow_kb_note_image_min_s).  Keeps at most shadow_kb_note_image_pool images (oldest evicted).
+    Returns a short status string for the shadow record."""
+    if spec.get("load_order") != "master_ops":
+        return "skip"
+    d = os.path.dirname(os.path.abspath(a.out)); key, cut = cache_key(spec, a.petta, a.vendor, rules)
+    ids = [g for g, _ in note_groups([tuple(o) for o in (spec.get("master_ops") or [])], cut)]
+    if len(set(ids)) != len(ids):
+        return "dup_groups"
+    regs = _images(d, key); costs = {}
+    for r in regs:
+        if r.get("hid") == rec.get("kb_note_image"):
+            costs.update({g: c for g, c in (r.get("costs") or {}).items() if c is not None})
+    costs.update(rec.get("kb_group_cost") or {})
+    thr = cfg.get("shadow_kb_note_image_min_s"); thr = 0.2 if thr is None else float(thr)
+    want = sorted(g for g in set(ids) if float(costs.get(g) or 0) >= thr)
+    if not want:
+        return "none"
+    hid = hashlib.sha256(" ".join(want).encode()).hexdigest()[:16]
+    if any(r.get("hid") == hid for r in regs):
+        return "exists " + hid
+    pool = max(1, int(cfg.get("shadow_kb_note_image_pool") or 2))
+    for r in sorted(regs, key=lambda r: r.get("ts") or 0)[:max(0, len(regs) - pool + 1)]:
+        _stop(int(r["pid"]))
+        for f in ("kbimg_%s.sock" % r["hid"], "kbimg_%s.json" % r["hid"]):
+            try: os.unlink(os.path.join(d, f))
+            except OSError: pass
+    alive = _server_alive(d, key)
+    if not alive or alive < 0:
+        return "no_server"
+    try:
+        s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); s.settimeout(10.0); s.connect(os.path.join(d, SOCK))
+        s.sendall((json.dumps({"key": key, "op": "image", "spec": os.path.abspath(a.spec), "gids": want,
+                               "costs": {g: costs[g] for g in want}, "hid": hid}) + "\n").encode())
+        line = s.makefile("rb").readline().decode(errors="replace").strip(); s.close()
+    except OSError as e:
+        return "image_fail " + type(e).__name__
+    return ("build %s %d" % (hid, len(want))) if line == "ACK" else "refused"
+
+
+def _cost_min(cfg):
+    """Group costs below this are not reported (keeps the shadow record small); never above the image threshold."""
+    thr = cfg.get("shadow_kb_note_image_min_s"); thr = 0.2 if thr is None else float(thr)
+    return min(0.05, thr)

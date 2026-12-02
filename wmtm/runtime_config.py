@@ -179,6 +179,9 @@ SPEC = {
     "shadow_budget_s":     ("WMTM_PC_SHADOW_BUDGET", float, 20.0, None),
     "shadow_kb_cache":     ("WMTM_PC_SHADOW_KB_CACHE", bool, False, None),       # t-2026-12-01-wmtm-prequery-cache: reuse the warmed KB (fork-server, workers/pc_kbcache.py); off = fresh child per cycle
     "shadow_kb_cache_idle_s": ("WMTM_PC_SHADOW_KB_CACHE_IDLE", float, 3600.0, None),  # t-2026-12-01-wmtm-prequery-cache: cache server exits after this long without a request
+    "shadow_kb_note_image": ("WMTM_PC_SHADOW_KB_NOTE_IMAGE", bool, False, None),  # t-2026-12-02-wmtm-prequery-note-diff-v2: fork from a warmed image holding stable expensive note groups (needs shadow_kb_cache); off = base image only
+    "shadow_kb_note_image_min_s": ("WMTM_PC_SHADOW_KB_NOTE_IMAGE_MIN_S", float, 0.2, None),  # t-2026-12-02-wmtm-prequery-note-diff-v2: a note group goes into the image if its measured load time is at least this
+    "shadow_kb_note_image_pool": ("WMTM_PC_SHADOW_KB_NOTE_IMAGE_POOL", int, 2, None),  # t-2026-12-02-wmtm-prequery-note-diff-v2: at most this many note images alive (oldest evicted)
     "shadow_steps":        ("WMTM_PC_SHADOW_STEPS", int, 30, None),
     # F1 §11: warm-up limit of the inner PeTTaChainer child.  Measured on pop-os (8 cores) at worker priority
     # (nice 19 + SCHED_IDLE): idle p50 3.0 s / max 3.4 s; 8 CPU spinners (load1 3.9-12.3) n=10 max 54.4 s, review 6

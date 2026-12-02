@@ -194,6 +194,11 @@ else:
             else: w = w2
         rec["skipped_budget"] = skipped
     if w: w.kill()
+if CFG.get("shadow_kb_cache") and CFG.get("shadow_kb_note_image") and rec.get("status") == "ok":
+    try:   # t-2026-12-02-wmtm-prequery-note-diff-v2: warm an image with this cycle's expensive note groups (default off)
+        rec["kb_note_image_build"] = _KBC.request_image(a, CFG, spec, RULES, rec)
+    except Exception as e:
+        rec["kb_note_image_build"] = "err " + type(e).__name__
 for key in ("semparse_items", "unparsed_items", "facts", "build_s", "build_error", "skolem_goals", "gate", "goal_rank"):
     rec[key] = spec.get(key)
 gm = spec.get("goal_meta") or {}             # rc2 (Track N): rank info per asked goal
