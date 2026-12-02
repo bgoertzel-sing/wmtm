@@ -668,6 +668,54 @@ def note_impl_premise_goals(ops, rule_atoms, note_labels, max_cands=8):
     return goals, st
 
 
+ORDER_FILE = "note_order.json"
+
+
+def stable_note_order(notes, state_dir, cycle=None):
+    """t-2026-12-02-wmtm-prequery-stable-order (flag shadow_note_stable_order, default off).
+    notes: [(note_id, prior)] in parse-cache order.  -> (notes, stats).  Notes that were in the previous cycle keep
+    that cycle's relative order; notes not in it (new, or back after leaving the snapshot) go at the end, in
+    parse-cache order.  A note that left the snapshot is forgotten, so if it comes back it is appended.  The order is
+    saved to <state_dir>/note_order.json for the next cycle.  The order is only a load-order hint: any saved content
+    is safe (unknown ids are ignored, a bad file counts as no file).  stats hold counts and a hash, never note ids."""
+    import hashlib as _hl, json as _json
+    prev, state = [], "no_dir"
+    p = os.path.join(state_dir, ORDER_FILE) if state_dir else None
+    if p:
+        state = "new"
+        try:
+            with open(p, encoding="utf-8") as fh:
+                d = _json.load(fh)
+            if not (isinstance(d, dict) and d.get("v") == 1 and isinstance(d.get("ids"), list)
+                    and all(isinstance(x, str) for x in d["ids"])):
+                raise ValueError("bad note_order")
+            prev, state = list(dict.fromkeys(d["ids"])), "loaded"
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError):
+            prev, state = [], "bad"
+    by = dict(notes)
+    kept = [n for n in prev if n in by]
+    ks = set(kept)
+    new = [n for n, _ in notes if n not in ks]
+    order = kept + new
+    pos = {n: i for i, n in enumerate(prev)}
+    gone = [i for i, n in enumerate(prev) if n not in by]
+    st = {"state": state, "kept": len(kept), "appended": len(new) if prev else 0, "removed": len(gone),
+          "first_removed": (gone[0] if gone else None), "prev": len(prev),
+          "moved_vs_cache": sum(1 for x, y in zip(order, [n for n, _ in notes]) if x != y),
+          "order_sha": _hl.sha256("\n".join(order).encode()).hexdigest()[:16]}
+    if p:
+        try:
+            os.makedirs(state_dir, exist_ok=True)
+            with open(p + ".tmp", "w", encoding="utf-8") as fh:
+                _json.dump({"v": 1, "cycle": cycle, "ids": order}, fh)
+            os.replace(p + ".tmp", p)
+        except OSError:
+            st["save"] = "fail"
+    return [(n, by[n]) for n in order], st
+
+
 def notes_from_parsed(tdir, parsed_path, note_ids):
     """-> ([(note_id, prior)], {"complete": n, "incomplete": [note ids], "absent": [note ids]}) from a cached
     sentence-mode parsed.jsonl (rows carry id/dataset/doc/sent next to the reply).  Reads the cache only: no parse

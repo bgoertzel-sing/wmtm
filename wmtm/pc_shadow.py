@@ -479,7 +479,7 @@ def _master_load(cfg, atoms):
             "master_meta": {"kb_predicates": len(preds), "class_symbols": len(classes), "rules": len(rules)}}
 
 
-def _master_ops_snapshot(cfg, items, cycle, k):
+def _master_ops_snapshot(cfg, items, cycle, k, state_dir=None):
     """t-2026-11-15-wmtm-master-shadow-wiring: shadow_load_order=master_ops.  The spec the master-adopt-v2 arm B used,
     built here instead of by hand: cached sentence parses (shadow_master_parsed) -> tmpl.blocks.walk per note ->
     master_loader.plan (recipe load order) -> goals from the seeded master rules (master_loader.rule_goals).
@@ -491,6 +491,9 @@ def _master_ops_snapshot(cfg, items, cycle, k):
     parsed = os.path.expanduser(cfg.get("shadow_master_parsed") or "")
     ids = [it.id for it in items if getattr(it, "source_type", "") != "derived"]
     notes, info = ML.notes_from_parsed(tdir, parsed, ids)
+    so_st = None
+    if cfg.get("shadow_note_stable_order"):   # t-2026-12-02-wmtm-prequery-stable-order (default off)
+        notes, so_st = ML.stable_note_order(notes, state_dir, cycle)
     extra = bool(cfg.get("shadow_extra_rules"))      # t-2026-11-17-wmtm-extra-rules-v2 (default off)
     rts = None
     if cfg.get("shadow_reference_time"):   # t-2026-11-17-wmtm-steps-3-5 step 5 (default off): note date -> reference_time
@@ -506,6 +509,8 @@ def _master_ops_snapshot(cfg, items, cycle, k):
                         questions=bool(cfg.get("shadow_question_goals")))   # t-2026-11-24-wmtm-p05-questions-goals: P-05 (default off)
     if rts is not None:
         meta["reference_times"] = sum(1 for nid, _ in notes if nid in rts)
+    if so_st is not None:
+        meta["stable_order"] = so_st
     xr = ML.extra_rules() if extra else []
     goals, per_rule = ML.rule_goals(ops, ML.seeded_rules(tdir) + xr, scoped={ML._node(r)[1] for r in xr})
     nimpl_st = None
@@ -572,7 +577,7 @@ def _master_ops_snapshot(cfg, items, cycle, k):
     return out
 
 
-def build_snapshot(store, cycle=0, k=None, cfg=None):
+def build_snapshot(store, cycle=0, k=None, cfg=None, state_dir=None):
     """-> dict spec.  Per item: cached semparse atoms (Track H) only.  Track K: no regex fallback - an item that has
     not been parsed yet contributes no facts this cycle (counted in unparsed_items)."""
     cfg = cfg or rc.resolve()
@@ -586,7 +591,7 @@ def build_snapshot(store, cycle=0, k=None, cfg=None):
     store_ids = getattr(store, "live_ids", None)
     store_ids = set(store_ids) if store_ids is not None else {it.id for it in all_items}
     if str(cfg.get("shadow_load_order") or "").strip().lower() == "master_ops":
-        return _master_ops_snapshot(cfg, items, cycle, k)
+        return _master_ops_snapshot(cfg, items, cycle, k, state_dir=state_dir)
     if cfg.get("speaker_link"):
         cached = _cache_lookup(items, cfg["semparse_dir"], context=bool(cfg.get("semparse_context")), speaker=True)
     elif cfg.get("semparse_context"):
@@ -807,9 +812,11 @@ class _RawStore:
         return list(self._items)
 
 
-def snapshot_from_raw(spec, cfg=None):
-    """Worker side: turn a raw spec (from maybe_launch) into a full spec."""
-    full = build_snapshot(_RawStore(spec["raw_items"], spec.get("live_ids")), spec.get("cycle", 0), spec.get("k"), cfg)
+def snapshot_from_raw(spec, cfg=None, state_dir=None):
+    """Worker side: turn a raw spec (from maybe_launch) into a full spec.  state_dir: where the worker keeps state
+    across cycles (the --out dir); used only by shadow_note_stable_order."""
+    full = build_snapshot(_RawStore(spec["raw_items"], spec.get("live_ids")), spec.get("cycle", 0), spec.get("k"), cfg,
+                          state_dir=state_dir)
     full["source"] = spec.get("source")
     full["ts"] = spec.get("ts", full["ts"]); full["build_s"] = round(time.time() - full["ts"], 3)
     return full

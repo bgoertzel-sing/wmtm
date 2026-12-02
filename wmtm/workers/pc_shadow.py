@@ -153,7 +153,7 @@ RAW = list(spec.get("raw_items") or [])   # Track R: kept for the goal hook (the
 if "raw_items" in spec:  # built here, off the cycle path
     try:
         from wmtm.pc_shadow import snapshot_from_raw
-        spec = snapshot_from_raw(spec, CFG)
+        spec = snapshot_from_raw(spec, CFG, state_dir=os.path.dirname(os.path.abspath(a.out)))
     except Exception as e:
         spec.update(atoms=[], goals=[], build_error=type(e).__name__ + ": " + str(e)[:160])
     with open(a.spec + ".tmp", "w") as f: json.dump(spec, f)
