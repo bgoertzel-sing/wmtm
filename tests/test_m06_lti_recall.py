@@ -131,3 +131,15 @@ def test_api_kwargs_default_off():
     assert _recall_lti_kw({"recall_lti_weight": "x"}) == {}
     assert _recall_lti_kw({"recall_lti_weight": 0.1}) == {"lti_weight": 0.1, "lti_cap": 8.0}
     assert _recall_lti_kw({"recall_lti_weight": 0.1, "recall_lti_cap": -1}) == {"lti_weight": 0.1, "lti_cap": 8.0}
+
+
+def test_enrichment_without_origin_credits_item_id_cluster(tmp_path):
+    """Live recalled items have id = journal cluster id and no origin_cluster: credit that cluster."""
+    j = PettaJournal(tmp_path)
+    j.path.write_text("\n".join(_cl("ep-note-live", "live origin note")) + "\n")
+    it = WMTMItem(id="ep-note-live", content="live origin note", source_type="recalled",
+                  attention=AttentionValue(sti=1.0, lti=2.5e29), utility=9.0, age=50)
+    assert format_enrichment_metta(it, True).endswith("(WMTMLTI ep-note-live 2.5e+29)")
+    assert j.append(format_enrichment_metta(it, True))["ok"]
+    by = {c.id: c for c in RecallBridge(parse_journal(j.path.read_text().splitlines()))._clusters}
+    assert by["ep-note-live"].lti == 2.5e29

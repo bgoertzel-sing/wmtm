@@ -95,7 +95,8 @@ def format_enrichment_metta(item: WMTMItem, lti: bool = False) -> str:
         f"(WMTMAge {cluster_id} {item.age})",
     ]
     if lti:                       # M-06 (writeback_lti on): credit the recalled item's origin cluster
-        lines.append(_lti_line(item.origin_cluster or cluster_id, item))
+        # live recalled items carry the journal cluster id as their own id (origin_cluster unset)
+        lines.append(_lti_line(item.origin_cluster or item.id, item))
     return "\n".join(lines)
 
 
