@@ -32,9 +32,6 @@ XF = {
         "checks the active-set path and never evicts the item",
     "test_s12_2_recalled_item_enrichment_written_back":
         "S2X-2 eviction_writeback replaces the active-set writeback by design; the recalled item is never evicted",
-    "test_s12_3_simulation_useful_items_survive":
-        "S2X-3 usefulness_signal + composite_eviction: a just-recalled useful note has utility 0 (display no longer "
-        "counts) and ties background notes on the composite; insertion order evicts it at age 0",
     "test_s4_6_enrichment_carries_new_evidence_links": "GAP-7 (unchanged by S2 flags)",
     "test_s6_3_forgotten_derived_belief_noted_in_ltm": "GAP-8 (unchanged by S2 flags)",
 }

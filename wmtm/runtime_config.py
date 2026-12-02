@@ -199,6 +199,7 @@ SPEC = {
     "eviction_weights":    ("WMTM_EVICTION_WEIGHTS", str, "0.4,0.4,0.2", None),     # w_sti, w_util, w_lti (s7.1c)
     "derived_eviction_penalty": ("WMTM_DERIVED_EVICTION_PENALTY", float, 1.5, None),  # s10: derived composite / this
     "eviction_min_utility": ("WMTM_EVICTION_MIN_UTILITY", float, 2.0, None),      # s10/s7.1b: keep + reset age above this
+    "eviction_grace_cycles": ("WMTM_EVICTION_GRACE_CYCLES", int, 2, None),      # S2X-3: fresh items ranked last this long
     # M-02 (S2 design part a; design s3.5/s12.1): utility measures use (echo, reasoned from), not display; off by default
     "usefulness_signal":   ("WMTM_USEFULNESS_SIGNAL", bool, False, None),
     "utility_display_weight": ("WMTM_UTILITY_DISPLAY_WEIGHT", float, 0.0, None),   # per display (shown_count)

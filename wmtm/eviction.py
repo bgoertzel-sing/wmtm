@@ -14,6 +14,7 @@ from typing import Optional
 DEFAULT_WEIGHTS = (0.4, 0.4, 0.2)     # s7.1c: STI, utility, LTI
 DEFAULT_DERIVED_PENALTY = 1.5         # s10 derived_eviction_penalty
 DEFAULT_MIN_UTILITY = 2.0             # s10 min_utility (s7.1b age review)
+DEFAULT_GRACE = 2                     # S2X-3: cycles a fresh item is ranked last for capacity eviction
 
 
 def _weights(raw) -> tuple:
@@ -51,6 +52,7 @@ def eviction_cfg(cfg) -> Optional[dict]:
         "weights": _weights(get("eviction_weights")),
         "derived_penalty": pen if pen > 0 else DEFAULT_DERIVED_PENALTY,
         "min_utility": _num(get("eviction_min_utility"), DEFAULT_MIN_UTILITY),
+        "grace": max(0, int(_num(get("eviction_grace_cycles"), DEFAULT_GRACE))),
     }
 
 
@@ -68,4 +70,8 @@ def composite_score(item, cfg: Optional[dict] = None) -> float:
 
 def lowest(items, cfg: dict):
     """The item to evict under capacity pressure: lowest composite; ties -> first in insertion order."""
-    return min(items, key=lambda it: composite_score(it, cfg))
+    # S2X-3: a fresh item (survived < eviction_grace_cycles) has had no chance to be used yet, so its utility 0 is
+    # not evidence; it ranks after every item past its grace.  Among equals the longest survivor goes first.
+    grace = int(cfg.get("grace", DEFAULT_GRACE)) if cfg else DEFAULT_GRACE
+    return min(items, key=lambda it: (getattr(it, "survived", it.age) < grace, composite_score(it, cfg),
+                                      -getattr(it, "survived", it.age)))
