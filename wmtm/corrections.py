@@ -5,7 +5,8 @@ Idea from Khellar Crawford's Parser Clerk; built from scratch here (no Clerk cod
 Journal notes are split into statements (semparse_sentence.sentences).  A statement with a narrow, deterministic
 shape "<the|my|our|...> <subject> <is|are|was|were|will be> <on|at|in|by|until|from> <value>" has the key
 (subject, preposition) and a value.  A later statement (journal order) with the same key and a different value of the
-same kind (date / time / number / other) supersedes the earlier one.  A short correction "make that <value>" (also
+same kind supersedes the earlier one only when it is in the same note or the next note and the value is a date, time
+or number (a restatement far away, or of a free-text value, is more likely a different fact under a coarse key).  A short correction "make that <value>" (also
 after "no,", "sorry,", "actually,") corrects the latest earlier keyed statement of the same value kind in the same
 note or the note just before; it is rewritten as the full corrected statement, so the new value can be parsed and
 proved.  Superseded statements are removed from the note text before recall: they are never recalled, never shown and
@@ -19,6 +20,14 @@ import re
 from dataclasses import replace
 
 REASON = "superseded-by-correction"
+WINDOW = 1                                   # same note or the note just before (journal order)
+RESTATE_KINDS = ("date", "time", "number")    # a plain restatement supersedes only these value kinds
+
+
+def _orig_text(cl, si):
+    from .semparse_sentence import sentences
+    ss = sentences(cl.event_note) if cl.event_note else []
+    return ss[si] if si < len(ss) else None
 
 _DET = r"(?:the|my|our|your|his|her|their|this|that)"
 _STMT = re.compile(r"^(?P<subj>" + _DET + r"\s+[a-z][a-z0-9' -]{0,40}?)\s+(?P<verb>is|are|was|were|will be)\s+"
@@ -104,7 +113,9 @@ def _apply(clusters):
             key, val, _m = st
             k = kind(val)
             prev = latest.get(key)
-            if prev is not None and prev[3] == k and prev[2] != val and sents[prev[0]][prev[1]][1]:
+            explicit = correction_value(sents[ci][si][0]) is not None or rec[0] != _orig_text(cl, si)
+            if (prev is not None and prev[3] == k and prev[2] != val and sents[prev[0]][prev[1]][1]
+                    and prev[0] >= ci - WINDOW and (explicit or k in RESTATE_KINDS)):
                 sents[prev[0]][prev[1]][1] = False
                 log.append({"cluster": clusters[prev[0]].id, "stmt": prev[1], "hash": shash(sents[prev[0]][prev[1]][0]),
                             "by_cluster": cl.id, "by_stmt": si, "reason": REASON})
