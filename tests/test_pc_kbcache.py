@@ -153,6 +153,17 @@ def test_pick_image_only_when_all_image_groups_are_in_this_cycle(tmp_path):
     assert K.pick_image(d, key, spA, cut) is None                       # dead image process -> ignored
 
 
+@pytest.fixture
+def short_dir():
+    """Image sockets must fit AF_UNIX (107 bytes); pytest's default tmp path can be longer on some hosts."""
+    import shutil, tempfile
+    d = tempfile.mkdtemp(prefix="pkb", dir="/tmp")
+    try:
+        yield __import__("pathlib").Path(d)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def _run_img(tmp_path, out_dir, name, spec, img):
     sp = tmp_path / ("%s.json" % name); sp.write_text(json.dumps(spec)); out = out_dir / "shadow.jsonl"
     env = dict(rc.worker_env(_CFG), WMTM_PC_SHADOW_KB_CACHE="1", WMTM_PC_SHADOW_BUDGET="60",
@@ -180,9 +191,9 @@ def _stop_images(d):
 
 
 @pytest.mark.skipif(not HAVE_PC, reason="vendored PeTTa / PeTTaChainer not present")
-def test_note_image_never_answers_stale_and_matches_fresh(tmp_path):
+def test_note_image_never_answers_stale_and_matches_fresh(tmp_path, short_dir):
     goals = ["(Member rex__i_a animal)", "(Member tom__i_b animal)"]
-    on, off = tmp_path / "on", tmp_path / "off"; on.mkdir(); off.mkdir()
+    on, off = short_dir / "on", short_dir / "off"; on.mkdir(); off.mkdir()
     AB = NOTE_A + [["pred", "Member"]] + NOTE_B
     try:
         r1 = _run_img(tmp_path, on, "c1", _spec(NOTE_A, goals=goals), True)
@@ -217,6 +228,7 @@ def test_request_image_prefix_with_uncosted_group(tmp_path, monkeypatch):
     (gA, _), (gB, _) = K.note_groups(sp["master_ops"], cut)
     monkeypatch.setattr(K, "cache_key", lambda *a, **k: ("k" * 64, cut))
     monkeypatch.setattr(K, "_server_alive", lambda d, key: 12345)
+    monkeypatch.setattr(K, "_sock_ok", lambda p: True)               # not a socket-path test (review 2 F1)
     sent = []
 
     class FakeSock:
@@ -250,7 +262,7 @@ def test_request_image_reports_long_socket_path(tmp_path, monkeypatch):
 
 def test_reap_other_key_images(tmp_path):
     """Review 1 F5: images of another base key (and dead registry entries) are stopped/removed."""
-    p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], start_new_session=True)
+    p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)", "pc_kbcache"], start_new_session=True)
     try:
         old = {"pid": p.pid, "key": "o" * 64, "hid": "cd" * 8, "gids": [], "prefix": True}
         dead = {"pid": 2 ** 22 + 12345, "key": "k" * 64, "hid": "ef" * 8, "gids": [], "prefix": True}
@@ -262,3 +274,17 @@ def test_reap_other_key_images(tmp_path):
         assert sorted(x.name for x in tmp_path.glob("kbimg_*.json")) == ["kbimg_%s.json" % cur["hid"]]
     finally:
         if p.poll() is None: p.kill()
+
+
+def test_reap_never_kills_recycled_pid(tmp_path):
+    """Review 2 F2: a registry pid recycled by an unrelated process is not killed; the stale file is removed."""
+    p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], start_new_session=True)
+    try:
+        r = {"pid": p.pid, "key": "o" * 64, "hid": "cd" * 8, "gids": [], "prefix": True}
+        (tmp_path / ("kbimg_%s.json" % r["hid"])).write_text(json.dumps(r))
+        K._reap_other_keys(str(tmp_path), "k" * 64)
+        time.sleep(0.3)
+        assert p.poll() is None
+        assert not list(tmp_path.glob("kbimg_*.json"))
+    finally:
+        p.kill()

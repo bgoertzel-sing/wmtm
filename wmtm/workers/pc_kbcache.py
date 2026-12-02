@@ -362,6 +362,14 @@ def _images(d, key):
     return out
 
 
+def _is_kbcache(pid):
+    """True if pid is a pc_kbcache process (image servers are forks of the base, so they share its cmdline)."""
+    try:
+        return b"pc_kbcache" in open("/proc/%d/cmdline" % int(pid), "rb").read()
+    except (OSError, ValueError, TypeError):
+        return False
+
+
 def _reap_other_keys(d, key):
     """Stop live images built for another base key (e.g. the base exited on idle, then the key changed) and remove
     registry files of dead images, so old-key images do not linger until their own idle timeout."""
@@ -373,7 +381,7 @@ def _reap_other_keys(d, key):
         alive = _pid_alive(r.get("pid"))
         if alive and r.get("key") == key:
             continue
-        if alive:
+        if alive and _is_kbcache(r.get("pid")):            # pid may be recycled after a killpg'd image: check first
             _stop(int(r["pid"]))
         for p in (f, os.path.join(d, "kbimg_%s.sock" % r.get("hid"))):
             try: os.unlink(p)

@@ -1,4 +1,4 @@
-# t-2026-12-02-wmtm-prequery-note-diff-v2: result 2
+# t-2026-12-02-wmtm-prequery-note-diff-v2: result 3
 
 ## Summary
 
@@ -21,7 +21,7 @@ If nobody answers: the flag stays off and no follow-up task is proposed.
 
 ## Step 1: how much the note ops change between cycles
 39 copied live built specs (c22128 to c22248), 38 consecutive pairs; note part = ops after the note-free prefix (447 ops).
-- Share of note ops added or removed: median 1.9%, max 10.6%; the 17 gap-1 pairs: median 0.7%; 3 pairs identical (obs/step1_note_diff.json).
+- Share of note ops added or removed, defined as (added+removed)/(prev+cur) note ops of the pair: median 1.9%, max 10.6%; the 17 gap-1 pairs: median 0.7%; 3 pairs identical (obs/step1_note_diff.json). With a per-cycle denominator ((added+removed)/cur) the same pairs give median 3.7%, max 19.2% (review 2 recompute); the conclusion is unchanged.
 - Changes are always whole note groups (a pred run plus its atoms): 0 groups changed inside over 38 pairs. No duplicate pred or atom op, none repeats the prefix (obs/step1_per_label.json, step1_optionb_dups.json).
 - Removals are common and scattered: 28 of 38 pairs remove at least one group; only 10 are append-only. The longest common prefix of note ops in recipe order is a median 12.6% of the note part.
 
@@ -83,7 +83,7 @@ Overlap and validity windows: an order probe ran on the same machine from 01:13 
 - Earlier: kbcache tests after the prefix fix (obs/test_kbcache_prefixfix*.log).
 
 ## Open
-- Decision for you: merge as an off-by-default flag, or don't merge. Do not enable it live. The 12 s target is not met (fixed img median 17.4 s, p95 19.8-21.6 s; image-hit cycles alone 6-7 s).
+- Decision for you: merge as an off-by-default flag, or don't merge. Do not enable it live. The 12 s target is not met (fixed img median 17.4 s, p95 20.1-20.2 s with S1 off and 22.2-22.3 s with S1 on, from the per-cycle rows in obs/imgfix_summary.json; image-hit cycles alone 6-7 s).
 - A higher hit rate would need either statement removal in the live engine, which only exists in the 36b3fe6-dedup build and rematerializes the KB, or note groups emitted in a stable order with new groups appended at the end. That second option is a change on the producer side and is not part of this task.
 - Cosmetic: `_images` keeps kbimg_*.json files for dead image servers after the base key changes. It should unlink them.
 - Order sensitivity with S1 on (proof search picks a different winning path depending on atom order) is worth its own look. It also affects anything else that reorders note groups.
@@ -97,3 +97,9 @@ Overlap and validity windows: an order probe ran on the same machine from 01:13 
 - F6: the probe scripts are now in the evidence (obs/probe_scripts/: img_order_probe.py, order_probe.py, cost/growth/pergroup probes). The 137/143 rc values are expected: the probes print DONE and write their JSON, then the swipl process hangs on exit (a known PeTTa/janus shutdown hang), so the runner killed them after DONE. Every counted probe JSON was written before the kill; qsha = sha256[:16] of json.dumps(res, sort_keys=True), res keyed by sha256[:12] of each goal (img_order_probe.py lines 27-30).
 - F7: the open question is now a decision card ("Needs decision" above) and is repeated in the hive result.
 - Tests after revision 2 (obs/tests_rev2.log): full suite 1723 passed, 76 skipped, 4 xfailed, rc=0 (two new tests).
+
+## Revision 3 (review 2)
+- F1 (blocking): test_request_image_prefix_with_uncosted_group no longer depends on pytest's temp path length (it monkeypatches `_sock_ok`; it is not a socket-path test). The real image tests now run in a short /tmp/pkb* directory (fixture short_dir). The full suite was run with pytest's default temp dir (no --basetemp).
+- F2: `_reap_other_keys` only kills a registry pid whose /proc/<pid>/cmdline contains pc_kbcache, so a recycled pid is never killed; its stale registry/socket files are still removed. Test: test_reap_never_kills_recycled_pid.
+- F3: the step-1 share now states its denominator (prev+cur) and gives the per-cycle-denominator figures too; the fixed-arm p95 is corrected to the per-cycle evidence values (20.1-20.2 s S1 off, 22.2-22.3 s S1 on).
+- Tests after revision 3: full suite with the default pytest temp dir 1724 passed, 76 skipped, 4 xfailed, RC=0 (obs/tests_rev3.log); kbcache tests with a 72-byte --basetemp 10 passed, 4 skipped (obs/tests_rev3_longtmp.log).
