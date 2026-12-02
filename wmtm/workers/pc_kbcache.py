@@ -145,10 +145,11 @@ def _handle(conn, h, ctx):
     pf = af = 0; info = {}
     if lo == "master_ops" and (ctx["have"] or req.get("note_image")):
         gr = note_groups(sops, cut); ids = [g for g, _ in gr]
-        if ctx["have"] and (len(set(ids)) != len(ids) or not ctx["have"] <= set(ids)):
-            out("ERR " + json.dumps("stale")); return      # image holds a group this cycle does not have
+        seq = list(ctx.get("seq") or ())
+        if ctx["have"] and (len(set(ids)) != len(ids) or ids[:len(seq)] != seq):
+            out("ERR " + json.dumps("stale")); return      # image is not an exact ordered prefix of this cycle's groups
         cost = {}
-        for gid, gops in gr:                               # same multiset of ops; image groups were loaded first
+        for gid, gops in gr:                               # image = exact ordered prefix, so this keeps recipe order
             if gid in ctx["have"]:
                 continue
             t = time.time(); p_, f_ = ML.apply(h, gops); pf += p_; af += f_; cost[gid] = round(time.time() - t, 4)
@@ -186,13 +187,13 @@ def _become_image(conn, out, h, ctx, req):
     """Child of the BASE server: load the requested note groups (ids from a cycle that had them) on top of the base,
     then serve cycles from that image.  Only built from the base (no images of images)."""
     from wmtm import master_loader as ML
-    want = set(req.get("gids") or []); hid = str(req.get("hid") or "")
+    wseq = list(req.get("gids") or []); want = set(wseq); hid = str(req.get("hid") or "")
     if ctx["have"] or ctx["lo"] != "master_ops" or not want or not re.fullmatch(r"[0-9a-f]{8,64}", hid):
         out("ERR " + json.dumps("bad_image_request")); return
     sp = json.load(open(req["spec"]))
     gr = note_groups([tuple(o) for o in (sp.get("master_ops") or [])], ctx["cut"]); ids = [g for g, _ in gr]
-    if len(set(ids)) != len(ids) or not want <= set(ids):
-        out("ERR " + json.dumps("bad_image_request")); return
+    if len(set(ids)) != len(ids) or len(want) != len(wseq) or ids[:len(wseq)] != wseq:
+        out("ERR " + json.dumps("bad_image_request")); return  # image = exact ordered prefix only (atom order changes answers)
     out("ACK"); conn.close()
     t = time.time(); pf = af = 0
     for gid, gops in gr:
@@ -208,13 +209,13 @@ def _become_image(conn, out, h, ctx, req):
     s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     old = os.umask(0o077); s.bind(sockp); os.umask(old); s.listen(2)
     costs = req.get("costs") or {}
-    reg = {"pid": os.getpid(), "key": ctx["key"], "hid": hid, "gids": sorted(want),
-           "costs": {g: costs.get(g) for g in sorted(want)}, "ts": time.time(), "build_s": round(time.time() - t, 3)}
+    reg = {"pid": os.getpid(), "key": ctx["key"], "hid": hid, "gids": wseq, "prefix": True,
+           "costs": {g: costs.get(g) for g in wseq}, "ts": time.time(), "build_s": round(time.time() - t, 3)}
     with open(regp + ".tmp", "w") as fh:
         json.dump(reg, fh)
     os.replace(regp + ".tmp", regp)
     try:
-        _loop(s, h, dict(ctx, have=frozenset(want), hid=hid))
+        _loop(s, h, dict(ctx, have=frozenset(want), seq=tuple(wseq), hid=hid))
     finally:
         for f in (sockp, regp):
             try:
@@ -361,7 +362,8 @@ def pick_image(d, key, spec, cut):
         return None
     have = set(ids); best = None
     for r in _images(d, key):
-        if not set(r.get("gids") or []) <= have:
+        g = list(r.get("gids") or [])
+        if not r.get("prefix") or ids[:len(g)] != g:      # exact ordered prefix only: load order = recipe order
             continue
         sc = sum(float((r.get("costs") or {}).get(g) or 0) for g in r["gids"])
         if best is None or sc > best[0]:
@@ -385,10 +387,11 @@ def request_image(a, cfg, spec, rules, rec):
             costs.update({g: c for g, c in (r.get("costs") or {}).items() if c is not None})
     costs.update(rec.get("kb_group_cost") or {})
     thr = cfg.get("shadow_kb_note_image_min_s"); thr = 0.2 if thr is None else float(thr)
-    want = sorted(g for g in set(ids) if float(costs.get(g) or 0) >= thr)
-    if not want:
+    last = max((i for i, g in enumerate(ids) if float(costs.get(g) or 0) >= thr), default=-1)
+    if last < 0:
         return "none"
-    hid = hashlib.sha256(" ".join(want).encode()).hexdigest()[:16]
+    want = ids[:last + 1]   # ordered prefix up to the last expensive group (atom order changes answers, so never reorder)
+    hid = hashlib.sha256(("prefix " + " ".join(want)).encode()).hexdigest()[:16]
     if any(r.get("hid") == hid for r in regs):
         return "exists " + hid
     pool = max(1, int(cfg.get("shadow_kb_note_image_pool") or 2))
@@ -403,7 +406,7 @@ def request_image(a, cfg, spec, rules, rec):
     try:
         s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); s.settimeout(10.0); s.connect(os.path.join(d, SOCK))
         s.sendall((json.dumps({"key": key, "op": "image", "spec": os.path.abspath(a.spec), "gids": want,
-                               "costs": {g: costs[g] for g in want}, "hid": hid}) + "\n").encode())
+                               "costs": {g: costs.get(g) for g in want}, "hid": hid}) + "\n").encode())
         line = s.makefile("rb").readline().decode(errors="replace").strip(); s.close()
     except OSError as e:
         return "image_fail " + type(e).__name__

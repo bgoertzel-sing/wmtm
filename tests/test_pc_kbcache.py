@@ -138,13 +138,17 @@ def test_pick_image_only_when_all_image_groups_are_in_this_cycle(tmp_path):
     d = str(tmp_path); key = "k" * 64
     spA = _spec(NOTE_A); cut = K.split_point(spA["master_ops"])
     gA = K.note_groups(spA["master_ops"], cut)[0][0]
-    reg = {"pid": os.getpid(), "key": key, "hid": "ab" * 8, "gids": [gA], "costs": {gA: 1.0}, "ts": 1}
+    reg = {"pid": os.getpid(), "key": key, "hid": "ab" * 8, "gids": [gA], "costs": {gA: 1.0}, "ts": 1, "prefix": True}
     (tmp_path / ("kbimg_%s.json" % reg["hid"])).write_text(json.dumps(reg))
     assert K.pick_image(d, key, spA, cut)[1] == reg["hid"]
     assert K.pick_image(d, key, _spec(NOTE_B), cut) is None             # image holds A, cycle lacks A -> base
     assert K.pick_image(d, "x" * 64, spA, cut) is None                  # other base key -> never
     both = _spec(NOTE_A + [["pred", "Foo"]] + NOTE_B)
     assert K.pick_image(d, key, both, cut)[1] == reg["hid"]             # superset -> image, B appended
+    ba = _spec(NOTE_B + [["pred", "Foo"]] + NOTE_A)
+    assert K.pick_image(d, key, ba, cut) is None                        # A present but not first -> base (order matters)
+    legacy = dict(reg); legacy.pop("prefix"); (tmp_path / ("kbimg_%s.json" % reg["hid"])).write_text(json.dumps(legacy))
+    assert K.pick_image(d, key, spA, cut) is None                       # pre-fix (unordered) image -> never used
     reg["pid"] = 2 ** 22 + 12345; (tmp_path / ("kbimg_%s.json" % reg["hid"])).write_text(json.dumps(reg))
     assert K.pick_image(d, key, spA, cut) is None                       # dead image process -> ignored
 
@@ -203,3 +207,32 @@ def test_note_image_never_answers_stale_and_matches_fresh(tmp_path):
         assert r5["status"] == "ok" and not r5.get("kb_note_image") and "kb_note_image_build" not in r5
     finally:
         _stop_images(str(on)); _stop_server(str(on))
+
+
+def test_request_image_prefix_with_uncosted_group(tmp_path, monkeypatch):
+    """The image is the ordered prefix up to the last expensive group, so it can hold cheap groups with no reported
+    cost; request_image must still send the request (was KeyError on costs[g], so images never built)."""
+    from types import SimpleNamespace
+    sp = _spec(NOTE_A + [["pred", "Foo"]] + NOTE_B); cut = K.split_point(sp["master_ops"])
+    (gA, _), (gB, _) = K.note_groups(sp["master_ops"], cut)
+    monkeypatch.setattr(K, "cache_key", lambda *a, **k: ("k" * 64, cut))
+    monkeypatch.setattr(K, "_server_alive", lambda d, key: 12345)
+    sent = []
+
+    class FakeSock:
+        def __init__(self, *a, **k): pass
+        def settimeout(self, t): pass
+        def connect(self, p): pass
+        def sendall(self, b): sent.append(json.loads(b.decode()))
+        def makefile(self, m):
+            import io
+            return io.BytesIO(b"ACK\n")
+        def close(self): pass
+
+    monkeypatch.setattr(K.socket, "socket", FakeSock)
+    a = SimpleNamespace(out=str(tmp_path / "shadow.jsonl"), spec=str(tmp_path / "s.json"), petta="p", vendor="v")
+    rec = {"kb_group_cost": {gB: 1.0}}                                 # gA cheap: no cost reported
+    st = K.request_image(a, {"shadow_kb_note_image_min_s": 0.2}, sp, [], rec)
+    assert st.startswith("build "), st
+    assert sent and sent[0]["gids"] == [gA, gB]                        # ordered prefix, cheap group kept
+    assert sent[0]["costs"] == {gA: None, gB: 1.0}
