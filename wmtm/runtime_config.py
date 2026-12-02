@@ -224,6 +224,8 @@ SPEC = {
     "worker_mem_mb":       ("WMTM_WORKER_MEM_MB", int, 3072, None),
     "jsonl_max_bytes":     ("WMTM_JSONL_MAX_BYTES", int, 10_000_000, None),
     "cache_max_bytes":     ("WMTM_SEMPARSE_CACHE_MAX_BYTES", int, 20_000_000, None),
+    # E-07 (with M-04): statement-level corrections in the journal, newer supersedes older (wmtm/corrections.py), off.
+    "statement_corrections": ("WMTM_STATEMENT_CORRECTIONS", bool, False, None),
 }
 
 
