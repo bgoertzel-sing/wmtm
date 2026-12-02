@@ -225,11 +225,11 @@ class WritebackManager:
         if item is None or item.id in self._written_back or any(p.get("id") == item.id for p in self.pending):
             return None
         if item.source_type in ("derived", "asserted"):
-            if item.age >= ecfg["promotion_min_age"] and item.utility >= ecfg["promotion_min_utility"]:
+            if item.survived >= ecfg["promotion_min_age"] and item.utility >= ecfg["promotion_min_utility"]:
                 return WritebackCandidate(item=item, reason="derived_promotion",
                                           metta_content=format_derived_metta(item, self.persist_lti))
         elif item.source_type == "recalled":
-            if item.age >= ecfg["writeback_min_age"] and item.utility >= ecfg["writeback_min_utility"]:
+            if item.survived >= ecfg["writeback_min_age"] and item.utility >= ecfg["writeback_min_utility"]:
                 return WritebackCandidate(item=item, reason="enrichment", metta_content=format_enrichment_metta(item, self.persist_lti))
         return None
 

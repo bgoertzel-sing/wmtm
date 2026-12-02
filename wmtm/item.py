@@ -44,6 +44,10 @@ class WMTMItem:
     # Track Q: request metadata of a source_type=user item (normalised Telegram source: user_id for a private
     # chat, chat_type, first_person="speaker").  Read by the semparse feed for speaker linking; None = none.
     source_meta: Optional[dict] = None
+    # S2X-1 (design s3.1 l.68 / s7.2 l.290 "survived >N cycles", s10 promotion_survival_cycles): cycles survived in
+    # WMTM since admission.  Advances with age but is never reset by the s7.1b age review (l.267 "reset age, keep"),
+    # so promotion/writeback at eviction still see the real survival.  -1 = same as age (never diverged).
+    survival: int = -1
 
     @property
     def effective_age_seconds(self) -> float:
@@ -98,6 +102,7 @@ class WMTMItem:
             **({"provenance": self.provenance} if self.provenance is not None else {}),
             **({"recalled_at": self.recalled_at, "recalled_cycle": self.recalled_cycle} if self.recalled_at > 0 else {}),
             **({"source_meta": dict(self.source_meta)} if self.source_meta else {}),
+            **({"survival": self.survival} if self.survival >= 0 and self.survival != self.age else {}),
         }
 
     @classmethod
@@ -120,4 +125,10 @@ class WMTMItem:
             recalled_at=d.get("recalled_at", 0.0) or 0.0,
             recalled_cycle=d.get("recalled_cycle", -1),
             source_meta=d.get("source_meta") if isinstance(d.get("source_meta"), dict) else None,
+            survival=int(d.get("survival", -1)),
         )
+
+    @property
+    def survived(self) -> int:
+        """S2X-1: cycles survived since admission (age unless the s7.1b review has reset age)."""
+        return self.age if self.survival < 0 else self.survival

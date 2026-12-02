@@ -120,6 +120,8 @@ class WMTMStore:
         self._tick += 1
         evicted: list[WMTMItem] = []
         for item in self._items.values():
+            if item.survival >= 0:
+                item.survival += 1
             item.age += 1
             item.attention.tick()
 

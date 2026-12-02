@@ -27,9 +27,6 @@ def _s2all(monkeypatch, _isolated_flags):
 
 
 XF = {
-    "test_s12_2_durable_derived_belief_promoted_to_ltm_default_flags":
-        "S2X-1 composite_eviction + eviction_writeback: the s7.1b age review (derived_max_age 20) resets a used derived "
-        "item's age to 0 at 20, so at eviction it never meets promotion_min_age 20 (probe_promotion_age.py)",
     "test_s12_2_durable_derived_belief_promoted_with_reasoner_writeback":
         "S2X-2 eviction_writeback replaces the active-set writeback by design (orchestrator._do_writeback); this test "
         "checks the active-set path and never evicts the item",
@@ -42,7 +39,19 @@ XF = {
     "test_s6_3_forgotten_derived_belief_noted_in_ltm": "GAP-8 (unchanged by S2 flags)",
 }
 
-for _name in [n for n in dir(g) if n.startswith("test_")]:
+# S2X-1 fixed (item.survived): under s2_all eviction_writeback is on, so the gapcheck's GAP-4 strict xfail on the
+# default_flags param (which describes eviction_writeback OFF) does not apply here; both params must pass.
+_PROMO = "test_s12_2_durable_derived_belief_promoted_to_ltm_default_flags"
+_promo_fn = getattr(g, _PROMO)
+
+
+@pytest.mark.parametrize("switch", [pytest.param(False, id="default_flags"), pytest.param(True, id="eviction_writeback_on")])
+def test_s12_2_durable_derived_belief_promoted_to_ltm_default_flags(monkeypatch, switch):
+    """Same body as the gapcheck test (called unchanged); only the GAP-4 param xfail is dropped under s2_all."""
+    _promo_fn(monkeypatch, switch)
+
+
+for _name in [n for n in dir(g) if n.startswith("test_") and n != _PROMO]:
     _fn = getattr(g, _name)
     if _name in XF:
         _fn = pytest.mark.xfail(strict=True, reason=XF[_name])(_fn.__wrapped__ if hasattr(_fn, "__wrapped__") else _fn)
