@@ -348,7 +348,12 @@ class WMTM:
                     for iid in recall_scores:
                         orch.utility.mark_relevant(iid, orch._cycle)
                 t = lap("recall_s", t)
-                stim_scores = _ctx.relevance_stimulus(store, rb, user_msg, orch) or {}
+                stim_kw = {}
+                if _ctx.setting(pcfg, "bounded_stimulus"):     # M-12: off -> the call is exactly the old one
+                    smx = float(_ctx.setting(pcfg, "stimulus_max"))
+                    _ctx.rescale_attention(store, smx, float(_ctx.setting(pcfg, "attention_rescale_limit")))
+                    stim_kw = {"stimulus_max": smx}
+                stim_scores = _ctx.relevance_stimulus(store, rb, user_msg, orch, **stim_kw) or {}
                 for iid, sc in stim_scores.items():   # Track P: residents matching this request count as recalled now
                     it = store.get(iid)
                     if protect and sc > 0 and it is not None:
