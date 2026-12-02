@@ -46,7 +46,18 @@ class WritebackCandidate:
     metta_content: str  # formatted MeTTa for petta_append
 
 
-def format_derived_metta(item: WMTMItem) -> str:
+def _lti_line(target: str, item: WMTMItem) -> str:
+    """M-06: the item's long-term importance (attention.lti) for LTM; target = the cluster recall should credit."""
+    try:
+        v = float(item.attention.lti)
+    except Exception:
+        v = 0.0
+    if v != v or v < 0:
+        v = 0.0
+    return f"(WMTMLTI {target} {v:.6g})"
+
+
+def format_derived_metta(item: WMTMItem, lti: bool = False) -> str:
     """Format a derived item as a MeTTa MemoryCluster for LTM."""
     cluster_id = f"wmtm-derived-{item.id}"
     lines = [
@@ -63,10 +74,12 @@ def format_derived_metta(item: WMTMItem) -> str:
     for parent_id in item.derived_from:
         lines.append(f"(DerivedFrom {cluster_id} {parent_id})")
     lines.append(f"(WMTMUtility {cluster_id} {item.utility:.2f})")
+    if lti:                       # M-06 (writeback_lti on): credit the derived cluster itself
+        lines.append(_lti_line(cluster_id, item))
     return "\n".join(lines)
 
 
-def format_enrichment_metta(item: WMTMItem) -> str:
+def format_enrichment_metta(item: WMTMItem, lti: bool = False) -> str:
     """Format an enrichment (recalled item with new utility) for LTM."""
     cluster_id = f"wmtm-enrich-{item.id}"
     lines = [
@@ -81,6 +94,8 @@ def format_enrichment_metta(item: WMTMItem) -> str:
         f"(WMTMUtility {cluster_id} {item.utility:.2f})",
         f"(WMTMAge {cluster_id} {item.age})",
     ]
+    if lti:                       # M-06 (writeback_lti on): credit the recalled item's origin cluster
+        lines.append(_lti_line(item.origin_cluster or cluster_id, item))
     return "\n".join(lines)
 
 
@@ -114,6 +129,8 @@ class WritebackManager:
         # True while eviction_writeback is on (set by the orchestrator's config read, persisted as the presence of the
         # "pending" field): the written set then keeps evicted ids and is not pruned to residents.
         self.at_eviction = False
+        # M-06: runtime_config writeback_lti (default off = output unchanged); set by the orchestrator's config read.
+        self.persist_lti = False
 
     def select_candidates(self, store: WMTMStore) -> list[WritebackCandidate]:
         """Select items from the store that should be written back to LTM."""
@@ -140,7 +157,7 @@ class WritebackManager:
             return WritebackCandidate(
                 item=item,
                 reason="derived_promotion",
-                metta_content=format_derived_metta(item),
+                metta_content=format_derived_metta(item, self.persist_lti),
             )
         return None
 
@@ -150,7 +167,7 @@ class WritebackManager:
             return WritebackCandidate(
                 item=item,
                 reason="enrichment",
-                metta_content=format_enrichment_metta(item),
+                metta_content=format_enrichment_metta(item, self.persist_lti),
             )
         return None
 
@@ -209,10 +226,10 @@ class WritebackManager:
         if item.source_type in ("derived", "asserted"):
             if item.age >= ecfg["promotion_min_age"] and item.utility >= ecfg["promotion_min_utility"]:
                 return WritebackCandidate(item=item, reason="derived_promotion",
-                                          metta_content=format_derived_metta(item))
+                                          metta_content=format_derived_metta(item, self.persist_lti))
         elif item.source_type == "recalled":
             if item.age >= ecfg["writeback_min_age"] and item.utility >= ecfg["writeback_min_utility"]:
-                return WritebackCandidate(item=item, reason="enrichment", metta_content=format_enrichment_metta(item))
+                return WritebackCandidate(item=item, reason="enrichment", metta_content=format_enrichment_metta(item, self.persist_lti))
         return None
 
     def queue_evicted(self, items, ecfg: dict, cycle: int) -> list[WritebackCandidate]:

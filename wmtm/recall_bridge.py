@@ -38,6 +38,7 @@ _RE_EVIDENCE_SUPPORT = re.compile(r"\(EvidenceSupportCount (\S+) (\d+)\)")
 _RE_PROMOTES_FROM = re.compile(r"\(PromotesFrom (\S+) (\S+)\)")
 _RE_SUPERSEDES = re.compile(r"\(Supersedes (\S+) (\S+)\)")
 # F27: explicit cluster open timestamp, e.g. (ClusterOpenedAt ep-x 2026-09-25T00:00:00Z)
+_RE_WMTM_LTI = re.compile(r"\(WMTMLTI (\S+) ([0-9.eE+-]+)\)")   # M-06: optional, written by writeback_lti
 _RE_CLUSTER_OPENED = re.compile(r"\(ClusterOpenedAt (\S+) (\S+)\)")
 
 
@@ -71,6 +72,8 @@ class LTMCluster:
     evidence_support_count: int = 0
     raw_lines: list[str] = field(default_factory=list)
     opened_at: float = 0.0  # F27: Unix ts from ClusterOpenedAt, 0.0 if absent
+    lti: float = 0.0        # M-06: persisted long-term importance (WMTMLTI), 0.0 if absent
+    lti_for: dict[str, float] = field(default_factory=dict)  # M-06: WMTMLTI target id -> value, as written
 
     @property
     def text(self) -> str:
@@ -101,6 +104,15 @@ def _populate_cluster_fields(cluster: LTMCluster, stripped: str) -> None:
     _extract_cluster_scoped_int(cluster, stripped, _RE_EVIDENCE_SUPPORT, "evidence_support_count")
     for m in _RE_PROMOTES_FROM.finditer(stripped):
         cluster.promotes_from.append(m.group(2))
+    for m in _RE_WMTM_LTI.finditer(stripped):     # M-06: a malformed or negative value is ignored
+        try:
+            v = float(m.group(2))
+        except ValueError:
+            continue
+        if v == v and 0 <= v < float("inf"):
+            cluster.lti_for[m.group(1)] = max(v, cluster.lti_for.get(m.group(1), 0.0))
+            if m.group(1) == cluster.id:
+                cluster.lti = max(cluster.lti, v)
     if not cluster.opened_at:
         for m in _RE_CLUSTER_OPENED.finditer(stripped):
             if m.group(1) == cluster.id:
@@ -195,6 +207,16 @@ class RecallBridge:
         # GAP-2 (t-2026-11-10-wmtm-graph-recall): reverse PromotesFrom index, so spreading activation follows that
         # edge in both directions, as it does EvidenceFor.
         self._promotes_from_targets: dict[str, list[str]] = {}
+        # M-06: a WMTMLTI line credits its target cluster (the origin of an enrichment, or the derived cluster);
+        # a target that is not a parsed cluster credits the cluster holding the line (journal.append wraps the
+        # written block in an ep-note cluster).  Max wins.  No line = lti 0 (old journals unchanged).
+        for c in ltm_clusters:
+            for target, v in c.lti_for.items():
+                t = self._by_id.get(target)
+                if t is None:
+                    t = c
+                if v > t.lti:
+                    t.lti = v
         for c in ltm_clusters:
             for target in c.evidence_for:
                 self._evidence_for_targets.setdefault(target, []).append(c.id)
@@ -225,6 +247,8 @@ class RecallBridge:
         add_pct: float = 0.0,
         semantic: bool = False,
         semantic_min_sim: float = 0.6,
+        lti_weight: float = 0.0,
+        lti_cap: float = 8.0,
     ) -> list[RecallCandidate]:
         """Recall items from LTM matching query_context, or linked to the active set (design s3.3, s8.1).
 
@@ -255,8 +279,17 @@ class RecallBridge:
         (sentence-transformers not installed, or the pinned model not cached), recall is keyword-only and this is
         logged once.  semantic=False (the default) never imports embed_index, sentence-transformers or torch and
         returns exactly the keyword result.
+
+        lti_weight / lti_cap (flags recall_lti_weight, default 0, and recall_lti_cap; M-06, design s3.3 step 2):
+        with lti_weight > 0 a scored cluster gets + lti_weight * min(log10(1 + lti), lti_cap) (see lti_term).  The
+        term is added only to a cluster with score > 0, so persisted importance never makes an unmatched, unlinked
+        cluster a candidate.  lti_weight <= 0 (the default) adds nothing: the ranking is exactly the old one.
         """
         query_terms: set[str] = self._tokenize(query_context)
+        if lti_weight and lti_weight > 0:
+            own_lti = {"lti": (float(lti_weight), float(lti_cap))}
+        else:
+            own_lti = {}
         active_ids: set[str] = {item.id for item in store.get_active_set()}
         candidates: list[RecallCandidate] = []
         if spread_seeds in (None, "all"):
@@ -269,7 +302,7 @@ class RecallBridge:
         for cluster in self._clusters:
             if cluster.id in active_ids:
                 continue
-            score = self._score_cluster(cluster, query_terms, seeds, store, graph=True, **own)
+            score = self._score_cluster(cluster, query_terms, seeds, store, graph=True, **own, **own_lti)
             if score <= 0 or score <= floor:
                 continue
             candidates.append(RecallCandidate(
@@ -375,6 +408,7 @@ class RecallBridge:
         store: WMTMStore,
         graph: bool = False,
         exclude_seed_self: bool = False,
+        lti: Optional[tuple] = None,
     ) -> float:
         """Compute relevance score for a cluster against query terms.
 
@@ -454,7 +488,23 @@ class RecallBridge:
                 extra_weeks = (age_hours - 336) / 168
                 score *= max(0.3, 0.8 ** extra_weeks)  # floor at 30%
 
+        # Layer 7 (M-06): persisted long-term importance, bounded; only with lti=(weight > 0, cap) from recall().
+        if lti is not None and score > 0:
+            score += self.lti_term(cluster.lti, lti[0], lti[1])
+
         return score
+
+    @staticmethod
+    def lti_term(lti: float, weight: float, cap: float) -> float:
+        """M-06: weight * min(log10(1 + lti), cap).  log10 because live LTI values reach 1e7-1e8 (M-05 replay);
+        the cap (default 8, about 1e8) bounds the term at weight * cap.  Bad input or weight <= 0 -> 0."""
+        try:
+            lti, weight, cap = float(lti), float(weight), float(cap)
+        except (TypeError, ValueError):
+            return 0.0
+        if not (weight > 0) or not (lti > 0) or not (cap > 0) or weight == float("inf"):
+            return 0.0
+        return weight * min(math.log10(1.0 + lti), cap)
 
     def _idf(self, term: str) -> float:
         """Inverse document frequency: rare terms across clusters score higher."""
