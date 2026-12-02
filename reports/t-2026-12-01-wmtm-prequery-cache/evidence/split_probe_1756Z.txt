@@ -1,0 +1,4 @@
+split_probe 2026-12-01T17:56:15Z petta-3681b9b pettachainer-bdae8d7e unniced; spec = s1-retry precheck3 (1935 ops, sha d150b594 family); parent: ctor + note-free prefix; fork child: note ops + canary
+TIMING ctor 3.88 prefix 447 0.55 fails 0 0
+TIMING fork_child 4.44 {"note_ops": 1488, "apply_s": 3.54, "fails": [0, 0], "canary": true}
+ 10:56:15 up 28 days, 19:57,  4 users,  load average: 4.51, 4.55, 5.10

@@ -1,0 +1,8 @@
+ab_smoke 2026-12-01T18:06:11Z precheck3 spec (1935 ops, 105 goals), budget 600, timeout 5, unniced; arms: off | on (miss, builds server) | on (hit, fork of warmed base)
+off rc=0 18:04:50Z
+on_miss rc=0 18:05:03Z
+on_hit rc=0 18:05:11Z
+ab_smoke/off/shadow_off.jsonl ok warm 7.433 kb None pre 7.795 proved 105 skip 0 add_fail 0 qsha cfc6f51f0afe3492
+ab_smoke/on_miss/shadow_on_miss.jsonl ok warm 7.537 kb miss pre 7.882 proved 105 skip 0 add_fail 0 qsha cfc6f51f0afe3492
+ab_smoke/on_miss/shadow_on_hit.jsonl ok warm 3.72 kb hit pre 4.075 proved 105 skip 0 add_fail 0 qsha cfc6f51f0afe3492
+ 11:06:11 up 28 days, 20:07,  4 users,  load average: 5.04, 4.63, 4.83

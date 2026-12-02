@@ -1,0 +1,14 @@
+ab_live 2026-12-01T18:57:34Z 3 live built specs, budget 600, timeout 5, normal prio; off vs on (shared server dir)
+spec_c22128_r79mu3sk off rc=0 wall=40.08 load=5.27 18:50:15Z
+spec_c22128_r79mu3sk on rc=0 wall=77.12 load=5.16 18:51:32Z
+spec_c22129_9zrdadg_ off rc=0 wall=48.66 load=5.65 18:52:21Z
+spec_c22129_9zrdadg_ on rc=0 wall=68.32 load=6.70 18:53:29Z
+spec_c22130_kk178afd off rc=0 wall=69.55 load=6.25 18:54:39Z
+spec_c22130_kk178afd on rc=0 wall=64.02 load=6.50 18:55:43Z
+ALLDONE
+off 22128 ok None warm 18.698 pre 20.157 tot 40.02 proved 269 add_fail 0 qsha 8aa029b297b0b724
+off 22129 ok None warm 19.942 pre 22.511 tot 48.591 proved 273 add_fail 0 qsha c4b881bf8af24e65
+off 22130 ok None warm 49.915 pre 51.229 tot 69.479 proved 272 add_fail 0 qsha 32e097ff7d6642a2
+on 22128 ok miss warm 36.235 pre 39.173 tot 77.053 proved 269 add_fail 0 qsha 8aa029b297b0b724
+on 22129 ok hit warm 32.126 pre 33.479 tot 68.193 proved 273 add_fail 0 qsha c4b881bf8af24e65
+on 22130 ok hit warm 27.693 pre 29.217 tot 63.956 proved 272 add_fail 0 qsha 32e097ff7d6642a2

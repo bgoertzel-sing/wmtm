@@ -1,0 +1,7 @@
+2026-12-01 12:14:43,501 [INFO] Loading MeTTa library from /home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/vendor/pettachainer-bdae8d7e/pettachainer/metta/petta_chainer.metta
+gc_thread before {'truth': True, 'X': 'true'}
+child1 gc_thread default 28.29
+gc_thread after {'truth': True, 'X': 'false'}
+child2 gc_thread false 16.54
+child3 gc_thread false 16.08
+parent tail 15.49

@@ -43,8 +43,8 @@ PRIO = PRIO_GUARD.start() if PRIO_GUARD else None
 # into a low-confidence 'specializes' combination (c 0.019 / 0.064 vs 0.70 native).  imp_trans went with them: the
 # engine has no native chaining over wmtm's own (Implies a b) head, so Implies chains are no longer goals (pc_shadow).
 RULES = []
-CANARY = ["(: cf (Member grace pilot) (STV 1.0 0.99))", "(: cg (Inheritance pilot person) (STV 1.0 0.99))"]
-CANARY_GOAL, NEG_GOAL = "(Member grace person)", "(Member grace robot)"
+from wmtm.workers.pc_shadow_common import CANARY, CANARY_GOAL, NEG_GOAL, RULES as _KBC_RULES   # shared with pc_kbcache
+assert RULES == _KBC_RULES, "pc_kbcache loads pc_shadow_common.RULES; keep the two identical"
 
 if a.inner:  # ---------------- inner PeTTaChainer child ----------------
     sys.path.insert(0, os.path.join(a.petta, "python")); sys.path.insert(0, a.vendor)
@@ -163,6 +163,14 @@ rec = {"mem_cap_mb": (MEM_CAP or 0) // (1 << 20), "prio": PRIO, "source": spec.g
 if spec.get("master_meta"): rec["master_meta"] = spec["master_meta"]  # master-adopt-v2: record what the master load put in
 if spec.get("master_meta") is not None:   # master-adopt-v2: what arm B loaded (decls/rules), so the record alone shows it
     rec["master_meta"] = spec["master_meta"]
+if CFG.get("shadow_kb_cache"):   # t-2026-12-01-wmtm-prequery-cache: fork of a warmed base image (default off)
+    from wmtm.workers import pc_kbcache as _KBC
+    _plain_inner = Inner
+    def Inner():
+        w = _KBC.CachedInner(a, CFG, spec, RULES, _plain_inner.readline, rc.worker_env(CFG), rc.DIST_ROOT)
+        if not w.ok and (w.info.get("warm_fail") or "").startswith(("server_fail", "connect_fail")):
+            w2 = _plain_inner(); w2.info["kb_cache"] = "fallback"; return w2
+        return w
 w = Inner(); rec["warm_s"] = w.warm_s; rec.update(w.info); res = []
 if not w.ok:
     rec["status"] = "warm_fail"; w.kill()
@@ -186,6 +194,11 @@ else:
             else: w = w2
         rec["skipped_budget"] = skipped
     if w: w.kill()
+if CFG.get("shadow_kb_cache") and CFG.get("shadow_kb_note_image") and rec.get("status") == "ok":
+    try:   # t-2026-12-02-wmtm-prequery-note-diff-v2: warm an image with this cycle's expensive note groups (default off)
+        rec["kb_note_image_build"] = _KBC.request_image(a, CFG, spec, RULES, rec)
+    except Exception as e:
+        rec["kb_note_image_build"] = "err " + type(e).__name__
 for key in ("semparse_items", "unparsed_items", "facts", "build_s", "build_error", "skolem_goals", "gate", "goal_rank"):
     rec[key] = spec.get(key)
 gm = spec.get("goal_meta") or {}             # rc2 (Track N): rank info per asked goal
