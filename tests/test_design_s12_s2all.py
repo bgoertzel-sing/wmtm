@@ -53,3 +53,30 @@ for _name in [n for n in dir(g) if n.startswith("test_") and n != _PROMO]:
     if _name in XF:
         _fn = pytest.mark.xfail(strict=True, reason=XF[_name])(_fn.__wrapped__ if hasattr(_fn, "__wrapped__") else _fn)
     globals()[_name] = _fn
+
+
+# S2X-2: under s2_all eviction_writeback replaces the active-set writeback (s7.2: decided at eviction), so the two
+# active-set writeback tests above stay xfail; these are the same checks with the item actually evicted.
+def test_s12_2_s2x2_promoted_derived_belief_carries_derived_from_at_eviction():
+    orch, d, written = g._promotion_run()
+    g._evict_by_capacity(orch, d.id)
+    for _ in range(3):
+        orch.cycle(append_fn=lambda s: written.append(s))
+    mine = [w for w in written if f"wmtm-derived-{d.id}" in w]
+    assert len(mine) == 1
+    assert "(ClusterType wmtm-derived-%s DerivedBelief)" % d.id in mine[0]
+    assert "(DerivedFrom wmtm-derived-%s s0)" % d.id in mine[0] and "(DerivedFrom wmtm-derived-%s s1)" % d.id in mine[0]
+
+
+def test_s12_2_s2x2_recalled_item_enrichment_written_back_at_eviction():
+    orch = g._orch(capacity=50)
+    written = []
+    for _ in range(35):
+        orch.utility.record_use("s0", orch._cycle)
+        orch.cycle(recall_fn=lambda: [("s0", "cats are mammals", 2.0)], append_fn=lambda s: written.append(s))
+    assert not [w for w in written if "wmtm-enrich-s0" in w]          # nothing written while active (s7.2)
+    g._evict_by_capacity(orch, "s0")
+    for _ in range(3):
+        orch.cycle(append_fn=lambda s: written.append(s))
+    mine = [w for w in written if "wmtm-enrich-s0" in w]
+    assert len(mine) == 1 and "EnrichmentNote" in mine[0]
