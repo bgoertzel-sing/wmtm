@@ -506,7 +506,8 @@ def _master_ops_snapshot(cfg, items, cycle, k, state_dir=None):
     ops, meta = ML.plan(tdir, notes, extra=extra,
                         label_replace=bool(cfg.get("shadow_label_replace")),   # t-2026-11-17-wmtm-steps-3-5 step 4 (default off)
                         reference_times=rts,
-                        questions=bool(cfg.get("shadow_question_goals")))   # t-2026-11-24-wmtm-p05-questions-goals: P-05 (default off)
+                        questions=bool(cfg.get("shadow_question_goals")),   # t-2026-11-24-wmtm-p05-questions-goals: P-05 (default off)
+                        note_starts=so_st is not None)   # t-2026-12-02-wmtm-prequery-stable-order (default off)
     if rts is not None:
         meta["reference_times"] = sum(1 for nid, _ in notes if nid in rts)
     if so_st is not None:
@@ -561,11 +562,13 @@ def _master_ops_snapshot(cfg, items, cycle, k, state_dir=None):
     gl = list(goals)[:int(cfg["shadow_max_goals"])] if int(cfg.get("shadow_max_goals") or 0) > 0 else list(goals)
     out = {"load_order": "master_ops", "master_ops": ops, "atoms": [], "goals": gl,
             "goal_rule": {g: goals[g] for g in gl}, "rule_candidates": per_rule,
-            "master_meta": {kk: v for kk, v in meta.items() if kk not in ("notes", "atom_src", "label_fact", "questions")},
+            "master_meta": {kk: v for kk, v in meta.items() if kk not in ("notes", "atom_src", "label_fact", "questions", "note_starts")},
             "master_notes": info, "cycle": cycle, "ts": time.time(), "k": k, "items": len(items),
             "semparse_items": info["complete"], "unparsed_items": len(ids) - info["complete"],
             "atom_src": meta["atom_src"], "label_fact": meta["label_fact"], "fact_src": [], "derived_src": {},
             "derived_items": len(items) - len(ids), "goal_total": len(goals), "source": "master_ops"}
+    if so_st is not None:   # t-2026-12-02-wmtm-prequery-stable-order: note images cut note groups at note boundaries
+        out["note_starts"] = meta["note_starts"]
     if nimpl_st is not None:
         out["note_impl"] = nimpl_st
     if q_st is not None:

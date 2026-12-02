@@ -95,9 +95,11 @@ def _label_fact(stmt):
 
 
 def plan(tdir, notes, kb_once=True, rules=True, catalog=None, note_labels=True, extra=False, label_replace=False,
-         reference_times=None, questions=False):
+         reference_times=None, questions=False, note_starts=False):
     """notes: [(note_id, prior)] with prior = tmpl.blocks.walk(...)[0] for that note.
-    -> (ops, meta).  meta: counts and, per note, sentences ok/malformed, predicates, statements, definitions."""
+    -> (ops, meta).  meta: counts and, per note, sentences ok/malformed, predicates, statements, definitions.
+    note_starts (t-2026-12-02-wmtm-prequery-stable-order): meta["note_starts"] = index in ops of each note's first op
+    (notes that add no op get none), so a note image can cut note groups at note boundaries."""
     L, B, CAT = _tmpl(tdir)
     catalog = catalog or CAT.load()
     ops, seen_pred, seen_atom = [], set(), set()
@@ -123,7 +125,9 @@ def plan(tdir, notes, kb_once=True, rules=True, catalog=None, note_labels=True, 
         meta["extra_rules"] = 0
         for r in extra_rules():
             meta["extra_rules"] += atom(r)
+    starts = []
     for nid, prior in notes:
+        starts.append(len(ops))
         lab_at.clear()   # step 4: a label repeats only within one note's sentence records; never replace across notes
         rt = (reference_times or {}).get(nid)   # t-2026-11-17-wmtm-steps-3-5 step 5: the note's date anchors @now
         recs = B.block_records(prior, catalog, rt) if rt else B.block_records(prior, catalog)
@@ -181,6 +185,12 @@ def plan(tdir, notes, kb_once=True, rules=True, catalog=None, note_labels=True, 
                 else: m["definitions_shared"] += 1
         meta["shared_definitions"] += m["definitions_shared"]
         meta["notes"][nid] = m
+    if note_starts:   # index after label_replace drops replaced ops; a note that added no op starts nowhere
+        live, n = [], 0
+        for o in ops:
+            live.append(n); n += o is not None
+        live.append(n)
+        meta["note_starts"] = sorted({live[s] for s in starts if live[s] < n})
     if label_replace:
         ops[:] = [o for o in ops if o is not None]
     meta["ops"] = len(ops)

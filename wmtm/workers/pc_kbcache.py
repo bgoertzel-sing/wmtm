@@ -97,13 +97,15 @@ def _serve(a):
         pass
 
 
-def note_groups(ops, cut):
+def note_groups(ops, cut, starts=None):
     """t-2026-12-02-wmtm-prequery-note-diff-v2: the note part of a master_ops load (ops[cut:]) cut into groups, each a
     run of pred ops plus the atoms after it (one note's load).  The id is the sha256 of the group's ops, so a note
-    whose ops change in any way is a different group; ids, never note text, leave this function."""
-    gr, cur = [], None
-    for o in ops[cut:]:
-        if cur is None or (o[0] == "pred" and cur[-1][0] == "atom"):
+    whose ops change in any way is a different group; ids, never note text, leave this function.
+    starts (t-2026-12-02-wmtm-prequery-stable-order, spec["note_starts"], only with shadow_note_stable_order): op
+    indices where a note begins; a group never spans two notes, so appending a note never changes an earlier group."""
+    gr, cur, st = [], None, set(starts or ())
+    for i, o in enumerate(ops[cut:], cut):
+        if cur is None or (o[0] == "pred" and cur[-1][0] == "atom") or i in st:
             cur = []; gr.append(cur)
         cur.append(tuple(o))
     return [(hashlib.sha256(json.dumps([list(x) for x in g]).encode()).hexdigest()[:16], g) for g in gr]
@@ -150,7 +152,7 @@ def _handle(conn, h, ctx):
     sops = [tuple(o) for o in (sp.get("master_ops") or [])] if lo == "master_ops" else []
     pf = af = 0; info = {}
     if lo == "master_ops" and (ctx["have"] or req.get("note_image")):
-        gr = note_groups(sops, cut); ids = [g for g, _ in gr]
+        gr = note_groups(sops, cut, sp.get("note_starts")); ids = [g for g, _ in gr]
         seq = list(ctx.get("seq") or ())
         if ctx["have"] and (len(set(ids)) != len(ids) or ids[:len(seq)] != seq):
             out("ERR " + json.dumps("stale")); return      # image is not an exact ordered prefix of this cycle's groups
@@ -197,7 +199,7 @@ def _become_image(conn, out, h, ctx, req):
     if ctx["have"] or ctx["lo"] != "master_ops" or not want or not re.fullmatch(r"[0-9a-f]{8,64}", hid):
         out("ERR " + json.dumps("bad_image_request")); return
     sp = json.load(open(req["spec"]))
-    gr = note_groups([tuple(o) for o in (sp.get("master_ops") or [])], ctx["cut"]); ids = [g for g, _ in gr]
+    gr = note_groups([tuple(o) for o in (sp.get("master_ops") or [])], ctx["cut"], sp.get("note_starts")); ids = [g for g, _ in gr]
     if len(set(ids)) != len(ids) or len(want) != len(wseq) or ids[:len(wseq)] != wseq:
         out("ERR " + json.dumps("bad_image_request")); return  # image = exact ordered prefix only (atom order changes answers)
     if not _sock_ok(os.path.join(ctx["dir"], "kbimg_%s.sock" % hid)):
@@ -391,7 +393,7 @@ def _reap_other_keys(d, key):
 def pick_image(d, key, spec, cut):
     """The live note image (same base key) whose groups are ALL in this cycle's note groups, saving the most load
     time; None if there is none.  A group id is a hash of the group's ops, so a changed note never matches."""
-    ids = [g for g, _ in note_groups([tuple(o) for o in (spec.get("master_ops") or [])], cut)]
+    ids = [g for g, _ in note_groups([tuple(o) for o in (spec.get("master_ops") or [])], cut, spec.get("note_starts"))]
     if len(set(ids)) != len(ids):
         return None
     have = set(ids); best = None
@@ -412,7 +414,7 @@ def request_image(a, cfg, spec, rules, rec):
     if spec.get("load_order") != "master_ops":
         return "skip"
     d = os.path.dirname(os.path.abspath(a.out)); key, cut = cache_key(spec, a.petta, a.vendor, rules)
-    ids = [g for g, _ in note_groups([tuple(o) for o in (spec.get("master_ops") or [])], cut)]
+    ids = [g for g, _ in note_groups([tuple(o) for o in (spec.get("master_ops") or [])], cut, spec.get("note_starts"))]
     if len(set(ids)) != len(ids):
         return "dup_groups"
     if not _sock_ok(os.path.join(d, "kbimg_%s.sock" % ("0" * 16))):
