@@ -1,0 +1,4 @@
+negative control: HEAD with the snapshot prune applied also when eviction_writeback is on (expect failures)
+FAILED tests/test_m03_eviction_writeback.py::test_s7_2_replay_capacity_overflow_promotes_pc_item_exactly_once
+FAILED tests/test_m03_eviction_writeback.py::test_written_ids_kept_by_unsynced_orchestrators_switch_on
+2 failed, 33 passed, 4 xfailed in 5.22s

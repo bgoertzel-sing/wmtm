@@ -1,0 +1,16 @@
+== switch off: main 7c53db1 vs rebased (40 user turns x 3 automated, seed 7)
+  R1: 21 keys compared; differing: none; whole output equal: True; writes 61 (58 ids); final_state_sha256 92e8d6d3f486 / 92e8d6d3f486; parse_budget_files 0 / 0
+  R2: 21 keys compared; differing: none; whole output equal: True; writes 70 (65 ids); final_state_sha256 8928796411cd / 8928796411cd; parse_budget_files 0 / 0
+  R3: 21 keys compared; differing: none; whole output equal: True; writes 66 (58 ids); final_state_sha256 01f7d9081311 / 01f7d9081311; parse_budget_files 0 / 0
+== switch on: rebased vs be2a272 (60 user turns x 3 automated, S1 runs injected at turns 0/12/24/36/48)
+  R1: writes 0 (0 ids; {}); ids written more than once: 0; pending at end 0; written-and-pending: 0
+     written ids == persisted written set: True (0 / 0); writes equal be2a272: True; decisions equal: True; eviction order equal: True; keys differing from be2a272: ['final_state_sha256']
+     parse_budget_files 0 / 0; final_state_sha256 f93c91874b55 / 035b58fc75b9
+  R2: writes 165 (118 ids; {'enrichment': 165}); ids written more than once: 31; pending at end 0; written-and-pending: 0
+     written ids == persisted written set: False (118 / 0); writes equal be2a272: False; decisions equal: False; eviction order equal: True; keys differing from be2a272: ['decisions', 'final_state_sha256', 'final_writeback', 'writes']
+     parse_budget_files 0 / 0; final_state_sha256 36061a844e6e / a7b0c6545e5d
+  R3: writes 55 (38 ids; {'enrichment': 55}); ids written more than once: 7; pending at end 0; written-and-pending: 0
+     written ids == persisted written set: False (38 / 0); writes equal be2a272: False; decisions equal: False; eviction order equal: True; keys differing from be2a272: ['decisions', 'final_state_sha256', 'final_writeback', 'writes']
+     parse_budget_files 0 / 0; final_state_sha256 224a00911c28 / daaffc0607c6
+RESULT: FAIL
+rc=1

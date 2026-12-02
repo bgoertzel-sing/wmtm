@@ -86,6 +86,7 @@ class WMTMOrchestrator:
         self.trivial_refused_n = 0
         self.context_rel = None            # Track P: relevance of items to the last real request (context.request_relevance)
         self._recall_used = [-1, 0]        # design s8.3: [cycle, new recalled items admitted in that cycle]
+        self._wb_cfg = None                # M-03 (ii) / M-11: eviction_writeback thresholds (None = switch off)
         self._wb_restored = False          # writeback-once: the restored snapshot had a "writeback" key (keep writing it)
 
 
@@ -120,9 +121,10 @@ class WMTMOrchestrator:
             snap["pc_admit"] = dict(self.pc_admit_state)      # rc2: consumed admit.json run (absent until one)
         if self._recall_used[1] and self._recall_used[0] == self._cycle:
             snap["recall_used"] = list(self._recall_used)       # design s8.3: this cycle's recall budget use (absent if none)
-        self.writeback.prune(self.store._items)                 # writeback-once: only resident ids (bounded by capacity)
-        if self.writeback._written_back or self._wb_restored:
-            snap["writeback"] = self.writeback.to_dict()        # writeback-once: written ids survive the per-turn restart
+        if self._wb_cfg is None and not self.writeback.at_eviction:   # M-03 switch off: writeback-once as on main
+            self.writeback.prune(self.store._items)             # writeback-once: only resident ids (bounded by capacity)
+        if self.writeback._written_back or self._wb_restored or self._wb_cfg is not None:
+            snap["writeback"] = self.writeback.to_dict()        # writeback-once + M-03 (ii): one key, survives the per-turn restart
         if self.context_rel:
             live = set(self.store._items)
             rel = dict(self.context_rel)
@@ -244,8 +246,15 @@ class WMTMOrchestrator:
 
     def _log_capacity_evictions(self) -> None:
         """Record any items evicted by capacity pressure since last drain."""
-        for ev in self.store.drain_pending_evicted():
+        drained = self.store.drain_pending_evicted()
+        for ev in drained:
             self.forget_log.record(ev, self._cycle)
+        self._judge_evicted(drained)
+
+    def _judge_evicted(self, items) -> None:
+        """M-03 (ii) / M-11 (eviction_writeback on): decide write-back / promotion as items leave WMTM (s7.2)."""
+        if self._wb_cfg is not None and items:
+            self.writeback.queue_evicted(items, self._wb_cfg, self._cycle)
 
 
     def _goal_context_boost(self) -> None:
@@ -452,6 +461,12 @@ class WMTMOrchestrator:
         writeback-once: each id is written at most once per item lifetime (the written set is persisted in the
         snapshot); runtime_config ``active_writeback`` false skips the active-set write-back entirely.
         """
+        if self._wb_cfg is not None:
+            # M-03 (ii) / M-11: decided at eviction (forget_phase / capacity drain / stale cleanup); write the queue.
+            # PeTTaChainer conclusions met the s10 thresholds like any derived item: no reasoner_writeback filter.
+            if append_fn is not None and self.writeback.pending:
+                result.written_back = len(self.writeback.flush_pending(append_fn))
+            return
         if append_fn is None:
             return
         if not (cfg or {}).get("active_writeback", True):
@@ -553,6 +568,12 @@ class WMTMOrchestrator:
             self.store.eviction_cfg = eviction_cfg(cfg)
         except Exception:
             self.store.eviction_cfg = None
+        try:     # M-03 (ii) / M-11: eviction_writeback thresholds, same config read (None = switch off)
+            from .writeback import eviction_writeback_cfg
+            self._wb_cfg = eviction_writeback_cfg(cfg if cfg is not None else {})
+        except Exception:
+            self._wb_cfg = None
+        self.writeback.at_eviction = self._wb_cfg is not None   # M-03 on: the written set keeps evicted ids (no prune)
         try:     # M-02: the usefulness_signal settings ride on the same per-turn config read (None = flag off)
             from .utility import usefulness_cfg
             self.utility.cfg = usefulness_cfg(cfg if cfg is not None else {})
@@ -566,6 +587,8 @@ class WMTMOrchestrator:
         recorded in the forgetting log (and its utility record dropped).  -> evicted items.
         cfg (M-05): resolved runtime config for the composite_eviction flag; None -> resolved here."""
         self._sync_eviction_cfg(cfg)
+        if self._wb_cfg is not None:
+            self._log_capacity_evictions()     # M-03 (ii): capacity overflow left by direct admits is judged too
         evicted = []
         for ev in self.store.tick():
             self.forget_log.record(ev, self._cycle)
@@ -576,9 +599,10 @@ class WMTMOrchestrator:
             self.forget_log.record(ev, self._cycle)
             self.utility.remove(ev.id)
             evicted.append(ev)
+        self._judge_evicted(evicted)           # M-03 (ii) / M-11: no-op with eviction_writeback off
         return evicted
 
-    def stale_cleanup(self, protect=None, record=True) -> list:
+    def stale_cleanup(self, protect=None, record=True, cfg=None) -> list:
         """F1 §9: wall-clock stale cleanup (context.cleanup_stale_items) with each eviction recorded in the
         forgetting log, on every path.  -> evicted items."""
         from .context import cleanup_stale_items
@@ -586,6 +610,19 @@ class WMTMOrchestrator:
         for ev in (evicted if record else []):
             self.forget_log.record(ev, self._cycle)
             self.utility.remove(ev.id)
+        if evicted:                            # M-03 (ii): stale items are judged at eviction too (switch on)
+            try:
+                from .writeback import eviction_writeback_cfg
+                if cfg is None:
+                    from . import runtime_config as _rc
+                    cfg = _rc.resolve(self.runtime_state_dir)
+                wb = eviction_writeback_cfg(cfg)
+            except Exception:
+                wb = None
+            if wb is not None:
+                self._wb_cfg = wb
+                self.writeback.at_eviction = True
+                self._judge_evicted(evicted)
         return evicted
 
     def _goal_lifecycle_check(self) -> None:

@@ -1,0 +1,106 @@
+HEAD 62b806b52c9602dce5498b192e27e841a27dbb63 main 7c53db1c725c8ec86a8aa9326ec5f9aa8e125104 pr69 be2a2724fb33f35d311094e64bb3b37fbc7c1cd3 pr69-base 9ae53b452a79879880f772aac47aa20b8825f456
+5	0	README.md
+163	0	reports/t-2026-11-30-wmtm-m03-promotion/REPORT.md
+42	0	reports/t-2026-11-30-wmtm-m03-promotion/judgments.tsv
+427	0	reports/t-2026-11-30-wmtm-m03-promotion/shadow_report.md
+26	5	tests/test_design_s12_gapcheck.py
+285	0	tests/test_m03_eviction_writeback.py
+278	0	tools/m03_replay.py
+1	1	wmtm/api.py
+1	1	wmtm/context.py
+42	5	wmtm/orchestrator.py
+8	0	wmtm/runtime_config.py
+96	4	wmtm/writeback.py
+files rebased vs main: 12
+files PR69 vs its base: 13
+same file set: False
+  README.md                                               identical added/removed lines (5)
+  reports/t-2026-11-30-wmtm-m03-promotion/REPORT.md       identical added/removed lines (163)
+  reports/t-2026-11-30-wmtm-m03-promotion/judgments.tsv   identical added/removed lines (42)
+  reports/t-2026-11-30-wmtm-m03-promotion/shadow_report.md identical added/removed lines (427)
+  tests/test_design_s12_gapcheck.py                       identical added/removed lines (31)
+  tests/test_m03_eviction_writeback.py                    DIFFERS: only in rebased 28, only in PR69 0
+      rebased-only x2: +
+      rebased-only x1: +    """Rebase onto writeback-once (t-2026-12-01-wmtm-rebase-m03-scrub): writeback-once prunes the shared written set to
+      rebased-only x1: +    (d / "_wmtm_flags.json").write_text(json.dumps({"eviction_writeback": True, "reasoner": "off"}))
+      rebased-only x1: +    (d / "_wmtm_state.json").write_text(json.dumps(snap))
+      rebased-only x1: +    (the fast path's stale-cleanup step when nothing is stale) must not prune the ids M-03 wrote at eviction, or a
+      rebased-only x1: +    _overflow(orch, a.id)
+      rebased-only x1: +    _run(orch, 1, [], written)
+      rebased-only x1: +    _run(orch, 22, [a.id, "s0", "s1"], written)
+      rebased-only x1: +    after = json.loads((d / "_wmtm_state.json").read_text())
+      rebased-only x1: +    assert a.id in after["writeback"]["written"]
+      rebased-only x1: +    assert a.id in o2.snapshot_state()["writeback"]["written"]
+      rebased-only x1: +    assert a.id in snap["writeback"]["written"]
+      rebased-only x1: +    assert len(_mine(written, a.id)) == 1 and a.id in orch.writeback._written_back
+      rebased-only x1: +    assert snap["writeback"]["pending"] == [] and after["writeback"]["pending"] == []   # M-03's format while on
+      rebased-only x1: +    ctx.fast_path_automated(str(d / "_wmtm_state.json"), run_hooks=False, admit=False)
+      rebased-only x1: +    d = tmp_path / "st"
+      rebased-only x1: +    d.mkdir()
+      rebased-only x1: +    from wmtm import context as ctx
+      rebased-only x1: +    o2 = WMTMOrchestrator(WMTMStore(capacity=50))               # restored, no config read
+      rebased-only x1: +    o2.restore_state(snap)
+      rebased-only x1: +    orch, a, b = _setup(capacity=50)
+      rebased-only x1: +    orch.runtime_state_dir = str(d)
+      rebased-only x1: +    re-admitted copy is written again."""
+      rebased-only x1: +    resident ids when the switch is off.  With it on, an orchestrator that never reads the config before its snapshot
+      rebased-only x1: +    snap = json.loads(json.dumps(orch.snapshot_state()))
+      rebased-only x1: +    written = []
+      rebased-only x1: +def test_written_ids_kept_by_unsynced_orchestrators_switch_on(tmp_path):
+  tools/m03_replay.py                                     identical added/removed lines (278)
+  wmtm/api.py                                             identical added/removed lines (2)
+  wmtm/context.py                                         DIFFERS: only in rebased 0, only in PR69 2
+      pr69-only    x1: +    for k in ("store", "utility", "forgetting_log", "writeback"):    # writeback: M-03 (ii), absent when off
+      pr69-only    x1: -    for k in ("store", "utility", "forgetting_log"):
+  wmtm/orchestrator.py                                    DIFFERS: only in rebased 9, only in PR69 6
+      rebased-only x1: +                self.writeback.at_eviction = True
+      rebased-only x1: +            self.writeback.prune(self.store._items)             # writeback-once: only resident ids (bounded by capacity)
+      rebased-only x1: +            snap["writeback"] = self.writeback.to_dict()        # writeback-once + M-03 (ii): one key, survives the per-turn restart
+      rebased-only x1: +        if self._wb_cfg is None and not self.writeback.at_eviction:   # M-03 switch off: writeback-once as on main
+      rebased-only x1: +        if self.writeback._written_back or self._wb_restored or self._wb_cfg is not None:
+      rebased-only x1: +        self.writeback.at_eviction = self._wb_cfg is not None   # M-03 on: the written set keeps evicted ids (no prune)
+      rebased-only x1: -            snap["writeback"] = self.writeback.to_dict()        # writeback-once: written ids survive the per-turn restart
+      rebased-only x1: -        if self.writeback._written_back or self._wb_restored:
+      rebased-only x1: -        self.writeback.prune(self.store._items)                 # writeback-once: only resident ids (bounded by capacity)
+      pr69-only    x1: +            self._wb_restored = True
+      pr69-only    x1: +            self.writeback.load_dict(snapshot["writeback"])
+      pr69-only    x1: +            snap["writeback"] = self.writeback.to_dict()      # M-03 (ii): written once across restarts (absent if off)
+      pr69-only    x1: +        if isinstance(snapshot.get("writeback"), dict):
+      pr69-only    x1: +        if self._wb_cfg is not None or self._wb_restored:
+      pr69-only    x1: +        self._wb_restored = False          # the restored snapshot carried writeback state: keep persisting it
+  wmtm/pc_admit.py                                        DIFFERS: only in rebased 0, only in PR69 2
+      pr69-only    x1: +    for k in ("store", "utility", "forgetting_log", "pc_admit", "writeback"):   # writeback: M-03 (ii), absent when off
+      pr69-only    x1: -    for k in ("store", "utility", "forgetting_log", "pc_admit"):
+  wmtm/runtime_config.py                                  identical added/removed lines (8)
+  wmtm/writeback.py                                       DIFFERS: only in rebased 15, only in PR69 7
+      rebased-only x1: +            d["pending"] = [dict(p) for p in self.pending]
+      rebased-only x1: +            self.at_eviction = True      # written under eviction_writeback: keep evicted ids until a config read says off
+      rebased-only x1: +        """Persisted state (orchestrator snapshot key "writeback"): the written ids, sorted; plus M-03's queue
+      rebased-only x1: +        # "pending" field): the written set then keeps evicted ids and is not pruned to residents.
+      rebased-only x1: +        # True while eviction_writeback is on (set by the orchestrator's config read, persisted as the presence of the
+      rebased-only x1: +        ("pending") while eviction_writeback is on or the queue is non-empty.  With the switch off the state is exactly
+      rebased-only x1: +        d = {"written": sorted(self._written_back)}
+      rebased-only x1: +        if self.at_eviction or self.pending:
+      rebased-only x1: +        return d
+      rebased-only x1: +        self.at_eviction = False
+      rebased-only x1: +        writeback-once's ({"written"} only); with it on it is M-03's ({"written", "pending"})."""
+      rebased-only x1: -        """Persisted state (orchestrator snapshot key "writeback"): the written ids, sorted."""
+      rebased-only x1: -        """Restore to_dict() output (a malformed value is ignored)."""
+      rebased-only x1: -        if isinstance(d, dict) and isinstance(d.get("written"), list):
+      rebased-only x1: -        return {"written": sorted(self._written_back)}
+      pr69-only    x2: +
+      pr69-only    x1: +            self._written_back = {str(x) for x in d["written"]}
+      pr69-only    x1: +        """M-03 (ii): persisted state (snapshot key "writeback")."""
+      pr69-only    x1: +        return {"written": sorted(self._written_back), "pending": [dict(p) for p in self.pending]}
+      pr69-only    x1: +    def load_dict(self, d) -> None:
+      pr69-only    x1: +    def to_dict(self) -> dict:
+--- writeback-once files vs main (empty = unchanged):
+--- main's writeback-once code lines (3cee004..c21af0b, wmtm/) not present verbatim in the rebased tree:
+CHANGED:         self.writeback.prune(self.store._items)                 # writeback-once: only resident ids (bounded by capacity)
+CHANGED:         if self.writeback._written_back or self._wb_restored:
+CHANGED:             snap["writeback"] = self.writeback.to_dict()        # writeback-once: written ids survive the per-turn restart
+CHANGED:         """Persisted state (orchestrator snapshot key "writeback"): the written ids, sorted."""
+CHANGED:         return {"written": sorted(self._written_back)}
+CHANGED:         """Restore to_dict() output (a malformed value is ignored)."""
+CHANGED:         if isinstance(d, dict) and isinstance(d.get("written"), list):
+end

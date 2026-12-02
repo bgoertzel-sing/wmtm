@@ -15,6 +15,28 @@ from typing import Callable, Optional
 from .item import WMTMItem
 from .store import WMTMStore
 
+# M-03 (ii) + M-11: design s10 thresholds for the decision made at eviction (runtime_config keys of the same names)
+EVICTION_DEFAULTS = {"writeback_min_age": 10, "writeback_min_utility": 3.0,
+                     "promotion_min_age": 20, "promotion_min_utility": 5.0}
+
+
+def eviction_writeback_cfg(cfg) -> Optional[dict]:
+    """M-03 (ii) / M-11: the at-eviction thresholds when runtime_config eviction_writeback is on, else None.
+    A missing, invalid or negative value falls back to its s10 default."""
+    cfg = cfg or {}
+    if not cfg.get("eviction_writeback"):
+        return None
+    out = {}
+    for k, d in EVICTION_DEFAULTS.items():
+        try:
+            v = float(cfg.get(k, d))
+            if v != v or v < 0:
+                raise ValueError(k)
+        except (TypeError, ValueError):
+            v = float(d)
+        out[k] = int(v) if isinstance(d, int) else v
+    return out
+
 
 @dataclass
 class WritebackCandidate:
@@ -86,6 +108,12 @@ class WritebackManager:
         # "writeback", to_dict/load_dict) and pruned to resident ids (prune), so it survives the per-turn restart and
         # stays bounded by the store capacity (t-2026-12-01-wmtm-writeback-once).
         self._written_back: set[str] = set()
+        # M-03 (ii) / M-11 (eviction_writeback on): decided at eviction, not yet written (no append_fn on that path,
+        # e.g. the automated fast path).  Persisted with _written_back (to_dict), so each id is written once.
+        self.pending: list[dict] = []
+        # True while eviction_writeback is on (set by the orchestrator's config read, persisted as the presence of the
+        # "pending" field): the written set then keeps evicted ids and is not pruned to residents.
+        self.at_eviction = False
 
     def select_candidates(self, store: WMTMStore) -> list[WritebackCandidate]:
         """Select items from the store that should be written back to LTM."""
@@ -168,14 +196,77 @@ class WritebackManager:
             self._written_back &= keep
         return len(drop)
 
+    # ── M-03 (ii) / M-11: write back / promote at eviction (design s7.2, s10) ─────────────────────────────────
+
+    def select_evicted(self, item: WMTMItem, ecfg: dict) -> Optional[WritebackCandidate]:
+        """Judge one item as it leaves WMTM, with the s10 thresholds in ecfg (eviction_writeback_cfg).
+        derived / asserted (decision 1): promotion, age >= promotion_min_age and utility >= promotion_min_utility;
+        recalled: enrichment writeback, age >= writeback_min_age and utility >= writeback_min_utility.
+        PeTTaChainer conclusions are judged like any derived item.  None = not written (already written or queued,
+        another source type, or below a threshold)."""
+        if item is None or item.id in self._written_back or any(p.get("id") == item.id for p in self.pending):
+            return None
+        if item.source_type in ("derived", "asserted"):
+            if item.age >= ecfg["promotion_min_age"] and item.utility >= ecfg["promotion_min_utility"]:
+                return WritebackCandidate(item=item, reason="derived_promotion",
+                                          metta_content=format_derived_metta(item))
+        elif item.source_type == "recalled":
+            if item.age >= ecfg["writeback_min_age"] and item.utility >= ecfg["writeback_min_utility"]:
+                return WritebackCandidate(item=item, reason="enrichment", metta_content=format_enrichment_metta(item))
+        return None
+
+    def queue_evicted(self, items, ecfg: dict, cycle: int) -> list[WritebackCandidate]:
+        """Decide at eviction: queue every evicted item that meets its threshold (written by flush_pending)."""
+        out = []
+        for item in items or []:
+            cand = self.select_evicted(item, ecfg)
+            if cand is None:
+                continue
+            prov = getattr(item, "provenance", None) or {}
+            self.pending.append({"id": item.id, "reason": cand.reason, "metta": cand.metta_content,
+                                 "source_type": item.source_type, "reasoner": prov.get("reasoner"),
+                                 "utility": round(float(item.utility), 6), "age": int(item.age), "cycle": int(cycle)})
+            out.append(cand)
+        return out
+
+    def flush_pending(self, append_fn: Callable[[str], object]) -> list[str]:
+        """Write the queued decisions via append_fn; each id once.  A failed write stays queued.  -> written ids."""
+        written, keep = [], []
+        for p in self.pending:
+            if p["id"] in self._written_back:
+                continue
+            try:
+                res = append_fn(p["metta"])
+            except Exception:
+                keep.append(p)
+                continue
+            if isinstance(res, dict) and res.get("ok") is False:
+                keep.append(p)
+                continue
+            self._written_back.add(p["id"])
+            written.append(p["id"])
+        self.pending = keep
+        return written
+
     def to_dict(self) -> dict:
-        """Persisted state (orchestrator snapshot key "writeback"): the written ids, sorted."""
-        return {"written": sorted(self._written_back)}
+        """Persisted state (orchestrator snapshot key "writeback"): the written ids, sorted; plus M-03's queue
+        ("pending") while eviction_writeback is on or the queue is non-empty.  With the switch off the state is exactly
+        writeback-once's ({"written"} only); with it on it is M-03's ({"written", "pending"})."""
+        d = {"written": sorted(self._written_back)}
+        if self.at_eviction or self.pending:
+            d["pending"] = [dict(p) for p in self.pending]
+        return d
 
     def load_dict(self, d) -> None:
-        """Restore to_dict() output (a malformed value is ignored)."""
-        if isinstance(d, dict) and isinstance(d.get("written"), list):
+        """Restore to_dict() output (a malformed part is ignored)."""
+        if not isinstance(d, dict):
+            return
+        if isinstance(d.get("written"), list):
             self._written_back = {str(x) for x in d["written"]}
+        if isinstance(d.get("pending"), list):
+            self.at_eviction = True      # written under eviction_writeback: keep evicted ids until a config read says off
+            self.pending = [dict(p) for p in d["pending"]
+                            if isinstance(p, dict) and isinstance(p.get("id"), str) and isinstance(p.get("metta"), str)]
 
     def has_been_written(self, item_id: str) -> bool:
         """Check if an item has already been written back."""
@@ -184,3 +275,4 @@ class WritebackManager:
     def reset(self) -> None:
         """Clear tracking (for testing)."""
         self._written_back.clear()
+        self.pending = []

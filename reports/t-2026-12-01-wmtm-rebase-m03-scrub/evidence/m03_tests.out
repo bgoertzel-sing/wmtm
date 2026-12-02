@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: /home/openclaw/research-agent/projects/omegaclaw/rebase-m03/wmtm-wt
+configfile: pyproject.toml
+plugins: anyio-4.14.1, timeout-2.4.0, cov-7.1.0
+collecting ... collected 39 items
+
+tests/test_m03_eviction_writeback.py::test_switch_defaults_off_and_s10_thresholds PASSED [  2%]
+tests/test_m03_eviction_writeback.py::test_invalid_thresholds_fall_back_to_s10 PASSED [  5%]
+tests/test_m03_eviction_writeback.py::test_switch_off_snapshot_has_no_writeback_key_and_pc_items_not_promoted PASSED [  7%]
+tests/test_m03_eviction_writeback.py::test_switch_off_keeps_active_set_scan PASSED [ 10%]
+tests/test_m03_eviction_writeback.py::test_switch_on_no_write_while_resident PASSED [ 12%]
+tests/test_m03_eviction_writeback.py::test_s7_2_replay_capacity_overflow_promotes_pc_item_exactly_once PASSED [ 15%]
+tests/test_m03_eviction_writeback.py::test_decided_at_eviction_without_append_written_once_after_restart PASSED [ 17%]
+tests/test_m03_eviction_writeback.py::test_failed_append_stays_queued PASSED [ 20%]
+tests/test_m03_eviction_writeback.py::test_recalled_writeback_thresholds_at_eviction PASSED [ 23%]
+tests/test_m03_eviction_writeback.py::test_thresholds_follow_config PASSED [ 25%]
+tests/test_m03_eviction_writeback.py::test_reasoner_writeback_not_read_when_switch_on PASSED [ 28%]
+tests/test_m03_eviction_writeback.py::test_fast_path_automated_queues_in_state_file PASSED [ 30%]
+tests/test_m03_eviction_writeback.py::test_manager_roundtrip PASSED      [ 33%]
+tests/test_m03_eviction_writeback.py::test_written_ids_kept_by_unsynced_orchestrators_switch_on PASSED [ 35%]
+tests/test_design_s12_gapcheck.py::test_s12_4_capacity_never_exceeded_random_ops PASSED [ 38%]
+tests/test_design_s12_gapcheck.py::test_s12_4_every_evicted_derived_item_is_forgotten_or_promoted PASSED [ 41%]
+tests/test_design_s12_gapcheck.py::test_s12_4_forgetting_log_blocks_identical_rederivation PASSED [ 43%]
+tests/test_design_s12_gapcheck.py::test_s12_4_forgetting_log_survives_snapshot PASSED [ 46%]
+tests/test_design_s12_gapcheck.py::test_s12_4_recall_never_admits_superseded PASSED [ 48%]
+tests/test_design_s12_gapcheck.py::test_s3_3_spreading_activation_recalls_linked_cluster_without_keywords PASSED [ 51%]
+tests/test_design_s12_gapcheck.py::test_s8_1_spreading_activation_follows_promotes_from PASSED [ 53%]
+tests/test_design_s12_gapcheck.py::test_s8_1_spreading_activation_follows_evidence_for_with_decay PASSED [ 56%]
+tests/test_design_s12_gapcheck.py::test_s7_1c_capacity_eviction_prefers_derived_via_composite_penalty PASSED [ 58%]
+tests/test_design_s12_gapcheck.py::test_s7_1a_unused_items_decay_and_are_evicted PASSED [ 61%]
+tests/test_design_s12_gapcheck.py::test_s7_1_derived_items_forgotten_no_later_than_recalled PASSED [ 64%]
+tests/test_design_s12_gapcheck.py::test_s7_1d_contradicting_lower_confidence_derived_belief_is_evicted XFAIL [ 66%]
+tests/test_design_s12_gapcheck.py::test_s12_2_full_cycle_recall_infer_use_decay_forget PASSED [ 69%]
+tests/test_design_s12_gapcheck.py::test_s12_2_multicycle_forgetting_log_prevents_rederivation PASSED [ 71%]
+tests/test_design_s12_gapcheck.py::test_s12_2_durable_derived_belief_promoted_to_ltm_default_flags[default_flags] XFAIL [ 74%]
+tests/test_design_s12_gapcheck.py::test_s12_2_durable_derived_belief_promoted_to_ltm_default_flags[eviction_writeback_on] PASSED [ 76%]
+tests/test_design_s12_gapcheck.py::test_s12_2_durable_derived_belief_promoted_with_reasoner_writeback PASSED [ 79%]
+tests/test_design_s12_gapcheck.py::test_s12_2_recalled_item_enrichment_written_back PASSED [ 82%]
+tests/test_design_s12_gapcheck.py::test_s4_6_enrichment_carries_new_evidence_links XFAIL [ 84%]
+tests/test_design_s12_gapcheck.py::test_s6_3_forgotten_derived_belief_noted_in_ltm XFAIL [ 87%]
+tests/test_design_s12_gapcheck.py::test_s3_5_trivial_restatement_ranked_below_nontrivial_conclusion PASSED [ 89%]
+tests/test_design_s12_gapcheck.py::test_s12_3_simulation_100_cycles_stabilises PASSED [ 92%]
+tests/test_design_s12_gapcheck.py::test_s12_3_simulation_useful_items_survive PASSED [ 94%]
+tests/test_design_s12_gapcheck.py::test_mesto_4_forgetting_frees_space_without_forbidding_a_new_derivation PASSED [ 97%]
+tests/test_design_s12_gapcheck.py::test_mesto_9_every_eviction_path_records_in_forgetting_log PASSED [100%]
+
+======================== 35 passed, 4 xfailed in 8.61s =========================
+rc=0
