@@ -636,6 +636,11 @@ class WMTMOrchestrator:
         except Exception:
             self._wb_cfg = None
         self.writeback.at_eviction = self._wb_cfg is not None   # M-03 on: the written set keeps evicted ids (no prune)
+        try:     # M-06: writeback_lti (default off) adds the (WMTMLTI ...) line on writeback and at eviction
+            from .runtime_config import _coerce
+            self.writeback.persist_lti = bool(_coerce(bool, (cfg or {}).get("writeback_lti", False)))
+        except Exception:
+            self.writeback.persist_lti = False
         try:     # M-02: the usefulness_signal settings ride on the same per-turn config read (None = flag off)
             from .utility import usefulness_cfg
             self.utility.cfg = usefulness_cfg(cfg if cfg is not None else {})

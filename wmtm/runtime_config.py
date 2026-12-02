@@ -230,6 +230,13 @@ SPEC = {
     # keyword-only (logged once), never a download.  min_sim: cosine a cluster found only by embedding must exceed.
     "recall_semantic":     ("WMTM_RECALL_SEMANTIC", bool, False, None),
     "recall_semantic_min_sim": ("WMTM_RECALL_SEMANTIC_MIN_SIM", float, 0.6, None),
+    # M-06 (t-2026-12-02-wmtm-m06-lti-recall; design s3.3 step 2, s7.1c, s8.1c): long-term importance in recall.
+    # writeback_lti: write the item's attention.lti as (WMTMLTI <cluster> <x>) on writeback / eviction writeback.
+    # recall_lti_weight: score term w * min(log10(1 + lti), cap), added only to a cluster that already matches the
+    # query or the graph (score > 0); 0 = no term (ranking unchanged).  cap bounds it (8 = live values up to 1e8).
+    "writeback_lti":       ("WMTM_WRITEBACK_LTI", bool, False, None),
+    "recall_lti_weight":   ("WMTM_RECALL_LTI_WEIGHT", float, 0.0, None),
+    "recall_lti_cap":      ("WMTM_RECALL_LTI_CAP", float, 8.0, None),
     "cleanup_protect_recent": ("WMTM_CLEANUP_PROTECT_RECENT", bool, True, None),  # stale cleanup spares fresh recalls
     "cleanup_grace_turns": ("WMTM_CLEANUP_GRACE_TURNS", int, 10, None),   # ... recalled/relevant within N cycles
     "cleanup_grace_s":     ("WMTM_CLEANUP_GRACE_S", float, 1800.0, None), # ... or within N seconds

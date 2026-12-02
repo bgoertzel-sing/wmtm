@@ -83,6 +83,24 @@ def _recall_semantic_kw(cfg):
     return {"semantic": True, "semantic_min_sim": ms}
 
 
+def _recall_lti_kw(cfg):
+    """M-06 flags recall_lti_weight (default 0) / recall_lti_cap -> recall() kwargs; {} when the weight is not > 0,
+    so the default call is exactly the pre-M-06 one.  Never raises (invalid = {} / cap 8)."""
+    try:
+        w = float(_ctx.setting(cfg, "recall_lti_weight"))
+        if not (w > 0) or w == float("inf"):
+            return {}
+    except Exception:
+        return {}
+    try:
+        cap = float(_ctx.setting(cfg, "recall_lti_cap"))
+        if not (cap > 0) or cap == float("inf"):
+            raise ValueError
+    except Exception:
+        cap = 8.0
+    return {"lti_weight": w, "lti_cap": cap}
+
+
 def drain_pending_derives(pending_path):
     """Read + clear the pending-derives file under the same flock that
     derive() uses, so an append landing between read and clear is never
@@ -306,6 +324,7 @@ class WMTM:
                         if v > 0:
                             skw[k] = v
                 skw.update(_recall_semantic_kw(pcfg))     # M-09: {} with recall_semantic off (the default)
+                skw.update(_recall_lti_kw(pcfg))          # M-06: {} with recall_lti_weight 0 (the default)
                 candidates = rb.recall(user_msg, store, top_k=top_k, floor=_recall_floor(pcfg), **skw) if top_k > 0 else []
                 admitted_snippets = []
                 for c in candidates:
