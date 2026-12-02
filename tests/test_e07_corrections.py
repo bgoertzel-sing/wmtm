@@ -77,3 +77,19 @@ def test_c_api_flag_on_only_new_value(tmp_path, monkeypatch):
 def test_c_api_flag_off_unchanged(tmp_path, monkeypatch):
     w = _api(tmp_path, monkeypatch, False)
     assert [c.id for c in w._journal_clusters] == ["c1", "c2"] and w.correction_log == []
+
+
+def test_coarse_key_far_or_freetext_not_superseded():
+    """Useless-if guard: the same coarse key in distant notes, or with free-text values, is not a correction."""
+    cl = parse_journal(_journal([("c1", "x", "The progress post is at position 10."), ("c2", "x", "unrelated"),
+                                 ("c3", "x", "The launch is at 3pm."), ("c4", "x", "x"), ("c5", "x", "y"),
+                                 ("c6", "x", "The launch is at 5pm."),
+                                 ("c7", "x", "The progress post is at position 12.")]))
+    out, log = E.apply(cl)
+    assert log == [] and len(out) == 7
+
+
+def test_make_that_freetext_value_next_note():
+    cl = parse_journal(_journal([("c1", "x", "The meeting is in room 4."), ("c2", "x", "Make that room 5.")]))
+    out, log = E.apply(cl)
+    assert [c.event_note for c in out] == ["The meeting is in room 5."] and len(log) == 1
