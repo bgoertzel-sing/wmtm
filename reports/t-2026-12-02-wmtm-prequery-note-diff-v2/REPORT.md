@@ -1,15 +1,23 @@
-# t-2026-12-02-wmtm-prequery-note-diff-v2: result 1
+# t-2026-12-02-wmtm-prequery-note-diff-v2: result 2
 
 ## Summary
 
 You asked whether the shadow worker's prequery time can drop to 12 s or less by not reloading note ops that did not change since the last cycle. **It can't, not with this design: the 12 s target was not met.** I built it as an opt-in flag, `shadow_kb_note_image`, which is off by default. With the flag on, a cycle starts from a warmed "note image" that already holds the expensive note groups that did not change, then loads only the rest. The fixed version gives the same answers as a fresh run on all 48 A/B cycles (24 with S1 on, 24 with S1 off), including the strict check that compares proof strings. On the 10 cycles that actually used an image, prequery took about 6-7 s. The catch is that only about 1 cycle in 5 uses an image (5 of 23 cycles). So the median prequery time falls from about 26 s to 17.4 s, which is still above 12 s.
 
-My recommendation is to merge it as an off-by-default flag, or to leave it unmerged. Don't turn it on in live yet. The first version was not answer-safe with S1 on: loading the image's groups first changed note-group order, and that changed one goal's STV on every cycle that used an image. The fix only reuses an image when its groups are an exact ordered prefix of the cycle's note groups. This removed the mismatches, but it also lowered the hit rate. Open question for you: is the hit rate worth more work (see Open), or should this line of work stop here?
+My recommendation is to merge it as an off-by-default flag, or to leave it unmerged. Don't turn it on in live yet. The first version was not answer-safe with S1 on: loading the image's groups first changed note-group order, and that changed one goal's STV on every cycle that used an image. The fix only reuses an image when its groups are an exact ordered prefix of the cycle's note groups. This removed the mismatches, but it also lowered the hit rate. One decision is open for you; see "Needs decision" below.
+
+
+## Needs decision
+Status: done; 12 s not met; flag off by default; answers identical 48/48.
+Before: merging the branch, and any further work on note images.
+1. Spend more work on the image hit rate (stable note-group order on the producer side, or statement removal in the live engine)? yes: a new task, producer-side change, then a new A/B / no: this line stops here; merge as an off-by-default flag or don't merge.
+Recommend: no. Merge as an off-by-default flag (or leave unmerged); don't enable it live.
+If nobody answers: the flag stays off and no follow-up task is proposed.
 
 ## Base and commits
 - Base: hive/t-2026-12-02-wmtm-prequery-cache-v2 (e1eac44); the prequery-cache PR had not merged into main (7c53db1) when the task started.
 - Code: 2aa5498 on hive/t-2026-12-02-wmtm-prequery-note-diff-v2. New flag `shadow_kb_note_image` (default off; needs `shadow_kb_cache`), with `shadow_kb_note_image_min_s` (0.2) and `shadow_kb_note_image_pool` (2).
-- Evidence: /srv/hive-evidence/t-2026-12-02-wmtm-prequery-note-diff-v2 (SHA256SUMS). Ids, hashes and counts only; no note text.
+- Evidence: /srv/hive-evidence/t-2026-12-02-wmtm-prequery-note-diff-v2 (SHA256SUMS). Not ids-only: obs/spec_c22131_s1on.built.json is a full built spec of a live snapshot (master_ops atom strings, goals, master_notes), and the order/imgorder probe JSONs hold full proof strings. That is allowed on pop-os only. This repository copy holds ids, hashes and counts only.
 
 ## Step 1: how much the note ops change between cycles
 39 copied live built specs (c22128 to c22248), 38 consecutive pairs; note part = ops after the note-free prefix (447 ops).
@@ -47,7 +55,7 @@ Original code 2aa5498, 72/72 runs rc=0.
 - Answers identical in only 20/24 cycles. The 4 mismatches (22129, 22131, 22134, 22141) are exactly the 4 cycles that used an image (see below).
 
 ### Main finding: note images are not answer-safe with S1 on
-On every img hit with S1 on, exactly one goal changes: (Member sk_thread_1__ep_note_20261201T160732Z main) stays proved, but STV goes from [0.8953, 0.8289] (off, cache, img without hit) to [0.8953, 0.35]. In off/cache a short merge/revision of two paths wins; with the image's groups loaded first, a longer conditioned/factored-revision proof via coref_sym wins.
+On every img hit with S1 on, exactly one goal changes: goal 65459b8c92da (sha256[:12] of the goal atom, as in the probe files) stays proved, but STV goes from [0.8953, 0.8289] (off, cache, img without hit) to [0.8953, 0.35]. In off/cache a short merge/revision of two paths wins; with the image's groups loaded first, a longer conditioned/factored-revision proof via coref_sym wins.
 Offline repro on c22131 (obs/imgorder_22131_*.json): recipe order and recipe-with-preds-first give qsha 10b44a10 / target 0.8289; image order and image-with-preds-first give 0ed46d71 / dbb48373, target 0.35. So note-group order alone changes the answer once the S1 flags (shadow_extra_rules, shadow_note_impl_goals, shadow_label_replace, class_links) are on. The earlier 2/2 order probes were S1 off and do not cover this.
 
 
@@ -79,3 +87,13 @@ Overlap and validity windows: an order probe ran on the same machine from 01:13 
 - A higher hit rate would need either statement removal in the live engine, which only exists in the 36b3fe6-dedup build and rematerializes the KB, or note groups emitted in a stable order with new groups appended at the end. That second option is a change on the producer side and is not part of this task.
 - Cosmetic: `_images` keeps kbimg_*.json files for dead image servers after the base key changes. It should unlink them.
 - Order sensitivity with S1 on (proof search picks a different winning path depending on atom order) is worth its own look. It also affects anything else that reorders note groups.
+
+## Revision 2 (review 1)
+- F1 (blocking): the parser goal atom in this report is replaced by its 12-hex id 65459b8c92da (sha256[:12] of the goal atom, as in the probe files). A grep for note-skolem suffixes (ep-note or fact stems with the double-underscore prefix) over the files this branch adds or changes now finds nothing.
+- F2: the evidence line is corrected. The pop-os evidence is not ids-only: obs/spec_c22131_s1on.built.json is a full built spec and the order/imgorder probe JSONs hold full proof strings (allowed on pop-os only).
+- F3: AF_UNIX path limit. `request_image` returns `sock_path_too_long` (shown in kb_note_image_build) when the image socket path would exceed 107 bytes, and `_become_image` refuses the same case before ACK, so no image is silently lost. Test: test_request_image_reports_long_socket_path.
+- F4: module docstring now says pool+1 warmed processes with the flag on.
+- F5: `request_image` first calls `_reap_other_keys`, which stops live images of another base key and removes dead registry/socket files. Test: test_reap_other_key_images.
+- F6: the probe scripts are now in the evidence (obs/probe_scripts/: img_order_probe.py, order_probe.py, cost/growth/pergroup probes). The 137/143 rc values are expected: the probes print DONE and write their JSON, then the swipl process hangs on exit (a known PeTTa/janus shutdown hang), so the runner killed them after DONE. Every counted probe JSON was written before the kill; qsha = sha256[:16] of json.dumps(res, sort_keys=True), res keyed by sha256[:12] of each goal (img_order_probe.py lines 27-30).
+- F7: the open question is now a decision card ("Needs decision" above) and is repeated in the hive result.
+- Tests after revision 2 (obs/tests_rev2.log): full suite 1723 passed, 76 skipped, 4 xfailed, rc=0 (two new tests).

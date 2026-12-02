@@ -12,12 +12,18 @@ pettachainer dirs + their MANIFEST/VERSION files, wmtm package version).  Every 
 the current spec and config; a mismatch is refused ("ERR stale") and the client replaces the server.  Any cut point
 gives the same final engine state (same ops, same order); the cut only changes how much is reused.
 
-Bounded memory: one server per shadow_dir (one cached image) + at most one child at a time (the worker's busy guard);
-both inherit the worker's RLIMIT_AS cap.  The server exits after shadow_kb_cache_idle_s without a request.
+Bounded memory: one base server per shadow_dir + at most one child at a time (the worker's busy guard); with
+shadow_kb_note_image on, also up to shadow_kb_note_image_pool note-image servers (pool+1 warmed processes).  All
+inherit the worker's RLIMIT_AS cap.  The server exits after shadow_kb_cache_idle_s without a request.
 """
 import argparse, glob, hashlib, json, os, re, signal, socket, sys, time
 
 SOCK, PIDF = "kbcache.sock", "kbcache.pid"
+SUN_PATH_MAX = 107   # AF_UNIX sun_path is 108 bytes incl. NUL; a longer path makes bind() fail
+
+
+def _sock_ok(path):
+    return len(os.fsencode(path)) <= SUN_PATH_MAX
 
 
 def split_point(ops):
@@ -194,6 +200,8 @@ def _become_image(conn, out, h, ctx, req):
     gr = note_groups([tuple(o) for o in (sp.get("master_ops") or [])], ctx["cut"]); ids = [g for g, _ in gr]
     if len(set(ids)) != len(ids) or len(want) != len(wseq) or ids[:len(wseq)] != wseq:
         out("ERR " + json.dumps("bad_image_request")); return  # image = exact ordered prefix only (atom order changes answers)
+    if not _sock_ok(os.path.join(ctx["dir"], "kbimg_%s.sock" % hid)):
+        out("ERR " + json.dumps("sock_path_too_long")); return   # bind() would fail silently in the forked child
     out("ACK"); conn.close()
     t = time.time(); pf = af = 0
     for gid, gops in gr:
@@ -354,6 +362,24 @@ def _images(d, key):
     return out
 
 
+def _reap_other_keys(d, key):
+    """Stop live images built for another base key (e.g. the base exited on idle, then the key changed) and remove
+    registry files of dead images, so old-key images do not linger until their own idle timeout."""
+    for f in glob.glob(os.path.join(d, "kbimg_*.json")):
+        try:
+            r = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        alive = _pid_alive(r.get("pid"))
+        if alive and r.get("key") == key:
+            continue
+        if alive:
+            _stop(int(r["pid"]))
+        for p in (f, os.path.join(d, "kbimg_%s.sock" % r.get("hid"))):
+            try: os.unlink(p)
+            except OSError: pass
+
+
 def pick_image(d, key, spec, cut):
     """The live note image (same base key) whose groups are ALL in this cycle's note groups, saving the most load
     time; None if there is none.  A group id is a hash of the group's ops, so a changed note never matches."""
@@ -381,6 +407,9 @@ def request_image(a, cfg, spec, rules, rec):
     ids = [g for g, _ in note_groups([tuple(o) for o in (spec.get("master_ops") or [])], cut)]
     if len(set(ids)) != len(ids):
         return "dup_groups"
+    if not _sock_ok(os.path.join(d, "kbimg_%s.sock" % ("0" * 16))):
+        return "sock_path_too_long"                       # image socket would exceed the AF_UNIX limit: say so
+    _reap_other_keys(d, key)
     regs = _images(d, key); costs = {}
     for r in regs:
         if r.get("hid") == rec.get("kb_note_image"):

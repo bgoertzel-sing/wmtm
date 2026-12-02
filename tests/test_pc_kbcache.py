@@ -236,3 +236,29 @@ def test_request_image_prefix_with_uncosted_group(tmp_path, monkeypatch):
     assert st.startswith("build "), st
     assert sent and sent[0]["gids"] == [gA, gB]                        # ordered prefix, cheap group kept
     assert sent[0]["costs"] == {gA: None, gB: 1.0}
+
+
+def test_request_image_reports_long_socket_path(tmp_path, monkeypatch):
+    """Review 1 F3: past the AF_UNIX limit the image child's bind() failed silently; now the record says so."""
+    from types import SimpleNamespace
+    d = tmp_path / ("x" * 100); d.mkdir()
+    sp = _spec(NOTE_A); cut = K.split_point(sp["master_ops"])
+    monkeypatch.setattr(K, "cache_key", lambda *a, **k: ("k" * 64, cut))
+    a = SimpleNamespace(out=str(d / "shadow.jsonl"), spec=str(d / "s.json"), petta="p", vendor="v")
+    assert K.request_image(a, {}, sp, [], {}) == "sock_path_too_long"
+
+
+def test_reap_other_key_images(tmp_path):
+    """Review 1 F5: images of another base key (and dead registry entries) are stopped/removed."""
+    p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], start_new_session=True)
+    try:
+        old = {"pid": p.pid, "key": "o" * 64, "hid": "cd" * 8, "gids": [], "prefix": True}
+        dead = {"pid": 2 ** 22 + 12345, "key": "k" * 64, "hid": "ef" * 8, "gids": [], "prefix": True}
+        cur = {"pid": os.getpid(), "key": "k" * 64, "hid": "ab" * 8, "gids": [], "prefix": True}
+        for r in (old, dead, cur):
+            (tmp_path / ("kbimg_%s.json" % r["hid"])).write_text(json.dumps(r))
+        K._reap_other_keys(str(tmp_path), "k" * 64)
+        assert p.wait(timeout=5) != 0
+        assert sorted(x.name for x in tmp_path.glob("kbimg_*.json")) == ["kbimg_%s.json" % cur["hid"]]
+    finally:
+        if p.poll() is None: p.kill()
