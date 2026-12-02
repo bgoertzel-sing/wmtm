@@ -214,9 +214,9 @@ def test_s7_1_derived_items_forgotten_no_later_than_recalled():
     assert gone["d"] <= gone["r"]
 
 
-@pytest.mark.xfail(strict=True, reason="GAP-6 forgetting: no contradiction-resolution trigger (s7.1d); a derived belief "
-                   "that negates a higher-confidence recalled belief is kept")
-def test_s7_1d_contradicting_lower_confidence_derived_belief_is_evicted():
+def test_s7_1d_contradicting_lower_confidence_derived_belief_is_evicted(monkeypatch):
+    """GAP-6 closed by M-04 (contradiction_resolution on): the lower-confidence contradicting derived belief goes."""
+    monkeypatch.setenv("WMTM_CONTRADICTION_RESOLUTION", "1")
     orch = _orch()
     orch.store.admit("r", "the bridge is open", initial_sti=5.0)
     orch._admit_derived([InferenceCandidate(content="unlikely: the bridge is open", confidence=0.4, derived_from=["x"],

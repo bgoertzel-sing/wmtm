@@ -28,6 +28,7 @@ class ForgetRecord:
     derived_from: list[str] = field(default_factory=list)
     deriv_hash: str = ""
     final_confidence: float | None = None   # M-07: stv confidence at eviction (None = unknown / not a reasoner item)
+    reason: str = ""                        # M-04/E-07: why it left ("contradiction", ...); "" = ordinary eviction
 
 
 def content_hash(content: str) -> str:
@@ -157,7 +158,7 @@ class ForgettingLog:
         self._pruned.add("c:" + pruned.content_hash)
         self._pruned.add("d:" + pruned.deriv_hash)
 
-    def record(self, item: WMTMItem, tick: int) -> ForgetRecord:
+    def record(self, item: WMTMItem, tick: int, reason: str = "") -> ForgetRecord:
         """Record that an item was evicted at the given tick."""
         ch = content_hash(item.content)
         rec = ForgetRecord(
@@ -171,6 +172,7 @@ class ForgettingLog:
             derived_from=list(item.derived_from or []),
             deriv_hash=deriv_hash(item.content, item.derived_from, ch),
             final_confidence=_confidence_of(item),
+            reason=str(reason or ""),
         )
         self._add(rec)
         return rec
@@ -259,6 +261,7 @@ class ForgettingLog:
                     "final_sti": rec.final_sti,
                     "derived_from": rec.derived_from,
                     **({"final_confidence": rec.final_confidence} if rec.final_confidence is not None else {}),
+                    **({"reason": rec.reason} if rec.reason else {}),
                 }
                 for rec in self._records
             ],
@@ -294,6 +297,7 @@ class ForgettingLog:
                 final_sti=rec_d.get("final_sti", 0.0),
                 derived_from=rec_d.get("derived_from", []) or [],
                 final_confidence=rec_d.get("final_confidence"),
+                reason=rec_d.get("reason", "") or "",
             )
             # F1 §4: the derivation key is not persisted (state format unchanged); recomputed from content_hash + sources
             rec.deriv_hash = deriv_hash("", rec.derived_from, rec.content_hash)

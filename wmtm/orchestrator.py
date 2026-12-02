@@ -84,6 +84,8 @@ class WMTMOrchestrator:
         self.trivial_filter = True         # GAP-5: pc_admit.TRIVIAL_RULE on PeTTaChainer candidates (flag admit_trivial_filter)
         self.trivial_refused = []          # GAP-5: last 200 refusals {cycle, rule, reason, goal}; count in trivial_refused_n
         self.trivial_refused_n = 0
+        self.contradiction_log = []         # M-04: last 200 {cycle, action refused|evicted, id, content_hash, reason}
+        self.contradiction_n = {}           # M-04: counts by action
         self.context_rel = None            # Track P: relevance of items to the last real request (context.request_relevance)
         self._recall_used = [-1, 0]        # design s8.3: [cycle, new recalled items admitted in that cycle]
         self._wb_cfg = None                # M-03 (ii) / M-11: eviction_writeback thresholds (None = switch off)
@@ -273,8 +275,11 @@ class WMTMOrchestrator:
     def _admit_derived(self, candidates: list) -> list:
         """Admit novel, non-forgotten derived candidates; return admitted items."""
         admitted = []
+        contra = self._contradiction_settings() if candidates else None    # M-04: None = flag off (unchanged path)
         for i, cand in enumerate(candidates):
             if self._is_skipworthy(cand) or self._is_trivial(cand):
+                continue
+            if contra is not None and not self._resolve_contradiction(cand, contra):
                 continue
             item = self._admit_candidate(cand, i)
             if item is not None:
@@ -283,6 +288,63 @@ class WMTMOrchestrator:
                     self.utility.record_inferred_from(pid, self._cycle)   # M-02: the tick is kept only with the flag on
         self._log_capacity_evictions()
         return admitted
+
+    def _contradiction_settings(self):
+        """M-04: contradiction_resolution settings from the runtime config (None = flag off).  Never raises."""
+        try:
+            from . import runtime_config as _rc
+            from .contradiction import settings
+            return settings(_rc.resolve(self.runtime_state_dir))
+        except Exception:
+            return None
+
+    def _resolve_contradiction(self, cand, contra) -> bool:
+        """M-04 (s7.1d): keep exactly one belief per conflict key.  -> True if cand may be admitted.
+
+        Same key, opposite polarity: the higher-confidence side stays (ties: the resident stays); the other is refused
+        (cand) or evicted (residents), each logged in the forgetting log with reason "contradiction".  A kept derived
+        belief's confidence is multiplied by contradiction_penalty (s10)."""
+        from . import contradiction as C
+        from .item import WMTMItem
+        opp = C.conflicts(cand, self.store.get_active_set())
+        if not opp:
+            return True
+        dflt = contra["recalled_confidence"]
+        cc = C.confidence(getattr(cand, "provenance", None), getattr(cand, "confidence", dflt))   # stv, else the candidate's own
+        top = max(C.confidence(it.provenance, dflt) for it in opp)
+        if cc > top:
+            for it in opp:
+                ev = self.store.evict(it.id)
+                if ev is not None:
+                    self.forget_log.record(ev, self._cycle, reason=C.REASON)
+                    self.utility.remove(ev.id)
+                    self._note_contradiction("evicted", ev.id, ev.content)
+            prov = getattr(cand, "provenance", None)
+            if isinstance(prov, dict):
+                cand.provenance = dict(prov)
+                stv = cand.provenance.get("stv")
+                if stv is not None and len(stv) > 1:
+                    cand.provenance["stv"] = [stv[0], round(float(stv[1]) * contra["penalty"], 6)] + list(stv[2:])
+                cand.provenance["contradiction_penalised"] = int(prov.get("contradiction_penalised") or 0) + 1
+            cand.confidence = round(float(cand.confidence) * contra["penalty"], 6)
+            return True
+        ghost = WMTMItem(id="refused-contradiction-%d-%d" % (self._cycle, sum(self.contradiction_n.values())),
+                         content=cand.content, source_type="derived", derived_from=list(cand.derived_from or []),
+                         provenance=getattr(cand, "provenance", None))
+        self.forget_log.record(ghost, self._cycle, reason=C.REASON)
+        self._note_contradiction("refused", None, cand.content)
+        for it in opp:
+            if it.source_type == "derived" and C.confidence(it.provenance, dflt) == top:
+                C.penalise(it, contra["penalty"])
+                break
+        return False
+
+    def _note_contradiction(self, action, item_id, content) -> None:
+        from .forgetting_log import content_hash
+        self.contradiction_n[action] = self.contradiction_n.get(action, 0) + 1
+        self.contradiction_log = (self.contradiction_log + [{"cycle": self._cycle, "action": action, "id": item_id,
+                                                             "content_hash": content_hash(content),
+                                                             "reason": "contradiction"}])[-200:]
 
     def _is_trivial(self, cand) -> bool:
         """GAP-5 TRIVIAL_RULE (pc_admit.trivial_reason): refuse a PeTTaChainer conclusion whose proof is only an nwdef

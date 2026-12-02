@@ -259,6 +259,13 @@ SPEC = {
     "cache_max_bytes":     ("WMTM_SEMPARSE_CACHE_MAX_BYTES", int, 20_000_000, None),
     # M-07: forgetting-log window (records); keys pruned from it stay forgotten (forgetting_log._PrunedKeys)
     "forgetting_log_max":  ("WMTM_FORGETTING_LOG_MAX", int, 500, None),
+    # M-04 (S2 design part a; design s7.1d/s10/s12.4): contradiction resolution at derived admission, off by default.
+    # Idea from Khellar Crawford's Parser Clerk (built from scratch in wmtm).  Same conflict key, opposite polarity:
+    # the higher-confidence belief stays (confidence x contradiction_penalty), the other is refused / evicted.
+    "contradiction_resolution": ("WMTM_CONTRADICTION_RESOLUTION", bool, False, None),
+    "contradiction_penalty": ("WMTM_CONTRADICTION_PENALTY", float, 0.5, None),            # s10 contradiction_penalty
+    # ASSUMPTION (not in the design): recalled / user items carry no confidence; they count as this value.
+    "contradiction_recalled_confidence": ("WMTM_CONTRADICTION_RECALLED_CONFIDENCE", float, 0.8, None),
 }
 
 
