@@ -129,6 +129,7 @@ class WMTM:
         self._orchestrator = None
         self._recall_bridge = None
         self._journal_clusters = None
+        self.correction_log = []           # E-07: [{cluster, stmt, hash, by_cluster, by_stmt, reason}] of the last parse
         self._last_refresh = 0
         self._lock = threading.Lock()
         self._turn = threading.local()
@@ -172,6 +173,9 @@ class WMTM:
             from .recall_bridge import parse_journal, RecallBridge
             lines = self.journal.read_lines()
             clusters = parse_journal(resolve_supersedes(lines))
+            if self._flags().get("statement_corrections"):     # E-07 (off by default): newer statement supersedes older
+                from .corrections import apply as _corr
+                clusters, self.correction_log = _corr(clusters)
             self._journal_clusters = clusters
             self._last_refresh = time.time()
             self._recall_bridge = RecallBridge(clusters)
