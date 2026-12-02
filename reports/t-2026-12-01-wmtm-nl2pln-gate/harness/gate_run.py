@@ -41,18 +41,21 @@ os.makedirs(OUT, exist_ok=True)
 USAGE = os.path.join(OUT, "usage.jsonl")
 def spent():
     s = 0.0
-TASK_RUNS = "/srv/hive-evidence/t-2026-12-01-wmtm-nl2pln-gate/runs"
-def spent_task():
-    """Cumulative spend over every usage.jsonl of this task (all runs), not just this run (review 3, finding 5)."""
-    import glob
-    fs = set(glob.glob(TASK_RUNS + "/*/usage.jsonl")) | ({USAGE} if os.path.exists(USAGE) else set())
-    return sum(usd(json.loads(l)) for f in fs for l in open(f) if l.strip() and "prompt_tokens" in l)
     if os.path.exists(USAGE):
         for l in open(USAGE):
             d = json.loads(l)
             if "prompt_tokens" in d:
                 s += (d["prompt_tokens"] or 0) * 5e-6 + (d["completion_tokens"] or 0) * 25e-6
     return s
+def usd(d):
+    """Same pricing as spent() in this script (5e-6/25e-6 per token, no cache terms)."""
+    return (d.get("prompt_tokens") or 0) * 5e-6 + (d.get("completion_tokens") or 0) * 25e-6
+TASK_RUNS = "/srv/hive-evidence/t-2026-12-01-wmtm-nl2pln-gate/runs"
+def spent_task():
+    """Cumulative spend over every usage.jsonl of this task (all runs), not just this run (review 3, finding 5)."""
+    import glob
+    fs = set(glob.glob(TASK_RUNS + "/*/usage.jsonl")) | ({USAGE} if os.path.exists(USAGE) else set())
+    return sum(usd(json.loads(l)) for f in fs for l in open(f) if l.strip() and "prompt_tokens" in l)
 def _cb(kwargs, resp, start, end):
     u = getattr(resp, "usage", None)
     with open(USAGE, "a") as f:

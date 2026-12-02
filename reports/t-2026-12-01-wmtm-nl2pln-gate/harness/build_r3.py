@@ -39,14 +39,15 @@ o["atoms"]={"emitted":n_em,"dropped_rules":len(g["dropped_rules"]),"loaded":len(
   "emitted_head_uses_by_predicate":em.most_common()}
 o["hook_inputs"]=json.load(open(EV+"/runs/gate_parser/hook_inputs.json"))
 # conclusions
+PRIV=json.load(open(EV+"/private/evidence_strings_r3.json"))  # note-derived evidence wording, not in the repo
 V=json.load(open(EV+"/private/token_names_r3.json"))  # note-derived names: kept in evidence, not in the repo
 nd=json.load(open(EV+"/runs/gate_parser/goals_note_dependent.json"))["note_dependent"]; e=json.load(open(EV+"/runs/gate_parser/engine_confirm.json"))["q"]
 cs=[]
 for i,(goal,rule) in enumerate(nd.items(),1):
     if rule=="part_located":
-        f=goal.split()[1]; v,kind,ev="C","inference (2 premises)",f"s02 lists {V.get(f,f)} in the bundle, and the bundle path is under /tmp"
+        f=goal.split()[1]; v,kind,ev="C","inference (2 premises)",PRIV["part_located_ev_format"].format(name=V.get(f,f))  # note-derived wording kept in evidence private/ (review 4, finding 1)
     else:
-        v,kind,ev="C","restatement (1 premise, BecauseOf renamed to Because)","s03 says the branch was not pushed because there were no credentials"
+        v,kind,ev="C",PRIV["other_kind"],PRIV["other_ev"]
     cs.append({"id":f"P{i:02d}","goal":goal,"rule":rule,"proved":"(by " in str(e.get(goal,"")),"verdict":v,"kind":kind,"evidence":ev})
 o["conclusions"]=cs
 # six clerk-ab runs on the same 2 notes

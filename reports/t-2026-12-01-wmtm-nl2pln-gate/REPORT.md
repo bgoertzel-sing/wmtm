@@ -1,12 +1,22 @@
-# t-2026-12-01-wmtm-nl2pln-gate: result 4 (addresses review 3)
+# t-2026-12-01-wmtm-nl2pln-gate: result 5 (addresses review 4 of result 4; review 3 rows kept below)
 
 ## Summary
 
-The gate parsed 2 real notes (12 sentences) with PLN-RAG's NL2PLN parser through `CanonicalPLNParser.parse_batch` with provider caching, loaded the output into PeTTaChainer with the pinned rules, and checked whether anything beyond restatements proves. Review 3 accepted the numbers but failed result 3 on handling: note-derived atoms were committed to wmtm, the evidence folder was missing, two note fragments were quoted, and the adapter code had a digit-based instance test that the pre-committed mapping lacks. Result 4 makes no new model calls. All note-derived files now live only in /srv/hive-evidence/t-2026-12-01-wmtm-nl2pln-gate/ (with SHA256SUMS), the branch history has been rewritten so no commit contains them, and this report carries only IDs, rule names, hashes and counts.
+The gate parsed 2 real notes (12 sentences) with PLN-RAG's NL2PLN parser through `CanonicalPLNParser.parse_batch` with provider caching, loaded the output into PeTTaChainer with the pinned rules, and checked whether anything beyond restatements proves. Review 3 accepted the numbers but failed result 3 on handling: note-derived atoms were committed to wmtm, the evidence folder was missing, two note fragments were quoted, and the adapter code had a digit-based instance test that the pre-committed mapping lacks. Results 4 and 5 make no new model calls. All note-derived files now live only in /srv/hive-evidence/t-2026-12-01-wmtm-nl2pln-gate/ (with SHA256SUMS), the local branch history has been rewritten so no commit on it contains them (older remote branches on the hive origin still hold earlier commits; see review 4 row 5), and this report carries only IDs, rule names, hashes and counts.
 
 **The adapter finding changes the verdict.** Under the mapping as committed before the model calls (c750bd4), the 8 IsA subjects become SubsetOf instead of Member, and 8 extra subset_is_part goals prove on the engine. I judge all 8 **wrong**: each subject is a single named thing (a task, a post, a patch, a branch, a folder), so reading it as a part of its class is an adapter error. Under the committed mapping the gate therefore gives **7 correct and 8 wrong** note-dependent goals (6 of the correct ones are one inference pattern from one sentence, and 1 is a restatement). The 7 correct goals are unaffected by the mapping. With the undeclared digit test the result is 7 correct and 0 wrong, but that test was added after the first calls, so I do not count it.
 
 **Recommendation:** do not run the full arm as-is. More wrong goals than correct ones under the pre-committed mapping fails the spirit of the pass rule (at least 22 correct and at most 6 wrong on the full run). If andy wants to continue, the cheaper next step is to pre-commit an instance rule (for example, the digit test or Name-binding extended to file/task identifiers) *before* any new calls, then rerun this same 2-note gate (about USD 0.31). Cost findings are unchanged: USD 0.15 to 0.16 per note, under half of Man Hin's A runs. Total spend USD 1.951 of the USD 3 cap; this result added USD 0.
+
+## Review 4 findings, row by row
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | Note paraphrase in harness/build_r3.py:47,49 (blocking) | The two evidence strings moved to private/evidence_strings_r3.json in the evidence folder; build_r3.py now loads them from there (format string, no eval). Rebuilding reproduces the 7 r3 conclusions exactly. I scanned the whole committed tree for 5-word fragments of the note text and note-derived names: no hits. |
+| 2 | Key evidence unreadable (mode 600) | cacheprobe.json, gate_parser/engine_confirm.log and gate_parser_strict/engine_confirm_partial.log are now 644; no file under runs/ lacks group read. Strict goals 1-8 (S01-S08) were rerun one per process, so the "8 wrong" half rests on readable pergoal/g1-g8.json, not the partial log. private/ stays group-readable (640) for reviewers. |
+| 3 | spent_task() spliced into spent() in gate_batch.py, gate_run.py | Fixed: spent() body restored; usd() added per script at that script's own rates; spent_task() defined after it. Tested in isolation: both return numbers, no NameError. |
+| 4 | SHA256SUMS lists __pycache__ files | Regenerated from tracked files only (git ls-files); sha256sum -c passes in a clean checkout. |
+| 5 | Old remote branches still hold note atoms | Not something I can change from here (no push credentials; andy's rule is not to request rewrites). The report no longer says history was rewritten without qualification: only the local branch was. Deleting hive/t-2026-12-01-wmtm-nl2pln-gate (ada5559) and ...-r2 (d1ba61d) on the origin is a human decision. |
 
 ## Review 3 findings, row by row
 
@@ -23,7 +33,7 @@ The gate parsed 2 real notes (12 sentences) with PLN-RAG's NL2PLN parser through
 
 Engine sanity in every engine process: canary (Member grace person) proved, negative control (Member grace robot) returned only the population prior, add_fail 0, pred_fail 0. Rules seeded_rules.sph-660127d9.metta; PeTTa 3681b9b, PeTTaChainer bdae8d7e.
 
-The strict run first ran all 15 goals in one process. Goals 1 to 8 answered, goal 9 answered, goal 10 hit a Prolog stack resource error, and I stopped the process at 3.1 GB RSS (host memory guard). Goals 9 to 15 were then rerun one per process (`ONLY_GOALS`, ulimit 4 GB); all proved. Logs: runs/gate_parser_strict/engine_confirm_partial.log and pergoal/.
+The strict run first ran all 15 goals in one process; goal 10 hit a Prolog stack resource error and I stopped it at 3.1 GB RSS. In result 5 **all 15 strict goals were rerun one per process** (`ONLY_GOALS`, ulimit 4 GB), so every strict proof now has its own readable JSON: runs/gate_parser_strict/pergoal/g1.json to g15.json (strict goals 1-8 = S01-S08, 9-15 = P01-P07), merged in engine_confirm_strict_merged.json. All 15 proved; in each process the canary proved, the negative control did not, add_fail 0, pred_fail 0. The earlier partial log is kept but no longer needed.
 
 | ID | rule | default mapping (digit test) | committed mapping (strict) | C/W/U | kind |
 |---|---|---|---|---|---|
