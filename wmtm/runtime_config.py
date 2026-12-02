@@ -185,6 +185,10 @@ SPEC = {
     "shadow_min_interval_s": ("WMTM_PC_SHADOW_MIN_INTERVAL", float, 300.0, None),
     # Track P: recall/context plumbing (wmtm/context.py).  Each switch off = the rc2 behaviour.
     "forget_one_rule":     ("WMTM_FORGET_ONE_RULE", bool, True, None),   # F1 §9: every path records evictions in the forgetting log
+    # M-12 (S2; design s7.1a/s10 sti_boost_on_use): relevance stimulus is a fixed amount, not (top STI + 1); off by default
+    "bounded_stimulus":    ("WMTM_BOUNDED_STIMULUS", bool, False, None),
+    "stimulus_max":        ("WMTM_STIMULUS_MAX", float, 10.0, None),          # boost of the best-matching resident
+    "attention_rescale_limit": ("WMTM_ATTENTION_RESCALE_LIMIT", float, 1000.0, None),  # tier max above this -> rescaled to stimulus_max (legacy state)
     # M-05 (S2 design part a; design s7.1c/s7.1b/s10/s12.1): composite capacity eviction (wmtm/eviction.py), off by default
     "composite_eviction":  ("WMTM_COMPOSITE_EVICTION", bool, False, None),
     "eviction_weights":    ("WMTM_EVICTION_WEIGHTS", str, "0.4,0.4,0.2", None),     # w_sti, w_util, w_lti (s7.1c)
