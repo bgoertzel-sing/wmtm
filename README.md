@@ -245,6 +245,7 @@ Not flags: `goal_requests` and `goal_notes` are filled in internally by the goal
 | `recall_lti_weight` | `WMTM_RECALL_LTI_WEIGHT` | float | `0.0` | M-06: recall score term `w * min(log10(1 + lti), cap)` from the persisted LTI, added only to a cluster that already matches the query or the graph (score > 0). 0 = no term, ranking unchanged. | `wmtm/recall_bridge.py` |
 | `recall_lti_cap` | `WMTM_RECALL_LTI_CAP` | float | `8.0` | M-06: cap on `log10(1 + lti)` (8 = about 1e8, the top of live values), so the term is at most `recall_lti_weight * cap`. | `wmtm/recall_bridge.py` |
 | `cleanup_protect_recent` | `WMTM_CLEANUP_PROTECT_RECENT` | bool | `true` | Track P: recall/context plumbing (wmtm/context.py).  Each switch off = the rc2 behaviour. stale cleanup spares fresh recalls | `wmtm/context.py:676` |
+| `recall_skip_noise` | `WMTM_RECALL_SKIP_NOISE` | bool | `true` | S2X-4: recall skips clusters that stale cleanup Tier 0 would evict as operational noise in the same turn (stops the admit/evict loop). Off = the pre-S2X-4 behaviour | `wmtm/api.py:338` |
 | `cleanup_grace_turns` | `WMTM_CLEANUP_GRACE_TURNS` | int | `10` | ... recalled/relevant within N cycles | `wmtm/context.py:678` |
 | `cleanup_grace_s` | `WMTM_CLEANUP_GRACE_S` | float | `1800.0` | ... or within N seconds | `wmtm/context.py:679` |
 | `context_rank` | `WMTM_CONTEXT_RANK` | bool | `true` | block ranked by request relevance + STI | `wmtm/context.py:575` `wmtm/context.py:940` |

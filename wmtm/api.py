@@ -327,9 +327,15 @@ class WMTM:
                 skw.update(_recall_lti_kw(pcfg))          # M-06: {} with recall_lti_weight 0 (the default)
                 candidates = rb.recall(user_msg, store, top_k=top_k, floor=_recall_floor(pcfg), **skw) if top_k > 0 else []
                 admitted_snippets = []
+                skip_noise = bool(_ctx.setting(pcfg, "recall_skip_noise"))   # S2X-4
                 for c in candidates:
                     if c.cluster_id not in store:
                         if _ctx.is_duplicate_topic(c.content, admitted_snippets):
+                            continue
+                        # S2X-4: stale cleanup Tier 0 evicts a utility-0 noise item in this same turn (before the
+                        # recent-recall protection), so admitting one only wastes a recall slot and a forgetting-log
+                        # record, every turn.  Recall and cleanup now agree; the noise list itself is unchanged.
+                        if skip_noise and _ctx.is_operational_noise(c.content or ""):
                             continue
                         if not orch.take_recall_slot(budget):
                             break
