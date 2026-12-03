@@ -28,8 +28,13 @@ def test_noise_fixture_is_noise():
     assert ctx.is_operational_noise(NOISY.split("EventNote")[1])
 
 
+def test_default_is_off():
+    from wmtm.runtime_config import SPEC
+    assert SPEC["recall_skip_noise"][2] is False        # review 1: defaults stay byte-identical; on in s2_all only
+
+
 def test_flag_on_noise_never_admitted(tmp_path):
-    m = _mem(tmp_path, journal=JOURNAL)
+    m = _mem(tmp_path, {"recall_skip_noise": True}, journal=JOURNAL)
     for _ in range(3):
         _turn(m)
     st = _state(tmp_path)
@@ -38,8 +43,9 @@ def test_flag_on_noise_never_admitted(tmp_path):
     assert OTTER_ID in st["store"]["items"]                      # real recall unaffected
 
 
-def test_flag_off_is_pre_s2x4_admit_evict_loop(tmp_path):
-    m = _mem(tmp_path, {"recall_skip_noise": False}, journal=JOURNAL)
+@pytest.mark.parametrize("flags", [None, {"recall_skip_noise": False}], ids=["defaults", "flag_off"])
+def test_flag_off_is_pre_s2x4_admit_evict_loop(tmp_path, flags):
+    m = _mem(tmp_path, flags, journal=JOURNAL)
     for _ in range(3):
         _turn(m)
     st = _state(tmp_path)

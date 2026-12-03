@@ -9,7 +9,8 @@
   "writeback_lti,recall_lti_weight,recall_lti_cap": "M-06 t-2026-12-02-wmtm-m06-lti-recall (proposed 0.1, log10 cap 8)",
   "forget_one_rule,forgetting_log_max": "M-07 t-2026-11-26-wmtm-m07-forgetting-log (already default on / 500)",
   "recall_semantic,recall_semantic_min_sim": "M-09 t-2026-11-27-wmtm-m09-semantic-recall (0.6); on only if CPU time fits the replay, see report",
-  "bounded_stimulus,stimulus_max,attention_rescale_limit": "M-12 t-2026-12-02-wmtm-m12-attention-growth (10, 1000)"
+  "bounded_stimulus,stimulus_max,attention_rescale_limit": "M-12 t-2026-12-02-wmtm-m12-attention-growth (10, 1000)",
+  "recall_skip_noise,eviction_grace_cycles": "S2X-4 / S2X-3 t-2026-12-02-wmtm-s2-interactions (on / 2)"
  },
  "usefulness_signal": true,
  "utility_display_weight": 0.0,
@@ -37,5 +38,6 @@
  "recall_semantic_min_sim": 0.6,
  "bounded_stimulus": true,
  "stimulus_max": 10.0,
- "attention_rescale_limit": 1000.0
+ "attention_rescale_limit": 1000.0,
+ "recall_skip_noise": true
 }

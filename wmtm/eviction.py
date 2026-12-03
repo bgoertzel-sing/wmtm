@@ -14,7 +14,8 @@ from typing import Optional
 DEFAULT_WEIGHTS = (0.4, 0.4, 0.2)     # s7.1c: STI, utility, LTI
 DEFAULT_DERIVED_PENALTY = 1.5         # s10 derived_eviction_penalty
 DEFAULT_MIN_UTILITY = 2.0             # s10 min_utility (s7.1b age review)
-DEFAULT_GRACE = 2                     # S2X-3: cycles a fresh item is ranked last for capacity eviction
+DEFAULT_GRACE = 2                     # S2X-3: cycles a fresh item is ranked last for capacity eviction (s3.5/s7.1c;
+                                      # tuned on the s12.3 simulation only: 2 is the single value where both s12.3 checks hold)
 
 
 def _weights(raw) -> tuple:
@@ -69,9 +70,12 @@ def composite_score(item, cfg: Optional[dict] = None) -> float:
 
 
 def lowest(items, cfg: dict):
-    """The item to evict under capacity pressure: lowest composite; ties -> first in insertion order."""
-    # S2X-3: a fresh item (survived < eviction_grace_cycles) has had no chance to be used yet, so its utility 0 is
-    # not evidence; it ranks after every item past its grace.  Among equals the longest survivor goes first.
+    """The item to evict under capacity pressure: items past their grace first, then lowest composite (s7.1c);
+    ties -> the longest survivor (highest survived)."""
+    # S2X-3 (design addition, allowed by the order): s3.5 (docs/wmtm_design_doc.txt l.137-140) says utility tracks how
+    # useful an item has been 'to inform eviction decisions', and s7.1c (l.270-274) evicts the lowest composite.  A fresh
+    # item (survived < eviction_grace_cycles) has had no cycle in which it could be used (s3.5 record_use/record_miss), so
+    # its utility 0 is not evidence; it ranks after every item past its grace.  Among equals the longest survivor goes first.
     grace = int(cfg.get("grace", DEFAULT_GRACE)) if cfg else DEFAULT_GRACE
     return min(items, key=lambda it: (getattr(it, "survived", it.age) < grace, composite_score(it, cfg),
                                       -getattr(it, "survived", it.age)))

@@ -242,7 +242,7 @@ SPEC = {
     "writeback_lti":       ("WMTM_WRITEBACK_LTI", bool, False, None),
     "recall_lti_weight":   ("WMTM_RECALL_LTI_WEIGHT", float, 0.0, None),
     "recall_lti_cap":      ("WMTM_RECALL_LTI_CAP", float, 8.0, None),
-    "recall_skip_noise":   ("WMTM_RECALL_SKIP_NOISE", bool, True, None),   # S2X-4: recall skips what cleanup Tier 0 evicts
+    "recall_skip_noise":   ("WMTM_RECALL_SKIP_NOISE", bool, False, None),  # S2X-4: recall skips what cleanup Tier 0 evicts (on in s2_all)
     "cleanup_protect_recent": ("WMTM_CLEANUP_PROTECT_RECENT", bool, True, None),  # stale cleanup spares fresh recalls
     "cleanup_grace_turns": ("WMTM_CLEANUP_GRACE_TURNS", int, 10, None),   # ... recalled/relevant within N cycles
     "cleanup_grace_s":     ("WMTM_CLEANUP_GRACE_S", float, 1800.0, None), # ... or within N seconds
