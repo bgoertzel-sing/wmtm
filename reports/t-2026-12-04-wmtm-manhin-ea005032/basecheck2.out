@@ -1,0 +1,10 @@
+A0 off byte_identical_after_specializing_change=Y
+A0 all byte_identical_after_specializing_change=Y
+A1 off byte_identical_after_specializing_change=Y
+A1 all byte_identical_after_specializing_change=Y
+r1 off byte_identical_after_specializing_change=Y
+r1 all byte_identical_after_specializing_change=Y
+r2 off byte_identical_after_specializing_change=Y
+r2 all byte_identical_after_specializing_change=Y
+r3 off byte_identical_after_specializing_change=Y
+r3 all byte_identical_after_specializing_change=Y
