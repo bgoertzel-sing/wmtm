@@ -15,12 +15,26 @@ import os, re, sys
 from .name_resolve import slug
 
 
+def upstream_lower():
+    """The upstream PeTTaChainer lowering module.  semantic-parsing-hitl 377c05f6 (in ea005032) moved it to
+    tmpl/lower_pettachainer.py and left only shared helpers (render, Str, fmt_num, SUBSTRATE) in tmpl/lower.py; older
+    pins (24e37182, 660127d9, 32722e26) have it in tmpl/lower.py.  Pick the new module when the checkout has it, else
+    the old one (t-2026-12-04-wmtm-manhin-ea005032).  Only a missing module falls back: an error inside
+    lower_pettachainer is raised, never hidden."""
+    import importlib, importlib.util
+    try:
+        has_new = importlib.util.find_spec("tmpl.lower_pettachainer") is not None
+    except ModuleNotFoundError:
+        has_new = False
+    return importlib.import_module("tmpl.lower_pettachainer" if has_new else "tmpl.lower")
+
+
 def _tmpl(tdir):
     tdir = os.path.expanduser(tdir)
     if tdir not in sys.path:
         sys.path.insert(0, tdir)
-    from tmpl import lower as L, blocks as B, catalog as CAT   # noqa: E402 (upstream, MIT)
-    return L, B, CAT
+    from tmpl import blocks as B, catalog as CAT   # noqa: E402 (upstream, MIT)
+    return upstream_lower(), B, CAT
 
 
 def seeded_rules(tdir):

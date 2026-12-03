@@ -467,7 +467,8 @@ def _master_load(cfg, atoms):
     import sys as _sys
     if tdir not in _sys.path:
         _sys.path.insert(0, tdir)
-    from tmpl import lower as _lower
+    from .master_loader import upstream_lower
+    _lower = upstream_lower()      # tmpl.lower_pettachainer at ea005032+, tmpl.lower before (377c05f6)
     preds = list(_lower.predicates(_lower.MASTER))
     classes = set()
     for a in atoms:
