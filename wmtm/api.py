@@ -83,6 +83,24 @@ def _recall_semantic_kw(cfg):
     return {"semantic": True, "semantic_min_sim": ms}
 
 
+def _recall_lti_kw(cfg):
+    """M-06 flags recall_lti_weight (default 0) / recall_lti_cap -> recall() kwargs; {} when the weight is not > 0,
+    so the default call is exactly the pre-M-06 one.  Never raises (invalid = {} / cap 8)."""
+    try:
+        w = float(_ctx.setting(cfg, "recall_lti_weight"))
+        if not (w > 0) or w == float("inf"):
+            return {}
+    except Exception:
+        return {}
+    try:
+        cap = float(_ctx.setting(cfg, "recall_lti_cap"))
+        if not (cap > 0) or cap == float("inf"):
+            raise ValueError
+    except Exception:
+        cap = 8.0
+    return {"lti_weight": w, "lti_cap": cap}
+
+
 def drain_pending_derives(pending_path):
     """Read + clear the pending-derives file under the same flock that
     derive() uses, so an append landing between read and clear is never
@@ -306,11 +324,18 @@ class WMTM:
                         if v > 0:
                             skw[k] = v
                 skw.update(_recall_semantic_kw(pcfg))     # M-09: {} with recall_semantic off (the default)
+                skw.update(_recall_lti_kw(pcfg))          # M-06: {} with recall_lti_weight 0 (the default)
                 candidates = rb.recall(user_msg, store, top_k=top_k, floor=_recall_floor(pcfg), **skw) if top_k > 0 else []
                 admitted_snippets = []
+                skip_noise = bool(_ctx.setting(pcfg, "recall_skip_noise"))   # S2X-4
                 for c in candidates:
                     if c.cluster_id not in store:
                         if _ctx.is_duplicate_topic(c.content, admitted_snippets):
+                            continue
+                        # S2X-4: stale cleanup Tier 0 evicts a utility-0 noise item in this same turn (before the
+                        # recent-recall protection), so admitting one only wastes a recall slot and a forgetting-log
+                        # record, every turn.  Recall and cleanup now agree; the noise list itself is unchanged.
+                        if skip_noise and _ctx.is_operational_noise(c.content or ""):
                             continue
                         if not orch.take_recall_slot(budget):
                             break
@@ -329,7 +354,12 @@ class WMTM:
                     for iid in recall_scores:
                         orch.utility.mark_relevant(iid, orch._cycle)
                 t = lap("recall_s", t)
-                stim_scores = _ctx.relevance_stimulus(store, rb, user_msg, orch) or {}
+                stim_kw = {}
+                if _ctx.setting(pcfg, "bounded_stimulus"):     # M-12: off -> the call is exactly the old one
+                    smx = float(_ctx.setting(pcfg, "stimulus_max"))
+                    _ctx.rescale_attention(store, smx, float(_ctx.setting(pcfg, "attention_rescale_limit")))
+                    stim_kw = {"stimulus_max": smx}
+                stim_scores = _ctx.relevance_stimulus(store, rb, user_msg, orch, **stim_kw) or {}
                 for iid, sc in stim_scores.items():   # Track P: residents matching this request count as recalled now
                     it = store.get(iid)
                     if protect and sc > 0 and it is not None:

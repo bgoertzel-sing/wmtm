@@ -192,11 +192,16 @@ SPEC = {
     "shadow_min_interval_s": ("WMTM_PC_SHADOW_MIN_INTERVAL", float, 300.0, None),
     # Track P: recall/context plumbing (wmtm/context.py).  Each switch off = the rc2 behaviour.
     "forget_one_rule":     ("WMTM_FORGET_ONE_RULE", bool, True, None),   # F1 §9: every path records evictions in the forgetting log
+    # M-12 (S2; design s7.1a/s10 sti_boost_on_use): relevance stimulus is a fixed amount, not (top STI + 1); off by default
+    "bounded_stimulus":    ("WMTM_BOUNDED_STIMULUS", bool, False, None),
+    "stimulus_max":        ("WMTM_STIMULUS_MAX", float, 10.0, None),          # boost of the best-matching resident
+    "attention_rescale_limit": ("WMTM_ATTENTION_RESCALE_LIMIT", float, 1000.0, None),  # tier max above this -> rescaled to stimulus_max (legacy state)
     # M-05 (S2 design part a; design s7.1c/s7.1b/s10/s12.1): composite capacity eviction (wmtm/eviction.py), off by default
     "composite_eviction":  ("WMTM_COMPOSITE_EVICTION", bool, False, None),
     "eviction_weights":    ("WMTM_EVICTION_WEIGHTS", str, "0.4,0.4,0.2", None),     # w_sti, w_util, w_lti (s7.1c)
     "derived_eviction_penalty": ("WMTM_DERIVED_EVICTION_PENALTY", float, 1.5, None),  # s10: derived composite / this
     "eviction_min_utility": ("WMTM_EVICTION_MIN_UTILITY", float, 2.0, None),      # s10/s7.1b: keep + reset age above this
+    "eviction_grace_cycles": ("WMTM_EVICTION_GRACE_CYCLES", int, 2, None),      # S2X-3: fresh items ranked last this long
     # M-02 (S2 design part a; design s3.5/s12.1): utility measures use (echo, reasoned from), not display; off by default
     "usefulness_signal":   ("WMTM_USEFULNESS_SIGNAL", bool, False, None),
     "utility_display_weight": ("WMTM_UTILITY_DISPLAY_WEIGHT", float, 0.0, None),   # per display (shown_count)
@@ -232,6 +237,14 @@ SPEC = {
     # keyword-only (logged once), never a download.  min_sim: cosine a cluster found only by embedding must exceed.
     "recall_semantic":     ("WMTM_RECALL_SEMANTIC", bool, False, None),
     "recall_semantic_min_sim": ("WMTM_RECALL_SEMANTIC_MIN_SIM", float, 0.6, None),
+    # M-06 (t-2026-12-02-wmtm-m06-lti-recall; design s3.3 step 2, s7.1c, s8.1c): long-term importance in recall.
+    # writeback_lti: write the item's attention.lti as (WMTMLTI <cluster> <x>) on writeback / eviction writeback.
+    # recall_lti_weight: score term w * min(log10(1 + lti), cap), added only to a cluster that already matches the
+    # query or the graph (score > 0); 0 = no term (ranking unchanged).  cap bounds it (8 = live values up to 1e8).
+    "writeback_lti":       ("WMTM_WRITEBACK_LTI", bool, False, None),
+    "recall_lti_weight":   ("WMTM_RECALL_LTI_WEIGHT", float, 0.0, None),
+    "recall_lti_cap":      ("WMTM_RECALL_LTI_CAP", float, 8.0, None),
+    "recall_skip_noise":   ("WMTM_RECALL_SKIP_NOISE", bool, False, None),  # S2X-4: recall skips what cleanup Tier 0 evicts (on in s2_all)
     "cleanup_protect_recent": ("WMTM_CLEANUP_PROTECT_RECENT", bool, True, None),  # stale cleanup spares fresh recalls
     "cleanup_grace_turns": ("WMTM_CLEANUP_GRACE_TURNS", int, 10, None),   # ... recalled/relevant within N cycles
     "cleanup_grace_s":     ("WMTM_CLEANUP_GRACE_S", float, 1800.0, None), # ... or within N seconds

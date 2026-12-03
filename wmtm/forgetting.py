@@ -58,6 +58,9 @@ class ForgettingPolicy:
                 # M-05 (flag on), design s7.1b: at max_age keep and reset age if utility > min_utility, else evict
                 if item.age >= age_limit:
                     if item.utility > ecfg["min_utility"]:
+                        # S2X-1: keep the survival count (s7.2 / s10 promotion_survival_cycles) apart from the reset age
+                        if item.survival < 0:
+                            item.survival = item.age
                         item.age = 0
                     else:
                         evicted.append(store.evict(item.id))

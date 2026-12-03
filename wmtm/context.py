@@ -388,7 +388,7 @@ def extract_distinctive_phrases(content):
         yield m.group(1)
 
 
-def relevance_stimulus(store, bridge, user_msg, orch=None, rent=0.5):
+def relevance_stimulus(store, bridge, user_msg, orch=None, rent=0.5, stimulus_max=None):
     """F33b: ECAN-style stimulus for items already in working memory.
 
     recall() skips clusters already active, so resident items never saw the
@@ -423,7 +423,10 @@ def relevance_stimulus(store, bridge, user_msg, orch=None, rent=0.5):
             if s is None:
                 continue
             if s > 0 and smax > 0:
-                it.attention.boost((s / smax) * (top_sti + 1.0))
+                # M-12: (top_sti + 1) feeds the current top STI back into the boost (x~1.48/turn live); with
+                # bounded_stimulus on, the top match gets a fixed design amount (s10 sti_boost_on_use) instead.
+                scale = stimulus_max if (stimulus_max is not None and stimulus_max > 0) else (top_sti + 1.0)
+                it.attention.boost((s / smax) * scale)
             else:
                 it.attention.penalty(it.attention.sti * rent)
         return scores
@@ -712,6 +715,25 @@ def fast_path_automated(state_file, run_hooks=True, default_reasoner="pettachain
 
 
 # ── Track P: recall/context plumbing ─────────────────────────────────
+
+def rescale_attention(store, cap, limit):
+    """M-12 (bounded_stimulus on): one-off repair of attention saved by the unbounded stimulus.
+
+    For each tier (sti, ati, lti) whose resident maximum exceeds `limit`, multiply that tier on every resident by
+    cap / max, so the order inside the tier is kept and the top value becomes `cap`.  Values within `limit` are
+    untouched, so once the update is bounded this does nothing.  -> {tier: factor} for the tiers rescaled.
+    """
+    items = store.get_active_set()
+    out = {}
+    for tier in ("sti", "ati", "lti"):
+        mx = max((getattr(it.attention, tier) for it in items), default=0.0)
+        if mx > limit and mx > 0:
+            f = cap / mx
+            for it in items:
+                setattr(it.attention, tier, getattr(it.attention, tier) * f)
+            out[tier] = f
+    return out
+
 
 def setting(cfg, key):
     """Flags value with the runtime_config SPEC default when cfg lacks it (cfg may be {} after a failed resolve)."""
