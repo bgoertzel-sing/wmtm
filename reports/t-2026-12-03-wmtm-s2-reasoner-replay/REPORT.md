@@ -1,4 +1,4 @@
-# t-2026-12-03-wmtm-s2-reasoner-replay: result 2
+# t-2026-12-03-wmtm-s2-reasoner-replay: result 3
 
 ## Summary
 
@@ -6,10 +6,18 @@ The task was to replay the same 55 stored turns (cycles 22602..22656) in three a
 
 Derived beliefs never live long enough to be written back. In s2_all, all 96 derived evictions (counted per turn, not capped) happened before writeback_min_age=10. The capped forget log shows ages 1-2 and utility 0 for the 73 it still holds. The journal got 0 DerivedBelief lines, and no derived item reached a top-10 context in any turn. The admitted beliefs are correct but trivial: they restate one note's own parse and never link two notes. Recall spot-checks: reasoner on vs off came out 2 better / 2 worse / 1 same, and defaults vs s2_all came out 0 better / 3 worse / 2 same. Open for decision: whether derived beliefs should get a starting utility or a grace period (recommended, as a follow-up task), and whether the reasoner is worth its cost while it only produces restatements.
 
+## Changes since result 2 (review 2 findings)
+| # | finding | fix in rev 3 |
+|---|---|---|
+| 1 | note wording in the spot-check tables and the derived-belief examples | Both tables now use ids, counts and abstract descriptions only. I removed the two quoted derived-belief strings and replaced them with a structural description. I added a warning that the pop-os spot_*.txt files hold note text. |
+| 2 | "trigger reason" not recorded | Results now state that the forget log has no reason field, so the only axis is contradiction vs not. "ordinary / same-turn / unlogged" are harness timing categories. |
+| 3 | SHA256SUMS not at the task root | `/srv/hive-evidence/t-2026-12-03-wmtm-s2-reasoner-replay/SHA256SUMS` now covers every file under the task root (paths `obs/...`). It replaces obs/SHA256SUMS and is copied to the repo as SHA256SUMS.evidence. |
+| 4 | worker cost missing | Added worker wall time per turn (min/median/p95/max), warm-up and prequery medians, and timeouts from shadow.jsonl total_s. |
+
 ## Changes since result 1 (review 1 findings)
 | # | finding | fix in rev 2 |
 |---|---|---|
-| 1 | no SHA256SUMS on pop-os, no final states, 5 files unreadable | `obs/final_states/{defaults_r,s2all_r,s2all_off}/` now holds `_wmtm_state.json`, `_wmtm_flags.json`, `_journal/`, and for the reasoner arms `pc_shadow/` (worker_config.json, admit.json, admit_log.jsonl(.1), shadow.jsonl; no secrets). All files are world-readable. `obs/SHA256SUMS` covers every file in obs/ and is copied to the repo as SHA256SUMS.evidence. |
+| 1 | no SHA256SUMS on pop-os, no final states, 5 files unreadable | `obs/final_states/{defaults_r,s2all_r,s2all_off}/` now holds `_wmtm_state.json`, `_wmtm_flags.json`, `_journal/`, and for the reasoner arms `pc_shadow/` (worker_config.json, admit.json, admit_log.jsonl(.1), shadow.jsonl; no secrets). All files are world-readable. A hash list covers every file (now at the task root; see review 2 row 3). |
 | 2 | recall spot-checks absent | 10 spot-checks by id, judged (section below; `obs/spot_judgments.txt`, diffs in `obs/spot_s2all_r.txt`, `obs/spot_defaults_r.txt`; per-turn overlap in `obs/recall_overlap.txt`). Derived beliefs judged as well. |
 | 3 | no readiness line per S2 flag | Section "Readiness per S2 flag" below, updating the s2-exit-check list. |
 | 4 | median / p95 missing | Added to the table (the reviewer's figures, which I reproduced). |
@@ -40,10 +48,16 @@ Derived beliefs never live long enough to be written back. In s2_all, all 96 der
 | STI max over the replay | 2.07e39 | 17.55 | 17.55 |
 | STI last turn (min/med/max) | 4.5 / 4.9e38 / 2.1e39 | 0.09 / 1.71 / 13.30 | 0.08 / 1.82 / 13.23 |
 | LTI max over the replay | 1.01e37 | 18.27 | 18.74 |
-| turn time median / p95 / max (s) | 4.39 / 5.59 / 8.50 | 4.64 / 5.42 / 5.92 | 5.41 / 6.61 / 6.84 |
+| turn time median / p95 / max (s), worker excluded | 4.39 / 5.59 / 8.50 | 4.64 / 5.42 / 5.92 | 5.41 / 6.61 / 6.84 |
+| reasoner worker wall time per turn min / median / p95 / max (s) | 24.8 / 27.8 / 33.1 / 34.5 | 20.6 / 25.9 / 27.9 / 28.8 | - |
+| worker warm-up / prequery median (s); goal timeouts | 11.5 / 16.1; 0 | 10.9 / 15.4; 0 | - |
 | journal new lines / DerivedBelief / WMTMLTI | 1280 / 0 / 0 | 378 / 0 / 18 | 315 / 0 / 15 |
 | contradictions / corrections | 0 / 0 | 0 / 0 | 0 / 0 |
 | derived items in top-10 context (55 turns) | 0 | 0 | 0 |
+
+Trigger reason: the forget log does not record one. Its records have no reason field, and orchestrator.py passes a reason only for contradiction evictions. STI-floor, aged-low-utility, wall-clock-stale, over-capacity and stale-cleanup evictions therefore cannot be told apart in the data. The only reason axis available is "contradiction vs not" (0 contradiction evictions in all arms). The row labels "ordinary", "same-turn" and "unlogged" are harness categories (when the eviction was seen), not trigger reasons.
+
+Worker time: the harness waits for each reasoner run, but the turn-time row excludes it. Live, the worker runs detached at nice 19 / idle policy, so the turn row is the user-facing cost. The worker itself takes 21-35 s per turn (warm-up about 11 s and prequery about 16 s of it). That fits a turn interval of 30 s or more, and is the number to use when judging whether the reasoner is fast enough.
 
 The age breakdown is partial because of the cap: the forget log keeps 500 records (s2all_r pruned_total 596, so its retained ticks start at 22607). The uncensored per-turn counts (96 and 80) give the same picture: every derived eviction in s2all_r happened well before age 10, because derived items were admitted at most 54 turns earlier and the per-turn diffs show each batch evicted on the next turn.
 
@@ -54,36 +68,38 @@ I judged each case by whether the items only one arm has are on the query note's
 
 Mean top-10 overlap with s2all_off is 6.7 for s2all_r (min 4) and 4.4 for defaults_r (min 0, turn 45).
 
+Warning: the pop-os files `obs/spot_s2all_r.txt`, `obs/spot_defaults_r.txt` and `obs/spot_judgments.txt` contain full note text. They stay on pop-os and must not be pasted into commits or chat. The tables below use ids, counts and abstract descriptions only.
+
 s2all_r vs s2all_off (reasoner effect, same config):
-| turn | query | verdict | why |
+| turn | query | verdict | why (abstract) |
 |---|---|---|---|
-| 12 | ep-note-20261202T084741Z | same | r gains the on-topic 01:51 COORDINATION note but also the off-topic fact-petta-chem-v2-calibration |
-| 41 | ep-note-20261202T115634Z | worse | off has the 02:45 note on the uncosted test itself; r swaps in fact-journal-conventions and fact-calibration-v2-progress |
-| 44 | ep-note-20261202T125029Z | better | r has m04 CLOSED (same task) and same-hour m06/m12 notes; off has journal-conventions and evlink2 |
-| 3 | ep-note-20261202T083005Z | worse | off has the 01:20 CORRECTION on the same probe loop; r adds the petta-chem fact |
-| 19 | ep-note-20261202T085354Z | better | r has the 01:51 COORDINATION and 01:47 POSTCHAIN notes, both about the sibling thread |
+| 12 | ep-note-20261202T084741Z | same | r gains 1 note of the query's thread and 1 off-topic fact item; off keeps 3 same-task notes instead |
+| 41 | ep-note-20261202T115634Z | worse | off holds 1 note on the exact subject of the query; r swaps in 2 off-topic fact items |
+| 44 | ep-note-20261202T125029Z | better | r holds 1 same-task note and 2 same-hour notes of related tasks; off holds 2 off-topic items |
+| 3 | ep-note-20261202T083005Z | worse | off holds 1 correction note on the query's own loop; r swaps in 1 off-topic fact item and 1 related note |
+| 19 | ep-note-20261202T085354Z | better | r holds 2 notes of the query's thread; off holds 1 off-topic fact item and 1 handoff note |
 
 Result: 2 better / 2 worse / 1 same. No derived item entered top-10 in any turn, so these swaps come from attention and eviction order shifting, not from derived content.
 
 defaults_r vs s2all_off (config effect, reasoner on):
-| turn | query | verdict | why |
+| turn | query | verdict | why (abstract) |
 |---|---|---|---|
-| 45 | ep-note-20261202T135402Z | worse | off has 3 consolidation notes of the same kind; defaults has unrelated status notes (overlap 0) |
-| 43 | ep-note-20261202T121712Z | worse | off has m04 CLOSED and same-hour notes; defaults has older prequery resume notes |
-| 53 | ep-note-20261202T145521Z | worse | off has both linked m12 notes and promo-auto-fact-ecan-integration |
-| 2 | ep-note-20261202T082925Z | same | both arms swap 2 notes of the same img_order_probe thread |
-| 24 | ep-note-20261202T093225Z | same | both arms hold same-task imgfix notes |
+| 45 | ep-note-20261202T135402Z | worse | off holds 3 notes of the same kind as the query; defaults holds unrelated notes of other tasks (overlap 0) |
+| 43 | ep-note-20261202T121712Z | worse | off holds 1 same-task note and same-hour notes; defaults holds older notes of another task |
+| 53 | ep-note-20261202T145521Z | worse | off holds both notes the query links plus the fact item it links to; defaults holds unrelated notes |
+| 2 | ep-note-20261202T082925Z | same | each arm holds 2 notes the other lacks, all of the query's thread |
+| 24 | ep-note-20261202T093225Z | same | each arm holds same-task notes the other lacks |
 
 Result: 0 better / 3 worse / 2 same. This fits inherited unbounded STI (1e30-1e39) holding old high-STI notes in place.
 
-Admitted derived beliefs (s2all_r; last batch 236 results, 5 resident at the end): the kinds are Coref 115, ScaleOpposite 29, Agent 22, Member 22, Patient 11, PartOf 10, Possession 7 and Theme 6, and all are single-source. Two resident examples: "sk_portion_1__ep_note_20261201T053945Z is part of sk_group_1__...", and "the theme of sk_supersede_1__... is ep_note_20261201t005316z". They are correct by construction, but they restate one note's own parse and add nothing a reader of the source note lacks. The gate already refused 166 trivial restatements in that batch. Zero promotions, contradictions and corrections occurred, so there was nothing of those kinds to judge.
+Admitted derived beliefs (s2all_r; last batch 236 results, 5 resident at the end): the kinds are Coref 115, ScaleOpposite 29, Agent 22, Member 22, Patient 11, PartOf 10, Possession 7 and Theme 6. Each has 0 or 1 source and none has 2. All 5 resident items relate skolem ids of a single note's own parse to each other or to that note's id. They are correct by construction but add nothing a reader of the source note lacks, and none links two notes. The gate refused 166 trivial restatements in that batch. Zero promotions, contradictions and corrections occurred, so there was nothing of those kinds to judge.
 
 ## Interpretation
 1. The reasoner ran: 55 worker runs in each "on" arm, and admits in 22-23 turns.
 2. The reasoner does not perturb attention. s2all_r and s2all_off match on STI and LTI maxima, on WM size and in the 55-turn eviction totals. The derived evictions replace part of the recalled-item churn.
 3. Derived beliefs are evicted before writeback. In s2_all, writeback needs age >= 10 and utility >= 3.0. Derived items enter with utility 0 and derived_eviction_penalty 1.5, so they lose the composite tie and leave at age 1-2. Result: 0 DerivedBelief lines.
 4. Defaults: the STI of about 2e39 is inherited legacy state (the source already holds 5.3e30 and bounded_stimulus is off). New derived items enter at STI 0.9 and cannot compete, so 56 of them are evicted in the same turn. The reasoner does not cause this.
-5. Turn time: the reasoner-on arms were not slower. s2all_off ran under concurrent load.
+5. Turn time: the reasoner-on arms were not slower per turn (worker excluded; s2all_off ran under concurrent load). The worker itself costs a median of 26-28 s per turn.
 
 ## Readiness per S2 flag (updates the s2-exit-check list with reasoner-on evidence)
 - **M-12 bounded_stimulus, stimulus_max, attention_rescale_limit: ready.** STI max over the replay is 17.55 with the reasoner on and off. Without it STI reaches 2e39 and recall is worse (spot-checks 0 better / 3 worse).
@@ -103,4 +119,4 @@ Admitted derived beliefs (s2all_r; last batch 236 results, 5 resident at the end
 - Reproducibility: the reviewer's s2all_off re-run matched every count. The reasoner arms can now be re-run from `obs/final_states/*/pc_shadow/worker_config.json`.
 
 ## Evidence
-/srv/hive-evidence/t-2026-12-03-wmtm-s2-reasoner-replay/obs. Hashes: `obs/SHA256SUMS` on pop-os, the same list as SHA256SUMS.evidence in the repo. Branch local only, not pushed.
+/srv/hive-evidence/t-2026-12-03-wmtm-s2-reasoner-replay/obs. Hashes: `/srv/hive-evidence/t-2026-12-03-wmtm-s2-reasoner-replay/SHA256SUMS` (task root, run `sha256sum -c SHA256SUMS` there), the same list as SHA256SUMS.evidence in the repo. Branch local only, not pushed.
