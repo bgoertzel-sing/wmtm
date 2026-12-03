@@ -53,10 +53,13 @@ def wait_worker(limit=900):
 for k, q in enumerate(qs):
     w = WMTM(WMTMConfig(state_dir=d, reasoner=flags["reasoner"]))
     text = q.event_note[:600]
-    try:
-        before = {i.id: i for i in w.orchestrator.store.get_active_set()}
-    except Exception:
-        before = {}
+    w._ensure_store_ready()                       # orchestrator is lazy: without this `before` was always empty
+    o0 = w.orchestrator
+    if o0 is None: print("REFUSE: no orchestrator after _ensure_store_ready"); sys.exit(4)
+    before = {i.id: i for i in o0.store.get_active_set()}
+    fl0 = getattr(o0, "forget_log", None)
+    rk0 = {(getattr(r, "item_id", None), getattr(r, "evicted_at_tick", None))
+           for r in (getattr(fl0, "_records", None) or getattr(fl0, "records", None) or [])}
     t0 = time.time()
     w.observe({"user": text, "assistant": prev})
     block = w.context_for(text) or ""
@@ -71,6 +74,10 @@ for k, q in enumerate(qs):
         if iid in after: continue
         r = byid.get(iid)
         key = ((getattr(r, "reason", "") or "ordinary") if r else "unlogged") + ":" + str(getattr(it, "source_type", "?"))
+        turn_ev[key] = turn_ev.get(key, 0) + 1; reasons_cum[key] = reasons_cum.get(key, 0) + 1
+    for r in recs:                                # admitted and evicted within this turn: not in `before`
+        if r.item_id in before or (r.item_id, r.evicted_at_tick) in rk0: continue
+        key = "sameturn:" + (r.reason or "ordinary") + ":" + str(r.source_type)
         turn_ev[key] = turn_ev.get(key, 0) + 1; reasons_cum[key] = reasons_cum.get(key, 0) + 1
     info = None                                   # the API logs each turn's admission to <shadow_dir>/admit_log.jsonl
     alog = os.path.join(cfg["shadow_dir"], "admit_log.jsonl")
