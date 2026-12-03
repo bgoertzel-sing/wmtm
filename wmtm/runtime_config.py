@@ -182,6 +182,8 @@ SPEC = {
     "shadow_kb_note_image": ("WMTM_PC_SHADOW_KB_NOTE_IMAGE", bool, False, None),  # t-2026-12-02-wmtm-prequery-note-diff-v2: fork from a warmed image holding stable expensive note groups (needs shadow_kb_cache); off = base image only
     "shadow_kb_note_image_min_s": ("WMTM_PC_SHADOW_KB_NOTE_IMAGE_MIN_S", float, 0.2, None),  # t-2026-12-02-wmtm-prequery-note-diff-v2: a note group goes into the image if its measured load time is at least this
     "shadow_kb_note_image_pool": ("WMTM_PC_SHADOW_KB_NOTE_IMAGE_POOL", int, 2, None),  # t-2026-12-02-wmtm-prequery-note-diff-v2: at most this many note images alive (oldest evicted)
+    "shadow_kb_note_image_fracs": ("WMTM_PC_SHADOW_KB_NOTE_IMAGE_FRACS", str, "", None),  # t-2026-12-02-wmtm-prequery-stable-order: note images at these prefix lengths (shares of the cycle's note groups, e.g. "0.25,0.5,0.75,1"); "" = one image up to the last expensive group
+    "shadow_note_stable_order": ("WMTM_PC_SHADOW_NOTE_STABLE_ORDER", bool, False, None),  # t-2026-12-02-wmtm-prequery-stable-order: master_ops notes keep last cycle's order, new notes appended (state file note_order.json in the shadow out dir); off = parse-cache order
     "shadow_steps":        ("WMTM_PC_SHADOW_STEPS", int, 30, None),
     # F1 §11: warm-up limit of the inner PeTTaChainer child.  Measured on pop-os (8 cores) at worker priority
     # (nice 19 + SCHED_IDLE): idle p50 3.0 s / max 3.4 s; 8 CPU spinners (load1 3.9-12.3) n=10 max 54.4 s, review 6

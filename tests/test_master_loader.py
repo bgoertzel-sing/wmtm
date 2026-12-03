@@ -302,3 +302,51 @@ def test_reference_time_anchors_now_calendar_fields():
     for f in ("(Year sk_now_1__nd 2026)", "(Month sk_now_1__nd november)", "(Day sk_now_1__nd 16)"):
         assert any(f in a for a in atoms), f
     assert not any("(Year sk_now_1__nd" in a for k, a in off if k == "atom")
+
+# t-2026-12-02-wmtm-prequery-stable-order: shadow_note_stable_order (default off)
+
+def _snap_sd(tmp_path, ids, rows, sd, **over):
+    import json
+    from wmtm import pc_shadow as PS, runtime_config as rc
+    p = tmp_path / "parsed.jsonl"
+    p.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    cfg = rc.resolve()
+    cfg.update(shadow_load_order="master_ops", shadow_sph_templates=T, shadow_master_parsed=str(p), shadow_max_goals=0)
+    cfg.update(over)
+    return PS.build_snapshot(_St(ids), k=len(ids), cfg=cfg, state_dir=sd)
+
+
+def test_stable_order_flag_off_byte_identical_and_no_state(tmp_path):
+    import json
+    from wmtm import runtime_config as rc, pc_shadow as PS
+    def dump(sp):
+        sp = dict(sp); sp.pop("ts", None)
+        return json.dumps(sp, sort_keys=True).encode()
+    sd = tmp_path / "sd"; sd.mkdir(); rows = _rows_two_notes()
+    off = _snap_sd(tmp_path, ["na", "nb"], rows, str(sd), shadow_note_stable_order=False)
+    base = _snap(tmp_path, ["na", "nb"], rows)                               # no state dir, as before this task
+    cfg_absent = {k: v for k, v in rc.resolve().items() if k != "shadow_note_stable_order"}
+    cfg_absent.update(shadow_load_order="master_ops", shadow_sph_templates=T,
+                      shadow_master_parsed=str(tmp_path / "parsed.jsonl"), shadow_max_goals=0)
+    absent = PS.build_snapshot(_St(["na", "nb"]), k=2, cfg=cfg_absent, state_dir=str(sd))
+    assert dump(off) == dump(base) == dump(absent)
+    assert set(off["master_meta"]) == BASE_META_KEYS and "note_starts" not in off
+    assert not os.listdir(sd)                                               # flag off writes no state
+
+
+def test_stable_order_on_keeps_order_new_note_appended(tmp_path):
+    sd = tmp_path / "sd"; sd.mkdir()
+    rows = (_parsed_rows("nc", [("A progress report was sold.", _sold("Omar", "report", ["progress"]))])
+            + _rows_two_notes())                                            # cache order: nc, na, nb
+    one = _snap_sd(tmp_path, ["na", "nb"], rows, str(sd), shadow_note_stable_order=True)
+    two = _snap_sd(tmp_path, ["na", "nb", "nc"], rows, str(sd), shadow_note_stable_order=True)
+    cache = _snap(tmp_path, ["na", "nb", "nc"], rows)
+    so = two["master_meta"]["stable_order"]
+    assert so["state"] == "loaded" and so["kept"] == 2 and so["appended"] == 1 and so["removed"] == 0
+    n1 = len(one["master_ops"])
+    assert two["master_ops"][:n1] == one["master_ops"]                      # last cycle's ops are a prefix
+    assert cache["master_ops"][:n1] != one["master_ops"]                     # cache order puts nc first
+    assert sorted(map(tuple, two["master_ops"])) == sorted(map(tuple, cache["master_ops"]))   # same ops, other order
+    st = two["note_starts"]
+    assert len(st) == 3 and st[0] >= two["master_meta"]["kb_predicates"] + two["master_meta"]["rules"]
+    assert st[2] == n1                                                      # appended note starts after the old ops

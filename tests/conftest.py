@@ -4,7 +4,24 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 
+import os  # noqa: E402
+
 import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _restore_environ():
+    """Restore os.environ after every test.  Some code under test (e.g. the automated fast path applying a flags
+    file) writes os.environ directly, and a few tests set variables without monkeypatch; without this, later
+    PeTTa integration tests inherit those values (WMTM_PC_PETTA/VENDOR/SWIPL_BIN cleared, WMTM_EVAL_FROZEN set, ...)
+    and their worker fails warm-up, so the full suite only passed when PeTTa was absent and those tests skipped."""
+    saved = {k: v for k, v in os.environ.items() if k != "PYTEST_CURRENT_TEST"}
+    yield
+    for k in [k for k in os.environ if k not in saved and k != "PYTEST_CURRENT_TEST"]:
+        del os.environ[k]
+    for k, v in saved.items():
+        if os.environ.get(k) != v:
+            os.environ[k] = v
 
 
 @pytest.fixture(autouse=True)

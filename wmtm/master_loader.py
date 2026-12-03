@@ -95,9 +95,11 @@ def _label_fact(stmt):
 
 
 def plan(tdir, notes, kb_once=True, rules=True, catalog=None, note_labels=True, extra=False, label_replace=False,
-         reference_times=None, questions=False):
+         reference_times=None, questions=False, note_starts=False):
     """notes: [(note_id, prior)] with prior = tmpl.blocks.walk(...)[0] for that note.
-    -> (ops, meta).  meta: counts and, per note, sentences ok/malformed, predicates, statements, definitions."""
+    -> (ops, meta).  meta: counts and, per note, sentences ok/malformed, predicates, statements, definitions.
+    note_starts (t-2026-12-02-wmtm-prequery-stable-order): meta["note_starts"] = index in ops of each note's first op
+    (notes that add no op get none), so a note image can cut note groups at note boundaries."""
     L, B, CAT = _tmpl(tdir)
     catalog = catalog or CAT.load()
     ops, seen_pred, seen_atom = [], set(), set()
@@ -123,7 +125,9 @@ def plan(tdir, notes, kb_once=True, rules=True, catalog=None, note_labels=True, 
         meta["extra_rules"] = 0
         for r in extra_rules():
             meta["extra_rules"] += atom(r)
+    starts = []
     for nid, prior in notes:
+        starts.append(len(ops))
         lab_at.clear()   # step 4: a label repeats only within one note's sentence records; never replace across notes
         rt = (reference_times or {}).get(nid)   # t-2026-11-17-wmtm-steps-3-5 step 5: the note's date anchors @now
         recs = B.block_records(prior, catalog, rt) if rt else B.block_records(prior, catalog)
@@ -181,6 +185,12 @@ def plan(tdir, notes, kb_once=True, rules=True, catalog=None, note_labels=True, 
                 else: m["definitions_shared"] += 1
         meta["shared_definitions"] += m["definitions_shared"]
         meta["notes"][nid] = m
+    if note_starts:   # index after label_replace drops replaced ops; a note that added no op starts nowhere
+        live, n = [], 0
+        for o in ops:
+            live.append(n); n += o is not None
+        live.append(n)
+        meta["note_starts"] = sorted({live[s] for s in starts if live[s] < n})
     if label_replace:
         ops[:] = [o for o in ops if o is not None]
     meta["ops"] = len(ops)
@@ -666,6 +676,54 @@ def note_impl_premise_goals(ops, rule_atoms, note_labels, max_cands=8):
         st["goals"] += got
         st["impl_with_goal"] += got > 0
     return goals, st
+
+
+ORDER_FILE = "note_order.json"
+
+
+def stable_note_order(notes, state_dir, cycle=None):
+    """t-2026-12-02-wmtm-prequery-stable-order (flag shadow_note_stable_order, default off).
+    notes: [(note_id, prior)] in parse-cache order.  -> (notes, stats).  Notes that were in the previous cycle keep
+    that cycle's relative order; notes not in it (new, or back after leaving the snapshot) go at the end, in
+    parse-cache order.  A note that left the snapshot is forgotten, so if it comes back it is appended.  The order is
+    saved to <state_dir>/note_order.json for the next cycle.  The order is only a load-order hint: any saved content
+    is safe (unknown ids are ignored, a bad file counts as no file).  stats hold counts and a hash, never note ids."""
+    import hashlib as _hl, json as _json
+    prev, state = [], "no_dir"
+    p = os.path.join(state_dir, ORDER_FILE) if state_dir else None
+    if p:
+        state = "new"
+        try:
+            with open(p, encoding="utf-8") as fh:
+                d = _json.load(fh)
+            if not (isinstance(d, dict) and d.get("v") == 1 and isinstance(d.get("ids"), list)
+                    and all(isinstance(x, str) for x in d["ids"])):
+                raise ValueError("bad note_order")
+            prev, state = list(dict.fromkeys(d["ids"])), "loaded"
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError):
+            prev, state = [], "bad"
+    by = dict(notes)
+    kept = [n for n in prev if n in by]
+    ks = set(kept)
+    new = [n for n, _ in notes if n not in ks]
+    order = kept + new
+    pos = {n: i for i, n in enumerate(prev)}
+    gone = [i for i, n in enumerate(prev) if n not in by]
+    st = {"state": state, "kept": len(kept), "appended": len(new) if prev else 0, "removed": len(gone),
+          "first_removed": (gone[0] if gone else None), "prev": len(prev),
+          "moved_vs_cache": sum(1 for x, y in zip(order, [n for n, _ in notes]) if x != y),
+          "order_sha": _hl.sha256("\n".join(order).encode()).hexdigest()[:16]}
+    if p:
+        try:
+            os.makedirs(state_dir, exist_ok=True)
+            with open(p + ".tmp", "w", encoding="utf-8") as fh:
+                _json.dump({"v": 1, "cycle": cycle, "ids": order}, fh)
+            os.replace(p + ".tmp", p)
+        except OSError:
+            st["save"] = "fail"
+    return [(n, by[n]) for n in order], st
 
 
 def notes_from_parsed(tdir, parsed_path, note_ids):

@@ -97,13 +97,15 @@ def _serve(a):
         pass
 
 
-def note_groups(ops, cut):
+def note_groups(ops, cut, starts=None):
     """t-2026-12-02-wmtm-prequery-note-diff-v2: the note part of a master_ops load (ops[cut:]) cut into groups, each a
     run of pred ops plus the atoms after it (one note's load).  The id is the sha256 of the group's ops, so a note
-    whose ops change in any way is a different group; ids, never note text, leave this function."""
-    gr, cur = [], None
-    for o in ops[cut:]:
-        if cur is None or (o[0] == "pred" and cur[-1][0] == "atom"):
+    whose ops change in any way is a different group; ids, never note text, leave this function.
+    starts (t-2026-12-02-wmtm-prequery-stable-order, spec["note_starts"], only with shadow_note_stable_order): op
+    indices where a note begins; a group never spans two notes, so appending a note never changes an earlier group."""
+    gr, cur, st = [], None, set(starts or ())
+    for i, o in enumerate(ops[cut:], cut):
+        if cur is None or (o[0] == "pred" and cur[-1][0] == "atom") or i in st:
             cur = []; gr.append(cur)
         cur.append(tuple(o))
     return [(hashlib.sha256(json.dumps([list(x) for x in g]).encode()).hexdigest()[:16], g) for g in gr]
@@ -150,7 +152,7 @@ def _handle(conn, h, ctx):
     sops = [tuple(o) for o in (sp.get("master_ops") or [])] if lo == "master_ops" else []
     pf = af = 0; info = {}
     if lo == "master_ops" and (ctx["have"] or req.get("note_image")):
-        gr = note_groups(sops, cut); ids = [g for g, _ in gr]
+        gr = note_groups(sops, cut, sp.get("note_starts")); ids = [g for g, _ in gr]
         seq = list(ctx.get("seq") or ())
         if ctx["have"] and (len(set(ids)) != len(ids) or ids[:len(seq)] != seq):
             out("ERR " + json.dumps("stale")); return      # image is not an exact ordered prefix of this cycle's groups
@@ -197,7 +199,7 @@ def _become_image(conn, out, h, ctx, req):
     if ctx["have"] or ctx["lo"] != "master_ops" or not want or not re.fullmatch(r"[0-9a-f]{8,64}", hid):
         out("ERR " + json.dumps("bad_image_request")); return
     sp = json.load(open(req["spec"]))
-    gr = note_groups([tuple(o) for o in (sp.get("master_ops") or [])], ctx["cut"]); ids = [g for g, _ in gr]
+    gr = note_groups([tuple(o) for o in (sp.get("master_ops") or [])], ctx["cut"], sp.get("note_starts")); ids = [g for g, _ in gr]
     if len(set(ids)) != len(ids) or len(want) != len(wseq) or ids[:len(wseq)] != wseq:
         out("ERR " + json.dumps("bad_image_request")); return  # image = exact ordered prefix only (atom order changes answers)
     if not _sock_ok(os.path.join(ctx["dir"], "kbimg_%s.sock" % hid)):
@@ -391,7 +393,7 @@ def _reap_other_keys(d, key):
 def pick_image(d, key, spec, cut):
     """The live note image (same base key) whose groups are ALL in this cycle's note groups, saving the most load
     time; None if there is none.  A group id is a hash of the group's ops, so a changed note never matches."""
-    ids = [g for g, _ in note_groups([tuple(o) for o in (spec.get("master_ops") or [])], cut)]
+    ids = [g for g, _ in note_groups([tuple(o) for o in (spec.get("master_ops") or [])], cut, spec.get("note_starts"))]
     if len(set(ids)) != len(ids):
         return None
     have = set(ids); best = None
@@ -412,7 +414,7 @@ def request_image(a, cfg, spec, rules, rec):
     if spec.get("load_order") != "master_ops":
         return "skip"
     d = os.path.dirname(os.path.abspath(a.out)); key, cut = cache_key(spec, a.petta, a.vendor, rules)
-    ids = [g for g, _ in note_groups([tuple(o) for o in (spec.get("master_ops") or [])], cut)]
+    ids = [g for g, _ in note_groups([tuple(o) for o in (spec.get("master_ops") or [])], cut, spec.get("note_starts"))]
     if len(set(ids)) != len(ids):
         return "dup_groups"
     if not _sock_ok(os.path.join(d, "kbimg_%s.sock" % ("0" * 16))):
@@ -427,16 +429,42 @@ def request_image(a, cfg, spec, rules, rec):
     last = max((i for i, g in enumerate(ids) if float(costs.get(g) or 0) >= thr), default=-1)
     if last < 0:
         return "none"
-    want = ids[:last + 1]   # ordered prefix up to the last expensive group (atom order changes answers, so never reorder)
+    pool = max(1, int(cfg.get("shadow_kb_note_image_pool") or 2))
+    fr = _fracs(cfg)
+    if fr == [1.0]:   # default: one image, ordered prefix up to the last expensive group (unchanged since note-diff-v2)
+        return _request_one(d, key, a, ids[:last + 1], costs, regs, pool)
+    # t-2026-12-02-wmtm-prequery-stable-order: images of several prefix lengths (shadow_kb_note_image_fracs), so a
+    # removed note late in the order still leaves a shorter image usable.  With the stable order a note group is never
+    # re-inserted before its old place, so an image that is not a prefix of this cycle can never match again: stop it.
+    if cfg.get("shadow_note_stable_order"):
+        for r in [r for r in regs if list(r.get("gids") or []) != ids[:len(r.get("gids") or [])]]:
+            _drop(d, r); regs.remove(r)
+    outs, cuts = [], sorted({min(last + 1, max(1, int(round(len(ids) * f)))) for f in fr}, reverse=True)
+    pool = max(pool, len(cuts))                 # room for every prefix length of this cycle
+    hids = {hashlib.sha256(("prefix " + " ".join(ids[:n])).encode()).hexdigest()[:16] for n in cuts}
+    for n in cuts:
+        outs.append(_request_one(d, key, a, ids[:n], costs, regs, pool, keep=hids))
+        if outs[-1].startswith("build "):       # registry appears only when the image is loaded: count it as pending
+            regs.append({"hid": outs[-1].split()[1], "ts": time.time(), "pending": True})
+    return "; ".join(outs)
+
+
+def _drop(d, r):
+    _stop(int(r["pid"]))
+    for f in ("kbimg_%s.sock" % r["hid"], "kbimg_%s.json" % r["hid"]):
+        try: os.unlink(os.path.join(d, f))
+        except OSError: pass
+
+
+def _request_one(d, key, a, want, costs, regs, pool, keep=()):
+    """Ask the base server for one image of the ordered prefix want; the oldest images go first if the pool is full
+    (never one in keep, nor one requested in this call that is still loading)."""
     hid = hashlib.sha256(("prefix " + " ".join(want)).encode()).hexdigest()[:16]
     if any(r.get("hid") == hid for r in regs):
         return "exists " + hid
-    pool = max(1, int(cfg.get("shadow_kb_note_image_pool") or 2))
-    for r in sorted(regs, key=lambda r: r.get("ts") or 0)[:max(0, len(regs) - pool + 1)]:
-        _stop(int(r["pid"]))
-        for f in ("kbimg_%s.sock" % r["hid"], "kbimg_%s.json" % r["hid"]):
-            try: os.unlink(os.path.join(d, f))
-            except OSError: pass
+    old = sorted([r for r in regs if not r.get("pending") and r.get("hid") not in keep], key=lambda r: r.get("ts") or 0)
+    for r in old[:max(0, len(regs) - pool + 1)]:
+        _drop(d, r); regs.remove(r)
     alive = _server_alive(d, key)
     if not alive or alive < 0:
         return "no_server"
@@ -448,6 +476,16 @@ def request_image(a, cfg, spec, rules, rec):
     except OSError as e:
         return "image_fail " + type(e).__name__
     return ("build %s %d" % (hid, len(want))) if line == "ACK" else "refused"
+
+
+def _fracs(cfg):
+    """shadow_kb_note_image_fracs: comma-separated prefix lengths as shares of the cycle's note groups; '' = [1.0]."""
+    try:
+        fr = sorted({float(x) for x in str(cfg.get("shadow_kb_note_image_fracs") or "").split(",") if x.strip()})
+    except ValueError:
+        fr = []
+    fr = [f for f in fr if 0.0 < f <= 1.0]
+    return fr or [1.0]
 
 
 def _cost_min(cfg):
