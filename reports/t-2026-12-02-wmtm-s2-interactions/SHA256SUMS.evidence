@@ -2,4 +2,5 @@
 87623753b0318d1535aac0bea2051a99f098c50a9ce6f6d54ac306ff65154ecc  ./copy/wmtm_state.json
 7c1b86fe908de79fc708f968b865b9cb6f4896075fb063e1bf9e7c26fefb603e  ./obs/replay_s2.py
 88924bd60f641e0c278a9cde3fda667a2e00b86daabfd82a975102f831fa0764  ./obs/replay_s2all.json
-9eafdecf8b3e64aa1c33021fe216eac255fe119dea8cf37dff8b70c3e25d57ff  ./obs/replay_s2all_s2x4.json
+9eafdecf8b3e64aa1c33021fe216eac255fe119dea8cf37dff8b70c3e25d57ff  ./obs/replay_s2all_s2x4_CONFOUNDED_semantic_on.json
+97259438479889982ec3f7fd6a2f0d8411c647d7a11cc93875d506067fbef63b  ./obs/replay_s2all_s2x4_r2.json
