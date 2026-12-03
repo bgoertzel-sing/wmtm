@@ -476,8 +476,13 @@ def _master_load(cfg, atoms):
             classes.add(m.group(1))
     with open(os.path.join(tdir, "generated", "seeded_rules.pettachainer-master.metta"), encoding="utf-8") as fh:
         rules = [ln.strip() for ln in fh if ln.strip() and not ln.lstrip().startswith(";")]
-    return {"load_order": "master", "positive_only": sorted(set(preds) | classes), "master_rules": rules,
-            "master_meta": {"kb_predicates": len(preds), "class_symbols": len(classes), "rules": len(rules)}}
+    out = {"load_order": "master", "positive_only": sorted(set(preds) | classes), "master_rules": rules,
+           "master_meta": {"kb_predicates": len(preds), "class_symbols": len(classes), "rules": len(rules)}}
+    fn = getattr(_lower, "specializing", None)   # t-2026-12-04-wmtm-manhin-ea005032: ea005032+ only
+    heads = list(fn(_lower.MASTER)) if callable(fn) else []
+    if heads:
+        out["specializing"] = heads
+    return out
 
 
 def _master_ops_snapshot(cfg, items, cycle, k, state_dir=None):
@@ -570,6 +575,9 @@ def _master_ops_snapshot(cfg, items, cycle, k, state_dir=None):
             "derived_items": len(items) - len(ids), "goal_total": len(goals), "source": "master_ops"}
     if so_st is not None:   # t-2026-12-02-wmtm-prequery-stable-order: note images cut note groups at note boundaries
         out["note_starts"] = meta["note_starts"]
+    spec_heads = ML.specializing_heads(tdir)   # t-2026-12-04-wmtm-manhin-ea005032: only pins that declare them (ea005032+)
+    if spec_heads:
+        out["specializing"] = spec_heads
     if nimpl_st is not None:
         out["note_impl"] = nimpl_st
     if q_st is not None:

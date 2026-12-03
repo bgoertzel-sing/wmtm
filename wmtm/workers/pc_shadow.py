@@ -51,7 +51,12 @@ if a.inner:  # ---------------- inner PeTTaChainer child ----------------
     os.environ["PETTA_PATH"] = a.petta
     import petta
     from pettachainer.pettachainer import PeTTaChainer
-    h = PeTTaChainer(); spec = json.load(open(a.spec)); fails = 0; pfails = 0
+    spec = json.load(open(a.spec)); fails = 0; pfails = 0
+    if spec.get("specializing"):   # t-2026-12-04-wmtm-manhin-ea005032: the pin's specializing heads, in a logic config
+        from wmtm.master_loader import specializing_config   # (as upstream tmpl.answers.chainer); absent key: unchanged
+        h = PeTTaChainer(logic_config=specializing_config(a.vendor, spec["specializing"]))
+    else:
+        h = PeTTaChainer()
     # master-adopt-v2: upstream PeTTaChainer master load order (sph 24e37182 templates/README.md).  Only when the
     # spec says load_order == "master": declare every positive-only predicate (the KB-wide lower.predicates list
     # and each text's class symbols) BEFORE any statement, then the seeded master rules, then the atoms.  On that

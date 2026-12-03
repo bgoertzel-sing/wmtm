@@ -2,7 +2,7 @@
 semantic-parsing-hitl checkout has it (377c05f6, in ea005032) and tmpl.lower otherwise (24e37182, 660127d9, 32722e26).
 Synthetic layouts run everywhere (each in its own interpreter, so no cached tmpl package leaks between cases); real
 checkouts run when present (WMTM_TEST_SPH_OLD / WMTM_TEST_SPH_NEW = <checkout>/templates)."""
-import os, subprocess, sys, textwrap
+import json, os, subprocess, sys, textwrap
 import pytest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -100,3 +100,56 @@ def test_fetch_script_ea005032_from_a_local_clone(tmp_path):
     assert "seeded_rules.pettachainer-master.metta=380227aa" in v and "modes/improvise.txt=3b50d13c" in v
     from wmtm import semparse_catalog as SC
     assert SC.verify_checkout(str(d)) == str(d)
+
+
+# ---------------------------------------------------------------- specializing heads (ea005032 rules)
+def test_specializing_heads_only_for_pins_that_have_them(tmp_path):
+    old = _layout(tmp_path / "o", {**_BC, "lower.py": "MASTER = 'm'\n"})
+    new = _layout(tmp_path / "n", {**_BC, "lower.py": "",
+                                   "lower_pettachainer.py": "MASTER = 'm'\ndef specializing(t):\n    return ['Look', 'Kin']\n"})
+    for t, want in ((old, "[]"), (new, "['Look', 'Kin']")):
+        code = "import sys; sys.path.insert(0, %r)\nfrom wmtm import master_loader as ML\nprint(ML.specializing_heads(%r))" % (REPO, t)
+        r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60, cwd=REPO)
+        assert r.returncode == 0, r.stderr
+        assert r.stdout.strip() == want
+
+
+def test_specializing_config_appends_one_line_per_head(tmp_path):
+    from wmtm import master_loader as ML
+    v = tmp_path / "vendor"; p = v / "pettachainer" / "metta" / "core" / "logic_configs"; p.mkdir(parents=True)
+    (p / "pln.metta").write_text("; base\n(base)\n")
+    path = ML.specializing_config(str(v), ["Look", "Kin"], tmpdir=str(tmp_path))
+    assert open(path).read() == "; base\n(base)\n!(set-specializing-predicate Look)\n!(set-specializing-predicate Kin)\n"
+    assert ML.specializing_config(str(v), ["Look", "Kin"], tmpdir=str(tmp_path)) == path   # content-named, reused
+
+
+PETTA = os.environ.get("WMTM_TEST_PETTA") or "/home/openclaw/research-agent/projects/omegaclaw/p1-engine/petta-3681b9b"
+VENDOR = os.environ.get("WMTM_TEST_PC_VENDOR") or "/home/openclaw/research-agent/projects/omegaclaw/p1-engine/pettachainer-bdae8d7e"
+_HOLDS = ["(: %s_holds (Implication (%s $p) $p) (CTV (STV 0.9 0.7) (STV 0.0 0.001)))" % (h.lower(), h)
+          for h in ("Look", "Sound", "Feel", "Smell", "Taste", "Seem")]
+_KB = _HOLDS + ["(: n_rule (Implication (And (Member $x bird) (Member $e sing) (Agent $e $x)) (Member $x happy)) (CTV (STV 1.0 0.9) (STV 0.0 0.001)))",
+                "(: n_f1 (Member tweety bird) (STV 1.0 0.99))", "(: n_f2 (Member e1 sing) (STV 1.0 0.99))",
+                "(: n_f3 (Agent e1 tweety) (STV 1.0 0.99))"]
+
+
+def _run_worker(tmp_path, name, extra):
+    spec = dict({"load_order": "master_ops", "master_ops": [["atom", a] for a in _KB], "atoms": [],
+                 "goals": ["(Member tweety happy)"], "goal_rule": {"(Member tweety happy)": "n_rule"}}, **extra)
+    sp = tmp_path / (name + ".json"); out = tmp_path / (name + ".jsonl"); sp.write_text(json.dumps(spec))
+    r = subprocess.run([sys.executable, "-m", "wmtm.workers.pc_shadow", "--spec", str(sp), "--out", str(out), "--petta", PETTA,
+                        "--vendor", VENDOR, "--steps", "30", "--budget", "120", "--keep-spec"],
+                       capture_output=True, text=True, timeout=600, cwd=REPO)
+    assert r.returncode == 0, r.stderr[-2000:]
+    rec = json.loads(out.read_text().splitlines()[-1])
+    assert rec["status"] == "ok" and rec["canary"]["ok"], rec.get("status")
+    return rec["queries"][0]["ok"]
+
+
+@pytest.mark.skipif(not (os.path.isdir(PETTA) and os.path.isdir(os.path.join(VENDOR, "pettachainer"))), reason="no PeTTa/PeTTaChainer")
+def test_worker_declares_specializing_heads_so_variable_conclusion_rules_do_not_block(tmp_path):
+    """Synthetic: the ea005032 '_holds' rules conclude a bare $p.  With their heads declared specializing (spec key,
+    as ea005032 specs carry) a one-step note rule is proved; the control without the key is the failure seen in the
+    P-12 re-run (t-2026-12-04-wmtm-manhin-ea005032)."""
+    heads = ["Look", "Sound", "Feel", "Smell", "Taste", "Seem"]
+    assert _run_worker(tmp_path, "with", {"specializing": heads}) is True
+    assert _run_worker(tmp_path, "without", {}) is False

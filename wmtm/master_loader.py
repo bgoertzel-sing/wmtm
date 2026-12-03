@@ -37,6 +37,35 @@ def _tmpl(tdir):
     return upstream_lower(), B, CAT
 
 
+def specializing_heads(tdir):
+    """The heads the pin's master rules need declared SPECIALIZING (upstream tmpl.lower_pettachainer.specializing,
+    from the ';; specializing-predicates:' header of seeded_rules.pettachainer-master.metta).  ea005032 writes rules
+    such as (: look_holds (Implication (Look $p) $p) ...) whose conclusion is a bare variable; without the heads
+    declared in the engine's logic config those rules match every goal (t-2026-12-04-wmtm-manhin-ea005032: with them
+    undeclared, a one-step note rule that proves alone is no longer proved).  Older pins have no such header and no
+    such function: [] (their specs are unchanged)."""
+    L, _B, _C = _tmpl(tdir)
+    fn = getattr(L, "specializing", None)
+    return list(fn(L.MASTER)) if callable(fn) else []
+
+
+def specializing_config(vendor, heads, tmpdir=None):
+    """A PeTTaChainer logic-config file: the vendor's pln.metta followed by one !(set-specializing-predicate Head) line
+    per head, named by its content (the recipe of upstream tmpl.answers.chainer).  -> its path."""
+    import hashlib, tempfile
+    base = os.path.join(vendor, "pettachainer", "metta", "core", "logic_configs", "pln.metta")
+    with open(base, encoding="utf-8") as fh:
+        text = fh.read().rstrip("\n") + "\n" + "".join("!(set-specializing-predicate %s)\n" % h for h in heads)
+    d = tmpdir or tempfile.gettempdir()
+    path = os.path.join(d, "wmtm_pln_specializing_%s.metta" % hashlib.sha256(text.encode("utf-8")).hexdigest()[:16])
+    if not os.path.exists(path):
+        fd, tmp = tempfile.mkstemp(suffix=".metta", dir=d)
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        os.replace(tmp, path)
+    return path
+
+
 def seeded_rules(tdir):
     with open(os.path.join(os.path.expanduser(tdir), "generated", "seeded_rules.pettachainer-master.metta"),
               encoding="utf-8") as fh:
