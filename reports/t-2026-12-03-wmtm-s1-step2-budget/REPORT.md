@@ -41,7 +41,7 @@ flags 6b5a9fd2 -> 275c1900; diff keys exactly shadow_extra_rules, shadow_label_r
 - add_fail: {0: 92, 1: 17}; max per row 1 (trigger is a single row >= 3, cos answer-1), share 15.6% (T3 floor 35%).
 - prequery median 15.56 s, p95 17.76 s, max 22.00 s.
 - Max query time 33.71 s (c23711, 356 goals); max total_s 53.42 s (c23783) includes prequery; the budget is applied to queries.
-- Cycle gaps > 5 between watched rows: [(23404, 23420), (23420, 23436), (23436, 23445), (23447, 23463), (23463, 23471), (23510, 23516), (23517, 23532), (23532, 23539), (23579, 23591), (23604, 23616), (23616, 23623), (23638, 23652), (23652, 23660), (23711, 23723), (23751, 23765), (23765, 23778)]. These are cycles without a shadow run (the shadow does not run every cycle), not lost rows; gap c23711->c23723 checked: no missing rows in shadow.jsonl.
+- Watcher coverage: shadow.jsonl(.1) has 110 Step B runs; the watcher logged 109. Missed: c23515 (293 goals, status ok, canary ok, timeouts 0, skipped 0, add_fail 0, pred_fail 0, query 25.81 s), so no trigger was missed. All Step B counts above are from the 109 watched rows; with c23515 included they become 110/110 ok, add_fail share 17/110 = 15.5%. Other cycle gaps > 5 are cycles with no shadow run (checked against shadow.jsonl), not lost rows.
 
 ### First-notes, +6 h, +24 h
 First-notes (E/stepB_first_notes.txt): rows 1-3 clean. Its first "admitted: 0" was wrong and was corrected the same evening (10 admitted).
