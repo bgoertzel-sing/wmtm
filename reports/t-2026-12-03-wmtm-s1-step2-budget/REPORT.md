@@ -1,7 +1,7 @@
 ## Summary
 You asked whether the live WMTM shadow can run the 4 S1 flags (105 -> 130 goals) with no skipped goals and no timeouts by raising only the shadow budget from 20 s to 45 s. **Budget: yes. Step B as a whole: rolled back, for a reason unrelated to the budget or the flags.** Step A (budget only) ran 18 clean rows. Step B (the 4 flags at 45 s) ran 109 watched rows over more than 24 h: status ok and canary ok on every row, 0 timeouts, 0 budget skips; highest query time 33.71 s against 45 s. Then at c23788 (2026-12-04T22:19:51Z, after the +24 h check) the snapshot build failed with `KeyError: 's8.i1'`, the watcher's build_error trigger fired, and Step B was rolled back at 22:21:40Z to flags 6b5a9fd2 (Step A state). As the order requires, I stopped there and did not re-apply Step B.
 
-Cause (reproduced offline): one malformed parse of a single note (ep-note-20261204T194009Z, sentence s08) produced an identity instance s8.i1 that mints no symbol; a nested shape still refers to it, and semparse-hitl emit.py:987 `content_symbol` does a bare `self.sym[iid]`. blocks.py:182 catches only EmitError, so this KeyError fails the whole snapshot instead of marking one sentence malformed. The same error recurs with flags 6b5a9fd2 (c23792, c23805, c23820, c23834; E/post_rollback_build_errors.txt), so it is not caused by the 4 flags; it cleared by itself from c23847 once the note left the input set.
+Cause (reproduced offline): one malformed parse of a single note (ep-note-20261204T194009Z, sentence s08) produced an identity instance s8.i1 that mints no symbol; a nested shape still refers to it, and semparse-hitl emit.py:987 `content_symbol` does a bare `self.sym[iid]`. blocks.py:182 catches only EmitError, so this KeyError fails the whole snapshot instead of marking one sentence malformed. The same error recurs with flags 6b5a9fd2 (c23792, c23805, c23820, c23834; E/post_rollback_build_errors.txt), so it is not caused by the 4 flags; it stopped by itself from c23847 (I did not confirm whether that is because the note left the input set).
 
 Open for a human decision: (1) whether to re-apply Step B (new task; I recommend yes, together with a guard so a non-EmitError in one note marks that note malformed; the vendored semparse-hitl fix should go to its owner). (2) T7 cannot be scored automatically; 20 distinct xr conclusions need W/R verdicts (list below). (3) add_fail=1 on 17/109 rows (15.6%, under the 35% floor; cause not found). (4) Most admitted pc_deduction items are evicted in the tick they are added. (5) Goal counts grew to 356, past the planned 130; the fit puts the 45 s total at about 336 goals.
 
@@ -122,6 +122,14 @@ Sample result: 4 C (2 with malformed entity ids), 1 W, 2 U; 13 not judged. Patte
 
 ## Finding: deductions do not stay in WM
 In the +24 h forgetting_log window, 123 of 193 pc_deduction evictions happened at age 0; 5 pc items were live out of 55. At +6 h it was 64/148 at age 0 and 0 live. The deductions are admitted with utility 0.0 and are pushed out in the same tick. Suggest a separate task on admission utility/STI for derived items.
+
+## Review-1 changes
+1. Rollback at c23788: now reported in Summary, Outcome and a Rollback section, with the cause; Step B line 52 corrected.
+2. Evidence permissions: 63 files changed from 600 to 644, directories set to 755; 0 unreadable files remain.
+3. cos answer 1: add_fail section with the streak cycles, the goals_n link check, and the per-row distribution for Step A vs Step B.
+4. Step A key-level diff: E/stepA_key_diff.txt. T1/T6 and pin: pin sha 5c097594 is unchanged at the time of this rework (E/stepA_*.sha256; live check). The bot-log greps are still only described, not stored in E. The +6 h check started 1 minute early; left as is.
+5. Note-derived wording in T7 verdicts reduced to ids.
+SHA256SUMS re-hashed (66 files) and now includes stepB_ROLLBACK, the c23788 spec, post_rollback_build_errors.txt and stepA_key_diff.txt.
 
 ## Process notes
 - Hive progress was late twice (40 min nudge on Dec 4) while I answered chat requests; a 21:17Z post wrongly said the +24 h mark had passed, corrected at about 21:28Z.
