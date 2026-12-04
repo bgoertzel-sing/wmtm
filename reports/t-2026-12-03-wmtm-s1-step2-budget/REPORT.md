@@ -1,10 +1,22 @@
 ## Summary
-You asked whether the live WMTM shadow can run the 4 S1 flags (105 -> 130 goals) with no skipped goals and no timeouts by raising only the shadow budget from 20 s to 45 s. **Yes, so far.** Step A (budget only) ran 18 clean rows. Step B (the 4 flags at 45 s) has run 109 rows over more than 24 h with status ok on every row, canary ok on every row, 0 timeouts, 0 budget skips, and no rollback trigger fired. The highest query time was 33.71 s against the 45 s budget.
+You asked whether the live WMTM shadow can run the 4 S1 flags (105 -> 130 goals) with no skipped goals and no timeouts by raising only the shadow budget from 20 s to 45 s. **Budget: yes. Step B as a whole: rolled back, for a reason unrelated to the budget or the flags.** Step A (budget only) ran 18 clean rows. Step B (the 4 flags at 45 s) ran 109 watched rows over more than 24 h: status ok and canary ok on every row, 0 timeouts, 0 budget skips; highest query time 33.71 s against 45 s. Then at c23788 (2026-12-04T22:19:51Z, after the +24 h check) the snapshot build failed with `KeyError: 's8.i1'`, the watcher's build_error trigger fired, and Step B was rolled back at 22:21:40Z to flags 6b5a9fd2 (Step A state). As the order requires, I stopped there and did not re-apply Step B.
 
-Open for a human decision: (1) T7 cannot be scored automatically; 20 distinct xr conclusions were proved and need W/R verdicts (list below, my partial judgement included). (2) add_fail=1 occurred on 17/109 rows (15.6%, under the 35% floor; cause not found, no af>0 spec was captured). (3) Finding: most admitted pc_deduction items are evicted from working memory in the cycle they are added, so the flags produce deductions that rarely stay in WM. (4) Goal counts grew well past the planned 130 (up to 356); the fit puts the 45 s *total* at about 336 goals, so the budget margin will shrink if notes keep growing.
+Cause (reproduced offline): one malformed parse of a single note (ep-note-20261204T194009Z, sentence s08) produced an identity instance s8.i1 that mints no symbol; a nested shape still refers to it, and semparse-hitl emit.py:987 `content_symbol` does a bare `self.sym[iid]`. blocks.py:182 catches only EmitError, so this KeyError fails the whole snapshot instead of marking one sentence malformed. The same error recurs with flags 6b5a9fd2 (c23792, c23805, c23820, c23834; E/post_rollback_build_errors.txt), so it is not caused by the 4 flags; it cleared by itself from c23847 once the note left the input set.
+
+Open for a human decision: (1) whether to re-apply Step B (new task; I recommend yes, together with a guard so a non-EmitError in one note marks that note malformed; the vendored semparse-hitl fix should go to its owner). (2) T7 cannot be scored automatically; 20 distinct xr conclusions need W/R verdicts (list below). (3) add_fail=1 on 17/109 rows (15.6%, under the 35% floor; cause not found). (4) Most admitted pc_deduction items are evicted in the tick they are added. (5) Goal counts grew to 356, past the planned 130; the fit puts the 45 s total at about 336 goals.
 
 ## Outcome
-Step A clean; Step B applied 2026-12-03T21:48:20Z and still live after the +24 h check, no rollback. Flags live: 275c1900; pin 5c097594.
+Step A clean. Step B applied 2026-12-03T21:48:20Z, clean through the +24 h check, then **rolled back** 2026-12-04T22:21:40Z on build_error c23788 (E/stepB_ROLLBACK, E/stepB_watch.log, E/addfail/spec_c23788_x2zditnf.json). Flags live now: 6b5a9fd2 (Step A); pin 5c097594. admit.json moved to admit.json.stepB-rb-20261204T222140Z.
+
+## Rollback (c23788)
+| cycle | goals | build_error | flags |
+|---|---|---|---|
+| c23786 | 327 | none | 275c1900 |
+| c23788 | 0 | KeyError 's8.i1' | 275c1900 -> rollback |
+| c23792, c23805, c23820, c23834 | 0 | KeyError 's8.i1' | 6b5a9fd2 |
+| c23847.. | 137+ | none | 6b5a9fd2 |
+
+Trace: pc_shadow.build_snapshot:597 -> _master_ops_snapshot:506 -> master_loader.plan:133 -> semparse-hitl tmpl/blocks.py:182 E.emit -> emit.py:987. The item ep-note-20261204T194009Z alone reproduces it with the worktree code (/tmp/s8i1_tb.py); it is present in every spec from c23786 onward and in none before. I did not change code: a guard is outside this order and is proposed above.
 
 ## Step A (budget 20 -> 45, nothing else)
 flags before f9e59f74 -> after 6b5a9fd2 (pin 5c097594 unchanged). Backup: ../backups/wmtm-s1-step2-budget-20261203T1848Z.
@@ -37,7 +49,7 @@ flags before f9e59f74 -> after 6b5a9fd2 (pin 5c097594 unchanged). Backup: ../bac
 ## Step B (4 keys, budget 45)
 flags 6b5a9fd2 -> 275c1900; diff keys exactly shadow_extra_rules, shadow_label_replace, shadow_note_impl_goals, shadow_note_impl_premise (false). Switch 2026-12-03T21:48:20Z, load1 2.27.
 
-- Rows: 109; status ok 109/109; canary ok 109/109; timeouts 0; skipped_budget 0; pred_fail 0; build_error 0.
+- Rows: 109; status ok 109/109; canary ok 109/109; timeouts 0; skipped_budget 0; pred_fail 0; build_error 0 on these 109 rows (the 110th watched row, c23788, had build_error and triggered the rollback; see Rollback).
 - add_fail: {0: 92, 1: 17}; max per row 1 (trigger is a single row >= 3, cos answer-1), share 15.6% (T3 floor 35%).
 - prequery median 15.56 s, p95 17.76 s, max 22.00 s.
 - Max query time 33.71 s (c23711, 356 goals); max total_s 53.42 s (c23783) includes prequery; the budget is applied to queries.
@@ -71,6 +83,15 @@ T7 caveat (+24h): stepB_admitted_by_rule.json was last written 2026-12-03T22:50:
 T7 rebuild (+24h): scanned 110 shadow runs since T0 (shadow.jsonl.1+shadow.jsonl, ok queries only). xr/ni rule uses {'xr_supersedes_not_current_ap': 650, 'xr_contradicts_not_bt': 236}; 20 distinct proved xr/ni goals, listed in stepB_xrni_proved_since_T0.json. These are PROVED goals; admission is gated afterwards (known/trivial/cap drops), so this is an upper bound on admitted xr/ni. Human W/R verdicts still needed for T7.
 ```
 
+## add_fail (cos answer 1)
+Per-row distribution: Step A 18 rows, add_fail=0 on all 18. Step B 110 watched rows (incl. c23788): add_fail=0 on 93, add_fail=1 on 17, never above 1.
+
+Cycles with add_fail=1 (cycle/goals): c23597/341, c23602/320, c23603/320, c23604/341, c23616/331, c23623/350, c23624/320, c23625/326, c23630/298, c23631/298, c23632/298, c23633/298, c23634/298, c23635/298, c23636/298, c23637/298, c23638/326. Streaks: c23597; c23602-c23604; c23623-c23625; c23630-c23638 (9 in a row, all at 298 goals). None after c23638.
+
+goals_n link, checked: every add_fail row has goals_n >= 298; 0 of 28 rows below 280 goals; 17 of 82 rows at 280+. So add_fail appears only at high goal counts, but most high-count rows (65 of 82) do not have it; goal count is not enough to explain it. Cause not found (no af=1 spec was captured by the copier).
+
+Step A key-level diff (E/stepA_key_diff.txt): only shadow_budget_s absent -> 45.0; 28 -> 29 keys, nothing else changed.
+
 ## T7: xr/ni conclusions (ids only), C/W/U on a sample I judged
 Source: 110 shadow runs since T0, ok queries only (E/stepB_xrni_proved_since_T0.json). These are proved goals; admission is gated after proving, so this is an upper bound. stepB_admitted_by_rule.json stopped at 2026-12-03T22:50Z (3 runs) and is incomplete; the admit log has counts only.
 
@@ -88,14 +109,14 @@ Source: 110 shadow runs since T0, ok queries only (E/stepB_xrni_proved_since_T0.
 | (Not (Current t073159z)) | xr_supersedes_not_current_ap | c23480 | 16 | not judged |
 | (Not (Valid sk_assumption_1__ep_note_20261119T123617Z)) | xr_contradicts_not_bt | c23480 | 33 | not judged |
 | (Not (Current ep_note_20261204t014104z)) | xr_supersedes_not_current_ap | c23516 | 72 | not judged |
-| (Not (Current ep_note_20261204t035303z)) | xr_supersedes_not_current_ap | c23555 | 74 | C (035303Z superseded by 043450Z resume point) |
+| (Not (Current ep_note_20261204t035303z)) | xr_supersedes_not_current_ap | c23555 | 74 | C (superseded by ep_note_20261204t043450z) |
 | (Not (Current sk_status_1__ep_note_20261204T030700Z)) | xr_supersedes_not_current_ap | c23563 | 72 | not judged |
 | (Not (Current sk_group_1__ep_note_20261204T060006Z)) | xr_supersedes_not_current_ap | c23593 | 62 | not judged |
 | (Not (Current 043450z)) | xr_supersedes_not_current_ap | c23593 | 58 | C in meaning, malformed entity id |
 | (Not (Valid sk_rule_1__ep_note_20261204T060006Z)) | xr_contradicts_not_bt | c23593 | 62 | not judged |
 | (Not (Current 080727z)) | xr_supersedes_not_current_ap | c23676 | 27 | C in meaning, malformed entity id (bare time token) |
 | (Not (Current 05_43)) | xr_supersedes_not_current_ap | c23676 | 32 | W as stated: entity "05_43" is a parse artifact, not an item |
-| (Not (Current ep_note_20261204t135955z)) | xr_supersedes_not_current_ap | c23732 | 13 | C (superseded by later resume points) |
+| (Not (Current ep_note_20261204t135955z)) | xr_supersedes_not_current_ap | c23732 | 13 | C (superseded by a later id) |
 
 Sample result: 4 C (2 with malformed entity ids), 1 W, 2 U; 13 not judged. Pattern: the parser turns resume-point timestamps into bare entities (043450z, 05_43), which makes some conclusions unresolvable.
 
