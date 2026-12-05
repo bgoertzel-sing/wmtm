@@ -16,7 +16,7 @@ Step A clean. Step B applied 2026-12-03T21:48:20Z, clean through the +24 h check
 | c23792, c23805, c23820, c23834 | 0 | KeyError 's8.i1' | 6b5a9fd2 |
 | c23847.. | 137+ | none | 6b5a9fd2 |
 
-Trace: pc_shadow.build_snapshot:597 -> _master_ops_snapshot:506 -> master_loader.plan:133 -> semparse-hitl tmpl/blocks.py:182 E.emit -> emit.py:987. The item ep-note-20261204T194009Z alone reproduces it with the worktree code (/tmp/s8i1_tb.py); it is present in every spec from c23786 onward and in none before. I did not change code: a guard is outside this order and is proposed above.
+Trace at the live pin wmtm fd48815 with the live semparse-hitl (flags key semparse_hitl = semparse-hitl-24e37182, upstream commit 24e37182e64a20981d423ed1d851da6de5e3b3e8; blocks.py sha256 a9aeb967..., emit.py sha256 62b5b276...): pc_shadow.build_snapshot:559 -> _master_ops_snapshot:503 (ML.plan call, lines 503-505) -> master_loader.plan:129 -> semparse-hitl templates/tmpl/blocks.py:182 block_records E.emit (catches only E.EmitError, lines 166/183) -> emit.py:951 fill -> emit.py:987 content_symbol `self.sym[iid]` -> KeyError 's8.i1'. Note: the wmtm fetch script pins semparse-hitl 1f1a7a6f, but the live host runs 24e37182 via the flags file; the line numbers above are for 24e37182. The item ep-note-20261204T194009Z alone reproduces it at fd48815 + 24e37182: script E/repro/s8i1_tb.py, output E/repro/s8i1_tb.out (the review-1 numbers 597/506/133 were from my task worktree, not the live pin). It is present in every spec from c23786 onward and in none before. I did not change code: a guard is outside this order and is proposed above.
 
 ## Step A (budget 20 -> 45, nothing else)
 flags before f9e59f74 -> after 6b5a9fd2 (pin 5c097594 unchanged). Backup: ../backups/wmtm-s1-step2-budget-20261203T1848Z.
@@ -125,11 +125,18 @@ In the +24 h forgetting_log window, 123 of 193 pc_deduction evictions happened a
 
 ## Review-1 changes
 1. Rollback at c23788: now reported in Summary, Outcome and a Rollback section, with the cause; Step B line 52 corrected.
-2. Evidence permissions: 63 files changed from 600 to 644, directories set to 755; 0 unreadable files remain.
+2. Evidence permissions: 63 files changed from 600 to 644, directories set to 755. (Review 2 found this incomplete; see Review-2 changes.)
 3. cos answer 1: add_fail section with the streak cycles, the goals_n link check, and the per-row distribution for Step A vs Step B.
 4. Step A key-level diff: E/stepA_key_diff.txt. T1/T6 and pin: pin sha 5c097594 is unchanged at the time of this rework (E/stepA_*.sha256; live check). The bot-log greps are still only described, not stored in E. The +6 h check started 1 minute early; left as is.
 5. Note-derived wording in T7 verdicts reduced to ids.
 SHA256SUMS re-hashed (66 files) and now includes stepB_ROLLBACK, the c23788 spec, post_rollback_build_errors.txt and stepA_key_diff.txt.
+
+## Review-2 changes
+1. Unreadable and unlisted evidence files: the cause was the read-only addfail spec copier (pid 3022642), which kept writing mode-600 files after the review-1 chmod. I stopped it at 2026-12-05T00:01Z, so the evidence set is now frozen. The 5 files it wrote late (spec_c23889, c23903, c23912, c23913, c23914; all post-rollback, none support a number in this report) are now 644. A final check finds 0 files that are not world-readable. SHA256SUMS was re-hashed after the freeze and covers every file.
+2. Late progress posts: admitted; no change possible after the fact.
+3. T1/T6 bot-log checks are now in evidence: E/T1_T6_botlog_check.txt has the log path, line range, pattern, exclusion filter, command, raw hit count (19), and the count after excluding my own tool-call/grep echo lines (1). That 1 remaining hit is listed with its log line (5740796): it is my own echo of the search pattern, not an ImportError, pin failure or 429. Real hits: 0.
+4. Parser version: the report now names the live semparse-hitl commit 24e37182 (from the live flags key semparse_hitl) with file hashes, and states that it differs from the fetch-script pin 1f1a7a6f. The reproduction script and its output are in E/repro/, re-run at the live pin fd48815 (the script's build_snapshot call was adjusted to the fd48815 signature).
+5. Trace line numbers now refer to fd48815 (pc_shadow 559/503, master_loader 129), not my worktree. The +6 h check started one minute early: left as is.
 
 ## Process notes
 - Hive progress was late twice (40 min nudge on Dec 4) while I answered chat requests; a 21:17Z post wrongly said the +24 h mark had passed, corrected at about 21:28Z.
