@@ -10,9 +10,13 @@ shared across notes; every other sk_ symbol gets a per-note suffix so two notes'
 Pure planning: ``plan`` returns the ordered ops [("pred", name) | ("atom", text)]; ``apply`` runs them on a chainer.
 Upstream code is imported, never edited."""
 from __future__ import annotations
-import os, re, sys
+import copy as _copy, logging, os, re, sys
 
 from .name_resolve import slug
+
+_log = logging.getLogger(__name__)
+# meta entries a note can change; restored when the per-note guard skips that note
+_GUARD_KEYS = ("atom_src", "label_fact", "label_replaced", "questions", "shared_definitions")
 
 
 def _tmpl(tdir):
@@ -126,65 +130,89 @@ def plan(tdir, notes, kb_once=True, rules=True, catalog=None, note_labels=True, 
         for r in extra_rules():
             meta["extra_rules"] += atom(r)
     starts = []
+    skipped = []   # t-2026-12-05-wmtm-snapshot-note-guard: [(note id, exception type)] of notes that raised
     for nid, prior in notes:
         starts.append(len(ops))
-        lab_at.clear()   # step 4: a label repeats only within one note's sentence records; never replace across notes
-        rt = (reference_times or {}).get(nid)   # t-2026-11-17-wmtm-steps-3-5 step 5: the note's date anchors @now
-        recs = B.block_records(prior, catalog, rt) if rt else B.block_records(prior, catalog)
-        allrec = [x for rec in recs for x in rec.get("records") or []]
-        names = names_for(nid, allrec)
-        suffix = "__" + re.sub(r"[^A-Za-z0-9]", "_", nid)
-        m = {"sentences": len(recs), "malformed": sum(r["status"] != "ok" for r in recs), "predicates": 0,
-             "statements": 0, "definitions": 0, "definitions_shared": 0, "names": sum(not v.startswith("sk_") for v in names.values())}
-        if questions:   # t-2026-11-24-wmtm-p05-questions-goals: P-05 (default off; meta key only when on)
-            qm = meta.setdefault("questions", {"found": 0, "malformed": 0, "unmapped_g00": 0, "queries": [], "query_note": {}})
-            # G00 is the parser's general "no template" code; only an unmapped span ending in "?" is a question
-            qm["unmapped_g00"] += sum(1 for sx in prior for u in (sx.get("unmapped") or [])
-                                      if isinstance(u, dict) and u.get("code") == "G00"
-                                      and str(u.get("span") or "").rstrip().endswith("?"))
-        for rec in recs:
-            if questions and rec.get("kind") == "question":
-                if rec["status"] != "ok":
-                    qm["malformed"] += 1
+        # per-note guard: a note whose parse/emit raises (e.g. semparse-hitl KeyError in emit.content_symbol) is
+        # rolled back to the state before it, skipped for this snapshot, counted and logged by id + exception type only.
+        # A note that does not raise takes exactly the old path, and no meta key is added unless a note was skipped.
+        n0 = len(ops)
+        sv = {kk: (_copy.deepcopy(meta[kk]) if kk == "questions" else _copy.copy(meta[kk]))
+              for kk in _GUARD_KEYS if kk in meta}
+        try:
+            lab_at.clear()   # step 4: a label repeats only within one note's sentence records; never replace across notes
+            rt = (reference_times or {}).get(nid)   # t-2026-11-17-wmtm-steps-3-5 step 5: the note's date anchors @now
+            recs = B.block_records(prior, catalog, rt) if rt else B.block_records(prior, catalog)
+            allrec = [x for rec in recs for x in rec.get("records") or []]
+            names = names_for(nid, allrec)
+            suffix = "__" + re.sub(r"[^A-Za-z0-9]", "_", nid)
+            m = {"sentences": len(recs), "malformed": sum(r["status"] != "ok" for r in recs), "predicates": 0,
+                 "statements": 0, "definitions": 0, "definitions_shared": 0, "names": sum(not v.startswith("sk_") for v in names.values())}
+            if questions:   # t-2026-11-24-wmtm-p05-questions-goals: P-05 (default off; meta key only when on)
+                qm = meta.setdefault("questions", {"found": 0, "malformed": 0, "unmapped_g00": 0, "queries": [], "query_note": {}})
+                # G00 is the parser's general "no template" code; only an unmapped span ending in "?" is a question
+                qm["unmapped_g00"] += sum(1 for sx in prior for u in (sx.get("unmapped") or [])
+                                          if isinstance(u, dict) and u.get("code") == "G00"
+                                          and str(u.get("span") or "").rstrip().endswith("?"))
+            for rec in recs:
+                if questions and rec.get("kind") == "question":
+                    if rec["status"] != "ok":
+                        qm["malformed"] += 1
+                        continue
+                    qm["found"] += 1
+                    try:
+                        low_q = L.question(rec["question"], L.MASTER, symbols=names)
+                    except Exception:
+                        qm["malformed"] += 1
+                        continue
+                    for q in low_q.get("queries") or []:
+                        mq = re.match(r"^\(: \$prf (.*) \$tv\)$", q)
+                        if mq and mq.group(1) not in qm["query_note"]:
+                            qm["queries"].append(mq.group(1)); qm["query_note"][mq.group(1)] = (nid, rec.get("k"))
                     continue
-                qm["found"] += 1
-                try:
-                    low_q = L.question(rec["question"], L.MASTER, symbols=names)
-                except Exception:
-                    qm["malformed"] += 1
+                if rec["status"] != "ok" or rec.get("kind") == "question":
                     continue
-                for q in low_q.get("queries") or []:
-                    mq = re.match(r"^\(: \$prf (.*) \$tv\)$", q)
-                    if mq and mq.group(1) not in qm["query_note"]:
-                        qm["queries"].append(mq.group(1)); qm["query_note"][mq.group(1)] = (nid, rec.get("k"))
-                continue
-            if rec["status"] != "ok" or rec.get("kind") == "question":
-                continue
-            low = L.lower({"records": rec["records"], "types": rec["types"], "functions": rec["functions"]},
-                          L.MASTER, symbols=names)
-            for n in low["predicates"]:                 # BEFORE this sentence's statements
-                m["predicates"] += pred(n)
-            for s in low["statements"]:
-                st = _note_label(s, suffix) if note_labels else s
-                lab, fact = _label_fact(st)
-                if label_replace and lab and lab in lab_at and ops[lab_at[lab]] != ("atom", st):
-                    # sph Man Hin 2026-11-17 (3): a re-issued statement under a repeated label (revision-needed)
-                    # replaces the earlier one: drop the earlier op, load the later at this point (after its predicates)
-                    old = ops[lab_at[lab]][1]
-                    ops[lab_at[lab]] = None; seen_atom.discard(old)
-                    meta["atom_src"].pop(lab, None); meta["label_fact"].pop(lab, None)
-                    meta["label_replaced"] += 1
-                added = atom(st)
-                m["statements"] += added
-                if label_replace and lab and added:
-                    lab_at[lab] = len(ops) - 1
-                if lab and note_labels:   # render-master-goals: label -> source note, like the legacy atom_src
-                    meta["atom_src"].setdefault(lab, nid); meta["label_fact"].setdefault(lab, fact)
-            for d in low["definitions"]:
-                if atom(d): m["definitions"] += 1
-                else: m["definitions_shared"] += 1
-        meta["shared_definitions"] += m["definitions_shared"]
-        meta["notes"][nid] = m
+                low = L.lower({"records": rec["records"], "types": rec["types"], "functions": rec["functions"]},
+                              L.MASTER, symbols=names)
+                for n in low["predicates"]:                 # BEFORE this sentence's statements
+                    m["predicates"] += pred(n)
+                for s in low["statements"]:
+                    st = _note_label(s, suffix) if note_labels else s
+                    lab, fact = _label_fact(st)
+                    if label_replace and lab and lab in lab_at and ops[lab_at[lab]] != ("atom", st):
+                        # sph Man Hin 2026-11-17 (3): a re-issued statement under a repeated label (revision-needed)
+                        # replaces the earlier one: drop the earlier op, load the later at this point (after its predicates)
+                        old = ops[lab_at[lab]][1]
+                        ops[lab_at[lab]] = None; seen_atom.discard(old)
+                        meta["atom_src"].pop(lab, None); meta["label_fact"].pop(lab, None)
+                        meta["label_replaced"] += 1
+                    added = atom(st)
+                    m["statements"] += added
+                    if label_replace and lab and added:
+                        lab_at[lab] = len(ops) - 1
+                    if lab and note_labels:   # render-master-goals: label -> source note, like the legacy atom_src
+                        meta["atom_src"].setdefault(lab, nid); meta["label_fact"].setdefault(lab, fact)
+                for d in low["definitions"]:
+                    if atom(d): m["definitions"] += 1
+                    else: m["definitions_shared"] += 1
+            meta["shared_definitions"] += m["definitions_shared"]
+            meta["notes"][nid] = m
+        except Exception as e:
+            for o in ops[n0:]:
+                if o is not None:
+                    (seen_pred if o[0] == "pred" else seen_atom).discard(o[1])
+            del ops[n0:]
+            for kk in _GUARD_KEYS:   # restore in place (keeps meta key order); drop keys this note created
+                if kk in sv:
+                    meta[kk] = sv[kk]
+                else:
+                    meta.pop(kk, None)
+            meta["notes"].pop(nid, None)
+            skipped.append((nid, type(e).__name__))
+            _log.warning("master_loader.plan: note skipped: %s %s", nid, type(e).__name__)
+    if skipped:   # meta keys only when a note was skipped, so a clean note set gives a byte-identical snapshot
+        meta["notes_skipped_error"] = len(skipped)
+        meta["notes_skipped"] = [list(x) for x in skipped]
     if note_starts:   # index after label_replace drops replaced ops; a note that added no op starts nowhere
         live, n = [], 0
         for o in ops:
