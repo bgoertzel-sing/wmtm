@@ -350,3 +350,96 @@ def test_stable_order_on_keeps_order_new_note_appended(tmp_path):
     st = two["note_starts"]
     assert len(st) == 3 and st[0] >= two["master_meta"]["kb_predicates"] + two["master_meta"]["rules"]
     assert st[2] == n1                                                      # appended note starts after the old ops
+
+
+# t-2026-12-05-wmtm-snapshot-note-guard: one note that raises in parse/emit is skipped, counted and logged by id;
+# a clean note set gives a byte-identical snapshot (synthetic notes only, no note-derived content)
+
+def _raise_for(monkeypatch, bad_id, exc=KeyError):
+    """Make tmpl.blocks.block_records raise exc for the note whose first sentence text is bad_id's marker."""
+    ML._tmpl(T)
+    from tmpl import blocks as B
+    real = B.block_records
+    def fake(prior, *a, **k):
+        if prior and prior[0].get("text") == "BAD " + bad_id:
+            real(prior, *a, **k)            # still runs upstream first (any side effects happen as live)
+            raise exc("s8.i1")
+        return real(prior, *a, **k)
+    monkeypatch.setattr(B, "block_records", fake)
+
+
+def test_note_guard_skips_raising_note_rest_identical(monkeypatch, caplog):
+    good = [("na", _note(("A progress report was sold.", _sold("Lamine", "report", ["progress"])))),
+            ("nb", _note(("A progress report was sold.", _sold("Yusra", "report", ["progress"]))))]
+    bad = ("nbad", _note(("BAD nbad", _sold("Omar", "report", ["progress"]))))
+    base_ops, base_meta = _plan(good)
+    _raise_for(monkeypatch, "nbad")
+    import logging
+    with caplog.at_level(logging.WARNING, logger="wmtm.master_loader"):
+        ops, meta = _plan([good[0], bad, good[1]])
+    assert ops == base_ops                                               # the bad note left nothing behind
+    assert meta["notes_skipped_error"] == 1 and meta["notes_skipped"] == [["nbad", "KeyError"]]
+    assert "nbad" not in meta["notes"]
+    rest = {k: v for k, v in meta.items() if k not in ("notes_skipped_error", "notes_skipped")}
+    assert rest == base_meta
+    msgs = [r.getMessage() for r in caplog.records]
+    assert msgs == ["master_loader.plan: note skipped: nbad KeyError"]   # id + exception type only
+
+
+def test_note_guard_rolls_back_partial_note(monkeypatch):
+    """A note that raises after it already added ops (here: in its second sentence's lowering) is fully undone."""
+    good = [("na", _note(("A progress report was sold.", _sold("Lamine", "report", ["progress"]))))]
+    two = ("nx", _note(("A quilt was sold.", _sold("Omar", "quilt", ["old"])), ("A quilt was sold.", _sold("Omar"))))
+    base_ops, base_meta = _plan(good + [("na2", good[0][1])])
+    real = ML._label_fact
+    n = {"c": 0}
+    def boom(s):
+        if "__nx" in s:
+            n["c"] += 1
+            if n["c"] > 1:
+                raise ValueError("late")
+        return real(s)
+    monkeypatch.setattr(ML, "_label_fact", boom)
+    ops, meta = _plan(good + [two, ("na2", good[0][1])])
+    assert n["c"] > 1 and meta["notes_skipped"] == [["nx", "ValueError"]]
+    assert ops == base_ops
+    assert {k: v for k, v in meta.items() if k not in ("notes_skipped_error", "notes_skipped")} == base_meta
+
+
+def test_note_guard_clean_set_snapshot_byte_identical_no_new_keys(tmp_path):
+    """No note raises: same ops, same meta keys as before the guard (BASE_META_KEYS), no notes_skipped* anywhere."""
+    import json
+    sp = _snap(tmp_path, ["na", "nb"], _rows_two_notes())
+    assert set(sp["master_meta"]) == BASE_META_KEYS
+    assert "notes_skipped" not in json.dumps(sp)
+
+
+def test_note_guard_snapshot_records_skip(tmp_path, monkeypatch):
+    rows = _rows_two_notes() + _parsed_rows("nbad", [("BAD nbad", _sold("Omar"))])
+    _raise_for(monkeypatch, "nbad")
+    sp = _snap(tmp_path, ["na", "nb", "nbad"], rows)
+    assert sp["master_meta"]["notes_skipped_error"] == 1
+    assert sp["master_meta"]["notes_skipped"] == [["nbad", "KeyError"]]
+    clean = _snap(tmp_path, ["na", "nb"], _rows_two_notes())
+    assert sp["master_ops"] == clean["master_ops"] and sp["goals"] == clean["goals"]
+
+
+def test_note_guard_real_upstream_keyerror_mechanism():
+    """The live failure's mechanism at semparse-hitl 24e37182, unpatched: a within-shape over an instance that mints no
+    symbol (synthetic: frequency's occasion is an identity) makes emit.content_symbol raise a bare KeyError, which
+    block_records does not catch.  The guard skips that note only (synthetic content; no note-derived text)."""
+    ML._tmpl(T)
+    from tmpl import emit as E
+    bad = [{"t": "named-entity", "id": "n1", "name": "Bram"}, {"t": "named-entity", "id": "n2", "name": "Ines"},
+           {"t": "identity", "id": "i1", "subject": "@n1", "object": "@n2"},
+           {"t": "activity", "id": "e1", "verb": "tune", "actor": "@n1", "tense": "past"},
+           {"t": "frequency", "id": "f1", "over": ["@e1"], "occasion": ["@i1"], "every": 1, "unit": "week"}]
+    good = [("na", _note(("A progress report was sold.", _sold("Lamine", "report", ["progress"]))))]
+    base_ops, base_meta = _plan(good)
+    try:
+        ops, meta = _plan([("nk", _note(("Bram tuned weekly.", bad)))] + good)
+    except Exception as e:                       # cannot happen with the guard; kept explicit for the reader
+        raise AssertionError("guard let %s through" % type(e).__name__)
+    if not meta.get("notes_skipped"):            # upstream already fixed (EmitError -> malformed): nothing to skip
+        pytest.skip("templates raise EmitError here (upstream fix applied)")
+    assert meta["notes_skipped"] == [["nk", "KeyError"]] and ops == base_ops

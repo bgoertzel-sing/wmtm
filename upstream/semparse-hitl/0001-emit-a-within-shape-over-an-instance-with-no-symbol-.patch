@@ -1,0 +1,50 @@
+From a25e1c675d9eff27df197f8876f30c17b1de3555 Mon Sep 17 00:00:00 2001
+From: protocosmo2 <protocosmo2@localhost>
+Date: Fri, 4 Dec 2026 17:46:30 -0700
+Subject: [PATCH] emit: a within-shape over an instance with no symbol raises
+ EmitError, not KeyError
+
+---
+ templates/tests/test_emit.py | 12 ++++++++++++
+ templates/tmpl/emit.py       |  2 ++
+ 2 files changed, 14 insertions(+)
+
+diff --git a/templates/tests/test_emit.py b/templates/tests/test_emit.py
+index 68f6b48b..ccdb3f99 100644
+--- a/templates/tests/test_emit.py
++++ b/templates/tests/test_emit.py
+@@ -76,6 +76,18 @@ class CatalogTests(unittest.TestCase):
+ 
+ 
+ class EmitTests(unittest.TestCase):
++    def test_a_within_shape_over_an_instance_with_no_symbol_is_an_emit_error(self):
++        """A within-shape (here frequency's (Time {over} {occasion})) whose referent mints no symbol and is no
++        scope over content that does (an identity) is reported as an EmitError, which block_records catches
++        and records as malformed, not a bare KeyError that stops the whole block."""
++        insts = [{"t": "named-entity", "id": "n1", "name": "Bram"},
++                 {"t": "named-entity", "id": "n2", "name": "Ines"},
++                 {"t": "identity", "id": "i1", "subject": "@n1", "object": "@n2"},
++                 {"t": "activity", "id": "e1", "verb": "tune", "actor": "@n1", "tense": "past"},
++                 {"t": "frequency", "id": "f1", "over": ["@e1"], "occasion": ["@i1"], "every": 1, "unit": "week"}]
++        with self.assertRaises(E.EmitError):
++            E.emit({"id": "w", "instances": insts}, CATALOG)
++
+     def test_illustrations_match_the_emitter(self):
+         n = 0
+         for tid, section, ex in all_examples():
+diff --git a/templates/tmpl/emit.py b/templates/tmpl/emit.py
+index 25877afa..8f311467 100644
+--- a/templates/tmpl/emit.py
++++ b/templates/tmpl/emit.py
+@@ -984,6 +984,8 @@ class _Emitter:
+             if nxt is None:
+                 break
+             iid = nxt[1:]
++        if iid not in self.sym:   # a within-shape names an instance that mints no symbol and holds no content that does
++            raise EmitError([f"within names @{iid}, which mints no symbol and is no scope over content that does"])
+         return self.sym[iid]
+ 
+     def substitute(self, expr, inst: dict, slots: dict, element_slot=None, element=None, within: bool = False):
+-- 
+2.34.1
+
