@@ -1,0 +1,1308 @@
+{
+ "sha256": "380227aa2dbe62075b059930799742538034ae54385ee41e68cea1a33b59f8c4",
+ "reads": {
+  "opposite_direction": [
+   "locative",
+   "location"
+  ],
+  "month_index": [
+   "time"
+  ],
+  "pole": [
+   "comparative"
+  ],
+  "unit": [
+   "measure",
+   "comparative"
+  ],
+  "dimension": [
+   "measure",
+   "comparative"
+  ],
+  "transparent": [
+   "sensation",
+   "adjective-complement"
+  ],
+  "kin_general": [
+   "stative-relation"
+  ],
+  "kin_gender": [
+   "stative-relation"
+  ],
+  "kin_converse": [
+   "stative-relation"
+  ],
+  "kin_compose": [
+   "stative-relation"
+  ],
+  "kin_compose_distinct": [
+   "stative-relation"
+  ],
+  "kin_compose_default": [
+   "stative-relation"
+  ],
+  "kin_compose_default_distinct": [
+   "stative-relation"
+  ],
+  "kin_symmetric": [
+   "stative-relation"
+  ],
+  "result_holds": [
+   "change-of-state"
+  ],
+  "between_sym": [
+   "oblique",
+   "postmodifier",
+   "locative",
+   "location"
+  ],
+  "same_coref": [
+   "identity"
+  ],
+  "coref_sym": [
+   "coref"
+  ],
+  "coref_agent": [
+   "coref"
+  ],
+  "coref_patient": [
+   "coref"
+  ],
+  "coref_theme": [
+   "coref"
+  ],
+  "coref_recipient": [
+   "coref"
+  ],
+  "coref_experiencer": [
+   "coref"
+  ],
+  "coref_bearer": [
+   "coref"
+  ],
+  "coref_stimulus": [
+   "coref"
+  ],
+  "coref_holder": [
+   "coref"
+  ],
+  "coref_goal": [
+   "coref"
+  ],
+  "coref_source": [
+   "coref"
+  ],
+  "coref_location": [
+   "coref"
+  ],
+  "coref_member": [
+   "coref"
+  ],
+  "coref_possession": [
+   "coref"
+  ],
+  "coref_locatedin": [
+   "coref"
+  ],
+  "coref_time": [
+   "coref",
+   "time"
+  ],
+  "coref_measure": [
+   "coref",
+   "measure"
+  ],
+  "coref_measure_atleast": [
+   "coref",
+   "measure"
+  ],
+  "coref_measure_atmost": [
+   "coref",
+   "measure"
+  ],
+  "coref_part": [
+   "coref",
+   "part-whole"
+  ],
+  "coref_before_first": [
+   "coref",
+   "time"
+  ],
+  "coref_beforeby_first": [
+   "coref",
+   "time"
+  ],
+  "coref_more_first": [
+   "coref",
+   "comparative"
+  ],
+  "coref_more_second": [
+   "coref",
+   "comparative"
+  ],
+  "coref_moreby_first": [
+   "coref",
+   "comparative"
+  ],
+  "coref_samedegree_first": [
+   "coref",
+   "comparative"
+  ],
+  "coref_samedegree_second": [
+   "coref",
+   "comparative"
+  ],
+  "coref_ordinal": [
+   "coref",
+   "superlative"
+  ],
+  "coref_before_second": [
+   "coref",
+   "time"
+  ],
+  "coref_beforeby_second": [
+   "coref",
+   "time"
+  ],
+  "unit_implied": [
+   "measure"
+  ],
+  "unit_implied_atleast": [
+   "measure"
+  ],
+  "unit_implied_atmost": [
+   "measure"
+  ],
+  "days_before_day": [
+   "time",
+   "reference-time"
+  ],
+  "days_after_day": [
+   "time",
+   "reference-time"
+  ],
+  "days_before_month": [
+   "time",
+   "reference-time"
+  ],
+  "days_before_year": [
+   "time",
+   "reference-time"
+  ],
+  "days_after_month": [
+   "time",
+   "reference-time"
+  ],
+  "days_after_year": [
+   "time",
+   "reference-time"
+  ],
+  "days_before_event_day": [
+   "time"
+  ],
+  "days_after_event_day": [
+   "time"
+  ],
+  "days_before_event_month": [
+   "time"
+  ],
+  "days_before_event_year": [
+   "time"
+  ],
+  "days_after_event_month": [
+   "time"
+  ],
+  "days_after_event_year": [
+   "time"
+  ],
+  "weekday_class": [
+   "time"
+  ],
+  "month_class": [
+   "time"
+  ],
+  "more_trans": [
+   "comparative"
+  ],
+  "samedegree_sym": [
+   "comparative"
+  ],
+  "morebydiff": [
+   "comparative"
+  ],
+  "morebydiff_trans": [
+   "comparative"
+  ],
+  "ratio_more_gt": [
+   "comparative"
+  ],
+  "ratio_more_lt": [
+   "comparative"
+  ],
+  "so_sym": [
+   "comparative"
+  ],
+  "pole_more": [
+   "comparative"
+  ],
+  "pole_moreby": [
+   "comparative"
+  ],
+  "pole_samedegree": [
+   "comparative"
+  ],
+  "unit_measure": [
+   "measure"
+  ],
+  "unit_atleast": [
+   "measure"
+  ],
+  "unit_atmost": [
+   "measure"
+  ],
+  "unit_moreby": [
+   "comparative"
+  ],
+  "measure_moreby": [
+   "measure",
+   "comparative"
+  ],
+  "measure_same": [
+   "measure",
+   "comparative"
+  ],
+  "dimension_more": [
+   "measure",
+   "comparative"
+  ],
+  "dimension_moreby": [
+   "measure",
+   "comparative"
+  ],
+  "dimension_samedegree": [
+   "measure",
+   "comparative"
+  ],
+  "most_exceeds": [
+   "superlative",
+   "comparative"
+  ],
+  "year_order": [
+   "time"
+  ],
+  "month_order": [
+   "time"
+  ],
+  "day_order": [
+   "time"
+  ],
+  "rank_orders": [
+   "superlative",
+   "comparative"
+  ],
+  "most_rank_one": [
+   "superlative"
+  ],
+  "most_bounds": [
+   "superlative",
+   "comparative"
+  ],
+  "counterfactual_antecedent_false": [
+   "counterfactual"
+  ],
+  "felt_state_holds": [
+   "sensation",
+   "adjective-complement"
+  ],
+  "subset_is_part": [
+   "portion"
+  ],
+  "partof_trans": [
+   "part-whole"
+  ],
+  "located_in_part": [
+   "locative",
+   "part-whole"
+  ],
+  "located_trans": [
+   "locative"
+  ],
+  "direction_converse": [
+   "locative",
+   "location"
+  ],
+  "part_located": [
+   "part-whole",
+   "locative"
+  ],
+  "look_holds": [
+   "evidential"
+  ],
+  "sound_holds": [
+   "evidential"
+  ],
+  "feel_holds": [
+   "evidential"
+  ],
+  "smell_holds": [
+   "evidential"
+  ],
+  "taste_holds": [
+   "evidential"
+  ],
+  "seem_holds": [
+   "evidential"
+  ],
+  "appear_holds": [
+   "evidential"
+  ],
+  "obligation_permits": [
+   "norm"
+  ],
+  "state_continued": [
+   "aspectual"
+  ],
+  "becauseof_cause": [
+   "oblique"
+  ],
+  "dueto_cause": [
+   "oblique"
+  ],
+  "owingto_cause": [
+   "oblique"
+  ],
+  "thanksto_cause": [
+   "oblique"
+  ],
+  "onaccountof_cause": [
+   "oblique"
+  ],
+  "kin_state_member": [
+   "stative-relation"
+  ],
+  "kin_state_bearer": [
+   "stative-relation"
+  ],
+  "kin_state_theme": [
+   "stative-relation"
+  ],
+  "kin_gendered_member": [
+   "stative-relation",
+   "mention"
+  ],
+  "kin_gendered_bearer": [
+   "stative-relation",
+   "mention"
+  ],
+  "kin_gendered_theme": [
+   "stative-relation",
+   "mention"
+  ]
+ },
+ "templates_read": [
+  "adjective-complement",
+  "aspectual",
+  "change-of-state",
+  "comparative",
+  "coref",
+  "counterfactual",
+  "evidential",
+  "identity",
+  "location",
+  "locative",
+  "measure",
+  "mention",
+  "norm",
+  "oblique",
+  "part-whole",
+  "portion",
+  "postmodifier",
+  "reference-time",
+  "sensation",
+  "stative-relation",
+  "superlative",
+  "time"
+ ],
+ "premise_heads": {
+  "result_holds": [
+   "Member",
+   "Result"
+  ],
+  "same_coref": [
+   "Same"
+  ],
+  "coref_agent": [
+   "Agent",
+   "Coref"
+  ],
+  "coref_patient": [
+   "Coref",
+   "Patient"
+  ],
+  "coref_theme": [
+   "Coref",
+   "Theme"
+  ],
+  "coref_recipient": [
+   "Coref",
+   "Recipient"
+  ],
+  "coref_experiencer": [
+   "Coref",
+   "Experiencer"
+  ],
+  "coref_bearer": [
+   "Bearer",
+   "Coref"
+  ],
+  "coref_stimulus": [
+   "Coref",
+   "Stimulus"
+  ],
+  "coref_holder": [
+   "Coref",
+   "Holder"
+  ],
+  "coref_goal": [
+   "Coref",
+   "Goal"
+  ],
+  "coref_source": [
+   "Coref",
+   "Source"
+  ],
+  "coref_location": [
+   "Coref",
+   "Location"
+  ],
+  "coref_member": [
+   "Coref",
+   "Member"
+  ],
+  "coref_member_past": [
+   "Coref",
+   "Member",
+   "Past"
+  ],
+  "coref_member_future": [
+   "Coref",
+   "Future",
+   "Member"
+  ],
+  "coref_possession": [
+   "Coref",
+   "Possession"
+  ],
+  "coref_locatedin": [
+   "Coref",
+   "LocatedIn"
+  ],
+  "coref_locatedin_past": [
+   "Coref",
+   "LocatedIn",
+   "Past"
+  ],
+  "coref_locatedin_future": [
+   "Coref",
+   "Future",
+   "LocatedIn"
+  ],
+  "coref_time": [
+   "Coref",
+   "Time"
+  ],
+  "coref_measure": [
+   "Coref",
+   "Measure"
+  ],
+  "coref_measure_past": [
+   "Coref",
+   "Measure",
+   "Past"
+  ],
+  "coref_measure_future": [
+   "Coref",
+   "Future",
+   "Measure"
+  ],
+  "coref_measure_atleast": [
+   "Coref",
+   "MeasureAtLeast"
+  ],
+  "coref_measure_atleast_past": [
+   "Coref",
+   "MeasureAtLeast",
+   "Past"
+  ],
+  "coref_measure_atleast_future": [
+   "Coref",
+   "Future",
+   "MeasureAtLeast"
+  ],
+  "coref_measure_atmost": [
+   "Coref",
+   "MeasureAtMost"
+  ],
+  "coref_measure_atmost_past": [
+   "Coref",
+   "MeasureAtMost",
+   "Past"
+  ],
+  "coref_measure_atmost_future": [
+   "Coref",
+   "Future",
+   "MeasureAtMost"
+  ],
+  "coref_part": [
+   "Coref",
+   "PartOf"
+  ],
+  "coref_part_past": [
+   "Coref",
+   "PartOf",
+   "Past"
+  ],
+  "coref_part_future": [
+   "Coref",
+   "Future",
+   "PartOf"
+  ],
+  "coref_before_first": [
+   "Before",
+   "Coref"
+  ],
+  "coref_beforeby_first": [
+   "BeforeBy",
+   "Coref"
+  ],
+  "coref_more_first": [
+   "Coref",
+   "More"
+  ],
+  "coref_more_first_past": [
+   "Coref",
+   "More",
+   "Past"
+  ],
+  "coref_more_first_future": [
+   "Coref",
+   "Future",
+   "More"
+  ],
+  "coref_more_second": [
+   "Coref",
+   "More"
+  ],
+  "coref_more_second_past": [
+   "Coref",
+   "More",
+   "Past"
+  ],
+  "coref_more_second_future": [
+   "Coref",
+   "Future",
+   "More"
+  ],
+  "coref_moreby_first": [
+   "Coref",
+   "MoreBy"
+  ],
+  "coref_moreby_first_past": [
+   "Coref",
+   "MoreBy",
+   "Past"
+  ],
+  "coref_moreby_first_future": [
+   "Coref",
+   "Future",
+   "MoreBy"
+  ],
+  "coref_samedegree_first": [
+   "Coref",
+   "SameDegree"
+  ],
+  "coref_samedegree_first_past": [
+   "Coref",
+   "Past",
+   "SameDegree"
+  ],
+  "coref_samedegree_first_future": [
+   "Coref",
+   "Future",
+   "SameDegree"
+  ],
+  "coref_samedegree_second": [
+   "Coref",
+   "SameDegree"
+  ],
+  "coref_samedegree_second_past": [
+   "Coref",
+   "Past",
+   "SameDegree"
+  ],
+  "coref_samedegree_second_future": [
+   "Coref",
+   "Future",
+   "SameDegree"
+  ],
+  "coref_ordinal": [
+   "Coref",
+   "Ordinal"
+  ],
+  "coref_ordinal_past": [
+   "Coref",
+   "Ordinal",
+   "Past"
+  ],
+  "coref_ordinal_future": [
+   "Coref",
+   "Future",
+   "Ordinal"
+  ],
+  "coref_before_second": [
+   "Before",
+   "Coref"
+  ],
+  "coref_beforeby_second": [
+   "BeforeBy",
+   "Coref"
+  ],
+  "unit_implied": [
+   "ImpliedUnit",
+   "Measure"
+  ],
+  "unit_implied_past": [
+   "ImpliedUnit",
+   "Measure",
+   "Past"
+  ],
+  "unit_implied_future": [
+   "Future",
+   "ImpliedUnit",
+   "Measure"
+  ],
+  "unit_implied_atleast": [
+   "ImpliedUnit",
+   "MeasureAtLeast"
+  ],
+  "unit_implied_atleast_past": [
+   "ImpliedUnit",
+   "MeasureAtLeast",
+   "Past"
+  ],
+  "unit_implied_atleast_future": [
+   "Future",
+   "ImpliedUnit",
+   "MeasureAtLeast"
+  ],
+  "unit_implied_atmost": [
+   "ImpliedUnit",
+   "MeasureAtMost"
+  ],
+  "unit_implied_atmost_past": [
+   "ImpliedUnit",
+   "MeasureAtMost",
+   "Past"
+  ],
+  "unit_implied_atmost_future": [
+   "Future",
+   "ImpliedUnit",
+   "MeasureAtMost"
+  ],
+  "days_before_day": [
+   "BeforeBy",
+   "Compute",
+   "Day"
+  ],
+  "days_after_day": [
+   "BeforeBy",
+   "Compute",
+   "Day"
+  ],
+  "days_before_month": [
+   "BeforeBy",
+   "Month"
+  ],
+  "days_before_year": [
+   "BeforeBy",
+   "Year"
+  ],
+  "days_after_month": [
+   "BeforeBy",
+   "Month"
+  ],
+  "days_after_year": [
+   "BeforeBy",
+   "Year"
+  ],
+  "days_before_event_day": [
+   "BeforeBy",
+   "Compute",
+   "Day",
+   "Time"
+  ],
+  "days_after_event_day": [
+   "BeforeBy",
+   "Compute",
+   "Day",
+   "Time"
+  ],
+  "days_before_event_month": [
+   "BeforeBy",
+   "Month",
+   "Time"
+  ],
+  "days_before_event_year": [
+   "BeforeBy",
+   "Time",
+   "Year"
+  ],
+  "days_after_event_month": [
+   "BeforeBy",
+   "Month",
+   "Time"
+  ],
+  "days_after_event_year": [
+   "BeforeBy",
+   "Time",
+   "Year"
+  ],
+  "weekday_class": [
+   "Weekday"
+  ],
+  "month_class": [
+   "Month"
+  ],
+  "more_trans": [
+   "More"
+  ],
+  "more_trans_past": [
+   "More",
+   "Past"
+  ],
+  "more_trans_future": [
+   "Future",
+   "More"
+  ],
+  "morebydiff": [
+   "MoreBy"
+  ],
+  "morebydiff_past": [
+   "MoreBy",
+   "Past"
+  ],
+  "morebydiff_future": [
+   "Future",
+   "MoreBy"
+  ],
+  "morebydiff_trans": [
+   "Compute",
+   "MoreBy"
+  ],
+  "morebydiff_trans_past": [
+   "Compute",
+   "MoreBy",
+   "Past"
+  ],
+  "morebydiff_trans_future": [
+   "Compute",
+   "Future",
+   "MoreBy"
+  ],
+  "ratio_more_gt": [
+   "Compute",
+   "TimesAs"
+  ],
+  "ratio_more_gt_past": [
+   "Compute",
+   "Past",
+   "TimesAs"
+  ],
+  "ratio_more_gt_future": [
+   "Compute",
+   "Future",
+   "TimesAs"
+  ],
+  "ratio_more_lt": [
+   "Compute",
+   "TimesAs"
+  ],
+  "ratio_more_lt_past": [
+   "Compute",
+   "Past",
+   "TimesAs"
+  ],
+  "ratio_more_lt_future": [
+   "Compute",
+   "Future",
+   "TimesAs"
+  ],
+  "pole_more": [
+   "More",
+   "ScaleOpposite"
+  ],
+  "pole_more_past": [
+   "More",
+   "Past",
+   "ScaleOpposite"
+  ],
+  "pole_more_future": [
+   "Future",
+   "More",
+   "ScaleOpposite"
+  ],
+  "pole_moreby": [
+   "MoreBy",
+   "ScaleOpposite"
+  ],
+  "pole_moreby_past": [
+   "MoreBy",
+   "Past",
+   "ScaleOpposite"
+  ],
+  "pole_moreby_future": [
+   "Future",
+   "MoreBy",
+   "ScaleOpposite"
+  ],
+  "pole_samedegree": [
+   "SameDegree",
+   "ScaleOpposite"
+  ],
+  "pole_samedegree_past": [
+   "Past",
+   "SameDegree",
+   "ScaleOpposite"
+  ],
+  "pole_samedegree_future": [
+   "Future",
+   "SameDegree",
+   "ScaleOpposite"
+  ],
+  "unit_measure": [
+   "Compute",
+   "Measure",
+   "UnitFactor"
+  ],
+  "unit_measure_past": [
+   "Compute",
+   "Measure",
+   "Past",
+   "UnitFactor"
+  ],
+  "unit_measure_future": [
+   "Compute",
+   "Future",
+   "Measure",
+   "UnitFactor"
+  ],
+  "unit_atleast": [
+   "Compute",
+   "MeasureAtLeast",
+   "UnitFactor"
+  ],
+  "unit_atleast_past": [
+   "Compute",
+   "MeasureAtLeast",
+   "Past",
+   "UnitFactor"
+  ],
+  "unit_atleast_future": [
+   "Compute",
+   "Future",
+   "MeasureAtLeast",
+   "UnitFactor"
+  ],
+  "unit_atmost": [
+   "Compute",
+   "MeasureAtMost",
+   "UnitFactor"
+  ],
+  "unit_atmost_past": [
+   "Compute",
+   "MeasureAtMost",
+   "Past",
+   "UnitFactor"
+  ],
+  "unit_atmost_future": [
+   "Compute",
+   "Future",
+   "MeasureAtMost",
+   "UnitFactor"
+  ],
+  "unit_moreby": [
+   "Compute",
+   "MoreBy",
+   "UnitFactor"
+  ],
+  "unit_moreby_past": [
+   "Compute",
+   "MoreBy",
+   "Past",
+   "UnitFactor"
+  ],
+  "unit_moreby_future": [
+   "Compute",
+   "Future",
+   "MoreBy",
+   "UnitFactor"
+  ],
+  "measure_moreby": [
+   "Compute",
+   "Measure"
+  ],
+  "measure_moreby_past": [
+   "Compute",
+   "Measure",
+   "Past"
+  ],
+  "measure_moreby_future": [
+   "Compute",
+   "Future",
+   "Measure"
+  ],
+  "measure_same": [
+   "Compute",
+   "Measure"
+  ],
+  "measure_same_past": [
+   "Compute",
+   "Measure",
+   "Past"
+  ],
+  "measure_same_future": [
+   "Compute",
+   "Future",
+   "Measure"
+  ],
+  "dimension_more": [
+   "DimensionScale",
+   "More"
+  ],
+  "dimension_more_past": [
+   "DimensionScale",
+   "More",
+   "Past"
+  ],
+  "dimension_more_future": [
+   "DimensionScale",
+   "Future",
+   "More"
+  ],
+  "dimension_moreby": [
+   "DimensionScale",
+   "MoreBy"
+  ],
+  "dimension_moreby_past": [
+   "DimensionScale",
+   "MoreBy",
+   "Past"
+  ],
+  "dimension_moreby_future": [
+   "DimensionScale",
+   "Future",
+   "MoreBy"
+  ],
+  "dimension_samedegree": [
+   "DimensionScale",
+   "SameDegree"
+  ],
+  "dimension_samedegree_past": [
+   "DimensionScale",
+   "Past",
+   "SameDegree"
+  ],
+  "dimension_samedegree_future": [
+   "DimensionScale",
+   "Future",
+   "SameDegree"
+  ],
+  "most_exceeds": [
+   "Compute",
+   "Member",
+   "Most"
+  ],
+  "most_exceeds_past": [
+   "Compute",
+   "Member",
+   "Most",
+   "Past"
+  ],
+  "most_exceeds_future": [
+   "Compute",
+   "Future",
+   "Member",
+   "Most"
+  ],
+  "year_order": [
+   "Compute",
+   "Time",
+   "Year"
+  ],
+  "month_order": [
+   "Compute",
+   "Month",
+   "MonthIndex",
+   "Time",
+   "Year"
+  ],
+  "day_order": [
+   "Compute",
+   "Day",
+   "Month",
+   "Time",
+   "Year"
+  ],
+  "rank_orders": [
+   "Compute",
+   "Ordinal"
+  ],
+  "rank_orders_past": [
+   "Compute",
+   "Ordinal",
+   "Past"
+  ],
+  "rank_orders_future": [
+   "Compute",
+   "Future",
+   "Ordinal"
+  ],
+  "most_rank_one": [
+   "Most"
+  ],
+  "most_rank_one_past": [
+   "Most",
+   "Past"
+  ],
+  "most_rank_one_future": [
+   "Future",
+   "Most"
+  ],
+  "most_bounds": [
+   "Member",
+   "Most"
+  ],
+  "most_bounds_past": [
+   "Member",
+   "Most",
+   "Past"
+  ],
+  "most_bounds_future": [
+   "Future",
+   "Member",
+   "Most"
+  ],
+  "counterfactual_antecedent_false": [
+   "Counterfactual"
+  ],
+  "felt_state_holds": [
+   "Experiencer",
+   "Member",
+   "Transparent"
+  ],
+  "subset_is_part": [
+   "SubsetOf"
+  ],
+  "partof_trans": [
+   "PartOf"
+  ],
+  "partof_trans_past": [
+   "PartOf",
+   "Past"
+  ],
+  "partof_trans_future": [
+   "Future",
+   "PartOf"
+  ],
+  "located_in_part": [
+   "LocatedIn",
+   "PartOf"
+  ],
+  "located_in_part_past": [
+   "LocatedIn",
+   "PartOf",
+   "Past"
+  ],
+  "located_in_part_future": [
+   "Future",
+   "LocatedIn",
+   "PartOf"
+  ],
+  "located_trans": [
+   "LocatedIn"
+  ],
+  "located_trans_past": [
+   "LocatedIn",
+   "Past"
+  ],
+  "located_trans_future": [
+   "Future",
+   "LocatedIn"
+  ],
+  "direction_converse": [
+   "DirectionFrom",
+   "OppositeDirection"
+  ],
+  "direction_converse_past": [
+   "DirectionFrom",
+   "OppositeDirection",
+   "Past"
+  ],
+  "direction_converse_future": [
+   "DirectionFrom",
+   "Future",
+   "OppositeDirection"
+  ],
+  "part_located": [
+   "LocatedIn",
+   "PartOf"
+  ],
+  "part_located_past": [
+   "LocatedIn",
+   "PartOf",
+   "Past"
+  ],
+  "part_located_future": [
+   "Future",
+   "LocatedIn",
+   "PartOf"
+  ],
+  "look_holds": [
+   "Look"
+  ],
+  "sound_holds": [
+   "Sound"
+  ],
+  "feel_holds": [
+   "Feel"
+  ],
+  "smell_holds": [
+   "Smell"
+  ],
+  "taste_holds": [
+   "Taste"
+  ],
+  "seem_holds": [
+   "Seem"
+  ],
+  "appear_holds": [
+   "Appear"
+  ],
+  "obligation_permits": [
+   "Obligated"
+  ],
+  "state_continued": [
+   "Continues",
+   "ThemeClause"
+  ],
+  "becauseof_cause": [
+   "BecauseOf"
+  ],
+  "dueto_cause": [
+   "DueTo"
+  ],
+  "owingto_cause": [
+   "OwingTo"
+  ],
+  "thanksto_cause": [
+   "ThanksTo"
+  ],
+  "onaccountof_cause": [
+   "OnAccountOf"
+  ],
+  "kin_state_member": [
+   "Kin"
+  ],
+  "kin_state_bearer": [
+   "Kin"
+  ],
+  "kin_state_theme": [
+   "Kin"
+  ],
+  "kin_gendered_member": [
+   "Kin",
+   "KinGender",
+   "KinGeneral",
+   "Member"
+  ],
+  "kin_gendered_bearer": [
+   "Kin",
+   "KinGender",
+   "KinGeneral",
+   "Member"
+  ],
+  "kin_gendered_theme": [
+   "Kin",
+   "KinGender",
+   "KinGeneral",
+   "Member"
+  ]
+ },
+ "premise_heads_all": [
+  "Agent",
+  "Appear",
+  "Bearer",
+  "BecauseOf",
+  "Before",
+  "BeforeBy",
+  "Compute",
+  "Continues",
+  "Coref",
+  "Counterfactual",
+  "Day",
+  "DimensionScale",
+  "DirectionFrom",
+  "DueTo",
+  "Experiencer",
+  "Feel",
+  "Future",
+  "Goal",
+  "Holder",
+  "ImpliedUnit",
+  "Kin",
+  "KinGender",
+  "KinGeneral",
+  "LocatedIn",
+  "Location",
+  "Look",
+  "Measure",
+  "MeasureAtLeast",
+  "MeasureAtMost",
+  "Member",
+  "Month",
+  "MonthIndex",
+  "More",
+  "MoreBy",
+  "Most",
+  "Obligated",
+  "OnAccountOf",
+  "OppositeDirection",
+  "Ordinal",
+  "OwingTo",
+  "PartOf",
+  "Past",
+  "Patient",
+  "Possession",
+  "Recipient",
+  "Result",
+  "Same",
+  "SameDegree",
+  "ScaleOpposite",
+  "Seem",
+  "Smell",
+  "Sound",
+  "Source",
+  "Stimulus",
+  "SubsetOf",
+  "Taste",
+  "ThanksTo",
+  "Theme",
+  "ThemeClause",
+  "Time",
+  "TimesAs",
+  "Transparent",
+  "UnitFactor",
+  "Weekday",
+  "Year"
+ ]
+}

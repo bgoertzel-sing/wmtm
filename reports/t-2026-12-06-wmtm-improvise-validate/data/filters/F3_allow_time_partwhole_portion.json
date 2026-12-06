@@ -1,0 +1,60 @@
+{
+ "label": "F3_allow_time_partwhole_portion",
+ "dropped_signatures": 421,
+ "discount": null,
+ "runs": {
+  "r1": {
+   "spec_src_sha256": "998a09239fdc87bf",
+   "instances_dropped": 203,
+   "atoms_removed": 218,
+   "worker_rc": 0,
+   "admitted_CWUQ": "36/1/1/0",
+   "unjudged": [],
+   "p02": 8,
+   "p02_rows": [
+    0,
+    1,
+    4,
+    6,
+    11,
+    18,
+    19,
+    25
+   ]
+  },
+  "r2": {
+   "spec_src_sha256": "e62460f5f2804e2e",
+   "instances_dropped": 209,
+   "atoms_removed": 250,
+   "worker_rc": 0,
+   "admitted_CWUQ": "34/1/2/0",
+   "unjudged": [],
+   "p02": 8,
+   "p02_rows": [
+    0,
+    1,
+    6,
+    13,
+    14,
+    18,
+    19,
+    25
+   ]
+  },
+  "r3": {
+   "spec_src_sha256": "e2e47853a4177534",
+   "instances_dropped": 204,
+   "atoms_removed": 248,
+   "worker_rc": 0,
+   "admitted_CWUQ": "30/2/2/0",
+   "unjudged": [],
+   "p02": 4,
+   "p02_rows": [
+    0,
+    1,
+    6,
+    18
+   ]
+  }
+ }
+}

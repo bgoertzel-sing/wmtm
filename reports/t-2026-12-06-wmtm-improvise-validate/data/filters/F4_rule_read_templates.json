@@ -1,0 +1,68 @@
+{
+ "label": "F4_rule_read_templates",
+ "dropped_signatures": 300,
+ "discount": null,
+ "runs": {
+  "r1": {
+   "spec_src_sha256": "998a09239fdc87bf",
+   "instances_dropped": 155,
+   "atoms_removed": 178,
+   "worker_rc": 0,
+   "admitted_CWUQ": "36/1/1/0",
+   "unjudged": [],
+   "p02": 10,
+   "p02_rows": [
+    0,
+    1,
+    4,
+    6,
+    10,
+    11,
+    13,
+    18,
+    19,
+    25
+   ]
+  },
+  "r2": {
+   "spec_src_sha256": "e62460f5f2804e2e",
+   "instances_dropped": 152,
+   "atoms_removed": 194,
+   "worker_rc": 0,
+   "admitted_CWUQ": "35/1/2/0",
+   "unjudged": [],
+   "p02": 10,
+   "p02_rows": [
+    0,
+    1,
+    2,
+    6,
+    10,
+    13,
+    14,
+    18,
+    19,
+    25
+   ]
+  },
+  "r3": {
+   "spec_src_sha256": "e2e47853a4177534",
+   "instances_dropped": 143,
+   "atoms_removed": 181,
+   "worker_rc": 0,
+   "admitted_CWUQ": "30/2/2/0",
+   "unjudged": [],
+   "p02": 8,
+   "p02_rows": [
+    0,
+    1,
+    2,
+    6,
+    13,
+    18,
+    21,
+    25
+   ]
+  }
+ }
+}
