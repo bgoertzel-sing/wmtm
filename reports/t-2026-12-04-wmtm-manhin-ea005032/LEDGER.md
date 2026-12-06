@@ -28,3 +28,34 @@ P-12 on B (done 11:15), B r1, C r1, A a2 (24e37182), B r2, C r2, A a3, B r3, C r
 - 24e37182e64a20981d423ed1d851da6de5e3b3e8: prompt 257425b2, master rules 9c58f2e0.
 - 660127d9: prompt 2826a9c3 (the A1/r1-r3 frozen runs, reference).
 - Engine: PeTTa mh-rules-on-roman, PeTTaChainer ~/scratch/ppv/pc b6aacc68 (as S1). P-12 used PeTTa 3681b9b + PeTTaChainer bdae8d7e (as the original P-12).
+
+## 2026-12-05 17:50-18:20 PT: judging of the unjudged admitted goals
+- EV/verdicts_ab.tsv: 38 distinct keys (ids v01..v38, sorted score.json unjudged order): 32 correct, 5 unsupported, 1 wrong; restatement=1 only for v17 (identity coref and_impl<->and_impl). Judged from the note sentences plus the parse instances (spans) behind each proof (runs/*/*/parsed.jsonl, shadow/*/*/shadow.jsonl).
+- tools/score_ab.py fix: verdicts_ab rows with note "None" now key on Python None (key() returns None for note-less goals); without it the 5 note-less keys stayed unjudged. No change in meaning for any other row.
+- score_judged.json (score.json and score_prejudge.json are the pre-judging output, unchanged): unjudged admitted 0 on every run. Admitted C/W/U/?: A0 22/1/0/0, A_a2 22/1/0/0, A_a3 21/1/0/0; B_r1 20/0/3/0, B_r2 22/1/3/0, B_r3 21/0/0/0; C_r1 38/1/1/0, C_r2 36/1/2/0, C_r3 30/2/2/0.
+
+  504bcd2ef48175aebc15671ca9bc34dc1eefb682ac2fd609f743ac59614c6b4e  verdicts_ab.tsv
+  6639e8590a46672e41b3b37d1738499cdf75486b699217152446663c8f821cd6  score_judged.json
+  e36971b9d61f539d1c9870eda27d8d1c6cfd84dc4af920efdd4721c109c6330b  tools/score_ab.py
+
+## 2026-12-05 19:25 PT: C improvised share, parse level (from parse_stats.json, sha below)
+- Improvised instances / all instances: C_r1 241/1452 (16.6%), C_r2 238/1453 (16.4%), C_r3 241/1457 (16.5%). Sentences with at least one improvised instance: 89, 94, 89 of 124. Declared templates 71/75/74. A and B: improvised 0 on every run (the mode check holds).
+- Unmapped instances fall from 252-263 (A, B) to 48-53 (C), mostly G00 (134-142 -> 4-6) and G14 (48-57 -> 4); G13 stays about 40-60.
+- Still open: the share of C's admitted correct proofs that use an improvised head (proof-level, needs the shadow proofs joined to the improvised instances).
+
+  ad02220e93746e2a2951f4ad56fb3fe7059e41de4f1eb1ddda6957565e60d2a7  parse_stats.json
+
+## 2026-12-05 20:05-20:20 PT: C improvised share, proof level (tools/proof_improv.py -> proof_improv.json)
+- Method: admitted goals and verdicts via score_ab.py itself (runpy, one RUNSPEC per run); a proof "uses an improvised head" if any fact id in it (s<sent>_<inst>_<rel>__ep_note_<ts>) points to an instance listed in that sentence's reply.improvised.
+- Structural checks: every fact reference resolves to an instance of its sentence (B 41/48/39, C 65/65/57, all 100%); admitted C/W/U per run equal score_judged.json; B has 0 improvised-using proofs (mode check holds).
+- Admitted correct proofs using an improvised instance: C_r1 16/38, C_r2 15/36, C_r3 9/30. Mostly month_class (5/8/6), subset_is_part (5/1/1), partof_trans (2/2/2), coref_part (2/2/0).
+- Interpretation (to check in REPORT.md): C's admitted correct without improvised-using proofs is 22/21/21, inside the A (21-22) and B (20-22) ranges, so C's gain over A/B comes from proofs over improvised instances.
+
+  40ca0f7f8a5e1c655cabda07bc03e163246288fda4c68d9b54e6d14c14c56f5f  proof_improv.json
+  37a2ccf7e095c09d6faa19b2f03cc1bbd33e96d5703dd2a3837c0e045dc842d0  tools/proof_improv.py
+
+## 2026-12-05 21:40-22:00 PT: wrong/unsupported by id; report; SHA256SUMS
+- tools/wrong_ids.py -> wrong_ids.json: admitted W/U per run by note id, rule, goal sha12, uses_improvised. Counts equal score_judged.json on all 8 re-parsed runs. 0 W/U use an improvised instance.
+- P-02 diff against A computed from p02.json present_rows (in REPORT.md): B empty; C adds 9/9/7 rows.
+- Targeted tests re-run at 03f06b4: tests/test_lower_compat.py + tests/test_semparse_catalog.py 20 passed, 5 skipped.
+- REPORT.md written (acceptance 1-4 mapped); SHA256SUMS over the evidence dir.

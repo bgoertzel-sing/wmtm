@@ -42,7 +42,7 @@ for r in csv.DictReader(open(NI + "/both/verdicts_nimpl.tsv"), delimiter="\t"):
 for own in (os.path.join(S1, "verdicts_s1.tsv"), os.path.join(EV, "verdicts_ab.tsv")):
     if os.path.exists(own):
         for r in csv.DictReader(open(own), delimiter="\t"):
-            k = (r["note"], r["rule"], r["goalkey"]); V[k] = r["verdict"][0].upper()
+            k = (None if r["note"] in ("", "None") else r["note"], r["rule"], r["goalkey"]); V[k] = r["verdict"][0].upper()  # note-less goals: key() gives None
             if r.get("restatement") == "1": RESTATE.add(k)
 def verdict(g, rule):
     k = key(g, rule)
