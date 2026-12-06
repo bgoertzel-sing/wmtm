@@ -1,0 +1,52 @@
+{
+ "label": "F1_all",
+ "dropped_signatures": 493,
+ "discount": null,
+ "runs": {
+  "r1": {
+   "spec_src_sha256": "998a09239fdc87bf",
+   "instances_dropped": 241,
+   "atoms_removed": 284,
+   "worker_rc": 0,
+   "admitted_CWUQ": "22/1/1/0",
+   "unjudged": [],
+   "p02": 4,
+   "p02_rows": [
+    0,
+    1,
+    6,
+    25
+   ]
+  },
+  "r2": {
+   "spec_src_sha256": "e62460f5f2804e2e",
+   "instances_dropped": 238,
+   "atoms_removed": 321,
+   "worker_rc": 0,
+   "admitted_CWUQ": "21/1/2/0",
+   "unjudged": [],
+   "p02": 5,
+   "p02_rows": [
+    0,
+    1,
+    6,
+    13,
+    25
+   ]
+  },
+  "r3": {
+   "spec_src_sha256": "e2e47853a4177534",
+   "instances_dropped": 241,
+   "atoms_removed": 308,
+   "worker_rc": 0,
+   "admitted_CWUQ": "21/2/2/0",
+   "unjudged": [],
+   "p02": 3,
+   "p02_rows": [
+    0,
+    1,
+    6
+   ]
+  }
+ }
+}

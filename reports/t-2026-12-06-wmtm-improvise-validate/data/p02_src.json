@@ -1,0 +1,119 @@
+{
+ "r1": {
+  "0 121808Z|measure_moreby|Measure": [
+   "f2f80588222341fea6d9139848963c2b466d46f613cc215b8520a1eb5af98e78",
+   "f2f80588222341fea6d9139848963c2b466d46f613cc215b8520a1eb5af98e78",
+   "f909a7e5afd818f7ae9b567df2adcb28a7bdd7494ffd82ef76d05d57910e478d",
+   "non-improvised"
+  ],
+  "4 183317Z|subset_is_part|SubsetOf": [
+   "795e2bb36817f57eff614f56c3a1e78aa36e78c71ac3e9bf35b5cde1b99aa74b",
+   "64026f5d5d4308133d37f1e6a5c1bd61232807cf8b516af3fe1ae7f46e934612",
+   "ec6a2a227cf8edcadce03067e340c48a666b692b19ca044bc3bd1f4465871d3f"
+  ],
+  "6 004843Z|located_trans|LocatedIn": [
+   "15d193753db4fd601176a80d5869d32686b4b24d5fbdfb544997faeee0e30f54",
+   "non-improvised"
+  ],
+  "10 203949Z|measure_same|Measure": [
+   "c8c425d6c82a488c61ba414b46ea5663b85eb306fc16920f00b735a829fab6c8"
+  ],
+  "11 043925Z|month_class|Month": [
+   "1876b64c370817eac89895403226804bbb9a2c1f87e85cf0cdea687bfd84d83c"
+  ],
+  "13 043925Z|unit_atmost|MeasureAtMost": [
+   "bed364f4b074cd7feef10a47a0eca5178bf61b31dbccf3c0d50637d434441d51"
+  ],
+  "18 051925Z|month_class|Month": [
+   "b79ab312cfbecf31374aff07c374c12bca85b85664f7e6ebb81c6fef92ed67f2"
+  ],
+  "19 151833Z|month_class|Month": [
+   "8d04bcf543e2a35a1f821ca956abd9ae589f31c8bb79419365e4d786fca3861c"
+  ],
+  "25 165705Z|unit_measure|Measure": [
+   "a0f580909c80432c85da69c1618dc66f2e2f7a6c348fd68f20e0380fe2408563",
+   "non-improvised"
+  ]
+ },
+ "r2": {
+  "0 121808Z|measure_moreby|Measure": [
+   "f2f80588222341fea6d9139848963c2b466d46f613cc215b8520a1eb5af98e78",
+   "f2f80588222341fea6d9139848963c2b466d46f613cc215b8520a1eb5af98e78",
+   "f909a7e5afd818f7ae9b567df2adcb28a7bdd7494ffd82ef76d05d57910e478d",
+   "non-improvised"
+  ],
+  "2 153222Z|measure_same|Measure": [
+   "5a1df849662b84a3fdab3d08ffa166e3fd923aadc0aa587b3ed1dd6a7a5cebd3",
+   "3b42c9c987ae866652d97b22bad3dbfc068bccae1bb36f23b4f1bd59ddebc4ef",
+   "fbe7aa30b827cd860eaf8e63d5cb389e4c28b26e6d8660f7cdbed2e4fdf53f0d",
+   "c000af50ce861f8b828ff2df19cc15d8449f87b62c03ac5a9f4c5c9023b00f8c",
+   "deda96d0f5c4234588f6d7cc9cb250610e4be9d8bedb294f6d758c33f557edfc",
+   "0a410b381f8caa546c0e55c7925e893c942139afd266f74d447d2930ef149b43"
+  ],
+  "6 004843Z|located_trans|LocatedIn": [
+   "15d193753db4fd601176a80d5869d32686b4b24d5fbdfb544997faeee0e30f54",
+   "non-improvised",
+   "non-improvised"
+  ],
+  "10 203949Z|measure_same|Measure": [
+   "c8c425d6c82a488c61ba414b46ea5663b85eb306fc16920f00b735a829fab6c8"
+  ],
+  "13 043925Z|unit_atmost|MeasureAtMost": [
+   "non-improvised"
+  ],
+  "14 045724Z|month_class|Month": [
+   "90c37297244d0839801b7dd75883fd9032bee469356d3361487bdd08f5c3f2ac"
+  ],
+  "18 051925Z|month_class|Month": [
+   "b79ab312cfbecf31374aff07c374c12bca85b85664f7e6ebb81c6fef92ed67f2"
+  ],
+  "19 151833Z|month_class|Month": [
+   "8d04bcf543e2a35a1f821ca956abd9ae589f31c8bb79419365e4d786fca3861c"
+  ],
+  "25 165705Z|unit_measure|Measure": [
+   "5552d082748828f020bcb06b0c025e27701385fda0b960585b6ba3bde1a0cdcf",
+   "non-improvised"
+  ]
+ },
+ "r3": {
+  "0 121808Z|measure_moreby|Measure": [
+   "f2f80588222341fea6d9139848963c2b466d46f613cc215b8520a1eb5af98e78",
+   "f2f80588222341fea6d9139848963c2b466d46f613cc215b8520a1eb5af98e78",
+   "e28daea1704802a3f97cc3d70ab5d9b5d8bdbecd1ee90157d1040bf1bb318b0f",
+   "e28daea1704802a3f97cc3d70ab5d9b5d8bdbecd1ee90157d1040bf1bb318b0f",
+   "non-improvised"
+  ],
+  "2 153222Z|measure_same|Measure": [
+   "5be5ccea8e77cb1db89c25b3cc8dda2dda36be10b240395484e3de4e58425e17",
+   "5be5ccea8e77cb1db89c25b3cc8dda2dda36be10b240395484e3de4e58425e17",
+   "0a2534fbbf10bd1a90991486d19c7c7b8a79f7bc72d138132f896a480674562e",
+   "0a2534fbbf10bd1a90991486d19c7c7b8a79f7bc72d138132f896a480674562e",
+   "58e18712252321aa9c13c711b38e2601e8705bca9a7ae01a13b5942d252a4d7e",
+   "58e18712252321aa9c13c711b38e2601e8705bca9a7ae01a13b5942d252a4d7e",
+   "d542b2759d8e59a7bc412fdc022236812372df8afbac2539dc4a9d662be3a9fe",
+   "d542b2759d8e59a7bc412fdc022236812372df8afbac2539dc4a9d662be3a9fe",
+   "45537b5b5b04b9b5e788e8a36b85ba3385a94995bf0cfe4729a7220ef24e4488",
+   "45537b5b5b04b9b5e788e8a36b85ba3385a94995bf0cfe4729a7220ef24e4488",
+   "45537b5b5b04b9b5e788e8a36b85ba3385a94995bf0cfe4729a7220ef24e4488"
+  ],
+  "6 004843Z|located_trans|LocatedIn": [
+   "15d193753db4fd601176a80d5869d32686b4b24d5fbdfb544997faeee0e30f54",
+   "non-improvised",
+   "non-improvised",
+   "non-improvised"
+  ],
+  "13 043925Z|unit_atmost|MeasureAtMost": [
+   "f491c0a25ecf8a66605f501d1442a40fdc9e34a9c874897da31649962df7312a"
+  ],
+  "18 051925Z|month_class|Month": [
+   "b79ab312cfbecf31374aff07c374c12bca85b85664f7e6ebb81c6fef92ed67f2"
+  ],
+  "21 154242Z|measure_moreby|Measure": [
+   "2b6efbcec7a257eaa2576aded4f842d8f56a46a14d0fcdf44574d2f45155e6e3"
+  ],
+  "25 165705Z|unit_measure|Measure": [
+   "a0f580909c80432c85da69c1618dc66f2e2f7a6c348fd68f20e0380fe2408563",
+   "739833499da85430c9d0ab01a99d51c4f9066fbb6e992d642b6bfbcf44087624"
+  ]
+ }
+}

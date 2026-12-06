@@ -1,0 +1,766 @@
+{
+ "r1": [
+  {
+   "goal_sha12": "699b3d7a6855",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "1876b64c370817eac89895403226804bbb9a2c1f87e85cf0cdea687bfd84d83c"
+   ]
+  },
+  {
+   "goal_sha12": "fb42968f79e0",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "8d04bcf543e2a35a1f821ca956abd9ae589f31c8bb79419365e4d786fca3861c"
+   ]
+  },
+  {
+   "goal_sha12": "3c4f4a0d0d9f",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "aa2a662e49080d77fdb71aa43ef8a5af1bcb301b990ee8d3eaa03617518db14a"
+   ]
+  },
+  {
+   "goal_sha12": "1f180bee3b8c",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "d416c620739f",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "691d129012ca",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "b79ab312cfbecf31374aff07c374c12bca85b85664f7e6ebb81c6fef92ed67f2"
+   ]
+  },
+  {
+   "goal_sha12": "5146cc3caea0",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "52c580bcb61e",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "b25dca96744c",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "e9da68a6cfedff3cb15fe773b03283b988dd6442f47c99fe536fdfc701eded3d"
+   ]
+  },
+  {
+   "goal_sha12": "91acf747decd",
+   "rule": "subset_is_part",
+   "verdict": "C",
+   "improvised_used": [
+    "795e2bb36817f57eff614f56c3a1e78aa36e78c71ac3e9bf35b5cde1b99aa74b"
+   ]
+  },
+  {
+   "goal_sha12": "1d6b1e69d0a7",
+   "rule": "subset_is_part",
+   "verdict": "C",
+   "improvised_used": [
+    "64026f5d5d4308133d37f1e6a5c1bd61232807cf8b516af3fe1ae7f46e934612"
+   ]
+  },
+  {
+   "goal_sha12": "15380f40f078",
+   "rule": "subset_is_part",
+   "verdict": "C",
+   "improvised_used": [
+    "ec6a2a227cf8edcadce03067e340c48a666b692b19ca044bc3bd1f4465871d3f"
+   ]
+  },
+  {
+   "goal_sha12": "f936b028ff2c",
+   "rule": "subset_is_part",
+   "verdict": "C",
+   "improvised_used": [
+    "7384f05003df53e41e9528a2014df09244ded5a51b02e8d6045918ca08c1d233"
+   ]
+  },
+  {
+   "goal_sha12": "95ff1c7f07d2",
+   "rule": "subset_is_part",
+   "verdict": "C",
+   "improvised_used": [
+    "54d2441e43acaf4471d8726563756b5a133f5b4f0e55de7d76b65c304aae3edc"
+   ]
+  },
+  {
+   "goal_sha12": "ca39e4a112cf",
+   "rule": "becauseof_cause",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "f927144a3583",
+   "rule": "coref_patient",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "1fc4e724aa31",
+   "rule": "coref_theme",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "bd95cba5044e",
+   "rule": "coref_theme",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "5162fd756e25",
+   "rule": "coref_experiencer",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "a84716e1e287",
+   "rule": "coref_possession",
+   "verdict": "C",
+   "improvised_used": [
+    "f2bffdc32d3b13b03b099d5bb22e5e5500817633b0e785403a79e76150c98ff0"
+   ]
+  },
+  {
+   "goal_sha12": "662f6ba54e56",
+   "rule": "coref_possession",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "44fa9d903cca",
+   "rule": "coref_possession",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "04b1854f9667",
+   "rule": "partof_trans",
+   "verdict": "C",
+   "improvised_used": [
+    "ae7ed31ab11067a29e62d6a05716de769a70da8e27ab1d825a47e63517824d16"
+   ]
+  },
+  {
+   "goal_sha12": "622857101c04",
+   "rule": "partof_trans",
+   "verdict": "C",
+   "improvised_used": [
+    "ae7ed31ab11067a29e62d6a05716de769a70da8e27ab1d825a47e63517824d16"
+   ]
+  },
+  {
+   "goal_sha12": "1c2638fef98a",
+   "rule": "coref_agent",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "6349c2968f89",
+   "rule": "coref_agent",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "e58c410aa971",
+   "rule": "coref_agent",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "a625e53eeb8f",
+   "rule": "coref_patient",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "836a39013b15",
+   "rule": "coref_theme",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "8c734c5d8af2",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "659346f7a627",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "7a38b5ded2d1",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "46b3b106b771",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "681ab8d57707",
+   "rule": "coref_member",
+   "verdict": "W",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "31f6e6b16f1b",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": [
+    "54c8a303b15f3d1c1dbe29acedec9c421be65b127fc3b4eb3f38424f67ad1375"
+   ]
+  },
+  {
+   "goal_sha12": "1b8971b5170c",
+   "rule": "coref_possession",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "dbb5c7f74c12",
+   "rule": "coref_part",
+   "verdict": "C",
+   "improvised_used": [
+    "715b629c6b174848b4df05620a1efb99cd8a1b5adf746d30396b468728f6f934"
+   ]
+  },
+  {
+   "goal_sha12": "7f081f3ad021",
+   "rule": "coref_part",
+   "verdict": "C",
+   "improvised_used": [
+    "aa1a780231ed24430cca805fe7e4b6cf6aaccb44d531795a0db49401542c2ffc"
+   ]
+  },
+  {
+   "goal_sha12": "bcfa595739fe",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "c91a8a6ee848",
+   "rule": "coref_member",
+   "verdict": "U",
+   "improvised_used": []
+  }
+ ],
+ "r2": [
+  {
+   "goal_sha12": "fb42968f79e0",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "8d04bcf543e2a35a1f821ca956abd9ae589f31c8bb79419365e4d786fca3861c"
+   ]
+  },
+  {
+   "goal_sha12": "a2fde5698bda",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "977935b243b9d126318c44796e2cac1e5fb6c1607dbe5b51396ca1e5145ce2a4"
+   ]
+  },
+  {
+   "goal_sha12": "1f180bee3b8c",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "8149cffb3aef5a4ac12da4fd50df9eb4de4143ef7e4fc00ff4b1f508732c3171"
+   ]
+  },
+  {
+   "goal_sha12": "d416c620739f",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "9672f73211cd",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "5edc0fe5114287c2ae2f36ecfadb8aae89b89597a49b74ba694bca53173dc629"
+   ]
+  },
+  {
+   "goal_sha12": "691d129012ca",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "b79ab312cfbecf31374aff07c374c12bca85b85664f7e6ebb81c6fef92ed67f2"
+   ]
+  },
+  {
+   "goal_sha12": "7c344926ef43",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "799a06e7a485",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "463d791d096a8e8c00463a445271792a370725facc29ece0d0454dd758eff47c"
+   ]
+  },
+  {
+   "goal_sha12": "b25dca96744c",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "e9da68a6cfedff3cb15fe773b03283b988dd6442f47c99fe536fdfc701eded3d"
+   ]
+  },
+  {
+   "goal_sha12": "67431848cd6d",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "90c37297244d0839801b7dd75883fd9032bee469356d3361487bdd08f5c3f2ac"
+   ]
+  },
+  {
+   "goal_sha12": "95ff1c7f07d2",
+   "rule": "subset_is_part",
+   "verdict": "C",
+   "improvised_used": [
+    "54d2441e43acaf4471d8726563756b5a133f5b4f0e55de7d76b65c304aae3edc"
+   ]
+  },
+  {
+   "goal_sha12": "ca39e4a112cf",
+   "rule": "becauseof_cause",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "7c14fdb2fbbe",
+   "rule": "result_holds",
+   "verdict": "C",
+   "improvised_used": [
+    "66cd43a463520947c2bd43cb822c9cfa9c9ce870783e4f5228624e1b08ea7b4f"
+   ]
+  },
+  {
+   "goal_sha12": "f927144a3583",
+   "rule": "coref_patient",
+   "verdict": "C",
+   "improvised_used": [
+    "965993857231ec527b4184b60bf3deff829df79407aad52738365e76c55841ac"
+   ]
+  },
+  {
+   "goal_sha12": "4942ce7dbd59",
+   "rule": "coref_patient",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "b33f9c61696e",
+   "rule": "coref_theme",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "bd95cba5044e",
+   "rule": "coref_theme",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "5162fd756e25",
+   "rule": "coref_experiencer",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "a84716e1e287",
+   "rule": "coref_possession",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "44fa9d903cca",
+   "rule": "coref_possession",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "04b1854f9667",
+   "rule": "partof_trans",
+   "verdict": "C",
+   "improvised_used": [
+    "ae7ed31ab11067a29e62d6a05716de769a70da8e27ab1d825a47e63517824d16"
+   ]
+  },
+  {
+   "goal_sha12": "622857101c04",
+   "rule": "partof_trans",
+   "verdict": "C",
+   "improvised_used": [
+    "ae7ed31ab11067a29e62d6a05716de769a70da8e27ab1d825a47e63517824d16"
+   ]
+  },
+  {
+   "goal_sha12": "ba9d3836847b",
+   "rule": "coref_agent",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "1061366b47a7",
+   "rule": "coref_agent",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "982806e2a2e2",
+   "rule": "coref_agent",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "a625e53eeb8f",
+   "rule": "coref_patient",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "8c734c5d8af2",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "659346f7a627",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "7a38b5ded2d1",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "46b3b106b771",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "681ab8d57707",
+   "rule": "coref_member",
+   "verdict": "W",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "31f6e6b16f1b",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "d20aa25c2d21",
+   "rule": "coref_possession",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "662f6ba54e56",
+   "rule": "coref_possession",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "dbb5c7f74c12",
+   "rule": "coref_part",
+   "verdict": "C",
+   "improvised_used": [
+    "fec88f77a2e6fa85abae0e9b842b48c720b3340b1cdcfa58fce281fec39d1162"
+   ]
+  },
+  {
+   "goal_sha12": "7f081f3ad021",
+   "rule": "coref_part",
+   "verdict": "C",
+   "improvised_used": [
+    "cf3ea5e6c0471a88ca7823e75066cf2bd72eb66e7fcce116a086b49df1130884"
+   ]
+  },
+  {
+   "goal_sha12": "a46e895b2a0f",
+   "rule": "coref_agent",
+   "verdict": "U",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "bcfa595739fe",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "c91a8a6ee848",
+   "rule": "coref_member",
+   "verdict": "U",
+   "improvised_used": []
+  }
+ ],
+ "r3": [
+  {
+   "goal_sha12": "3c4f4a0d0d9f",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "aa2a662e49080d77fdb71aa43ef8a5af1bcb301b990ee8d3eaa03617518db14a"
+   ]
+  },
+  {
+   "goal_sha12": "a2fde5698bda",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "977935b243b9d126318c44796e2cac1e5fb6c1607dbe5b51396ca1e5145ce2a4"
+   ]
+  },
+  {
+   "goal_sha12": "1f180bee3b8c",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "d416c620739f",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "5edc0fe5114287c2ae2f36ecfadb8aae89b89597a49b74ba694bca53173dc629"
+   ]
+  },
+  {
+   "goal_sha12": "691d129012ca",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "b79ab312cfbecf31374aff07c374c12bca85b85664f7e6ebb81c6fef92ed67f2"
+   ]
+  },
+  {
+   "goal_sha12": "5146cc3caea0",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "baa8a8b09434",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "799a06e7a485",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "463d791d096a8e8c00463a445271792a370725facc29ece0d0454dd758eff47c"
+   ]
+  },
+  {
+   "goal_sha12": "b25dca96744c",
+   "rule": "month_class",
+   "verdict": "C",
+   "improvised_used": [
+    "e9da68a6cfedff3cb15fe773b03283b988dd6442f47c99fe536fdfc701eded3d"
+   ]
+  },
+  {
+   "goal_sha12": "95ff1c7f07d2",
+   "rule": "subset_is_part",
+   "verdict": "C",
+   "improvised_used": [
+    "54d2441e43acaf4471d8726563756b5a133f5b4f0e55de7d76b65c304aae3edc"
+   ]
+  },
+  {
+   "goal_sha12": "ca39e4a112cf",
+   "rule": "becauseof_cause",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "f927144a3583",
+   "rule": "coref_patient",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "5162fd756e25",
+   "rule": "coref_experiencer",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "a84716e1e287",
+   "rule": "coref_possession",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "44fa9d903cca",
+   "rule": "coref_possession",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "04b1854f9667",
+   "rule": "partof_trans",
+   "verdict": "C",
+   "improvised_used": [
+    "ae7ed31ab11067a29e62d6a05716de769a70da8e27ab1d825a47e63517824d16"
+   ]
+  },
+  {
+   "goal_sha12": "622857101c04",
+   "rule": "partof_trans",
+   "verdict": "C",
+   "improvised_used": [
+    "ae7ed31ab11067a29e62d6a05716de769a70da8e27ab1d825a47e63517824d16"
+   ]
+  },
+  {
+   "goal_sha12": "ba9d3836847b",
+   "rule": "coref_agent",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "1061366b47a7",
+   "rule": "coref_agent",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "982806e2a2e2",
+   "rule": "coref_agent",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "3166785a90b9",
+   "rule": "coref_patient",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "a625e53eeb8f",
+   "rule": "coref_patient",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "8c734c5d8af2",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "659346f7a627",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "7a38b5ded2d1",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "3ad065cd80ef",
+   "rule": "coref_member",
+   "verdict": "W",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "46b3b106b771",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "681ab8d57707",
+   "rule": "coref_member",
+   "verdict": "W",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "31f6e6b16f1b",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "1b8971b5170c",
+   "rule": "coref_possession",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "662f6ba54e56",
+   "rule": "coref_possession",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "a46e895b2a0f",
+   "rule": "coref_agent",
+   "verdict": "U",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "bcfa595739fe",
+   "rule": "coref_member",
+   "verdict": "C",
+   "improvised_used": []
+  },
+  {
+   "goal_sha12": "c91a8a6ee848",
+   "rule": "coref_member",
+   "verdict": "U",
+   "improvised_used": []
+  }
+ ]
+}

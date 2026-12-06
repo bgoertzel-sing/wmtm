@@ -1,0 +1,730 @@
+{
+ "006cf2bbc77641348ad75432fea55f53d73cb027536202f337ece949925c0e37": {
+  "bid": "J047",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "074aa2edbd2aaa49c7cc70550e11a5d9a8d9d3c8d589d9f27f5118f0a45cec9c": {
+  "bid": "J004",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "0a2534fbbf10bd1a90991486d19c7c7b8a79f7bc72d138132f896a480674562e": {
+  "bid": "K010",
+  "final": "too_strong",
+  "j1": "too_strong",
+  "j2": "too_strong",
+  "population": "p02_provider"
+ },
+ "0a410b381f8caa546c0e55c7925e893c942139afd266f74d447d2930ef149b43": {
+  "bid": "K017",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "11fded955cffb98f3e48e79a06a4aaf2665063a9670299dc288c8ead0f742852": {
+  "bid": "J034",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "15d193753db4fd601176a80d5869d32686b4b24d5fbdfb544997faeee0e30f54": {
+  "bid": "K016",
+  "final": "wrong",
+  "j1": "faithful",
+  "j2": "wrong",
+  "population": "p02_provider"
+ },
+ "1858c32e727ac96edde9d8886a88bd23bdfac658f8e154671e84cf7509e31330": {
+  "bid": "J015",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "1876b64c370817eac89895403226804bbb9a2c1f87e85cf0cdea687bfd84d83c": {
+  "bid": "J077",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "19c9d734941e11fa117e8c9bdd70bc02b34fbe5646879b3c5ef96f45c1649b03": {
+  "bid": "J007",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "26518fdc1c706d3b05a90d2a9ccaefe375084a8750f2b5873c1c85c3cd803ba9": {
+  "bid": "J027",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "2b49837f47d2f4bd3f19b4499308d5771c12a1a3fa11ed58ccd908911a0ea18a": {
+  "bid": "J024",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "2b6efbcec7a257eaa2576aded4f842d8f56a46a14d0fcdf44574d2f45155e6e3": {
+  "bid": "K008",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "2f4347944f0607e3632f215a386ec5112dc24ff2c7b814f611aa7a8797f39a76": {
+  "bid": "J084",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "371216564c61853edf38ebe5bb5e4924bed1c0d157989a34c943faad75ef3278": {
+  "bid": "J049",
+  "final": "too_strong",
+  "j1": "too_strong",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "3b42c9c987ae866652d97b22bad3dbfc068bccae1bb36f23b4f1bd59ddebc4ef": {
+  "bid": "K019",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "3c42ed605dc6b80d1f7c1108b468bc9938b2a2629e0de41ac60d52453b88d0d2": {
+  "bid": "J021",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "411a16a5faf89560d57608013a34141e8477733b5f20fb9613532053894fc459": {
+  "bid": "J070",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "4434f3d2d5986f8800e9cecf02d785fb3ac8c60635704c73c5b6b0054890aa61": {
+  "bid": "J026",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "45537b5b5b04b9b5e788e8a36b85ba3385a94995bf0cfe4729a7220ef24e4488": {
+  "bid": "K012",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "463d791d096a8e8c00463a445271792a370725facc29ece0d0454dd758eff47c": {
+  "bid": "J016",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "484beecc8131cf701350af6210bc92c56d5e4edd20233a757af3b72950a4325f": {
+  "bid": "J036",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "489cbf5e79262d9b680c62c57d3eb4fb8c900430d5d33cd41855f6c02f01204c": {
+  "bid": "J012",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "4a89efb28a671bfc2a6d717f4f6685d15e8a6cd122a637afa5b58870d8b13751": {
+  "bid": "J065",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "54c8a303b15f3d1c1dbe29acedec9c421be65b127fc3b4eb3f38424f67ad1375": {
+  "bid": "J067",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "54d2441e43acaf4471d8726563756b5a133f5b4f0e55de7d76b65c304aae3edc": {
+  "bid": "J043",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "5552d082748828f020bcb06b0c025e27701385fda0b960585b6ba3bde1a0cdcf": {
+  "bid": "K006",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "58a59924e648d3a5cb5620de45ffb8a57759b718646bc366e610caeed3e00991": {
+  "bid": "J028",
+  "final": "wrong",
+  "j1": "wrong",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "58cbd9d4a6e7a592ee69580ddc5efa25d4c6cf82de325156b3c84947fe6da52c": {
+  "bid": "J001",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "58e18712252321aa9c13c711b38e2601e8705bca9a7ae01a13b5942d252a4d7e": {
+  "bid": "K005",
+  "final": "too_strong",
+  "j1": "too_strong",
+  "j2": "too_strong",
+  "population": "p02_provider"
+ },
+ "5902dcbe9c9ee55190c19553cf0481997181743e4eb812cec1eba4c8d230ddf4": {
+  "bid": "J068",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "59544504e0c33fa37fd39615c85186d86b5493364b9b613552ea48420513f575": {
+  "bid": "J032",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "5a1df849662b84a3fdab3d08ffa166e3fd923aadc0aa587b3ed1dd6a7a5cebd3": {
+  "bid": "K014",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "5be5ccea8e77cb1db89c25b3cc8dda2dda36be10b240395484e3de4e58425e17": {
+  "bid": "K011",
+  "final": "too_strong",
+  "j1": "too_strong",
+  "j2": "too_strong",
+  "population": "p02_provider"
+ },
+ "5edc0fe5114287c2ae2f36ecfadb8aae89b89597a49b74ba694bca53173dc629": {
+  "bid": "J053",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "63bfec8e5e0c7f5eb70c4e5fc06b5f0e3a631d002686ae9337e574cf96780c1d": {
+  "bid": "J057",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "64026f5d5d4308133d37f1e6a5c1bd61232807cf8b516af3fe1ae7f46e934612": {
+  "bid": "J008",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "646c049a63dfa1fe6a0c4cea97647dccf7b4842db79d172e1b1c0672a7fa741c": {
+  "bid": "J029",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "66cd43a463520947c2bd43cb822c9cfa9c9ce870783e4f5228624e1b08ea7b4f": {
+  "bid": "J074",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "715b629c6b174848b4df05620a1efb99cd8a1b5adf746d30396b468728f6f934": {
+  "bid": "J071",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "7384f05003df53e41e9528a2014df09244ded5a51b02e8d6045918ca08c1d233": {
+  "bid": "J051",
+  "final": "too_strong",
+  "j1": "too_strong",
+  "j2": "too_strong",
+  "population": "proof"
+ },
+ "739833499da85430c9d0ab01a99d51c4f9066fbb6e992d642b6bfbcf44087624": {
+  "bid": "K020",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "75584bcab934d87a9c27e56c2e630104e6a95cb414d83d949ee313b9169e8388": {
+  "bid": "J052",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "78691934dcdeb658c30ae380bd4305c941cc8616c80eeb011f23a4fe977a0342": {
+  "bid": "J076",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "795e2bb36817f57eff614f56c3a1e78aa36e78c71ac3e9bf35b5cde1b99aa74b": {
+  "bid": "J082",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "79d9cefa4f89e9ad672ccf64c420081b6b123e2e6edd95fbdcf59d1f69272f76": {
+  "bid": "J048",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "8149cffb3aef5a4ac12da4fd50df9eb4de4143ef7e4fc00ff4b1f508732c3171": {
+  "bid": "J059",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "8a518b7c2c0cf5db3350351f70402e5997494f359ea14d644d11af257f6fa5ce": {
+  "bid": "J038",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "8d04bcf543e2a35a1f821ca956abd9ae589f31c8bb79419365e4d786fca3861c": {
+  "bid": "J030",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "901ed4fe9dfebd707f31f7d92c21473baed7d8cf8420271861f83482787fab16": {
+  "bid": "J033",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "90c37297244d0839801b7dd75883fd9032bee469356d3361487bdd08f5c3f2ac": {
+  "bid": "J009",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "93f82e092e258a874ebe780294153b2e010860fb5a51e4c863ac61cac6b26242": {
+  "bid": "J010",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "965993857231ec527b4184b60bf3deff829df79407aad52738365e76c55841ac": {
+  "bid": "J014",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "977935b243b9d126318c44796e2cac1e5fb6c1607dbe5b51396ca1e5145ce2a4": {
+  "bid": "J056",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "985effb5083ebd18f25c3b99ff3f451aafac76da03fa71cb635108e5bad91be7": {
+  "bid": "J045",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "99e9243525d0530f4160f304c57bd44079476174ffbf9757452cfb97e75428c6": {
+  "bid": "J050",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "9c5dd18ded6b5c9670a253f1412226a1eb8a79b65d32d697fda3d5ddcf87bbe7": {
+  "bid": "J081",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "9c6cdc4f9d6b4e7436e6e555c4d9d71ed25b64fdd4775c828bcb0890c298e993": {
+  "bid": "J018",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "9f56697ac1222bcfc316698b299fda730a799d5958f98c7316f5098750f50135": {
+  "bid": "J063",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "a0f580909c80432c85da69c1618dc66f2e2f7a6c348fd68f20e0380fe2408563": {
+  "bid": "K003",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "a318d7453418315b567a532f883e605eface438e42a1c979f48145080140fda7": {
+  "bid": "J023",
+  "final": "too_strong",
+  "j1": "too_strong",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "aa1a780231ed24430cca805fe7e4b6cf6aaccb44d531795a0db49401542c2ffc": {
+  "bid": "J011",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "aa2a662e49080d77fdb71aa43ef8a5af1bcb301b990ee8d3eaa03617518db14a": {
+  "bid": "J002",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "ae7ed31ab11067a29e62d6a05716de769a70da8e27ab1d825a47e63517824d16": {
+  "bid": "J040",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "b2a16e54a33757326e6f20079f570167d4496e55a21cbb8780c5a49f085bae37": {
+  "bid": "J073",
+  "final": "wrong",
+  "j1": "wrong",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "b35d4776e7b78d521ca33a76a1beaa114f09ef32262f1df448f1816979578c1e": {
+  "bid": "J006",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "b79ab312cfbecf31374aff07c374c12bca85b85664f7e6ebb81c6fef92ed67f2": {
+  "bid": "J062",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "bed364f4b074cd7feef10a47a0eca5178bf61b31dbccf3c0d50637d434441d51": {
+  "bid": "K018",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "bf29ac1177fc4480300b413a6c653f9faa91db44d3d4cb52ba328781e482454b": {
+  "bid": "J058",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "bf43eb23dbe6b2a26ac6b78fe6869f27a0c25aff6b90cc2b136620d40f6d71da": {
+  "bid": "J083",
+  "final": "wrong",
+  "j1": "wrong",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "c000af50ce861f8b828ff2df19cc15d8449f87b62c03ac5a9f4c5c9023b00f8c": {
+  "bid": "K015",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "c0592099eefe887c2fed102dbf0a4da6f11bcf9b6e3db89a7ca3d100ef00b54a": {
+  "bid": "J072",
+  "final": "wrong",
+  "j1": "too_strong",
+  "j2": "wrong",
+  "population": "sample"
+ },
+ "c0a2fa9ac6522722b85bc05108987c55b4132b4b7b463ee85d37daa2a684e187": {
+  "bid": "J061",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "c5b273801879bd89d8600cc3f5cd30d2125acd23d3237210640ae03093ec3da3": {
+  "bid": "J037",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "c5b5dc3e1a72e248e5818b4d0584a408854a9b4210d19d546dedb6f7902dad2d": {
+  "bid": "J035",
+  "final": "wrong",
+  "j1": "wrong",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "c86338e9bac9c0e584395b8c201f3f6bc419702cabba61eaad9b0a3f79527554": {
+  "bid": "J031",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "c8c425d6c82a488c61ba414b46ea5663b85eb306fc16920f00b735a829fab6c8": {
+  "bid": "K009",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "c93b67f13cfa5aa66391908cced4334eb6b5101f8dbdda8e92bd27a47e060094": {
+  "bid": "J003",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "ca2d07a0f32143567daeaa6684f8c4eb91583dd50263944556dc0a0683b1532f": {
+  "bid": "J075",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "cf1a75252a9019e2975442dfe81813202b70bc32e8e5ba28a60d3130132759be": {
+  "bid": "J022",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "cf3ea5e6c0471a88ca7823e75066cf2bd72eb66e7fcce116a086b49df1130884": {
+  "bid": "J039",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "d1bddcf08e00a56dadfee55c3b58c197db3ae37957429ee4973928e0f7a9e1b5": {
+  "bid": "J020",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "d3b1fda937c488665d7fc3002b32886af1a52cb98c94d498443cf9e434577796": {
+  "bid": "J066",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "d3e42b1856e6f5849d5eb468c184ba81464d8c82f24a55115690846e3f8bea64": {
+  "bid": "J046",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "d542b2759d8e59a7bc412fdc022236812372df8afbac2539dc4a9d662be3a9fe": {
+  "bid": "J025",
+  "final": "too_strong",
+  "j1": "too_strong",
+  "j2": "too_strong",
+  "population": "sample"
+ },
+ "d90b71ab117a962277ec963cccad5ce6eaf964dc261cb2b3cedac8413efdbc05": {
+  "bid": "J079",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "deda96d0f5c4234588f6d7cc9cb250610e4be9d8bedb294f6d758c33f557edfc": {
+  "bid": "K002",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "e07589e5003ae797cba9b09fa9b9216eeb5968a1cd1a6a5bd670bee1189a59a3": {
+  "bid": "J042",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "e28daea1704802a3f97cc3d70ab5d9b5d8bdbecd1ee90157d1040bf1bb318b0f": {
+  "bid": "K013",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "e58ecdf1aae38c83b77ebd72f114ece0d27d0683760ef6e2b1348e2dc3794383": {
+  "bid": "J055",
+  "final": "wrong",
+  "j1": "wrong",
+  "j2": "wrong",
+  "population": "sample"
+ },
+ "e6f385885dcdd337b3e9fef0acfa9f25c19105b65270ab4eaf9d91a34f55a88d": {
+  "bid": "J080",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "e9da68a6cfedff3cb15fe773b03283b988dd6442f47c99fe536fdfc701eded3d": {
+  "bid": "J069",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "eb8a6d63c522deed49894ff2d16d0f7c7f85c85da91e6c4e933cc08c9b670965": {
+  "bid": "J019",
+  "final": "wrong",
+  "j1": "wrong",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "ec6a2a227cf8edcadce03067e340c48a666b692b19ca044bc3bd1f4465871d3f": {
+  "bid": "J013",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "ef80f3cedac3dc058dc30c6c94a777865a137840a93eed2f5a1d0a714a10b051": {
+  "bid": "J017",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "f0086bca8dae7bb936b6d1ddbad529ce83aa40b9f4dd4552d3bc66273586409f": {
+  "bid": "J041",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "f207dfc0d885271a81d5c645cd345dc7d0e196ce872c601c1ebdc9fb56465c99": {
+  "bid": "J060",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "f2bffdc32d3b13b03b099d5bb22e5e5500817633b0e785403a79e76150c98ff0": {
+  "bid": "J054",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ },
+ "f2f80588222341fea6d9139848963c2b466d46f613cc215b8520a1eb5af98e78": {
+  "bid": "J064",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "f491c0a25ecf8a66605f501d1442a40fdc9e34a9c874897da31649962df7312a": {
+  "bid": "K001",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "f909a7e5afd818f7ae9b567df2adcb28a7bdd7494ffd82ef76d05d57910e478d": {
+  "bid": "K004",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "f91d644ac650e5e4de7c6265cec271d98d10eb91fff8ade8f01b46d6d8514cc9": {
+  "bid": "J044",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "fbe7aa30b827cd860eaf8e63d5cb389e4c28b26e6d8660f7cdbed2e4fdf53f0d": {
+  "bid": "K007",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "p02_provider"
+ },
+ "fc0c229c1f966c461eaf6312cb893333ca00084b77f0cd50e67fbfa0c08df541": {
+  "bid": "J078",
+  "final": "too_strong",
+  "j1": "too_strong",
+  "j2": "faithful",
+  "population": "sample"
+ },
+ "fec88f77a2e6fa85abae0e9b842b48c720b3340b1cdcfa58fce281fec39d1162": {
+  "bid": "J005",
+  "final": "faithful",
+  "j1": "faithful",
+  "j2": "faithful",
+  "population": "proof"
+ }
+}

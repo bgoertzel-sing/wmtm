@@ -1,0 +1,3041 @@
+{
+ "proof": [
+  {
+   "bid": "J002",
+   "sig12": "aa2a662e4908",
+   "note": "122745Z",
+   "sent": 1,
+   "t": "time",
+   "heads": [
+    "Day",
+    "Hour",
+    "Member",
+    "Minute",
+    "Month",
+    "Time"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r3"
+   ],
+   "rules": [
+    "month_class"
+   ]
+  },
+  {
+   "bid": "J005",
+   "sig12": "fec88f77a2e6",
+   "note": "051320Z",
+   "sent": 2,
+   "t": "part-whole",
+   "heads": [
+    "PartOf"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": [
+    "coref_part"
+   ]
+  },
+  {
+   "bid": "J008",
+   "sig12": "64026f5d5d43",
+   "note": "183317Z",
+   "sent": 4,
+   "t": "portion",
+   "heads": [
+    "Cardinality",
+    "GroupOf",
+    "SubsetOf"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": [
+    "subset_is_part"
+   ]
+  },
+  {
+   "bid": "J009",
+   "sig12": "90c37297244d",
+   "note": "045724Z",
+   "sent": 1,
+   "t": "time",
+   "heads": [
+    "Day",
+    "Hour",
+    "Member",
+    "Minute",
+    "Month",
+    "Time"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": [
+    "month_class"
+   ]
+  },
+  {
+   "bid": "J011",
+   "sig12": "aa1a780231ed",
+   "note": "051320Z",
+   "sent": 2,
+   "t": "part-whole",
+   "heads": [
+    "PartOf"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": [
+    "coref_part"
+   ]
+  },
+  {
+   "bid": "J013",
+   "sig12": "ec6a2a227cf8",
+   "note": "183317Z",
+   "sent": 4,
+   "t": "portion",
+   "heads": [
+    "Cardinality",
+    "GroupOf",
+    "SubsetOf"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": [
+    "subset_is_part"
+   ]
+  },
+  {
+   "bid": "J014",
+   "sig12": "965993857231",
+   "note": "193449Z",
+   "sent": 2,
+   "t": "activity",
+   "heads": [
+    "Member",
+    "Patient"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": [
+    "coref_patient"
+   ]
+  },
+  {
+   "bid": "J016",
+   "sig12": "463d791d096a",
+   "note": "185959Z",
+   "sent": 1,
+   "t": "time",
+   "heads": [
+    "Day",
+    "Hour",
+    "Member",
+    "Month",
+    "Time"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "rules": [
+    "month_class"
+   ]
+  },
+  {
+   "bid": "J030",
+   "sig12": "8d04bcf543e2",
+   "note": "151833Z",
+   "sent": 1,
+   "t": "time",
+   "heads": [
+    "Day",
+    "Hour",
+    "Member",
+    "Minute",
+    "Month",
+    "Time"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2"
+   ],
+   "rules": [
+    "month_class"
+   ]
+  },
+  {
+   "bid": "J039",
+   "sig12": "cf3ea5e6c047",
+   "note": "051320Z",
+   "sent": 2,
+   "t": "part-whole",
+   "heads": [
+    "PartOf"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": [
+    "coref_part"
+   ]
+  },
+  {
+   "bid": "J040",
+   "sig12": "ae7ed31ab110",
+   "note": "193740Z",
+   "sent": 2,
+   "t": "part-whole",
+   "heads": [
+    "PartOf"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": [
+    "partof_trans"
+   ]
+  },
+  {
+   "bid": "J043",
+   "sig12": "54d2441e43ac",
+   "note": "185132Z",
+   "sent": 5,
+   "t": "portion",
+   "heads": [
+    "Cardinality",
+    "GroupOf",
+    "SubsetOf"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": [
+    "subset_is_part"
+   ]
+  },
+  {
+   "bid": "J051",
+   "sig12": "7384f05003df",
+   "note": "004843Z",
+   "sent": 3,
+   "t": "portion",
+   "heads": [
+    "Cardinality",
+    "GroupOf",
+    "SubsetOf"
+   ],
+   "j1": "too_strong",
+   "j2": "too_strong",
+   "final": "too_strong",
+   "runs": [
+    "r1"
+   ],
+   "rules": [
+    "subset_is_part"
+   ]
+  },
+  {
+   "bid": "J053",
+   "sig12": "5edc0fe51142",
+   "note": "183317Z",
+   "sent": 6,
+   "t": "time",
+   "heads": [
+    "Day",
+    "Member",
+    "Month",
+    "Time"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "rules": [
+    "month_class"
+   ]
+  },
+  {
+   "bid": "J054",
+   "sig12": "f2bffdc32d3b",
+   "note": "203949Z",
+   "sent": 3,
+   "t": "witness",
+   "heads": [
+    "Implication",
+    "Member",
+    "Possession"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": [
+    "coref_possession"
+   ]
+  },
+  {
+   "bid": "J056",
+   "sig12": "977935b243b9",
+   "note": "153222Z",
+   "sent": 1,
+   "t": "time",
+   "heads": [
+    "Day",
+    "Hour",
+    "Member",
+    "Minute",
+    "Month",
+    "Time"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "rules": [
+    "month_class"
+   ]
+  },
+  {
+   "bid": "J059",
+   "sig12": "8149cffb3aef",
+   "note": "183317Z",
+   "sent": 1,
+   "t": "time",
+   "heads": [
+    "Day",
+    "Hour",
+    "Member",
+    "Minute",
+    "Month"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": [
+    "month_class"
+   ]
+  },
+  {
+   "bid": "J062",
+   "sig12": "b79ab312cfbe",
+   "note": "051925Z",
+   "sent": 1,
+   "t": "time",
+   "heads": [
+    "Day",
+    "Hour",
+    "Member",
+    "Minute",
+    "Month",
+    "Time"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": [
+    "month_class"
+   ]
+  },
+  {
+   "bid": "J067",
+   "sig12": "54c8a303b15f",
+   "note": "153222Z",
+   "sent": 10,
+   "t": "named-entity",
+   "heads": [
+    "Member",
+    "Name"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": [
+    "coref_member"
+   ]
+  },
+  {
+   "bid": "J069",
+   "sig12": "e9da68a6cfed",
+   "note": "185132Z",
+   "sent": 1,
+   "t": "time",
+   "heads": [
+    "Day",
+    "Hour",
+    "Member",
+    "Minute",
+    "Month",
+    "Time"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": [
+    "month_class"
+   ]
+  },
+  {
+   "bid": "J071",
+   "sig12": "715b629c6b17",
+   "note": "051320Z",
+   "sent": 2,
+   "t": "part-whole",
+   "heads": [
+    "PartOf"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": [
+    "coref_part"
+   ]
+  },
+  {
+   "bid": "J074",
+   "sig12": "66cd43a46352",
+   "note": "181709Z",
+   "sent": 7,
+   "t": "change-of-state",
+   "heads": [
+    "Member",
+    "Patient",
+    "Result"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": [
+    "result_holds"
+   ]
+  },
+  {
+   "bid": "J077",
+   "sig12": "1876b64c3708",
+   "note": "043925Z",
+   "sent": 1,
+   "t": "time",
+   "heads": [
+    "Day",
+    "Hour",
+    "Member",
+    "Minute",
+    "Month",
+    "Time"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": [
+    "month_class"
+   ]
+  },
+  {
+   "bid": "J082",
+   "sig12": "795e2bb36817",
+   "note": "183317Z",
+   "sent": 4,
+   "t": "portion",
+   "heads": [
+    "Cardinality",
+    "GroupOf",
+    "SubsetOf"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": [
+    "subset_is_part"
+   ]
+  }
+ ],
+ "sample": [
+  {
+   "bid": "J001",
+   "sig12": "58cbd9d4a6e7",
+   "note": "051925Z",
+   "sent": 2,
+   "t": "change-of-state",
+   "heads": [
+    "Member",
+    "Past",
+    "Patient"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J003",
+   "sig12": "c93b67f13cfa",
+   "note": "183317Z",
+   "sent": 2,
+   "t": "copular",
+   "heads": [
+    "Member"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J004",
+   "sig12": "074aa2edbd2a",
+   "note": "203949Z",
+   "sent": 2,
+   "t": "activity",
+   "heads": [
+    "Member",
+    "Past",
+    "Patient"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J006",
+   "sig12": "b35d4776e7b7",
+   "note": "183317Z",
+   "sent": 3,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J007",
+   "sig12": "19c9d734941e",
+   "note": "004843Z",
+   "sent": 3,
+   "t": "mention",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J010",
+   "sig12": "93f82e092e25",
+   "note": "153222Z",
+   "sent": 11,
+   "t": "negation",
+   "heads": [
+    "Not"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J012",
+   "sig12": "489cbf5e7926",
+   "note": "185132Z",
+   "sent": 13,
+   "t": "change-of-state",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J015",
+   "sig12": "1858c32e727a",
+   "note": "193449Z",
+   "sent": 2,
+   "t": "location",
+   "heads": [
+    "Location"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J017",
+   "sig12": "ef80f3cedac3",
+   "note": "193740Z",
+   "sent": 2,
+   "t": "witness",
+   "heads": [
+    "Member"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J018",
+   "sig12": "9c6cdc4f9d6b",
+   "note": "004843Z",
+   "sent": 5,
+   "t": "portion",
+   "heads": [
+    "Cardinality",
+    "PartOf"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J019",
+   "sig12": "eb8a6d63c522",
+   "note": "185132Z",
+   "sent": 4,
+   "t": "copular",
+   "heads": [],
+   "j1": "wrong",
+   "j2": "faithful",
+   "final": "wrong",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J020",
+   "sig12": "d1bddcf08e00",
+   "note": "203949Z",
+   "sent": 5,
+   "t": "imperative",
+   "heads": [
+    "Directive"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J021",
+   "sig12": "3c42ed605dc6",
+   "note": "193449Z",
+   "sent": 2,
+   "t": "possession",
+   "heads": [
+    "Holder",
+    "Member",
+    "Theme"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J022",
+   "sig12": "cf1a75252a90",
+   "note": "154242Z",
+   "sent": 2,
+   "t": "named-entity",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J023",
+   "sig12": "a318d7453418",
+   "note": "185132Z",
+   "sent": 3,
+   "t": "coref",
+   "heads": [
+    "PartOf"
+   ],
+   "j1": "too_strong",
+   "j2": "faithful",
+   "final": "too_strong",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J024",
+   "sig12": "2b49837f47d2",
+   "note": "181709Z",
+   "sent": 4,
+   "t": "part-whole",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J025",
+   "sig12": "d542b2759d8e",
+   "note": "153222Z",
+   "sent": 7,
+   "t": "measure",
+   "heads": [
+    "Holds",
+    "Measure"
+   ],
+   "j1": "too_strong",
+   "j2": "too_strong",
+   "final": "too_strong",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J026",
+   "sig12": "4434f3d2d598",
+   "note": "004843Z",
+   "sent": 5,
+   "t": "activity",
+   "heads": [
+    "Member",
+    "Past",
+    "Patient"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J027",
+   "sig12": "26518fdc1c70",
+   "note": "153222Z",
+   "sent": 3,
+   "t": "witness",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J028",
+   "sig12": "58a59924e648",
+   "note": "185132Z",
+   "sent": 11,
+   "t": "stative-relation",
+   "heads": [],
+   "j1": "wrong",
+   "j2": "faithful",
+   "final": "wrong",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J029",
+   "sig12": "646c049a63df",
+   "note": "193449Z",
+   "sent": 5,
+   "t": "link",
+   "heads": [
+    "Because"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J031",
+   "sig12": "c86338e9bac9",
+   "note": "185132Z",
+   "sent": 6,
+   "t": "postmodifier",
+   "heads": [
+    "About"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J032",
+   "sig12": "59544504e0c3",
+   "note": "051925Z",
+   "sent": 2,
+   "t": "change-of-state",
+   "heads": [
+    "Member",
+    "Past",
+    "Patient"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J033",
+   "sig12": "901ed4fe9dfe",
+   "note": "185132Z",
+   "sent": 7,
+   "t": "identity",
+   "heads": [
+    "Same"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J034",
+   "sig12": "11fded955cff",
+   "note": "153222Z",
+   "sent": 7,
+   "t": "location",
+   "heads": [
+    "Location"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J035",
+   "sig12": "c5b5dc3e1a72",
+   "note": "045724Z",
+   "sent": 1,
+   "t": "activity",
+   "heads": [],
+   "j1": "wrong",
+   "j2": "faithful",
+   "final": "wrong",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J036",
+   "sig12": "484beecc8131",
+   "note": "051925Z",
+   "sent": 3,
+   "t": "group",
+   "heads": [
+    "GroupOf"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J037",
+   "sig12": "c5b273801879",
+   "note": "004843Z",
+   "sent": 3,
+   "t": "part-whole",
+   "heads": [
+    "PartOf"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J038",
+   "sig12": "8a518b7c2c0c",
+   "note": "165705Z",
+   "sent": 3,
+   "t": "time-relation",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J041",
+   "sig12": "f0086bca8dae",
+   "note": "185959Z",
+   "sent": 4,
+   "t": "named-entity",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J042",
+   "sig12": "e07589e5003a",
+   "note": "153222Z",
+   "sent": 3,
+   "t": "group",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J044",
+   "sig12": "f91d644ac650",
+   "note": "193740Z",
+   "sent": 2,
+   "t": "named-entity",
+   "heads": [
+    "Member",
+    "Name"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J045",
+   "sig12": "985effb5083e",
+   "note": "045724Z",
+   "sent": 2,
+   "t": "part-whole",
+   "heads": [
+    "PartOf"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J046",
+   "sig12": "d3e42b1856e6",
+   "note": "181709Z",
+   "sent": 4,
+   "t": "part-whole",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J047",
+   "sig12": "006cf2bbc776",
+   "note": "203949Z",
+   "sent": 5,
+   "t": "activity",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J048",
+   "sig12": "79d9cefa4f89",
+   "note": "185959Z",
+   "sent": 3,
+   "t": "witness",
+   "heads": [
+    "Member"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J049",
+   "sig12": "371216564c61",
+   "note": "185132Z",
+   "sent": 2,
+   "t": "time",
+   "heads": [
+    "Hour",
+    "Minute",
+    "Time"
+   ],
+   "j1": "too_strong",
+   "j2": "faithful",
+   "final": "too_strong",
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J050",
+   "sig12": "99e9243525d0",
+   "note": "190214Z",
+   "sent": 2,
+   "t": "link",
+   "heads": [
+    "Since"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J052",
+   "sig12": "75584bcab934",
+   "note": "185959Z",
+   "sent": 2,
+   "t": "witness",
+   "heads": [
+    "Member"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J055",
+   "sig12": "e58ecdf1aae3",
+   "note": "181709Z",
+   "sent": 3,
+   "t": "generic",
+   "heads": [
+    "Implication"
+   ],
+   "j1": "wrong",
+   "j2": "wrong",
+   "final": "wrong",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J057",
+   "sig12": "63bfec8e5e0c",
+   "note": "185132Z",
+   "sent": 6,
+   "t": "generic",
+   "heads": [
+    "Implication"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J058",
+   "sig12": "bf29ac1177fc",
+   "note": "185132Z",
+   "sent": 6,
+   "t": "witness",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J060",
+   "sig12": "f207dfc0d885",
+   "note": "153222Z",
+   "sent": 8,
+   "t": "oblique",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J061",
+   "sig12": "c0a2fa9ac652",
+   "note": "153222Z",
+   "sent": 6,
+   "t": "generic",
+   "heads": [
+    "Implication"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J063",
+   "sig12": "9f56697ac122",
+   "note": "185132Z",
+   "sent": 7,
+   "t": "group",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J064",
+   "sig12": "f2f805882223",
+   "note": "121808Z",
+   "sent": 3,
+   "t": "measure",
+   "heads": [
+    "Holds",
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J065",
+   "sig12": "4a89efb28a67",
+   "note": "153222Z",
+   "sent": 2,
+   "t": "superlative",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J066",
+   "sig12": "d3b1fda937c4",
+   "note": "151833Z",
+   "sent": 2,
+   "t": "copular",
+   "heads": [
+    "Holds",
+    "Implication",
+    "Member"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J068",
+   "sig12": "5902dcbe9c9e",
+   "note": "153222Z",
+   "sent": 3,
+   "t": "witness",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J070",
+   "sig12": "411a16a5faf8",
+   "note": "051320Z",
+   "sent": 2,
+   "t": "measure",
+   "heads": [
+    "MeasureAtLeast"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J072",
+   "sig12": "c0592099eefe",
+   "note": "183317Z",
+   "sent": 4,
+   "t": "copular",
+   "heads": [
+    "Member"
+   ],
+   "j1": "too_strong",
+   "j2": "wrong",
+   "final": "wrong",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J073",
+   "sig12": "b2a16e54a337",
+   "note": "004843Z",
+   "sent": 4,
+   "t": "copular",
+   "heads": [],
+   "j1": "wrong",
+   "j2": "faithful",
+   "final": "wrong",
+   "runs": [
+    "r1",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J075",
+   "sig12": "ca2d07a0f321",
+   "note": "153222Z",
+   "sent": 7,
+   "t": "location",
+   "heads": [
+    "Location"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J076",
+   "sig12": "78691934dcde",
+   "note": "051925Z",
+   "sent": 3,
+   "t": "copular",
+   "heads": [
+    "Member"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J078",
+   "sig12": "fc0c229c1f96",
+   "note": "185132Z",
+   "sent": 3,
+   "t": "coref",
+   "heads": [
+    "PartOf"
+   ],
+   "j1": "too_strong",
+   "j2": "faithful",
+   "final": "too_strong",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J079",
+   "sig12": "d90b71ab117a",
+   "note": "185132Z",
+   "sent": 6,
+   "t": "time-relation",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J080",
+   "sig12": "e6f385885dcd",
+   "note": "193449Z",
+   "sent": 1,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J081",
+   "sig12": "9c5dd18ded6b",
+   "note": "181709Z",
+   "sent": 4,
+   "t": "witness",
+   "heads": [],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J083",
+   "sig12": "bf43eb23dbe6",
+   "note": "004843Z",
+   "sent": 3,
+   "t": "part-whole",
+   "heads": [
+    "PartOf"
+   ],
+   "j1": "wrong",
+   "j2": "faithful",
+   "final": "wrong",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "J084",
+   "sig12": "2f4347944f06",
+   "note": "185959Z",
+   "sent": 3,
+   "t": "time",
+   "heads": [
+    "BeforeBy",
+    "Time"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  }
+ ],
+ "p02_provider": [
+  {
+   "bid": "K001",
+   "sig12": "f491c0a25ecf",
+   "note": "043925Z",
+   "sent": 2,
+   "t": "measure",
+   "heads": [
+    "MeasureAtMost"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K002",
+   "sig12": "deda96d0f5c4",
+   "note": "153222Z",
+   "sent": 7,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K003",
+   "sig12": "a0f580909c80",
+   "note": "165705Z",
+   "sent": 2,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K004",
+   "sig12": "f909a7e5afd8",
+   "note": "121808Z",
+   "sent": 3,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K005",
+   "sig12": "58e187122523",
+   "note": "153222Z",
+   "sent": 7,
+   "t": "measure",
+   "heads": [
+    "Holds",
+    "Measure"
+   ],
+   "j1": "too_strong",
+   "j2": "too_strong",
+   "final": "too_strong",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K006",
+   "sig12": "5552d0827488",
+   "note": "165705Z",
+   "sent": 2,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K007",
+   "sig12": "fbe7aa30b827",
+   "note": "153222Z",
+   "sent": 7,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K008",
+   "sig12": "2b6efbcec7a2",
+   "note": "154242Z",
+   "sent": 4,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K009",
+   "sig12": "c8c425d6c82a",
+   "note": "203949Z",
+   "sent": 4,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1",
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K010",
+   "sig12": "0a2534fbbf10",
+   "note": "153222Z",
+   "sent": 7,
+   "t": "measure",
+   "heads": [
+    "Holds",
+    "Measure"
+   ],
+   "j1": "too_strong",
+   "j2": "too_strong",
+   "final": "too_strong",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K011",
+   "sig12": "5be5ccea8e77",
+   "note": "153222Z",
+   "sent": 7,
+   "t": "measure",
+   "heads": [
+    "Holds",
+    "Measure"
+   ],
+   "j1": "too_strong",
+   "j2": "too_strong",
+   "final": "too_strong",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K012",
+   "sig12": "45537b5b5b04",
+   "note": "153222Z",
+   "sent": 7,
+   "t": "measure",
+   "heads": [
+    "Holds",
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K013",
+   "sig12": "e28daea17048",
+   "note": "121808Z",
+   "sent": 3,
+   "t": "measure",
+   "heads": [
+    "Holds",
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K014",
+   "sig12": "5a1df849662b",
+   "note": "153222Z",
+   "sent": 7,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K015",
+   "sig12": "c000af50ce86",
+   "note": "153222Z",
+   "sent": 7,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K016",
+   "sig12": "15d193753db4",
+   "note": "004843Z",
+   "sent": 3,
+   "t": "locative",
+   "heads": [
+    "LocatedIn"
+   ],
+   "j1": "faithful",
+   "j2": "wrong",
+   "final": "wrong",
+   "runs": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K017",
+   "sig12": "0a410b381f8c",
+   "note": "153222Z",
+   "sent": 7,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K018",
+   "sig12": "bed364f4b074",
+   "note": "043925Z",
+   "sent": 2,
+   "t": "measure",
+   "heads": [
+    "MeasureAtMost"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r1"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K019",
+   "sig12": "3b42c9c987ae",
+   "note": "153222Z",
+   "sent": 7,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r2"
+   ],
+   "rules": []
+  },
+  {
+   "bid": "K020",
+   "sig12": "739833499da8",
+   "note": "165705Z",
+   "sent": 3,
+   "t": "measure",
+   "heads": [
+    "Measure"
+   ],
+   "j1": "faithful",
+   "j2": "faithful",
+   "final": "faithful",
+   "runs": [
+    "r3"
+   ],
+   "rules": []
+  }
+ ],
+ "extra": [
+  {
+   "run": "r1",
+   "goal": "699b3d7a6855",
+   "rule": "month_class",
+   "used": {
+    "1876b64c3708": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "fb42968f79e0",
+   "rule": "month_class",
+   "used": {
+    "8d04bcf543e2": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "3c4f4a0d0d9f",
+   "rule": "month_class",
+   "used": {
+    "aa2a662e4908": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "691d129012ca",
+   "rule": "month_class",
+   "used": {
+    "b79ab312cfbe": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "b25dca96744c",
+   "rule": "month_class",
+   "used": {
+    "e9da68a6cfed": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "91acf747decd",
+   "rule": "subset_is_part",
+   "used": {
+    "795e2bb36817": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "1d6b1e69d0a7",
+   "rule": "subset_is_part",
+   "used": {
+    "64026f5d5d43": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "15380f40f078",
+   "rule": "subset_is_part",
+   "used": {
+    "ec6a2a227cf8": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "f936b028ff2c",
+   "rule": "subset_is_part",
+   "used": {
+    "7384f05003df": "too_strong"
+   },
+   "holds_static": false,
+   "holds_rerun": false
+  },
+  {
+   "run": "r1",
+   "goal": "95ff1c7f07d2",
+   "rule": "subset_is_part",
+   "used": {
+    "54d2441e43ac": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "a84716e1e287",
+   "rule": "coref_possession",
+   "used": {
+    "f2bffdc32d3b": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "04b1854f9667",
+   "rule": "partof_trans",
+   "used": {
+    "ae7ed31ab110": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "622857101c04",
+   "rule": "partof_trans",
+   "used": {
+    "ae7ed31ab110": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "31f6e6b16f1b",
+   "rule": "coref_member",
+   "used": {
+    "54c8a303b15f": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "dbb5c7f74c12",
+   "rule": "coref_part",
+   "used": {
+    "715b629c6b17": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "goal": "7f081f3ad021",
+   "rule": "coref_part",
+   "used": {
+    "aa1a780231ed": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "fb42968f79e0",
+   "rule": "month_class",
+   "used": {
+    "8d04bcf543e2": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "a2fde5698bda",
+   "rule": "month_class",
+   "used": {
+    "977935b243b9": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "1f180bee3b8c",
+   "rule": "month_class",
+   "used": {
+    "8149cffb3aef": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "9672f73211cd",
+   "rule": "month_class",
+   "used": {
+    "5edc0fe51142": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "691d129012ca",
+   "rule": "month_class",
+   "used": {
+    "b79ab312cfbe": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "799a06e7a485",
+   "rule": "month_class",
+   "used": {
+    "463d791d096a": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "b25dca96744c",
+   "rule": "month_class",
+   "used": {
+    "e9da68a6cfed": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "67431848cd6d",
+   "rule": "month_class",
+   "used": {
+    "90c37297244d": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "95ff1c7f07d2",
+   "rule": "subset_is_part",
+   "used": {
+    "54d2441e43ac": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "7c14fdb2fbbe",
+   "rule": "result_holds",
+   "used": {
+    "66cd43a46352": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "f927144a3583",
+   "rule": "coref_patient",
+   "used": {
+    "965993857231": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "04b1854f9667",
+   "rule": "partof_trans",
+   "used": {
+    "ae7ed31ab110": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "622857101c04",
+   "rule": "partof_trans",
+   "used": {
+    "ae7ed31ab110": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "dbb5c7f74c12",
+   "rule": "coref_part",
+   "used": {
+    "fec88f77a2e6": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "goal": "7f081f3ad021",
+   "rule": "coref_part",
+   "used": {
+    "cf3ea5e6c047": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "goal": "3c4f4a0d0d9f",
+   "rule": "month_class",
+   "used": {
+    "aa2a662e4908": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "goal": "a2fde5698bda",
+   "rule": "month_class",
+   "used": {
+    "977935b243b9": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "goal": "d416c620739f",
+   "rule": "month_class",
+   "used": {
+    "5edc0fe51142": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "goal": "691d129012ca",
+   "rule": "month_class",
+   "used": {
+    "b79ab312cfbe": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "goal": "799a06e7a485",
+   "rule": "month_class",
+   "used": {
+    "463d791d096a": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "goal": "b25dca96744c",
+   "rule": "month_class",
+   "used": {
+    "e9da68a6cfed": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "goal": "95ff1c7f07d2",
+   "rule": "subset_is_part",
+   "used": {
+    "54d2441e43ac": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "goal": "04b1854f9667",
+   "rule": "partof_trans",
+   "used": {
+    "ae7ed31ab110": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "goal": "622857101c04",
+   "rule": "partof_trans",
+   "used": {
+    "ae7ed31ab110": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  }
+ ],
+ "p02": [
+  {
+   "run": "r1",
+   "row": "0 121808Z|measure_moreby|Measure",
+   "non_improvised": 1,
+   "improvised": {
+    "f2f805882223": "faithful",
+    "f909a7e5afd8": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "row": "4 183317Z|subset_is_part|SubsetOf",
+   "non_improvised": 0,
+   "improvised": {
+    "795e2bb36817": "faithful",
+    "64026f5d5d43": "faithful",
+    "ec6a2a227cf8": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "row": "6 004843Z|located_trans|LocatedIn",
+   "non_improvised": 1,
+   "improvised": {
+    "15d193753db4": "wrong"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "row": "10 203949Z|measure_same|Measure",
+   "non_improvised": 0,
+   "improvised": {
+    "c8c425d6c82a": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "row": "11 043925Z|month_class|Month",
+   "non_improvised": 0,
+   "improvised": {
+    "1876b64c3708": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "row": "13 043925Z|unit_atmost|MeasureAtMost",
+   "non_improvised": 0,
+   "improvised": {
+    "bed364f4b074": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "row": "18 051925Z|month_class|Month",
+   "non_improvised": 0,
+   "improvised": {
+    "b79ab312cfbe": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "row": "19 151833Z|month_class|Month",
+   "non_improvised": 0,
+   "improvised": {
+    "8d04bcf543e2": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r1",
+   "row": "25 165705Z|unit_measure|Measure",
+   "non_improvised": 1,
+   "improvised": {
+    "a0f580909c80": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "row": "0 121808Z|measure_moreby|Measure",
+   "non_improvised": 1,
+   "improvised": {
+    "f2f805882223": "faithful",
+    "f909a7e5afd8": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "row": "2 153222Z|measure_same|Measure",
+   "non_improvised": 0,
+   "improvised": {
+    "5a1df849662b": "faithful",
+    "3b42c9c987ae": "faithful",
+    "fbe7aa30b827": "faithful",
+    "c000af50ce86": "faithful",
+    "deda96d0f5c4": "faithful",
+    "0a410b381f8c": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "row": "6 004843Z|located_trans|LocatedIn",
+   "non_improvised": 2,
+   "improvised": {
+    "15d193753db4": "wrong"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "row": "10 203949Z|measure_same|Measure",
+   "non_improvised": 0,
+   "improvised": {
+    "c8c425d6c82a": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "row": "13 043925Z|unit_atmost|MeasureAtMost",
+   "non_improvised": 1,
+   "improvised": {},
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "row": "14 045724Z|month_class|Month",
+   "non_improvised": 0,
+   "improvised": {
+    "90c37297244d": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "row": "18 051925Z|month_class|Month",
+   "non_improvised": 0,
+   "improvised": {
+    "b79ab312cfbe": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "row": "19 151833Z|month_class|Month",
+   "non_improvised": 0,
+   "improvised": {
+    "8d04bcf543e2": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r2",
+   "row": "25 165705Z|unit_measure|Measure",
+   "non_improvised": 1,
+   "improvised": {
+    "5552d0827488": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "row": "0 121808Z|measure_moreby|Measure",
+   "non_improvised": 1,
+   "improvised": {
+    "f2f805882223": "faithful",
+    "e28daea17048": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "row": "2 153222Z|measure_same|Measure",
+   "non_improvised": 0,
+   "improvised": {
+    "5be5ccea8e77": "too_strong",
+    "0a2534fbbf10": "too_strong",
+    "58e187122523": "too_strong",
+    "d542b2759d8e": "too_strong",
+    "45537b5b5b04": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "row": "6 004843Z|located_trans|LocatedIn",
+   "non_improvised": 3,
+   "improvised": {
+    "15d193753db4": "wrong"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "row": "13 043925Z|unit_atmost|MeasureAtMost",
+   "non_improvised": 0,
+   "improvised": {
+    "f491c0a25ecf": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "row": "18 051925Z|month_class|Month",
+   "non_improvised": 0,
+   "improvised": {
+    "b79ab312cfbe": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "row": "21 154242Z|measure_moreby|Measure",
+   "non_improvised": 0,
+   "improvised": {
+    "2b6efbcec7a2": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  },
+  {
+   "run": "r3",
+   "row": "25 165705Z|unit_measure|Measure",
+   "non_improvised": 0,
+   "improvised": {
+    "a0f580909c80": "faithful",
+    "739833499da8": "faithful"
+   },
+   "holds_static": true,
+   "holds_rerun": true
+  }
+ ],
+ "per_template": {
+  "measure": {
+   "proof": "0/0/0",
+   "sample": "4/1/0",
+   "p02_provider": "16/3/0",
+   "all": "20/4/0",
+   "rule_read": true
+  },
+  "time": {
+   "proof": "10/0/0",
+   "sample": "1/1/0",
+   "p02_provider": "0/0/0",
+   "all": "11/1/0",
+   "rule_read": true
+  },
+  "part-whole": {
+   "proof": "5/0/0",
+   "sample": "4/0/1",
+   "p02_provider": "0/0/0",
+   "all": "9/0/1",
+   "rule_read": true
+  },
+  "witness": {
+   "proof": "1/0/0",
+   "sample": "7/0/0",
+   "p02_provider": "0/0/0",
+   "all": "8/0/0",
+   "rule_read": false
+  },
+  "portion": {
+   "proof": "4/1/0",
+   "sample": "1/0/0",
+   "p02_provider": "0/0/0",
+   "all": "5/1/0",
+   "rule_read": true
+  },
+  "copular": {
+   "proof": "0/0/0",
+   "sample": "3/0/3",
+   "p02_provider": "0/0/0",
+   "all": "3/0/3",
+   "rule_read": false
+  },
+  "activity": {
+   "proof": "1/0/0",
+   "sample": "3/0/1",
+   "p02_provider": "0/0/0",
+   "all": "4/0/1",
+   "rule_read": false
+  },
+  "change-of-state": {
+   "proof": "1/0/0",
+   "sample": "3/0/0",
+   "p02_provider": "0/0/0",
+   "all": "4/0/0",
+   "rule_read": true
+  },
+  "named-entity": {
+   "proof": "1/0/0",
+   "sample": "3/0/0",
+   "p02_provider": "0/0/0",
+   "all": "4/0/0",
+   "rule_read": false
+  },
+  "location": {
+   "proof": "0/0/0",
+   "sample": "3/0/0",
+   "p02_provider": "0/0/0",
+   "all": "3/0/0",
+   "rule_read": true
+  },
+  "generic": {
+   "proof": "0/0/0",
+   "sample": "2/0/1",
+   "p02_provider": "0/0/0",
+   "all": "2/0/1",
+   "rule_read": false
+  },
+  "group": {
+   "proof": "0/0/0",
+   "sample": "3/0/0",
+   "p02_provider": "0/0/0",
+   "all": "3/0/0",
+   "rule_read": false
+  },
+  "link": {
+   "proof": "0/0/0",
+   "sample": "2/0/0",
+   "p02_provider": "0/0/0",
+   "all": "2/0/0",
+   "rule_read": false
+  },
+  "time-relation": {
+   "proof": "0/0/0",
+   "sample": "2/0/0",
+   "p02_provider": "0/0/0",
+   "all": "2/0/0",
+   "rule_read": false
+  },
+  "coref": {
+   "proof": "0/0/0",
+   "sample": "0/2/0",
+   "p02_provider": "0/0/0",
+   "all": "0/2/0",
+   "rule_read": true
+  },
+  "locative": {
+   "proof": "0/0/0",
+   "sample": "0/0/0",
+   "p02_provider": "0/0/1",
+   "all": "0/0/1",
+   "rule_read": true
+  },
+  "identity": {
+   "proof": "0/0/0",
+   "sample": "1/0/0",
+   "p02_provider": "0/0/0",
+   "all": "1/0/0",
+   "rule_read": true
+  },
+  "negation": {
+   "proof": "0/0/0",
+   "sample": "1/0/0",
+   "p02_provider": "0/0/0",
+   "all": "1/0/0",
+   "rule_read": false
+  },
+  "possession": {
+   "proof": "0/0/0",
+   "sample": "1/0/0",
+   "p02_provider": "0/0/0",
+   "all": "1/0/0",
+   "rule_read": false
+  },
+  "mention": {
+   "proof": "0/0/0",
+   "sample": "1/0/0",
+   "p02_provider": "0/0/0",
+   "all": "1/0/0",
+   "rule_read": true
+  },
+  "stative-relation": {
+   "proof": "0/0/0",
+   "sample": "0/0/1",
+   "p02_provider": "0/0/0",
+   "all": "0/0/1",
+   "rule_read": true
+  },
+  "superlative": {
+   "proof": "0/0/0",
+   "sample": "1/0/0",
+   "p02_provider": "0/0/0",
+   "all": "1/0/0",
+   "rule_read": true
+  },
+  "imperative": {
+   "proof": "0/0/0",
+   "sample": "1/0/0",
+   "p02_provider": "0/0/0",
+   "all": "1/0/0",
+   "rule_read": false
+  },
+  "postmodifier": {
+   "proof": "0/0/0",
+   "sample": "1/0/0",
+   "p02_provider": "0/0/0",
+   "all": "1/0/0",
+   "rule_read": true
+  },
+  "oblique": {
+   "proof": "0/0/0",
+   "sample": "1/0/0",
+   "p02_provider": "0/0/0",
+   "all": "1/0/0",
+   "rule_read": true
+  }
+ },
+ "per_rule": {
+  "coref_member": "1/0/0",
+  "coref_part": "4/0/0",
+  "coref_patient": "1/0/0",
+  "coref_possession": "1/0/0",
+  "month_class": "10/0/0",
+  "partof_trans": "1/0/0",
+  "result_holds": "1/0/0",
+  "subset_is_part": "4/1/0"
+ },
+ "filters": {
+  "F0_none": {
+   "correct": [
+    38,
+    36,
+    30
+   ],
+   "wrong": [
+    1,
+    1,
+    2
+   ],
+   "unsupported": [
+    1,
+    2,
+    2
+   ],
+   "unjudged": [
+    0,
+    0,
+    0
+   ],
+   "p02": [
+    10,
+    10,
+    8
+   ],
+   "kept": [
+    241,
+    238,
+    241
+   ]
+  },
+  "F1_all": {
+   "correct": [
+    22,
+    21,
+    21
+   ],
+   "wrong": [
+    1,
+    1,
+    2
+   ],
+   "unsupported": [
+    1,
+    2,
+    2
+   ],
+   "unjudged": [
+    0,
+    0,
+    0
+   ],
+   "p02": [
+    4,
+    5,
+    3
+   ],
+   "kept": [
+    0,
+    0,
+    0
+   ]
+  },
+  "F2_faithful_only": {
+   "correct": [
+    37,
+    36,
+    30
+   ],
+   "wrong": [
+    1,
+    1,
+    2
+   ],
+   "unsupported": [
+    1,
+    2,
+    2
+   ],
+   "unjudged": [
+    0,
+    0,
+    0
+   ],
+   "p02": [
+    10,
+    10,
+    8
+   ],
+   "kept": [
+    45,
+    51,
+    40
+   ]
+  },
+  "F2b_drop_judged_bad": {
+   "correct": [
+    37,
+    36,
+    30
+   ],
+   "wrong": [
+    1,
+    1,
+    2
+   ],
+   "unsupported": [
+    1,
+    2,
+    2
+   ],
+   "unjudged": [
+    0,
+    0,
+    0
+   ],
+   "p02": [
+    10,
+    10,
+    8
+   ],
+   "kept": [
+    235,
+    232,
+    233
+   ]
+  },
+  "F3_allow_time_partwhole_portion": {
+   "correct": [
+    36,
+    34,
+    30
+   ],
+   "wrong": [
+    1,
+    1,
+    2
+   ],
+   "unsupported": [
+    1,
+    2,
+    2
+   ],
+   "unjudged": [
+    0,
+    0,
+    0
+   ],
+   "p02": [
+    8,
+    8,
+    4
+   ],
+   "kept": [
+    38,
+    29,
+    37
+   ]
+  },
+  "F4_rule_read_templates": {
+   "correct": [
+    36,
+    35,
+    30
+   ],
+   "wrong": [
+    1,
+    1,
+    2
+   ],
+   "unsupported": [
+    1,
+    2,
+    2
+   ],
+   "unjudged": [
+    0,
+    0,
+    0
+   ],
+   "p02": [
+    10,
+    10,
+    8
+   ],
+   "kept": [
+    86,
+    86,
+    98
+   ]
+  },
+  "F5_discount_all": {
+   "correct": [
+    38,
+    36,
+    30
+   ],
+   "wrong": [
+    1,
+    1,
+    2
+   ],
+   "unsupported": [
+    1,
+    2,
+    2
+   ],
+   "unjudged": [
+    0,
+    0,
+    0
+   ],
+   "p02": [
+    10,
+    10,
+    8
+   ],
+   "kept": [
+    "all (discounted)",
+    "all (discounted)",
+    "all (discounted)"
+   ]
+  }
+ },
+ "filter_keep": {
+  "F1_all": [
+   "0/0/0",
+   "23/1/0",
+   "0/0/0",
+   "49/4/7",
+   "0/0/0",
+   "16/3/1"
+  ],
+  "F2_faithful_only": [
+   "23/0/0",
+   "0/1/0",
+   "49/0/0",
+   "0/4/7",
+   "16/0/0",
+   "0/3/1"
+  ],
+  "F2b_drop_judged_bad": [
+   "23/0/0",
+   "0/1/0",
+   "49/0/0",
+   "0/4/7",
+   "16/0/0",
+   "0/3/1"
+  ],
+  "F3_allow_time_partwhole_portion": [
+   "19/1/0",
+   "4/0/0",
+   "6/1/1",
+   "43/3/6",
+   "0/0/0",
+   "16/3/1"
+  ],
+  "F4_rule_read_templates": [
+   "20/1/0",
+   "3/0/0",
+   "21/4/2",
+   "28/0/5",
+   "16/3/1",
+   "0/0/0"
+  ]
+ }
+}
