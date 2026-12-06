@@ -19,12 +19,55 @@ _log = logging.getLogger(__name__)
 _GUARD_KEYS = ("atom_src", "label_fact", "label_replaced", "questions", "shared_definitions")
 
 
+def upstream_lower():
+    """The upstream PeTTaChainer lowering module.  semantic-parsing-hitl 377c05f6 (in ea005032) moved it to
+    tmpl/lower_pettachainer.py and left only shared helpers (render, Str, fmt_num, SUBSTRATE) in tmpl/lower.py; older
+    pins (24e37182, 660127d9, 32722e26) have it in tmpl/lower.py.  Pick the new module when the checkout has it, else
+    the old one (t-2026-12-04-wmtm-manhin-ea005032).  Only a missing module falls back: an error inside
+    lower_pettachainer is raised, never hidden."""
+    import importlib, importlib.util
+    try:
+        has_new = importlib.util.find_spec("tmpl.lower_pettachainer") is not None
+    except ModuleNotFoundError:
+        has_new = False
+    return importlib.import_module("tmpl.lower_pettachainer" if has_new else "tmpl.lower")
+
+
 def _tmpl(tdir):
     tdir = os.path.expanduser(tdir)
     if tdir not in sys.path:
         sys.path.insert(0, tdir)
-    from tmpl import lower as L, blocks as B, catalog as CAT   # noqa: E402 (upstream, MIT)
-    return L, B, CAT
+    from tmpl import blocks as B, catalog as CAT   # noqa: E402 (upstream, MIT)
+    return upstream_lower(), B, CAT
+
+
+def specializing_heads(tdir):
+    """The heads the pin's master rules need declared SPECIALIZING (upstream tmpl.lower_pettachainer.specializing,
+    from the ';; specializing-predicates:' header of seeded_rules.pettachainer-master.metta).  ea005032 writes rules
+    such as (: look_holds (Implication (Look $p) $p) ...) whose conclusion is a bare variable; without the heads
+    declared in the engine's logic config those rules match every goal (t-2026-12-04-wmtm-manhin-ea005032: with them
+    undeclared, a one-step note rule that proves alone is no longer proved).  Older pins have no such header and no
+    such function: [] (their specs are unchanged)."""
+    L, _B, _C = _tmpl(tdir)
+    fn = getattr(L, "specializing", None)
+    return list(fn(L.MASTER)) if callable(fn) else []
+
+
+def specializing_config(vendor, heads, tmpdir=None):
+    """A PeTTaChainer logic-config file: the vendor's pln.metta followed by one !(set-specializing-predicate Head) line
+    per head, named by its content (the recipe of upstream tmpl.answers.chainer).  -> its path."""
+    import hashlib, tempfile
+    base = os.path.join(vendor, "pettachainer", "metta", "core", "logic_configs", "pln.metta")
+    with open(base, encoding="utf-8") as fh:
+        text = fh.read().rstrip("\n") + "\n" + "".join("!(set-specializing-predicate %s)\n" % h for h in heads)
+    d = tmpdir or tempfile.gettempdir()
+    path = os.path.join(d, "wmtm_pln_specializing_%s.metta" % hashlib.sha256(text.encode("utf-8")).hexdigest()[:16])
+    if not os.path.exists(path):
+        fd, tmp = tempfile.mkstemp(suffix=".metta", dir=d)
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        os.replace(tmp, path)
+    return path
 
 
 def seeded_rules(tdir):
