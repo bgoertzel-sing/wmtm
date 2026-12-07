@@ -38,7 +38,7 @@ import time
 MODE = "sentence"                 # semparse_mode value
 SENT_VERSION = "sent1"            # <semparse_dir>/sent1
 DATASET = "wmtm-sp2"              # the rows' dataset: the offline driver's, so live and offline rows are interchangeable
-SENTENCE_PIN = "24e37182e64a20981d423ed1d851da6de5e3b3e8"   # Man Hin's parser with the sentence-by-sentence mode
+SENTENCE_PIN = "ea005032ebb6b2ae9c4ac78109f188c4c41be47e"   # Man Hin 2026-12-04 (lower_pettachainer split); was 24e37182 until t-2026-12-06-wmtm-guard-mh-stepb-v2 (Step 2 pin switch)
 MAX_ATTEMPTS = 2                  # per sentence (order: at most 2)
 SPEAKER_PREFIX = False            # spk1 also prefixes "Speaker: X." -- here that would be a sentence of its own, i.e.
                                   # one more paid call per linked note; the substitutions themselves (handles,

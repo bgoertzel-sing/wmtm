@@ -457,13 +457,32 @@ def test_fetch_script_refuses_an_unknown_pin(tmp_path):
 
 @pytest.mark.skipif(not os.path.exists(os.path.join(SRC, ".git")), reason="no local semantic-parsing-hitl clone")
 def test_fetch_script_24e37182_from_a_local_clone(tmp_path):
-    if subprocess.run(["git", "-C", SRC, "cat-file", "-e", SS.SENTENCE_PIN + "^{commit}"]).returncode:
+    OLD_PIN = "24e37182e64a20981d423ed1d851da6de5e3b3e8"
+    if subprocess.run(["git", "-C", SRC, "cat-file", "-e", OLD_PIN + "^{commit}"]).returncode:
         pytest.skip("clone lacks 24e37182")
     d = tmp_path / "sph"
     r = subprocess.run(["bash", SCRIPT, str(d), "24e37182"], env=dict(os.environ, SEMPARSE_SRC=SRC),
                        capture_output=True, text=True, timeout=120)
     assert r.returncode == 0, r.stderr
     v = (d / "VERSION").read_text()
-    assert "commit=%s\n" % SS.SENTENCE_PIN in v and "seeded_rules.pettachainer-master.metta=9c58f2e0" in v
+    assert "commit=%s\n" % OLD_PIN in v and "seeded_rules.pettachainer-master.metta=9c58f2e0" in v
     from wmtm import semparse_catalog as SC
-    assert SC.verify_checkout(str(d)) == str(d) and SS.require_pin(str(d)) == str(d)
+    assert SC.verify_checkout(str(d)) == str(d)
+    with pytest.raises(SC.HitlPinError):          # 24e37182 is no longer the sentence pin (stepb-v2)
+        SS.require_pin(str(d))
+
+
+def test_sentence_pin_is_ea005032_and_refuses_24e37182_and_others(tmp_path, monkeypatch):
+    """t-2026-12-06-wmtm-guard-mh-stepb-v2: Step 2 moved semparse_hitl to ea005032; the sentence pin must follow."""
+    from wmtm import semparse_catalog as SC
+    assert SS.SENTENCE_PIN == "ea005032ebb6b2ae9c4ac78109f188c4c41be47e"
+    assert SS.SENTENCE_PIN in SC.ALLOWED_PINS
+    d = tmp_path / "hitl"
+    (d / "templates" / "tmpl").mkdir(parents=True)
+    monkeypatch.setattr(SC, "verify_checkout", lambda root: root)
+    (d / "VERSION").write_text("commit=ea005032ebb6b2ae9c4ac78109f188c4c41be47e\n")
+    assert SS.require_pin(str(d)) == os.path.abspath(str(d))
+    for other in ("24e37182e64a20981d423ed1d851da6de5e3b3e8", SC.PIN, "0" * 40):
+        (d / "VERSION").write_text("commit=%s\n" % other)
+        with pytest.raises(SC.HitlPinError):
+            SS.require_pin(str(d))
