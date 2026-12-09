@@ -101,3 +101,48 @@ def test_flags_off_replay_identical_to_main_8779cd3():
     assert h_abs == "60975cc9f3d2f1d4"                 # golden from main 8779cd3
     assert (seq_abs, log_abs) == (seq_zero, log_zero)  # explicit zeros == absent
     assert log_abs == ['i0', 'i3', 'i1', 'i5', 'i2', 'i6', 'i8', 'i4']
+
+
+# review 2 #2: derived_grace_cycles exempts a derived item from EVERY eviction path for N turns
+def _grace_store(n):
+    from wmtm.store import WMTMStore
+    from wmtm.eviction import eviction_cfg
+    s = WMTMStore(capacity=10)
+    s.eviction_cfg = eviction_cfg({"composite_eviction": True, "derived_grace_cycles": n})
+    return s
+
+
+def test_derived_grace_exempts_sti_floor():
+    s = _grace_store(3)
+    it = s.admit("d1", "a derived belief long enough to pass", source_type="derived", initial_sti=0.001)
+    for _ in range(3):
+        assert all(ev.id != "d1" for ev in s.tick())
+    assert "d1" not in [ev.id for ev in s.tick()] or it.survived >= 3
+
+
+def test_derived_grace_exempts_forgetting_policy():
+    from wmtm.forgetting import ForgettingPolicy
+    s = _grace_store(5)
+    s.admit("d1", "a derived belief long enough to pass", source_type="derived", initial_sti=0.0)
+    assert all(ev is None or ev.id != "d1" for ev in ForgettingPolicy().evaluate(s))
+
+
+def test_derived_grace_off_keeps_floor_eviction():
+    s = _grace_store(0)
+    s.admit("d1", "a derived belief long enough to pass", source_type="derived", initial_sti=0.001)
+    assert "d1" in [ev.id for ev in s.tick()]
+
+
+def test_derived_grace_does_not_cover_recalled():
+    s = _grace_store(5)
+    s.admit("r1", "a recalled note long enough to pass", source_type="recalled", initial_sti=0.001)
+    assert "r1" in [ev.id for ev in s.tick()]
+
+
+def test_derived_grace_ends_after_n_turns():
+    s = _grace_store(2)
+    s.admit("d1", "a derived belief long enough to pass", source_type="derived", initial_sti=0.001)
+    gone = []
+    for _ in range(6):
+        gone += [ev.id for ev in s.tick()]
+    assert "d1" in gone

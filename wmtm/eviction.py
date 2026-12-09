@@ -59,6 +59,17 @@ def eviction_cfg(cfg) -> Optional[dict]:
     }
 
 
+def in_derived_grace(item, cfg: Optional[dict]) -> bool:
+    """t-2026-12-09-wmtm-derived-grace (review 2 #2): True while a derived item is inside derived_grace_cycles.
+    Such an item is exempt from every eviction path (STI floor, ForgettingPolicy below-STI / aged / wall-clock,
+    stale cleanup; capacity ranking puts it last).  cfg: eviction_cfg() output; None or derived_grace 0 -> False."""
+    if not cfg or getattr(item, "source_type", None) != "derived":
+        return False
+    n = int(cfg.get("derived_grace", 0) or 0)
+    # checked after store.tick() has aged the item: ticks 1..N of its life are exempt (N full turns)
+    return n > 0 and getattr(item, "survived", getattr(item, "age", 0)) <= n
+
+
 def composite_score(item, cfg: Optional[dict] = None) -> float:
     """s7.1c composite of one item (lower = evicted first).  cfg: eviction_cfg() output; None -> design defaults."""
     if cfg is None:

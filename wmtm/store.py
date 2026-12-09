@@ -127,8 +127,9 @@ class WMTMStore:
 
         # Evict items whose STI has decayed below a floor
         floor = 0.01
+        from .eviction import in_derived_grace as _dg
         for item in list(self._items.values()):
-            if item.attention.sti < floor:
+            if item.attention.sti < floor and not _dg(item, self.eviction_cfg):   # derived grace: exempt
                 evicted.append(self._items.pop(item.id))
         return evicted
 

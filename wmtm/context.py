@@ -148,8 +148,12 @@ def cleanup_stale_items(store, cycle_count, max_zero_utility_cycles=10, protect=
     import time as _t
     now = _t.time()
     
+    from .eviction import in_derived_grace as _dg
+    _ecfg = getattr(store, "eviction_cfg", None)
     to_evict = []
     for item in list(store.get_active_set()):
+        if _dg(item, _ecfg):
+            continue                                   # t-2026-12-09-wmtm-derived-grace: exempt from every stale tier
         # F25: Use effective_age_seconds which considers origin_timestamp
         # (the journal entry's real date) instead of just created_at
         # (re-admission time). This prevents 23-day-old entries from
