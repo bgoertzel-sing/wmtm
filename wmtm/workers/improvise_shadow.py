@@ -150,6 +150,7 @@ def main(argv=None):
     ap.add_argument("--n", type=int, default=None)
     ap.add_argument("--store", default=None)
     ap.add_argument("--docs", type=int, default=None, help="only the N docs the live feed finished most recently")
+    ap.add_argument("--baseline", default=None, help="JSON list of docs to skip (the docs already finished at shadow start)")
     a = ap.parse_args(argv)
     cfg = rc.load_worker_config(a.config) if a.config else rc.resolve()
     status = {"ts": time.time(), "pid": os.getpid(), "mode": MODE}
@@ -178,6 +179,10 @@ def main(argv=None):
                                        meta={"tool": "improvise_shadow", "mode": MODE})
         parse_fn.args.mode = MODE          # this worker's own args; the live parse_fn never sees it
         rows = live_rows(SS.parsed_path(cfg), docs=a.docs)
+        if a.baseline:
+            with open(a.baseline, encoding="utf-8") as fh:
+                skip = set(json.load(fh))
+            rows = [r for r in rows if (r.get("doc") if r.get("doc") is not None else r["id"]) not in skip]
         res = run(rows, parse_fn, B, store, n=a.n, prompt_body_sha=body_sha, manifest_id=MF.current_id(),
                   log=lambda m: print(m, flush=True))
         status.update(status="stopped" if res["stop"] else "done", stop=res["stop"], calls=len(res["calls"]),

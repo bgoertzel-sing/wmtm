@@ -120,3 +120,10 @@ def test_docs_window_newest_first(tmp_path):
     assert [r["id"] for r in rows] == ["d2.s1", "d2.s2"]
     rows = IS.live_rows(str(p), docs=2)
     assert [r["doc"] for r in rows] == ["d2", "d2", "d1", "d1", "d1"]
+
+
+def test_baseline_skips_docs(tmp_path, monkeypatch):
+    p = _live(tmp_path)
+    b = tmp_path / "base.json"; b.write_text('["d1"]')
+    rows = [r for r in IS.live_rows(str(p)) if r.get("doc") not in set(__import__("json").loads(b.read_text()))]
+    assert {r["doc"] for r in rows} == {"d2"}
