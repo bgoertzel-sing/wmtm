@@ -1,0 +1,29 @@
+.................s...........ssssssssssssssssssssssss..........          [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_semparse_sentence.py:309: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:28: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:36: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:46: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:57: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:69: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:80: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:87: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:136: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:154: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:163: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:172: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:189: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:204: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:232: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:262: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:278: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:288: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:319: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:337: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:371: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:389: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:409: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:417: sph templates not set
+SKIPPED [1] tests/test_master_loader.py:427: sph templates not set
+38 passed, 25 skipped in 7.88s
+EXIT=0
