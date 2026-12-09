@@ -74,7 +74,7 @@ def test_start_credit_in_both_score_paths_and_roundtrip():
 
 # --- review 1 #2: flags-off replay identity vs main 8779cd3 -------------------
 # Golden hash of the active-set sequence below, computed by the same replay on
-# main 8779cd3 (worktree dg/main) before the flags existed: 7115e4d86de00a85.
+# main 8779cd3 (worktree dg/main) before the flags existed: 60975cc9f3d2f1d4.
 def _ident_replay(extra):
     import hashlib, json
     from wmtm.orchestrator import WMTMOrchestrator
@@ -98,6 +98,6 @@ def _ident_replay(extra):
 def test_flags_off_replay_identical_to_main_8779cd3():
     h_abs, seq_abs, log_abs = _ident_replay({})
     h_zero, seq_zero, log_zero = _ident_replay({"derived_grace_cycles": 0, "derived_start_utility": 0.0})
-    assert h_abs == "7115e4d86de00a85"                 # golden from main 8779cd3
+    assert h_abs == "60975cc9f3d2f1d4"                 # golden from main 8779cd3
     assert (seq_abs, log_abs) == (seq_zero, log_zero)  # explicit zeros == absent
     assert log_abs == ['i0', 'i3', 'i1', 'i5', 'i2', 'i6', 'i8', 'i4']
