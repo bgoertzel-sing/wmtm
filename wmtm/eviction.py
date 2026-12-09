@@ -54,6 +54,8 @@ def eviction_cfg(cfg) -> Optional[dict]:
         "derived_penalty": pen if pen > 0 else DEFAULT_DERIVED_PENALTY,
         "min_utility": _num(get("eviction_min_utility"), DEFAULT_MIN_UTILITY),
         "grace": max(0, int(_num(get("eviction_grace_cycles"), DEFAULT_GRACE))),
+        "derived_grace": max(0, int(_num(get("derived_grace_cycles"), 0))),
+        "derived_start_utility": max(0.0, _num(get("derived_start_utility"), 0.0)),
     }
 
 
@@ -77,5 +79,10 @@ def lowest(items, cfg: dict):
     # item (survived < eviction_grace_cycles) has had no cycle in which it could be used (s3.5 record_use/record_miss), so
     # its utility 0 is not evidence; it ranks after every item past its grace.  Among equals the longest survivor goes first.
     grace = int(cfg.get("grace", DEFAULT_GRACE)) if cfg else DEFAULT_GRACE
-    return min(items, key=lambda it: (getattr(it, "survived", it.age) < grace, composite_score(it, cfg),
+    # t-2026-12-09-wmtm-derived-grace: derived items may get a longer grace (derived_grace_cycles; 0 = same as all)
+    dgrace = max(grace, int(cfg.get("derived_grace", 0))) if cfg else grace
+
+    def _grace(it):
+        return dgrace if getattr(it, "source_type", None) == "derived" else grace
+    return min(items, key=lambda it: (getattr(it, "survived", it.age) < _grace(it), composite_score(it, cfg),
                                       -getattr(it, "survived", it.age)))

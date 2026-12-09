@@ -27,7 +27,8 @@ DEFAULT_HALF_LIFE = 20.0         # M-02: ticks; s10 promotion_survival_cycles 20
 DEFAULT_AGE_PENALTY = 0.02       # M-02: per tick alive; 50 ticks (s10 max_age) = -1.0, half of one fresh use
 
 # M-02 fields persisted only when non-zero, so a flag-off snapshot keeps its pre-M-02 shape.
-_EXTRA_FIELDS = ("shown_count", "last_shown_tick", "last_inferred_tick", "relevant_tick", "shown_pending")
+_EXTRA_FIELDS = ("shown_count", "last_shown_tick", "last_inferred_tick", "relevant_tick", "shown_pending",
+                 "start_credit")
 
 
 def _num(raw, default: float) -> float:
@@ -73,6 +74,7 @@ class UtilityRecord:
     last_inferred_tick: int = 0   # tick of the last record_inferred_from
     relevant_tick: int = -1       # last tick the item was relevant (shown or matched by recall)
     shown_pending: bool = False   # shown, not yet judged: settled at the next user turn (when an echo can land)
+    start_credit: float = 0.0     # derived_start_utility given at admission (0 = off); misses erode it like any score
 
     def score(self, current_tick: int, ucfg: Optional[dict]) -> float:
         """Utility at current_tick.  ucfg None (flag off) -> utility_score, unchanged."""
@@ -85,7 +87,7 @@ class UtilityRecord:
 
         uses = self.use_count * 2.0 * decay(self.last_use_tick) if self.use_count else 0.0
         inf = self.inferred_from_count * 1.5 * decay(self.last_inferred_tick) if self.inferred_from_count else 0.0
-        raw = (uses + inf + self.shown_count * ucfg["display_weight"] - self.miss_count * 0.3
+        raw = (self.start_credit + uses + inf + self.shown_count * ucfg["display_weight"] - self.miss_count * 0.3
                - self.total_ticks_alive * ucfg["age_penalty"])
         return max(raw, 0.0)
 
@@ -96,7 +98,7 @@ class UtilityRecord:
         Formula: use_count * 2.0 + inferred_from_count * 1.5 - miss_count * 0.3
         Clamped to >= 0.
         """
-        raw = self.use_count * 2.0 + self.inferred_from_count * 1.5 - self.miss_count * 0.3
+        raw = self.start_credit + self.use_count * 2.0 + self.inferred_from_count * 1.5 - self.miss_count * 0.3
         return max(raw, 0.0)
 
     @property
