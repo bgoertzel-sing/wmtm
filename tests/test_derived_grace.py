@@ -63,10 +63,8 @@ def test_start_credit_in_both_score_paths_and_roundtrip():
     r.miss_count = 5
     assert r.utility_score == pytest.approx(1.0)                 # misses erode it
     ucfg = {"display_weight": 0.0, "age_penalty": 0.0, "half_life": 20.0}
-    try:
-        assert r.score(0, ucfg) == pytest.approx(1.0)
-    except KeyError:
-        pass                                                      # score() needs more cfg keys; covered via utility_score
+    assert r.score(0, ucfg) == pytest.approx(1.0)                # composite path: start_credit 2.5 - 5*0.3
+    assert r.score(0, None) == pytest.approx(1.0)                # flag-off path = utility_score
     tr = UtilityTracker()
     tr.ensure("x").start_credit = 2.5
     back = UtilityTracker.from_dict(tr.to_dict())
