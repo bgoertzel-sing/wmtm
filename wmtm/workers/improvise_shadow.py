@@ -147,12 +147,13 @@ def run(rows, parse_fn, B, store, n=None, prompt_sha=None, prompt_body_sha=None,
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=None)
+    ap.add_argument("--state-dir", default=None, help="bot memory dir: read its _wmtm_flags.json (the live switch)")
     ap.add_argument("--n", type=int, default=None)
     ap.add_argument("--store", default=None)
     ap.add_argument("--docs", type=int, default=None, help="only the N docs the live feed finished most recently")
     ap.add_argument("--baseline", default=None, help="JSON list of docs to skip (the docs already finished at shadow start)")
     a = ap.parse_args(argv)
-    cfg = rc.load_worker_config(a.config) if a.config else rc.resolve()
+    cfg = rc.load_worker_config(a.config) if a.config else rc.resolve(a.state_dir)
     status = {"ts": time.time(), "pid": os.getpid(), "mode": MODE}
     if not cfg.get("improvise_shadow"):
         print(json.dumps(dict(status, status="off"))); return 0
