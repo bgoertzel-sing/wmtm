@@ -70,3 +70,34 @@ def test_start_credit_in_both_score_paths_and_roundtrip():
     back = UtilityTracker.from_dict(tr.to_dict())
     assert back.ensure("x").start_credit == 2.5
     assert "start_credit" not in str(UtilityTracker().to_dict())  # flag-off snapshot shape unchanged
+
+
+# --- review 1 #2: flags-off replay identity vs main 8779cd3 -------------------
+# Golden hash of the active-set sequence below, computed by the same replay on
+# main 8779cd3 (worktree dg/main) before the flags existed: 7115e4d86de00a85.
+def _ident_replay(extra):
+    import hashlib, json
+    from wmtm.orchestrator import WMTMOrchestrator
+    from wmtm.store import WMTMStore
+    from wmtm.eviction import eviction_cfg as _ecfg
+    orch = WMTMOrchestrator(WMTMStore(capacity=4), use_goalchainer=False)
+    st = orch.store
+    st.eviction_cfg = _ecfg({"composite_eviction": True, **extra})
+    seq = []
+    for k in range(12):
+        src = "derived" if k % 3 == 2 else "recalled"
+        kw = {"derived_from": ["i%d" % (k - 1)]} if src == "derived" else {}
+        st.admit("i%d" % k, "item %d" % k, source_type=src, initial_sti=1.0 + (k * 7) % 5, **kw)
+        st.tick()
+        orch._log_capacity_evictions()
+        seq.append(sorted(i.id for i in st.get_active_set()))
+    logged = [r.item_id for r in orch.forget_log.get_records()]
+    return hashlib.sha256(json.dumps(seq, sort_keys=True).encode()).hexdigest()[:16], seq, logged
+
+
+def test_flags_off_replay_identical_to_main_8779cd3():
+    h_abs, seq_abs, log_abs = _ident_replay({})
+    h_zero, seq_zero, log_zero = _ident_replay({"derived_grace_cycles": 0, "derived_start_utility": 0.0})
+    assert h_abs == "7115e4d86de00a85"                 # golden from main 8779cd3
+    assert (seq_abs, log_abs) == (seq_zero, log_zero)  # explicit zeros == absent
+    assert log_abs == ['i0', 'i3', 'i1', 'i5', 'i2', 'i6', 'i8', 'i4']
