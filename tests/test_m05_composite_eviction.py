@@ -47,7 +47,8 @@ def test_s12_1_composite_unit():
     c2 = eviction_cfg({**ON, "eviction_weights": "1,0,0", "derived_eviction_penalty": 2.0})
     assert composite_score(st.get("d"), c2) == pytest.approx(1.0)
     bad = eviction_cfg({**ON, "eviction_weights": "x", "derived_eviction_penalty": 0, "eviction_min_utility": "nan"})
-    assert bad == {"weights": (0.4, 0.4, 0.2), "derived_penalty": 1.5, "min_utility": 2.0, "grace": 2}
+    assert bad == {"weights": (0.4, 0.4, 0.2), "derived_penalty": 1.5, "min_utility": 2.0, "grace": 2,
+                   "derived_grace": 0, "derived_start_utility": 0.0}
 
 
 def _replay(flag_on):

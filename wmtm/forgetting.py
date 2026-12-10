@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from .item import WMTMItem
 from .store import WMTMStore
+from .eviction import in_derived_grace as _dg
 
 
 @dataclass
@@ -44,7 +45,7 @@ class ForgettingPolicy:
         evicted = []
         for item in list(store._items.values()):
             threshold = self._sti_threshold_for(item)
-            if item.attention.sti < threshold:
+            if item.attention.sti < threshold and not _dg(item, getattr(store, "eviction_cfg", None)):
                 evicted.append(store.evict(item.id))
         return evicted
 
@@ -53,6 +54,8 @@ class ForgettingPolicy:
         evicted = []
         ecfg = getattr(store, "eviction_cfg", None)
         for item in list(store._items.values()):
+            if _dg(item, ecfg):
+                continue                                   # derived grace: exempt from the age review
             age_limit = self._max_age_for(item)
             if ecfg is not None:
                 # M-05 (flag on), design s7.1b: at max_age keep and reset age if utility > min_utility, else evict
@@ -96,6 +99,8 @@ class ForgettingPolicy:
                 # Legacy item without timestamp — skip here, handled by
                 # _cleanup_stale_items in wmtm_context.py
                 continue
+            if _dg(item, getattr(store, "eviction_cfg", None)):
+                continue                                   # derived grace: exempt
             wall_age_hours = (now - item.created_at) / 3600.0
             # Zero-utility items older than 6 hours
             if item.utility <= 0.0 and wall_age_hours >= 6.0:

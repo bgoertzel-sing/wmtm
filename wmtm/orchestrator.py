@@ -400,7 +400,8 @@ class WMTMOrchestrator:
             # cycle counter may not advance between admissions: key by content so ids never collide.
             import hashlib
             item_id = f"derived-pc_deduction-{self._cycle}-{hashlib.md5(cand.content.encode()).hexdigest()[:8]}"
-        return self.store.admit(
+        fresh = self.store.get(item_id) is None
+        item = self.store.admit(
             item_id=item_id,
             content=cand.content,
             source_type='derived',
@@ -408,6 +409,12 @@ class WMTMOrchestrator:
             initial_sti=cand.initial_sti,
             provenance=getattr(cand, "provenance", None),
         )
+        # t-2026-12-09-wmtm-derived-grace: derived_start_utility (composite_eviction on, > 0) credits a new derived item
+        credit = (self.store.eviction_cfg or {}).get("derived_start_utility", 0.0)
+        if fresh and credit > 0:
+            self.utility.ensure(item.id).start_credit = float(credit)
+            item.utility = max(item.utility, float(credit))
+        return item
 
     def _run_pln_phase(self, cfg=None, result=None, mode="pettachainer") -> list:
         """Reasoner phase (Track L: PeTTaChainer only; the Python PLN engine is gone).

@@ -54,7 +54,20 @@ def eviction_cfg(cfg) -> Optional[dict]:
         "derived_penalty": pen if pen > 0 else DEFAULT_DERIVED_PENALTY,
         "min_utility": _num(get("eviction_min_utility"), DEFAULT_MIN_UTILITY),
         "grace": max(0, int(_num(get("eviction_grace_cycles"), DEFAULT_GRACE))),
+        "derived_grace": max(0, int(_num(get("derived_grace_cycles"), 0))),
+        "derived_start_utility": max(0.0, _num(get("derived_start_utility"), 0.0)),
     }
+
+
+def in_derived_grace(item, cfg: Optional[dict]) -> bool:
+    """t-2026-12-09-wmtm-derived-grace (review 2 #2): True while a derived item is inside derived_grace_cycles.
+    Such an item is exempt from every eviction path (STI floor, ForgettingPolicy below-STI / aged / wall-clock,
+    stale cleanup; capacity ranking puts it last).  cfg: eviction_cfg() output; None or derived_grace 0 -> False."""
+    if not cfg or getattr(item, "source_type", None) != "derived":
+        return False
+    n = int(cfg.get("derived_grace", 0) or 0)
+    # checked after store.tick() has aged the item: ticks 1..N of its life are exempt (N full turns)
+    return n > 0 and getattr(item, "survived", getattr(item, "age", 0)) <= n
 
 
 def composite_score(item, cfg: Optional[dict] = None) -> float:
@@ -77,5 +90,10 @@ def lowest(items, cfg: dict):
     # item (survived < eviction_grace_cycles) has had no cycle in which it could be used (s3.5 record_use/record_miss), so
     # its utility 0 is not evidence; it ranks after every item past its grace.  Among equals the longest survivor goes first.
     grace = int(cfg.get("grace", DEFAULT_GRACE)) if cfg else DEFAULT_GRACE
-    return min(items, key=lambda it: (getattr(it, "survived", it.age) < grace, composite_score(it, cfg),
+    # t-2026-12-09-wmtm-derived-grace: derived items may get a longer grace (derived_grace_cycles; 0 = same as all)
+    dgrace = max(grace, int(cfg.get("derived_grace", 0))) if cfg else grace
+
+    def _grace(it):
+        return dgrace if getattr(it, "source_type", None) == "derived" else grace
+    return min(items, key=lambda it: (getattr(it, "survived", it.age) < _grace(it), composite_score(it, cfg),
                                       -getattr(it, "survived", it.age)))
