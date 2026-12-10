@@ -50,6 +50,8 @@ SPEC = {
     "reasoner_initial_sti": ("WMTM_REASONER_INITIAL_STI", float, 1.0, None),   # F1 §4: a conclusion's base STI
     # GAP-5 (t-2026-11-10-wmtm-trivial-filter): refuse proof-shape-trivial conclusions (pc_admit.TRIVIAL_RULE)
     "admit_trivial_filter": ("WMTM_ADMIT_TRIVIAL_FILTER", bool, True, None),
+    # t-2026-12-10-wmtm-derived-crossnote: premise labels + source note ids on admitted / trivial-refused rows (off = identical)
+    "admit_provenance_detail": ("WMTM_ADMIT_PROVENANCE_DETAIL", bool, False, None),
     "reasoner_initial_sti_rel": ("WMTM_REASONER_INITIAL_STI_REL", float, 4.0, None),  # F1 §4: + this * request relevance
     # Track O: CONTEXT coreference (off by default; results go to <semparse_dir>/ctx1, the old cache is kept)
     "semparse_context":    ("WMTM_SEMPARSE_CONTEXT", bool, False, None),

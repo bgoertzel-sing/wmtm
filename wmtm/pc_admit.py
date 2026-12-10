@@ -244,6 +244,7 @@ def load_candidates(cfg, store, now=None, consumed=None, live_ids=None, known=No
                                        "negative": 0}
     n_triv = 0      # GAP-5: dropped["trivial"] appears only when > 0, so existing dropped records keep their shape
     triv_on, triv_log = trivial_filter_on(cfg), []
+    det_on, det_log = provenance_detail_on(cfg), []
     min_s, neg_mode = min_strength(cfg), negation_mode(cfg)
     try:   # R-10 (t-2026-11-24-wmtm-p05-questions-goals): confidence floor, default 0 = off; drop key only when on
         floor = float((cfg or {}).get("reasoner_conf_floor") or 0.0)
@@ -267,6 +268,8 @@ def load_candidates(cfg, store, now=None, consumed=None, live_ids=None, known=No
                 n_triv += 1; drop["trivial"] = n_triv
                 triv_log.append({"rule": TRIVIAL_RULE, "reason": why, "goal": g,
                                  "steps": sorted(set(re.findall(r"\(by\s+(?:\(bi-forward\s+)?([^\s()]+)", str(r.get("proof")))))})
+                if det_on:
+                    triv_log[-1].update(premise_detail(r))
                 continue
         s, c = min(1.0, max(0.0, s)), min(0.99, max(0.0, c))
         if floor > 0 and c < floor:
@@ -288,6 +291,8 @@ def load_candidates(cfg, store, now=None, consumed=None, live_ids=None, known=No
             initial_sti=initial_sti(text, context_rel, cfg),
             provenance={"reasoner": "pettachainer", "goal": g, "stv": [s, c], "polarity": "negative" if neg else "positive", "proof": str(r["proof"])[:2000], "rules": r.get("rules"),
                         "run_ts": doc.get("spec_ts"), "query_s": r.get("s")}))
+        if det_on:
+            cands[-1].provenance.update(premise_detail(r))
     # Track J: cap admitted conclusions per KB fact per cycle (best first)
     from . import parse_gate as _pg
     gst = _pg.settings(cfg)
@@ -303,6 +308,10 @@ def load_candidates(cfg, store, now=None, consumed=None, live_ids=None, known=No
     info.update(results=len(doc["results"]), candidates=min(len(cands), cap), dropped=drop, cap_hit=over,
                 gate=doc.get("gate"), trivial_filter=triv_on, trivial_refused=triv_log,
                 trivial_refused_n=n_triv)
+    if det_on:
+        info["admit_detail"] = [{"goal": cd.provenance.get("goal"), "premises": cd.provenance.get("premises"),
+                                 "sources": cd.provenance.get("sources_all"), "n_notes": cd.provenance.get("n_notes")}
+                                for cd in cands[:cap]]
     return cands[:cap], info
 
 
@@ -362,6 +371,8 @@ def log_admission(cfg, path, info, timing=None, now=None):
                "skipped": info.get("skipped"), "dropped": info.get("dropped")}
         if info.get("trivial_refused"):   # GAP-5: one entry per refusal (rule, reason, goal symbols, step labels)
             rec["trivial_refused"] = info["trivial_refused"]
+        if info.get("admit_detail"):      # t-2026-12-10-wmtm-derived-crossnote: only when admit_provenance_detail is on
+            rec["admit_detail"] = info["admit_detail"]
         for k in ("admit_error", "error"):
             if info.get(k):
                 rec[k] = info[k]
@@ -595,3 +606,30 @@ def trivial_reason(proof, rules, restatement_rules=None):
 def trivial_filter_on(cfg) -> bool:
     v = (cfg or {}).get("admit_trivial_filter", True)
     return v if isinstance(v, bool) else str(v).strip().lower() not in ("0", "false", "off", "no", "")
+
+
+# t-2026-12-10-wmtm-derived-crossnote: premise provenance for admitted and trivial-refused results (flag
+# admit_provenance_detail, default off -> rows unchanged).  Premise labels are the statement labels the proof term
+# cites (master loader s<n>_<id>__<note>, legacy sp<n>/wm<n>); skolem symbols (sk_...__<note>) are NOT premises, so
+# note counts come from the result's source item ids, never from symbol suffixes.
+_PREMISE = re.compile(r"(?:s\d+_[A-Za-z0-9_]*?__[A-Za-z0-9_]+|sp\d+|wm\d+)")
+
+
+def provenance_detail_on(cfg) -> bool:
+    v = (cfg or {}).get("admit_provenance_detail", False)
+    if isinstance(v, str):
+        return v.strip().lower() in ("1", "true", "yes", "on")
+    return bool(v)
+
+
+def premise_detail(r) -> dict:
+    """-> {"premises": [labels in proof order, once each], "sources_all": [item ids], "n_notes": distinct source ids}."""
+    prem = []
+    for t in re.findall(r"[^\s()]+", str((r or {}).get("proof") or "")):
+        if _PREMISE.fullmatch(t) and t not in prem:
+            prem.append(t)
+    src = []
+    for x in (r or {}).get("sources") or []:
+        if x not in src:
+            src.append(x)
+    return {"premises": prem, "sources_all": src, "n_notes": len(src)}
