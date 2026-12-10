@@ -120,7 +120,7 @@ Search: 40 stored notes contain a correction cue. All 40 were hand-checked (real
 
 ## Recommendation per flag
 - **M-04 (contradiction_resolution): needs work.** It never runs on journal statements. It needs a path that compares a newer parsed statement with an older resident and retires the older one, plus a key that matches on value slots, not on exact text. Until that exists it does nothing on real data: 0 actions in 8 runs, identical to off. Not ready for a live switch plan.
-- **E-07 (statement_corrections): needs work.** It only fires on shaped text (shaped current_right 0 to 9-10). It has 0 effect on the natural seeds and on all real corrections, because its patterns ("make that ...", "<the X> is on/at <value>") match 6 of the stored statements and none of the real cue forms. One wrong target occurred (SX26 retired by SC28). It needs real cue forms and subject/slot keys, and WINDOW must tolerate interleaved writeback clusters. Not ready for a live switch plan.
+- **E-07 (statement_corrections): needs work.** It only fires on shaped text (shaped current_right 0 to 9-10). It has 0 effect on the natural seeds and on all real corrections, because its two patterns (the _CORR correction form and the _STMT keyed form in wmtm/corrections.py) match 6 of the stored statements and none of the real cue forms. One wrong target occurred (SX26 retired by SC28). It needs real cue forms and subject/slot keys, and WINDOW must tolerate interleaved writeback clusters. Not ready for a live switch plan.
 
 ## Noise floor
 Same arm across the two runs: 45-47/60 probes differ in block_ids. Arms within a run: 14-22/60. No within-run flag difference repeats with the same sign in both runs.
