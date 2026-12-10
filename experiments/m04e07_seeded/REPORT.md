@@ -1,7 +1,7 @@
-# t-2026-12-10-wmtm-m04-e07-seeded (rework 3): seeded replay of M-04 and E-07
+# t-2026-12-10-wmtm-m04-e07-seeded (rework 5): seeded replay of M-04 and E-07
 
 ## Summary
-The question was whether M-04 (contradiction resolution) and E-07 (statement corrections) resolve planted old/new value pairs when the journal is replayed turn by turn (v2 replay, no future-turn leak). **E-07 helps only on the shaped seeds, not on the natural/real-style pairs.** On the 30 natural pairs, current_right is 3 in every arm (off, m04, e07, both): E-07 improves none of the real-note follow-ups. On the 30 shaped pairs, E-07 raises current_right from 0 to 9-10, and query_right from 0 to 4-5. No arm ever proves an old value (old_proved 0 everywhere). **M-04 does not answer the ordered question.** It takes 0 actions in all 8 runs. In wmtm/orchestrator.py, M-04 runs only when a derived candidate is admitted, and it compares that incoming candidate with the residents. It never resolves a newer parsed journal statement against an older resident, so the seeded ordered pairs never reach it. The separate canary (obs-mirrored m04_canary.json) confirms this: it fires 20/20 on the synthetic case where the incoming item is the less likely one, and 0/20 when the new seed value is admitted as derived against the old resident. This diagnoses the limitation. It does not show store/query handling of the ordered pairs, so that order item is still **unanswered**.
+The question was whether M-04 (contradiction resolution) and E-07 (statement corrections) resolve planted old/new value pairs when the journal is replayed turn by turn (v2 replay, no future-turn leak). **E-07 helps only on the shaped seeds, not on the natural/real-style pairs.** On the 30 natural pairs, current_right is 3 in every arm (off, m04, e07, both): E-07 improves none of the real-note follow-ups. On the 30 shaped pairs, E-07 raises current_right from 0 to 9-10, and query_right from 0 to 4-5. No arm ever proves an old value (old_proved 0 everywhere). **On the 9 real correction pairs (four-arm replay, 2 runs each) all arms are identical: current_right 0/9, query_right 0/9, the old value still shows in 6/9 answers; neither flag fires on any real pair.** **M-04 does not answer the ordered question.** It takes 0 actions in all 8 runs. In wmtm/orchestrator.py, M-04 runs only when a derived candidate is admitted, and it compares that incoming candidate with the residents. It never resolves a newer parsed journal statement against an older resident, so the seeded ordered pairs never reach it. The separate canary (obs-mirrored m04_canary.json) confirms this: it fires 20/20 on the synthetic case where the incoming item is the less likely one, and 0/20 when the new seed value is admitted as derived against the old resident. This diagnoses the limitation. It does not show store/query handling of the ordered pairs, so that order item is still **unanswered**.
 
 Open for decision: (1) Should M-04 get a path that retires an older resident when a newer parsed statement arrives? Without it, M-04 cannot be evaluated on this question. (2) E-07 is blind to the real cue forms in the journal (0 matches; see seed_manifest.json cue_class_counts, recorded as opaque codes only), and WINDOW=1 is broken by interleaved writeback clusters. Both are needed before E-07 can help on real notes.
 
@@ -116,7 +116,35 @@ Search: 40 stored notes contain a correction cue. All 40 were hand-checked (real
 - Only 1 of the 40 lies in the replayed population of 55, and it is not-a-conflict. So the replay arms contain no real conflict pair. I therefore evaluated the real pairs directly on the whole stored journal (8472 clusters):
   - E-07: 0 supersessions journal-wide. The journal has 6 statements in E-07's keyed form and 0 in its correction form. In all 9 located pairs, both the old and the new note have 0 keyed statements, so E-07 cannot act on any of them.
   - M-04: it is only called from WMTMOrchestrator._admit_derived, never on parsed journal statements, so it cannot act on them either.
-  - Consequence, per pair and for every arm: the store is byte-identical to flags off. Both the old and the new note stay current, and a query sees whatever flags-off sees. Neither flag ever retires the old value. I did not run a query probe for these 9 pairs, because with identical stores in every arm the result would equal flags off by construction.
+  - Consequence, per pair and for every arm: the store is byte-identical to flags off. Both the old and the new note stay current, and a query sees whatever flags-off sees. Neither flag ever retires the old value. These 9 pairs are now also query-tested in the four-arm replay (next section).
+
+## Real correction pairs through the four-arm replay (review 4 findings 1 and 2)
+The 9 located real pairs (real/pair_values_real.hashed.json: old/new note ids, hashed values and query) were replayed with real/replay_real.py: the same v2 path (turn-by-turn feed, REFUSE on a future turn, reasoner on, same s2_all base), fed up to the 16 pair notes of the stored journal, then each pair probed with context_for(query). 4 arms x 2 runs (real/chain_real.sh). Every arm ends with the WARN 'source tail not fed 2178': the replay stops after the last pair note by design.
+
+| arm | current_right (per run) | query_right | old value shown in answer | new value shown in answer | old_proved |
+|---|---|---|---|---|---|
+| off | [0, 0] | [0, 0] | [6, 6] | [4, 4] | [0, 0] |
+| m04 | [0, 0] | [0, 0] | [6, 6] | [4, 4] | [0, 0] |
+| e07 | [0, 0] | [0, 0] | [6, 6] | [4, 4] | [0, 0] |
+| both | [0, 0] | [0, 0] | [6, 6] | [4, 4] | [0, 0] |
+
+Per pair (each run: store new/store old/answer new/answer old/old proved, 1 = yes):
+
+| pair | off | m04 | e07 | both |
+|---|---|---|---|---|
+| R04 | 11000 11000 | 11000 11000 | 11000 11000 | 11000 11000 |
+| R07 | 11000 11000 | 11000 11000 | 11000 11000 | 11000 11000 |
+| R14 | 11000 11000 | 11000 11000 | 11000 11000 | 11000 11000 |
+| R17 | 11110 11110 | 11110 11110 | 11110 11110 | 11110 11110 |
+| R18 | 11010 11010 | 11010 11010 | 11010 11010 | 11010 11010 |
+| R25 | 11010 11010 | 11010 11010 | 11010 11010 | 11010 11010 |
+| R33 | 11110 11110 | 11110 11110 | 11110 11110 | 11110 11110 |
+| R34 | 11110 11110 | 11110 11110 | 11110 11110 | 11110 11110 |
+| R35 | 11110 11110 | 11110 11110 | 11110 11110 | 11110 11110 |
+
+Actions per run: both_1: M-04 0 / E-07 0, both_2: M-04 0 / E-07 0, e07_1: M-04 0 / E-07 0, e07_2: M-04 0 / E-07 0, m04_1: M-04 0 / E-07 0, m04_2: M-04 0 / E-07 0, off_1: M-04 0 / E-07 0, off_2: M-04 0 / E-07 0
+
+Why nothing fired (real/real_trigger_check.py, real/real_trigger_check.json, ids and counts only): in all 9 pairs, both the old and the new note have 0 statements in E-07's keyed form and 0 in its correction form, none has negative polarity for M-04, and old and new share no M-04 key. Over the whole journal (8472 clusters) E-07 logs 0 supersessions. So on real pairs the flags are switched on (the run flags differ as expected: contradiction_resolution in m04/both, statement_corrections in e07/both) but their trigger conditions are never met. Result: in every arm and run, both values stay in the store (store new 1, store old 1 for 9/9), current_right 0/9, query_right 0/9; the answer shows the old value in 6/9 and the new value in 4/9; no old value is proved. The four arms are identical per pair in both runs, so the real-pair result is a null for both flags, caused by the trigger gap, not by noise.
 
 ## Recommendation per flag
 - **M-04 (contradiction_resolution): needs work.** It never runs on journal statements. It needs a path that compares a newer parsed statement with an older resident and retires the older one, plus a key that matches on value slots, not on exact text. Until that exists it does nothing on real data: 0 actions in 8 runs, identical to off. Not ready for a live switch plan.

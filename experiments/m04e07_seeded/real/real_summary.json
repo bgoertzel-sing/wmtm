@@ -1,0 +1,874 @@
+{
+ "per_pair": {
+  "R04": {
+   "off": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "m04": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "e07": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "both": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ]
+  },
+  "R07": {
+   "off": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "m04": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "e07": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "both": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ]
+  },
+  "R14": {
+   "off": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "m04": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "e07": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "both": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": false,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ]
+  },
+  "R17": {
+   "off": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ],
+   "m04": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ],
+   "e07": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ],
+   "both": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ]
+  },
+  "R18": {
+   "off": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "m04": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "e07": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "both": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ]
+  },
+  "R25": {
+   "off": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "m04": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "e07": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ],
+   "both": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": false
+    }
+   ]
+  },
+  "R33": {
+   "off": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ],
+   "m04": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ],
+   "e07": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ],
+   "both": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ]
+  },
+  "R34": {
+   "off": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ],
+   "m04": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ],
+   "e07": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ],
+   "both": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ]
+  },
+  "R35": {
+   "off": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ],
+   "m04": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ],
+   "e07": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ],
+   "both": [
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    },
+    {
+     "current_right": false,
+     "query_right": false,
+     "query_old_shown": true,
+     "old_proved": false,
+     "store_old": true,
+     "store_new": true,
+     "block_new": true
+    }
+   ]
+  }
+ },
+ "per_arm": {
+  "off": {
+   "current_right": [
+    0,
+    0
+   ],
+   "query_right": [
+    0,
+    0
+   ],
+   "query_old_shown": [
+    6,
+    6
+   ],
+   "old_proved": [
+    0,
+    0
+   ]
+  },
+  "m04": {
+   "current_right": [
+    0,
+    0
+   ],
+   "query_right": [
+    0,
+    0
+   ],
+   "query_old_shown": [
+    6,
+    6
+   ],
+   "old_proved": [
+    0,
+    0
+   ]
+  },
+  "e07": {
+   "current_right": [
+    0,
+    0
+   ],
+   "query_right": [
+    0,
+    0
+   ],
+   "query_old_shown": [
+    6,
+    6
+   ],
+   "old_proved": [
+    0,
+    0
+   ]
+  },
+  "both": {
+   "current_right": [
+    0,
+    0
+   ],
+   "query_right": [
+    0,
+    0
+   ],
+   "query_old_shown": [
+    6,
+    6
+   ],
+   "old_proved": [
+    0,
+    0
+   ]
+  }
+ },
+ "actions": {
+  "off_1": {
+   "m04_contradiction_n": {},
+   "e07_corrections": 0,
+   "e07_log": [],
+   "m04_log_n": 0,
+   "turns": 16
+  },
+  "off_2": {
+   "m04_contradiction_n": {},
+   "e07_corrections": 0,
+   "e07_log": [],
+   "m04_log_n": 0,
+   "turns": 16
+  },
+  "m04_1": {
+   "m04_contradiction_n": {},
+   "e07_corrections": 0,
+   "e07_log": [],
+   "m04_log_n": 0,
+   "turns": 16
+  },
+  "m04_2": {
+   "m04_contradiction_n": {},
+   "e07_corrections": 0,
+   "e07_log": [],
+   "m04_log_n": 0,
+   "turns": 16
+  },
+  "e07_1": {
+   "m04_contradiction_n": {},
+   "e07_corrections": 0,
+   "e07_log": [],
+   "m04_log_n": 0,
+   "turns": 16
+  },
+  "e07_2": {
+   "m04_contradiction_n": {},
+   "e07_corrections": 0,
+   "e07_log": [],
+   "m04_log_n": 0,
+   "turns": 16
+  },
+  "both_1": {
+   "m04_contradiction_n": {},
+   "e07_corrections": 0,
+   "e07_log": [],
+   "m04_log_n": 0,
+   "turns": 16
+  },
+  "both_2": {
+   "m04_contradiction_n": {},
+   "e07_corrections": 0,
+   "e07_log": [],
+   "m04_log_n": 0,
+   "turns": 16
+  }
+ }
+}

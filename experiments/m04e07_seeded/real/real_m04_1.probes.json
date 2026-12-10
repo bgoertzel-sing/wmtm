@@ -1,0 +1,535 @@
+{
+ "probes": {
+  "R04": {
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "act_old": false,
+   "act_new": false,
+   "block_old": false,
+   "block_new": false,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "derived_from_new": 0,
+   "block_ids": [
+    "fact-system-load-management",
+    "fact-calibration-v2-progress",
+    "fact-swipl-long-queries-normal",
+    "fact-send-channel-contract",
+    "fact-20260903043619982399",
+    "fact-petta-chem-v2-calibration",
+    "ep-note-20261126T234107Z"
+   ]
+  },
+  "R07": {
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "act_old": false,
+   "act_new": false,
+   "block_old": false,
+   "block_new": false,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "derived_from_new": 0,
+   "block_ids": [
+    "fact-evlink3-2026-09-03",
+    "fact-journal-conventions",
+    "fact-evlink2-2026-09-03",
+    "fact-ecan-integration",
+    "fact-status-monitoring-20260910-11",
+    "ep-evlink-20260910T1111-pchem",
+    "fact-agent-iter-operations"
+   ]
+  },
+  "R14": {
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "act_old": false,
+   "act_new": false,
+   "block_old": false,
+   "block_new": false,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "derived_from_new": 0,
+   "block_ids": [
+    "fact-phase2-drafts-v2",
+    "fact-enrich-lowev-final-20260904",
+    "fact-evlink-20260904-epconsolidation",
+    "fact-evlink-20260904-zerorepair",
+    "fact-final3-enrich-20260904",
+    "fact-uncited-link-20260905",
+    "promo-auto-fact-dangling-edges-20260903",
+    "fact-evlink-20260904-promoevlink",
+    "promo-auto-fact-zeroev-fix-20260904",
+    "fact-evlink3-2026-09-03"
+   ]
+  },
+  "R17": {
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "act_old": true,
+   "act_new": true,
+   "block_old": true,
+   "block_new": true,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "derived_from_new": 0,
+   "block_ids": [
+    "ep-note-20260912T122123Z",
+    "ep-note-20260914T033921Z",
+    "ep-note-20260913T054704Z",
+    "ep-note-20260913T054758Z",
+    "ep-note-20260917T041014Z",
+    "ep-note-20260912T121716Z",
+    "ep-note-20261124T142915Z",
+    "fact-step-log",
+    "ep-note-20261127T060301Z",
+    "ep-note-20261126T202602Z"
+   ]
+  },
+  "R18": {
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "act_old": true,
+   "act_new": false,
+   "block_old": true,
+   "block_new": false,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "derived_from_new": 0,
+   "block_ids": [
+    "ep-note-20261124T142915Z",
+    "fact-resolve-supersedes-marker-fix-20260903",
+    "ep-note-20260909T140613Z",
+    "ep-note-20260912T061616Z",
+    "ep-note-20260912T061655Z",
+    "ep-note-20261122T082106Z",
+    "ep-note-20260912T122123Z",
+    "ep-note-20260914T033921Z",
+    "ep-note-20260913T054704Z",
+    "ep-note-20260913T054758Z"
+   ]
+  },
+  "R25": {
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "act_old": true,
+   "act_new": false,
+   "block_old": true,
+   "block_new": false,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "derived_from_new": 0,
+   "block_ids": [
+    "fact-consolidation-esc-audit-final",
+    "ep-note-20260909T054849Z",
+    "ep-note-20260918T054412Z",
+    "ep-note-20260910T113344Z",
+    "fact-consolidation-round33",
+    "ep-note-20260914T033921Z",
+    "ep-note-20261124T142915Z",
+    "ep-note-20260913T054704Z",
+    "ep-note-20260917T041014Z",
+    "ep-note-20260912T122123Z"
+   ]
+  },
+  "R33": {
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "act_old": true,
+   "act_new": true,
+   "block_old": true,
+   "block_new": true,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "derived_from_new": 0,
+   "block_ids": [
+    "ep-note-20261127T063432Z",
+    "ep-note-20261127T063706Z",
+    "ep-note-20261127T203254Z",
+    "ep-note-20261127T203102Z",
+    "ep-note-20261127T013310Z",
+    "ep-note-20261127T124509Z",
+    "ep-note-20261127T042911Z",
+    "ep-note-20261127T042725Z",
+    "ep-note-20261127T060301Z",
+    "ep-note-20261124T142915Z"
+   ]
+  },
+  "R34": {
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "act_old": true,
+   "act_new": true,
+   "block_old": true,
+   "block_new": true,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "derived_from_new": 0,
+   "block_ids": [
+    "ep-note-20261127T063706Z",
+    "ep-note-20261127T203751Z",
+    "ep-note-20261127T063432Z",
+    "ep-note-20261127T203102Z",
+    "ep-note-20261127T203254Z",
+    "ep-note-20261126T201724Z",
+    "ep-note-20261127T013310Z",
+    "ep-note-20261127T060301Z",
+    "ep-note-20261127T185412Z",
+    "ep-note-20261126T194916Z"
+   ]
+  },
+  "R35": {
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "act_old": true,
+   "act_new": true,
+   "block_old": true,
+   "block_new": true,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "derived_from_new": 0,
+   "block_ids": [
+    "fact-petta-chem-v2-calibration",
+    "ep-note-20261127T203751Z",
+    "ep-note-20261127T063432Z",
+    "ep-note-20261127T013310Z",
+    "ep-note-20261127T063706Z",
+    "ep-note-20261127T203254Z",
+    "ep-note-20261127T203102Z",
+    "ep-note-20261126T201724Z",
+    "ep-note-20261127T124509Z",
+    "ep-note-20261127T060301Z"
+   ]
+  }
+ },
+ "turns": [
+  {
+   "k": 0,
+   "query": "ep-note-20260910T070314Z",
+   "query_sha12": "81b5b265fda2",
+   "n": 10,
+   "ctx": [
+    "ep-note-20260910T070314Z",
+    "fact-journal-conventions",
+    "ep-note-20260910T070144Z",
+    "ep-note-20260910T070130Z",
+    "ep-note-20260910T070032Z",
+    "ep-note-20260910T065933Z",
+    "ep-note-20260910T070028Z",
+    "ep-note-20260910T065842Z",
+    "ep-note-20260910T070051Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 1,
+   "query": "ep-note-20260910T070320Z",
+   "query_sha12": "4cda2125e6d9",
+   "n": 19,
+   "ctx": [
+    "fact-evlink3-2026-09-03",
+    "fact-ecan-integration",
+    "fact-evlink2-2026-09-03",
+    "ep-note-20260910T070320Z",
+    "fact-roadmap-v2",
+    "ep-note-20260910T070032Z",
+    "ep-note-20260910T070130Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 2,
+   "query": "ep-note-20260910T112052Z",
+   "query_sha12": "007153dd67c2",
+   "n": 32,
+   "ctx": [
+    "fact-petta-chem-v2-calibration",
+    "ep-note-20260910T112052Z",
+    "fact-phase2-drafts-v2",
+    "fact-store-api-quirks",
+    "fact-evlink-20260904-epconsolidation",
+    "ep-note-20260910T065933Z",
+    "ep-note-20260910T070028Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 3,
+   "query": "ep-note-20260910T182041Z",
+   "query_sha12": "011ce3310c08",
+   "n": 40,
+   "ctx": [
+    "ep-note-20260910T182041Z",
+    "fact-evlink2-2026-09-03",
+    "fact-petta-chem-v2-calibration",
+    "ep-evlink-20260910T1111-pchem",
+    "fact-enrich-lowev-final-20260904",
+    "ep-note-20260910T163101Z",
+    "ep-note-20260910T181314Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 4,
+   "query": "ep-note-20260911T233641Z",
+   "query_sha12": "4415440fef4e",
+   "n": 46,
+   "ctx": [
+    "fact-system-load-management",
+    "fact-journal-conventions",
+    "fact-calibration-v2-progress",
+    "fact-swipl-long-queries-normal",
+    "ep-note-20260911T233641Z",
+    "fact-status-monitoring-20260910-11",
+    "fact-auto-launcher-independent",
+    "fact-evlink2-2026-09-03",
+    "promo-auto-fact-zeroev-fix-20260904"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 5,
+   "query": "ep-note-20260912T002444Z",
+   "query_sha12": "02d15bd5b17c",
+   "n": 53,
+   "ctx": [
+    "ep-note-20260912T002444Z",
+    "fact-ecan-integration",
+    "promo-auto-fact-roadmap-v2",
+    "promo-auto-fact-enrich-final2-20260904",
+    "promo-auto-fact-evlink-final-20260904",
+    "meta-promo-fact-enrich-final2-20260904",
+    "ep-note-20260911T233641Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 6,
+   "query": "ep-note-20260913T054704Z",
+   "query_sha12": "d0780a6441fd",
+   "n": 59,
+   "ctx": [
+    "ep-note-20260913T054704Z",
+    "fact-send-channel-contract",
+    "fact-consolidation-esc-audit-final",
+    "fact-petta-chem-v2-calibration",
+    "ep-note-20260911T033308Z",
+    "fact-evlink-20260904-lowev",
+    "ep-note-20260912T122123Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 7,
+   "query": "ep-note-20260913T054758Z",
+   "query_sha12": "db5f7989fc22",
+   "n": 60,
+   "ctx": [
+    "fact-swipl-long-queries-normal",
+    "ep-note-20260913T054758Z",
+    "fact-status-monitoring-20260910-11",
+    "ep-note-20260913T054704Z",
+    "fact-20260903043619982399",
+    "fact-send-channel-contract",
+    "ep-note-20260911T033308Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 8,
+   "query": "ep-note-20260913T054826Z",
+   "query_sha12": "27e92ec9a49a",
+   "n": 52,
+   "ctx": [
+    "fact-evlink3-2026-09-03",
+    "fact-auto-launcher-independent",
+    "ep-note-20260913T054826Z",
+    "fact-store-api-quirks",
+    "ep-note-20260913T054758Z",
+    "ep-note-20260913T054704Z",
+    "ep-note-20260909T141615Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 9,
+   "query": "ep-note-20260914T144401Z",
+   "query_sha12": "78129f3cc423",
+   "n": 43,
+   "ctx": [
+    "fact-system-load-management",
+    "fact-calibration-v2-progress",
+    "ep-note-20260914T144401Z",
+    "fact-journal-conventions",
+    "fact-roadmap-v2",
+    "fact-ecan-integration",
+    "ep-note-20260911T033308Z",
+    "ep-note-20260914T144031Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 10,
+   "query": "ep-note-20260914T144620Z",
+   "query_sha12": "113c755dd3bd",
+   "n": 49,
+   "ctx": [
+    "ep-note-20260914T144620Z",
+    "fact-evlink2-2026-09-03",
+    "fact-send-channel-contract",
+    "ep-note-20260914T144401Z",
+    "fact-phase2-drafts-v2",
+    "ep-note-20260914T144031Z",
+    "ep-note-20260914T142750Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 11,
+   "query": "ep-note-20261127T063432Z",
+   "query_sha12": "07086b864afa",
+   "n": 39,
+   "ctx": [
+    "ep-note-20261127T063432Z",
+    "ep-note-20261127T013310Z",
+    "ep-note-20261126T194916Z",
+    "fact-ecan-integration",
+    "ep-note-20261127T042725Z",
+    "ep-note-20261127T060301Z",
+    "ep-note-20261127T042911Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 12,
+   "query": "ep-note-20261127T063706Z",
+   "query_sha12": "d3c21dccae7b",
+   "n": 47,
+   "ctx": [
+    "ep-note-20261127T063706Z",
+    "fact-system-load-management",
+    "ep-note-20261127T063432Z",
+    "fact-evlink3-2026-09-03",
+    "ep-note-20261127T013310Z",
+    "ep-note-20261126T194916Z",
+    "ep-note-20261127T042725Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 13,
+   "query": "ep-note-20261127T203102Z",
+   "query_sha12": "d2f7f31cd6f1",
+   "n": 39,
+   "ctx": [
+    "ep-note-20261127T203102Z",
+    "ep-note-20261127T063432Z",
+    "ep-note-20261127T063706Z",
+    "ep-note-20261127T124509Z",
+    "ep-note-20261127T185412Z",
+    "ep-note-20261126T194916Z",
+    "ep-note-20261127T042911Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 14,
+   "query": "ep-note-20261127T203254Z",
+   "query_sha12": "762821f6e54b",
+   "n": 37,
+   "ctx": [
+    "ep-note-20261127T203254Z",
+    "fact-petta-chem-v2-calibration",
+    "ep-note-20261127T203102Z",
+    "ep-note-20261127T185412Z",
+    "fact-system-load-management",
+    "ep-note-20261127T124509Z",
+    "ep-note-20261127T063432Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  },
+  {
+   "k": 15,
+   "query": "ep-note-20261127T203751Z",
+   "query_sha12": "f0d843d81719",
+   "n": 40,
+   "ctx": [
+    "ep-note-20261127T203751Z",
+    "ep-note-20261127T063706Z",
+    "ep-note-20261127T203102Z",
+    "ep-note-20261127T063432Z",
+    "ep-note-20261127T203254Z",
+    "ep-note-20261126T201724Z",
+    "ep-note-20261127T042725Z"
+   ],
+   "contradiction_n": {},
+   "corrections": 0,
+   "correction_log": [],
+   "contradiction_log_n": 0
+  }
+ ],
+ "full_output_sha256": "314a4a9e32fc904c151c859ec9efa5e57b38bac7bfb9429c01e429f5853fc7b6"
+}
