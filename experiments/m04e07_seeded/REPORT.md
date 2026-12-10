@@ -1,62 +1,119 @@
-# t-2026-12-10-wmtm-m04-e07-seeded (rework v2): seeded replay of M-04 and E-07
-
-Note: obs/* paths refer to the hive evidence dir. The scripts, v2_summary.json and m04_canary.json are mirrored here. The v1 files are in v1_superseded/. seed_manifest.json stays in the evidence dir only.
+# t-2026-12-10-wmtm-m04-e07-seeded (rework 3): seeded replay of M-04 and E-07
 
 ## Summary
-The question was whether M-04 (contradiction resolution) and E-07 (statement corrections) resolve planted old/new value pairs during a turn-by-turn journal replay. **E-07 works on seeded pairs:** the store holds the current value for 12-13 of 60 probes, against 3 with E-07 off, and the context block shows the current value for 11-13, against 7. Old values are never proved current (0 in every arm). **M-04 adds nothing:** off and m04 give identical metrics, and so do e07 and both. Their probe-level differences (14-22/60 block_ids) stay inside the run-to-run noise floor (45-47/60). The M-04 canary explains why: M-04's contradiction handling fires 20/20 when the incoming item is the less likely one, but 0/20 when a newer seeded value arrives against an older resident, so it never retires an outdated value.
+The question was whether M-04 (contradiction resolution) and E-07 (statement corrections) resolve planted old/new value pairs when the journal is replayed turn by turn (v2 replay, no future-turn leak). **E-07 helps only on the shaped seeds, not on the natural/real-style pairs.** On the 30 natural pairs, current_right is 3 in every arm (off, m04, e07, both): E-07 improves none of the real-note follow-ups. On the 30 shaped pairs, E-07 raises current_right from 0 to 9-10, and query_right from 0 to 4-5. No arm ever proves an old value (old_proved 0 everywhere). **M-04 does not answer the ordered question.** It takes 0 actions in all 8 runs. In wmtm/orchestrator.py, M-04 runs only when a derived candidate is admitted, and it compares that incoming candidate with the residents. It never resolves a newer parsed journal statement against an older resident, so the seeded ordered pairs never reach it. The separate canary (obs-mirrored m04_canary.json) confirms this: it fires 20/20 on the synthetic case where the incoming item is the less likely one, and 0/20 when the new seed value is admitted as derived against the old resident. This diagnoses the limitation. It does not show store/query handling of the ordered pairs, so that order item is still **unanswered**.
 
-Open for decision: (1) M-04 as built cannot retire an outdated resident in favour of a newer value. Someone needs to decide on the design before more M-04 arms are run. (2) Under turn-by-turn feeding, E-07's WINDOW=1 is broken by writeback clusters landing between the anchor and the correction (see Disclosures). Widening the window is the likely fix.
+Open for decision: (1) Should M-04 get a path that retires an older resident when a newer parsed statement arrives? Without it, M-04 cannot be evaluated on this question. (2) E-07 is blind to the real cue forms in the journal (0 matches; see seed_manifest.json cue_class_counts, recorded as opaque codes only), and WINDOW=1 is broken by interleaved writeback clusters. Both are needed before E-07 can help on real notes.
 
-## Setup (v2)
-- obs/replay_seeded_v2.py feeds the journal turn by turn and refuses (exit 5) if a future turn is visible. There were 0 REFUSE lines and 0 tracebacks across all 8 runs.
-- Arms: off, m04, e07, both. 2 runs each, 134 turns per run, 60 probes per run (30 natural C/X, 30 shaped SC/SX). Manifest: obs/seed_manifest.json.
-- Driver: obs/chain_arms_v2.sh (log obs/chain_arms_v2.log, done flag obs/arms_v2_done.txt). All 8 runs exited with rc=0.
-- Analysis: obs/analyze_seeded.py -> obs/v2_summary.json, then obs/report_tables_v2.py (text-free: ids, counts and flags only).
-- Seed parsing credit: Khellar / Parser Clerk (parse/sent1).
+## Base and branch
+Branch hive/t-2026-12-10-wmtm-m04-e07-seeded, parent commit 27d54df (origin/main at acceptance; the hive record said 40f33d6, which is wrong for this diff). Diff with `git diff 27d54df..HEAD -- experiments/m04e07_seeded`.
 
-## Results
-SUCCESS, RETURN: | arm | current_right (per run) | query_right (per run) | query_old_shown (per run) | old_proved (per run) |
-|---|---|---|---|---|
-| off | [3, 3] | [7, 7] | [35, 30] | [0, 0] |
-| m04 | [3, 3] | [7, 7] | [35, 30] | [0, 0] |
-| e07 | [12, 13] | [11, 13] | [27, 29] | [0, 0] |
-| both | [12, 13] | [11, 13] | [25, 28] | [0, 0] |
+## Setup (v2 replay)
+- replay_seeded_v2.py feeds the journal turn by turn and exits 5 (REFUSE) if a future turn is visible. 0 REFUSE and 0 tracebacks in all 8 runs. chain_arms_v2.log (in this directory) shows rc=0 for all 8.
+- Arms: off, m04, e07, both. 2 runs each, 134 turns, 60 probes per run (30 natural C/X, 30 shaped SC/SX).
+- Seed manifest: seed_manifest.json (in this directory). It holds the 55 population ids with the source sha256, and 80 seeds with seed_id, pair, set, kind, after_real_id and sha256. It also lists the 41 real cue sentences by id/position/sha12. No text.
+- Per-run evidence: v2_probes.json (in this directory). It is a text-free extract of all 8 run outputs (probe flags, block_ids, E-07 supersessions, M-04 actions, counters), and each run is pinned by the sha256 of its full output, which stays in the hive evidence dir. analyze_seeded.py produces v2_summary.json, and report_tables_v2.py produces the tables below.
+- Seed parsing: credit to Khellar Crawford (Parser Clerk), whose parser (parse/sent1) produced the seed statements.
 
-| run | journal lines | DerivedBelief | WMTMLTI | worker_runs | turns_with_admits |
-|---|---|---|---|---|---|
-| both_1 | 1512 | 0 | 72 | 12 | 38 |
-| both_2 | 1449 | 0 | 69 | 15 | 38 |
-| e07_1 | 1512 | 0 | 72 | 12 | 38 |
-| e07_2 | 1449 | 0 | 69 | 15 | 38 |
-| m04_1 | 1365 | 0 | 65 | 13 | 38 |
-| m04_2 | 1365 | 0 | 65 | 11 | 39 |
-| off_1 | 1365 | 0 | 65 | 13 | 38 |
-| off_2 | 1365 | 0 | 65 | 11 | 39 |
-
-| comparison | block_ids differ | flag rows differ | probes |
+## Results: natural vs shaped
+| arm | metric | natural (30) per run | shaped (30) per run |
 |---|---|---|---|
-| off_1 vs m04_1 | 22 | 4 | 60 |
-| off_2 vs m04_2 | 17 | 1 | 60 |
-| e07_1 vs both_1 | 14 | 2 | 60 |
-| e07_2 vs both_2 | 17 | 4 | 60 |
-| off_1 vs off_2 | 47 | 13 | 60 |
-| m04_1 vs m04_2 | 47 | 15 | 60 |
-| e07_1 vs e07_2 | 47 | 8 | 60 |
-| both_1 vs both_2 | 45 | 9 | 60 |
-| off_1 vs e07_1 | 51 | 19 | 60 |
-| off_2 vs e07_2 | 53 | 17 | 60 |
+| off | current_right | [3, 3] | [0, 0] |
+| off | query_right | [7, 7] | [0, 0] |
+| off | query_old_shown | [14, 14] | [21, 16] |
+| off | old_proved | [0, 0] | [0, 0] |
+| m04 | current_right | [3, 3] | [0, 0] |
+| m04 | query_right | [7, 7] | [0, 0] |
+| m04 | query_old_shown | [14, 14] | [21, 16] |
+| m04 | old_proved | [0, 0] | [0, 0] |
+| e07 | current_right | [3, 3] | [9, 10] |
+| e07 | query_right | [7, 8] | [4, 5] |
+| e07 | query_old_shown | [14, 15] | [13, 14] |
+| e07 | old_proved | [0, 0] | [0, 0] |
+| both | current_right | [3, 3] | [9, 10] |
+| both | query_right | [7, 8] | [4, 5] |
+| both | query_old_shown | [14, 15] | [11, 13] |
+| both | old_proved | [0, 0] | [0, 0] |
 
+All-60 totals: off/m04 current_right [3,3], e07/both [12,13]; query_right 7/7 vs 11-13.
+- m04 vs off: same current_right, query_right and old_proved per pair. query_old_shown differs only on SX06 and SX09, once each, in opposite runs (noise).
+- both vs e07: identical except query_old_shown on SC35 and SX41 (noise).
+- Shaped pairs E-07 fixes (current_right in at least one run, never under off): SC09, SC15, SC19, SC26, SC30, SC34, SC36, SC41, SC51, SC52. Natural pairs E-07 fixes: none.
 
-Reading: off==m04 and e07==both on every metric. E-07 vs off differs on 51-53/60 block_ids and 17-19 flag rows, mostly seeded SC probes where ltm_old/act_old go True->False and act_new goes False->True (E-07 retiring the old value).
+## E-07 supersessions and false resolutions (by id)
+- Distinct (retired, by) pairs: run 1 9, run 2 11 (e07 and both are identical). All of them are anchor SAnn retired by its own SCnn, except **SX26 retired by SC28** in run 2 (e07_2, both_2): a wrong target, 62 log rows.
+- E-07 never retires a real (unseeded) note (analyze_seeded false_resolutions.e07_unseeded is empty in all 8 runs).
+- M-04 actions: 0 in all 8 runs.
 
-## M-04 canary (obs/m04_canary.json, 20 pairs, through _admit_derived)
-- new_seed_as_derived: contradiction fired 0/20; the resident was kept in all 20.
-- unlikely_old_canary: contradiction fired 20/20 (1 evicted each).
+## Per-pair table (Y = right in that run; cur = current_right, qry = query_right)
+| pair | set | kind | off cur/qry | m04 cur/qry | e07 cur/qry | both cur/qry |
+|---|---|---|---|---|---|---|
+| C03 | natural | correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| C06 | natural | correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| C08 | natural | correction | .. / YY | .. / YY | .. / YY | .. / YY |
+| C09 | natural | correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| C10 | natural | correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| C15 | natural | correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| C18 | natural | correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| C19 | natural | correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| C23 | natural | correction | .. / YY | .. / YY | .. / YY | .. / YY |
+| C26 | natural | correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| C28 | natural | correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| C30 | natural | correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| C34 | natural | correction | YY / YY | YY / YY | YY / YY | YY / YY |
+| C35 | natural | correction | .. / .. | .. / .. | .. / .Y | .. / .Y |
+| C36 | natural | correction | .. / YY | .. / YY | .. / YY | .. / YY |
+| C41 | natural | correction | .. / YY | .. / YY | .. / YY | .. / YY |
+| C43 | natural | correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| C51 | natural | correction | YY / .. | YY / .. | YY / .. | YY / .. |
+| C52 | natural | correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| C53 | natural | correction | YY / YY | YY / YY | YY / YY | YY / YY |
+| X03 | natural | contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| X06 | natural | contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| X09 | natural | contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| X15 | natural | contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| X19 | natural | contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| X26 | natural | contradiction | .. / YY | .. / YY | .. / YY | .. / YY |
+| X30 | natural | contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| X35 | natural | contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| X41 | natural | contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| X51 | natural | contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SC03 | shaped | shaped-correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SC06 | shaped | shaped-correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SC08 | shaped | shaped-correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SC09 | shaped | shaped-correction | .. / .. | .. / .. | YY / .Y | YY / .Y |
+| SC10 | shaped | shaped-correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SC15 | shaped | shaped-correction | .. / .. | .. / .. | .Y / .. | .Y / .. |
+| SC18 | shaped | shaped-correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SC19 | shaped | shaped-correction | .. / .. | .. / .. | YY / YY | YY / YY |
+| SC23 | shaped | shaped-correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SC26 | shaped | shaped-correction | .. / .. | .. / .. | YY / YY | YY / YY |
+| SC28 | shaped | shaped-correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SC30 | shaped | shaped-correction | .. / .. | .. / .. | YY / .. | YY / .. |
+| SC34 | shaped | shaped-correction | .. / .. | .. / .. | YY / YY | YY / YY |
+| SC35 | shaped | shaped-correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SC36 | shaped | shaped-correction | .. / .. | .. / .. | YY / .. | YY / .. |
+| SC41 | shaped | shaped-correction | .. / .. | .. / .. | YY / .. | YY / .. |
+| SC43 | shaped | shaped-correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SC51 | shaped | shaped-correction | .. / .. | .. / .. | YY / .. | YY / .. |
+| SC52 | shaped | shaped-correction | .. / .. | .. / .. | YY / YY | YY / YY |
+| SC53 | shaped | shaped-correction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SX03 | shaped | shaped-contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SX06 | shaped | shaped-contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SX09 | shaped | shaped-contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SX15 | shaped | shaped-contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SX19 | shaped | shaped-contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SX26 | shaped | shaped-contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SX30 | shaped | shaped-contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SX35 | shaped | shaped-contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SX41 | shaped | shaped-contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+| SX51 | shaped | shaped-contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
 
 ## Noise floor
-Same arm across pairs: 45-47/60 probes differ in block_ids. Arms within a pair: 14-22/60. Within-pair flag diffs never repeat with the same sign in both pairs.
+Same arm across the two runs: 45-47/60 probes differ in block_ids. Arms within a run: 14-22/60. No within-run flag difference repeats with the same sign in both runs.
 
 ## Disclosures
-- 23/55 of the seed population overlaps with earlier tasks.
-- Under turn-by-turn feeding, WMTM writeback clusters interleave between anchor and correction, which breaks E-07 WINDOW=1 (it caps E-07's gain; natural C/X text is not resolved by E-07 at all).
-- The v1 results (seeded_*.json, seeded_summary.json, chain_arms.log; current_right 16, WMTMLTI 78/76) are SUPERSEDED by v2 because v1 leaked future turns. The v1 report is kept as obs/REPORT_v1_superseded.md for history only.
+- 23/55 of the population overlaps with earlier tasks.
+- Turn-by-turn feeding puts writeback clusters between anchor and correction, which breaks E-07 WINDOW=1.
+- The v1 results leaked future turns and are superseded. They were removed from this branch (they also quoted cue text). The full v2 outputs and logs stay in /srv/hive-evidence/t-2026-12-10-wmtm-m04-e07-seeded/obs, pinned by sha256 in v2_probes.json.
+- Targeted tests (reviewer, on 23dab01): test_m04_contradiction, test_e07_corrections and test_pc_admit gave 51 passed, 1 skipped. The code under test is unchanged.
