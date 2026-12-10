@@ -345,3 +345,43 @@ def test_runtime_config_shadow_nwdef(monkeypatch):
     assert rc.resolve()["shadow_nwdef"] is True
     monkeypatch.setenv("WMTM_PC_SHADOW_NWDEF", "false")
     assert rc.resolve()["shadow_nwdef"] is False
+
+
+# t-2026-12-10-wmtm-derived-crossnote: premise provenance detail behind admit_provenance_detail (default off)
+R_X = {"goal": "(Inheritance cat animal)", "stv": [0.9, 0.6], "s": 0.3, "sources": ["s0", "s1", "s0"],
+       "proof": "(: (by inh_trans s3_i1_cat__note_a s5_i2_mam__note_b) (Inheritance sk_x_1__note_a animal) (STV 0.9 0.6))"}
+
+
+def test_provenance_detail_off_is_identical(tmp_path):
+    _admit_doc(tmp_path, [R_CAT, R_RAIN])
+    base = {"shadow_dir": str(tmp_path), "reasoner_max_admit": 5}
+    c0, i0 = pc_admit.load_candidates(dict(base), _store())
+    c1, i1 = pc_admit.load_candidates(dict(base, admit_provenance_detail=False), _store())
+    assert [c.provenance for c in c0] == [c.provenance for c in c1]
+    assert "admit_detail" not in i0 and "admit_detail" not in i1
+    for c in c0:
+        assert "premises" not in c.provenance and "n_notes" not in c.provenance
+    r0 = pc_admit.log_admission(base, "t", i0, now=1.0)
+    r1 = pc_admit.log_admission(dict(base, admit_provenance_detail=False), "t", i1, now=1.0)
+    assert r0 == r1 and "admit_detail" not in r0
+    assert rc.resolve()["admit_provenance_detail"] is False
+
+
+def test_premise_detail_ignores_skolem_suffixes():
+    d = pc_admit.premise_detail(R_X)
+    assert d["premises"] == ["s3_i1_cat__note_a", "s5_i2_mam__note_b"]
+    assert d["sources_all"] == ["s0", "s1"] and d["n_notes"] == 2
+    assert pc_admit.premise_detail({"proof": "(inh_trans sp0 sp1)", "sources": ["s0"]}) == \
+        {"premises": ["sp0", "sp1"], "sources_all": ["s0"], "n_notes": 1}
+
+
+def test_provenance_detail_on_admitted_and_logged(tmp_path):
+    _admit_doc(tmp_path, [R_CAT])
+    cfg = {"shadow_dir": str(tmp_path), "reasoner_max_admit": 5, "admit_provenance_detail": True}
+    cands, info = pc_admit.load_candidates(cfg, _store())
+    assert len(cands) == 1
+    p = cands[0].provenance
+    assert p["premises"] == ["sp0", "sp1"] and p["sources_all"] == ["s0", "s1"] and p["n_notes"] == 2
+    assert info["admit_detail"] == [{"goal": R_CAT["goal"], "premises": ["sp0", "sp1"], "sources": ["s0", "s1"], "n_notes": 2}]
+    rec = pc_admit.log_admission(cfg, "t", info, now=1.0)
+    assert rec["admit_detail"] == info["admit_detail"]
