@@ -1,0 +1,33 @@
+{
+ "hand_checked": {
+  "SC34": {
+   "src": "journal BeliefContent bel-promo-auto-evlink4-20260905",
+   "reason": "unrelated_number(evidence-edge count)"
+  },
+  "SX30": {
+   "src": "journal BeliefContent bel-promo-auto-evlink4-20260905",
+   "reason": "unrelated_number(evidence-edge count)"
+  },
+  "SX03": {
+   "src": "journal BeliefContent bel-meta-promo-fact-goalchainer-contract, meta-promo-meta-fact-goalchainer-contract",
+   "reason": "unrelated_number(evidence-edge count)"
+  },
+  "SC51": {
+   "src": "reasoner admit.json Ordinal goals",
+   "reason": "unrelated_number(ordinal index in proof term)"
+  },
+  "SX51": {
+   "src": "reasoner admit.json Ordinal goals",
+   "reason": "unrelated_number(ordinal index in proof term)"
+  },
+  "SX26": {
+   "src": "reasoner admit.json Ordinal goals",
+   "reason": "unrelated_number(ordinal index in proof term)"
+  },
+  "SC52": {
+   "src": "reasoner/journal (run-dependent)",
+   "reason": "unrelated_number(single-digit 0 match, no subject link)"
+  }
+ },
+ "verdict": "0 of 7 assert the pair's subject with its old value"
+}
