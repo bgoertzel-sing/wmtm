@@ -6,7 +6,7 @@ The question was whether M-04 (contradiction resolution) and E-07 (statement cor
 Open for decision: (1) Should M-04 get a path that retires an older resident when a newer parsed statement arrives? Without it, M-04 cannot be evaluated on this question. (2) E-07 is blind to the real cue forms in the journal (0 matches; see seed_manifest.json cue_class_counts, recorded as opaque codes only), and WINDOW=1 is broken by interleaved writeback clusters. Both are needed before E-07 can help on real notes.
 
 ## Base and branch
-Branch hive/t-2026-12-10-wmtm-m04-e07-seeded, base 27d54df (the parent of the first task commit). Diff with `git diff 27d54df..HEAD -- experiments/m04e07_seeded`.
+Branch hive/t-2026-12-10-wmtm-m04-e07-seeded, base 27d54df (the parent of the first task commit). Diff with `git diff 27d54df..HEAD -- experiments/m04e07_seeded`. Push status (checked 16:31 with `git ls-remote origin`): this branch is NOT on origin. 32 hive/ branches are on origin, but none is this one, and commit 253d4a7 is not there either. `git push` fails with 'could not read Username' because this host has no GitHub credentials (no gh login, no credential helper). The branch lives in the shared local repo /home/openclaw/research-agent/projects/omegaclaw/wmtm-module and is also shipped as m04e07_seeded.bundle in the task evidence dir. Someone with credentials needs to push it.
 
 ## Setup (v2 replay)
 - replay_seeded_v2.py feeds the journal turn by turn and exits 5 (REFUSE) if a future turn is visible. 0 REFUSE and 0 tracebacks in all 8 runs. chain_arms_v2.log (in this directory) shows rc=0 for all 8.
