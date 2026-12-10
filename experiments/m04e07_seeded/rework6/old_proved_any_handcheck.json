@@ -25,8 +25,8 @@
    "reason": "unrelated_number(ordinal index in proof term)"
   },
   "SC52": {
-   "src": "reasoner/journal (run-dependent)",
-   "reason": "unrelated_number(single-digit 0 match, no subject link)"
+   "src": "reasoner admit.json proof terms (node-jeffrey 0 ...)",
+   "reason": "unrelated_number(numeric argument in proof term)"
   }
  },
  "verdict": "0 of 7 assert the pair's subject with its old value"
