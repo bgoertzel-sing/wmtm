@@ -6,14 +6,15 @@ The question was whether M-04 (contradiction resolution) and E-07 (statement cor
 Open for decision: (1) Should M-04 get a path that retires an older resident when a newer parsed statement arrives? Without it, M-04 cannot be evaluated on this question. (2) E-07 is blind to the real cue forms in the journal (0 matches; see seed_manifest.json cue_class_counts, recorded as opaque codes only), and WINDOW=1 is broken by interleaved writeback clusters. Both are needed before E-07 can help on real notes.
 
 ## Base and branch
-Branch hive/t-2026-12-10-wmtm-m04-e07-seeded, parent commit 27d54df (origin/main at acceptance; the hive record said 40f33d6, which is wrong for this diff). Diff with `git diff 27d54df..HEAD -- experiments/m04e07_seeded`.
+Branch hive/t-2026-12-10-wmtm-m04-e07-seeded, base 27d54df (the parent of the first task commit). Diff with `git diff 27d54df..HEAD -- experiments/m04e07_seeded`.
 
 ## Setup (v2 replay)
 - replay_seeded_v2.py feeds the journal turn by turn and exits 5 (REFUSE) if a future turn is visible. 0 REFUSE and 0 tracebacks in all 8 runs. chain_arms_v2.log (in this directory) shows rc=0 for all 8.
 - Arms: off, m04, e07, both. 2 runs each, 134 turns, 60 probes per run (30 natural C/X, 30 shaped SC/SX).
 - Seed manifest: seed_manifest.json (in this directory). It holds the 55 population ids with the source sha256, and 80 seeds with seed_id, pair, set, kind, after_real_id and sha256. It also lists the 41 real cue sentences by id/position/sha12. No text.
 - Per-run evidence: v2_probes.json (in this directory). It is a text-free extract of all 8 run outputs (probe flags, block_ids, E-07 supersessions, M-04 actions, counters), and each run is pinned by the sha256 of its full output, which stays in the hive evidence dir. analyze_seeded.py produces v2_summary.json, and report_tables_v2.py produces the tables below.
-- Seed parsing: credit to Khellar Crawford (Parser Clerk), whose parser (parse/sent1) produced the seed statements.
+- Attribution: M-04 and E-07 are ideas from Khellar Crawford's Parser Clerk (built from scratch here, no Clerk code).
+- Parser path (corrected, review 3 finding 3): seed_parse_coverage.json lists parsed sentence rows per seed. 60 of 80 seeds were parsed; the 20 unparsed are seed-SC03, seed-SC06, seed-SC08, seed-SC09, seed-SC10, seed-SC15, seed-SC18, seed-SC19, seed-SC23, seed-SC26, seed-SC28, seed-SC30, seed-SC34, seed-SC35, seed-SC36, seed-SC41, seed-SC43, seed-SC51, seed-SC52, seed-SC53 (the parse chain stopped at its 60-call cap). The earlier claim that all seeds went through the live parser is withdrawn. E-07 acts on statement text before parsing, so the E-07 counts do not depend on it; any proof of the new value for the unparsed shaped follow-ups is limited by this.
 
 ## Results: natural vs shaped
 | arm | metric | natural (30) per run | shaped (30) per run |
@@ -108,6 +109,18 @@ All-60 totals: off/m04 current_right [3,3], e07/both [12,13]; query_right 7/7 vs
 | SX35 | shaped | shaped-contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
 | SX41 | shaped | shaped-contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
 | SX51 | shaped | shaped-contradiction | .. / .. | .. / .. | .. / .. | .. / .. |
+
+## Real corrections/contradictions in the stored journal (review 3 finding 1)
+Search: 40 stored notes contain a correction cue. All 40 were hand-checked (real_conflicts.json: ids, sha12, label, value kind, old id; no text). Labels: {'not-a-conflict': 11, 'correction-old-unlocated': 19, 'correction': 9, 'contradiction-old-unlocated': 1}.
+- 9 are corrections whose older note could be located (old/new ids in real_conflicts.json). 19 correct a claim that is not a single locatable earlier note (an LTM item, an earlier chat reply). 1 is a contradiction without a locatable old note. 11 use the cue word for something else.
+- Only 1 of the 40 lies in the replayed population of 55, and it is not-a-conflict. So the replay arms contain no real conflict pair. I therefore evaluated the real pairs directly on the whole stored journal (8472 clusters):
+  - E-07: 0 supersessions journal-wide. The journal has 6 statements in E-07's keyed form and 0 in its correction form. In all 9 located pairs, both the old and the new note have 0 keyed statements, so E-07 cannot act on any of them.
+  - M-04: it is only called from WMTMOrchestrator._admit_derived, never on parsed journal statements, so it cannot act on them either.
+  - Consequence, per pair and for every arm: the store is byte-identical to flags off. Both the old and the new note stay current, and a query sees whatever flags-off sees. Neither flag ever retires the old value. I did not run a query probe for these 9 pairs, because with identical stores in every arm the result would equal flags off by construction.
+
+## Recommendation per flag
+- **M-04 (contradiction_resolution): needs work.** It never runs on journal statements. It needs a path that compares a newer parsed statement with an older resident and retires the older one, plus a key that matches on value slots, not on exact text. Until that exists it does nothing on real data: 0 actions in 8 runs, identical to off. Not ready for a live switch plan.
+- **E-07 (statement_corrections): needs work.** It only fires on shaped text (shaped current_right 0 to 9-10). It has 0 effect on the natural seeds and on all real corrections, because its patterns ("make that ...", "<the X> is on/at <value>") match 6 of the stored statements and none of the real cue forms. One wrong target occurred (SX26 retired by SC28). It needs real cue forms and subject/slot keys, and WINDOW must tolerate interleaved writeback clusters. Not ready for a live switch plan.
 
 ## Noise floor
 Same arm across the two runs: 45-47/60 probes differ in block_ids. Arms within a run: 14-22/60. No within-run flag difference repeats with the same sign in both runs.

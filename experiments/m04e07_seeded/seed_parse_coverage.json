@@ -1,0 +1,587 @@
+{
+ "note": "Per-seed parse coverage: count of parsed sentence rows in the task parse cache (parse/sent1/parsed.jsonl) per seed id. 0 = never parsed (parse chain stopped at cap 60, 20 pending).",
+ "rows": [
+  {
+   "seed_id": "seed-C03",
+   "pair": "C03",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-X03",
+   "pair": "X03",
+   "set": "natural",
+   "kind": "contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C06",
+   "pair": "C06",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-X06",
+   "pair": "X06",
+   "set": "natural",
+   "kind": "contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C08",
+   "pair": "C08",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C09",
+   "pair": "C09",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-X09",
+   "pair": "X09",
+   "set": "natural",
+   "kind": "contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C10",
+   "pair": "C10",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C15",
+   "pair": "C15",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-X15",
+   "pair": "X15",
+   "set": "natural",
+   "kind": "contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C18",
+   "pair": "C18",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C19",
+   "pair": "C19",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-X19",
+   "pair": "X19",
+   "set": "natural",
+   "kind": "contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C23",
+   "pair": "C23",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C26",
+   "pair": "C26",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-X26",
+   "pair": "X26",
+   "set": "natural",
+   "kind": "contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C28",
+   "pair": "C28",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C30",
+   "pair": "C30",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-X30",
+   "pair": "X30",
+   "set": "natural",
+   "kind": "contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C34",
+   "pair": "C34",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C35",
+   "pair": "C35",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-X35",
+   "pair": "X35",
+   "set": "natural",
+   "kind": "contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C36",
+   "pair": "C36",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C41",
+   "pair": "C41",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-X41",
+   "pair": "X41",
+   "set": "natural",
+   "kind": "contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C43",
+   "pair": "C43",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C51",
+   "pair": "C51",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-X51",
+   "pair": "X51",
+   "set": "natural",
+   "kind": "contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C52",
+   "pair": "C52",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-C53",
+   "pair": "C53",
+   "set": "natural",
+   "kind": "correction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SA03",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC03",
+   "pair": "SC03",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SX03",
+   "pair": "SX03",
+   "set": "shaped",
+   "kind": "shaped-contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SA06",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC06",
+   "pair": "SC06",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SX06",
+   "pair": "SX06",
+   "set": "shaped",
+   "kind": "shaped-contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SA08",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC08",
+   "pair": "SC08",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SA09",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC09",
+   "pair": "SC09",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SX09",
+   "pair": "SX09",
+   "set": "shaped",
+   "kind": "shaped-contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SA10",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC10",
+   "pair": "SC10",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SA15",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC15",
+   "pair": "SC15",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SX15",
+   "pair": "SX15",
+   "set": "shaped",
+   "kind": "shaped-contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SA18",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC18",
+   "pair": "SC18",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SA19",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC19",
+   "pair": "SC19",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SX19",
+   "pair": "SX19",
+   "set": "shaped",
+   "kind": "shaped-contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SA23",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC23",
+   "pair": "SC23",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SA26",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC26",
+   "pair": "SC26",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SX26",
+   "pair": "SX26",
+   "set": "shaped",
+   "kind": "shaped-contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SA28",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC28",
+   "pair": "SC28",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SA30",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC30",
+   "pair": "SC30",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SX30",
+   "pair": "SX30",
+   "set": "shaped",
+   "kind": "shaped-contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SA34",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC34",
+   "pair": "SC34",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SA35",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC35",
+   "pair": "SC35",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SX35",
+   "pair": "SX35",
+   "set": "shaped",
+   "kind": "shaped-contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SA36",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC36",
+   "pair": "SC36",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SA41",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC41",
+   "pair": "SC41",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SX41",
+   "pair": "SX41",
+   "set": "shaped",
+   "kind": "shaped-contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SA43",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC43",
+   "pair": "SC43",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SA51",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC51",
+   "pair": "SC51",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SX51",
+   "pair": "SX51",
+   "set": "shaped",
+   "kind": "shaped-contradiction",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SA52",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC52",
+   "pair": "SC52",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  },
+  {
+   "seed_id": "seed-SA53",
+   "pair": null,
+   "set": "shaped",
+   "kind": "shaped-anchor",
+   "parsed_sentences": 1
+  },
+  {
+   "seed_id": "seed-SC53",
+   "pair": "SC53",
+   "set": "shaped",
+   "kind": "shaped-correction",
+   "parsed_sentences": 0
+  }
+ ],
+ "unparsed": [
+  "seed-SC03",
+  "seed-SC06",
+  "seed-SC08",
+  "seed-SC09",
+  "seed-SC10",
+  "seed-SC15",
+  "seed-SC18",
+  "seed-SC19",
+  "seed-SC23",
+  "seed-SC26",
+  "seed-SC28",
+  "seed-SC30",
+  "seed-SC34",
+  "seed-SC35",
+  "seed-SC36",
+  "seed-SC41",
+  "seed-SC43",
+  "seed-SC51",
+  "seed-SC52",
+  "seed-SC53"
+ ]
+}
