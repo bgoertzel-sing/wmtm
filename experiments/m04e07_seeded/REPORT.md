@@ -177,6 +177,17 @@ Run: obs/chain_real7.sh, replay_real.py, the same path as the v2 replay. 8 runs,
 
 Why they are identical (rework7/real_coverage.py and .json, counts only): across the 30 pairs, E-07 matches 0/616 sentences (keyed form or correction form). M-04 finds 0 negative-polarity notes and 0 old/new pairs that share a conflict key. The whole journal has 0 notes starting with "unlikely:". Both flags are switched on but can never fire on these inputs, so the identical results come from the design, not from a crash.
 
-Seeded-journal re-run (v2r7): in progress. 135 turns per run at a measured 38 s/turn, about 86 min per pair, 4 pairs in sequence. Results will be added here.
+Seeded-journal re-run (v2r7): obs/chain_v2r7.sh, replay_seeded_v2.py (rework 7 adds wait_worker() and archive_admit() before each probe, lines 205-206). 135 turns and 60 probes per run.
+
+| run | n | ltm_old | ltm_new | block_old | block_new | old_proved_any | contradiction_log | derived_ids | worker_runs |
+|---|---|---|---|---|---|---|---|---|---|
+| off_1, m04_1, off_2, m04_2 | 60 | 56 | 59 | 33 | 26 | 60 | 0 | 489 | 13 |
+
+off vs m04 within a pair: 0/60 probes differ in any flag, and 0/60 differ in block_ids (both pairs). Flags were checked per run: contradiction_resolution False/True as intended. Pairs 3 (e07, both) and 4: PENDING.
+
+Why M-04 is identical to off (code reading, obs/ notes 21:25): conflicts() needs a shared key AND opposite polarity. Negative polarity only comes from an 'unlikely:' prefix, provenance.polarity=negative (set only when reasoner_negation='unlikely'; the default is 'skip'), or a '(not ...)' goal. The seeds contain none of these and the runs do not set reasoner_negation, so M-04 cannot fire. off==m04 here is not evidence about M-04's effect.
+
+### Noise floor revisited (v2 vs v2r7)
+The v2 noise floor above (14-22/60 within a run, 45-47/60 across runs) is a probe-timing artifact, not run-to-run variance. replay_seeded_v2.r6.py waited for the detached worker only once per turn, so probes could read admit.json and the store while the worker was still writing. In v2 both arms of a pair already had equal worker_runs (13/13, 11/11) and still differed on 22/60 and 17/60 probes. With the per-probe wait, v2r7 gives 0/60 within-pair differences and identical counts across pairs. Consequences: the v2 within-pair flag flips (SX06, SX09, SX51, X41) are race noise; v2r7 replicates are deterministic, so the effective n is 1 per arm and the second run of each arm is a reproducibility check, not an independent sample.
 
 Push: the commit is local only. origin push failed on this host (no GitHub credentials).
