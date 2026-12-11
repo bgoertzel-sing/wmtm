@@ -1,0 +1,221 @@
+{
+ "e07_matches": 0,
+ "e07_sentences": 616,
+ "journal_unlikely_notes": 0,
+ "m04_negative_notes": 0,
+ "m04_opposite_polarity": 0,
+ "m04_shared_key_pairs": 0,
+ "pairs": 30,
+ "per_pair": {
+  "R04": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 15,
+   "shared": 0
+  },
+  "R07": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 12,
+   "shared": 0
+  },
+  "R14": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 15,
+   "shared": 0
+  },
+  "R17": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 9,
+   "shared": 0
+  },
+  "R18": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 8,
+   "shared": 0
+  },
+  "R25": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 16,
+   "shared": 0
+  },
+  "R33": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 16,
+   "shared": 0
+  },
+  "R34": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 19,
+   "shared": 0
+  },
+  "R35": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 18,
+   "shared": 0
+  },
+  "X00": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 19,
+   "shared": 0
+  },
+  "X01": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 32,
+   "shared": 0
+  },
+  "X02": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 28,
+   "shared": 0
+  },
+  "X03": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 22,
+   "shared": 0
+  },
+  "X04": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 15,
+   "shared": 0
+  },
+  "X05": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 25,
+   "shared": 0
+  },
+  "X06": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 18,
+   "shared": 0
+  },
+  "X07": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 16,
+   "shared": 0
+  },
+  "X08": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 15,
+   "shared": 0
+  },
+  "X09": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 18,
+   "shared": 0
+  },
+  "X10": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 25,
+   "shared": 0
+  },
+  "X11": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 38,
+   "shared": 0
+  },
+  "X12": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 38,
+   "shared": 0
+  },
+  "X13": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 25,
+   "shared": 0
+  },
+  "X14": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 19,
+   "shared": 0
+  },
+  "X15": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 27,
+   "shared": 0
+  },
+  "X16": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 18,
+   "shared": 0
+  },
+  "X17": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 15,
+   "shared": 0
+  },
+  "X19": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 22,
+   "shared": 0
+  },
+  "X20": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 26,
+   "shared": 0
+  },
+  "X21": {
+   "e07": 0,
+   "neg": 0,
+   "opp": 0,
+   "sentences": 27,
+   "shared": 0
+  }
+ }
+}
