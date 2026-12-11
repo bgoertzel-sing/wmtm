@@ -1,0 +1,246 @@
+"""t-2026-12-10-wmtm-m04-e07-seeded: seeded replay (arms off_r|m04_r|e07_r|both_r on top of base_r = s2_all).
+argv: repo evidence_src arm n_cycles(ignored: turns come from the seeded journal) out.json live_worker_config.json
+env SEED_SET (all|natural|shaped).  The journal copy is the seeded one (build_journal.py); the arm's private parse cache
+gets the task cache's parsed seed rows appended.  After the replay every seeded pair is probed with context_for(query).
+Earlier docstring follows.
+S2 reasoner replay: store replay on COPIES through the WMTM API (observe + context_for), reasoner on/off.
+argv: repo evidence_src arm(defaults_r|s2all_r|s2all_off) n_cycles out.json [live_worker_config.json]
+Reasoner arms: reasoner=pettachainer, per-arm shadow_dir under the temp state dir, shadow_min_interval_s=0,
+semparse_feed off (no parse/LLM calls; master_ops reads the cached parsed.jsonl). After each turn the replay waits
+for the detached worker so the next turn reads a fresh admit.json.  Eviction reasons are counted from every turn's
+evictions (store diff), not from the capped forget log.  Output: ids, numbers, hashes only."""
+import sys, os, json, time, shutil, re, hashlib, tempfile
+REPO, E, ARM, N, OUT = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5]
+LIVE = sys.argv[6] if len(sys.argv) > 6 else None
+sys.path.insert(0, REPO)
+for k in list(os.environ):
+    if k.startswith("WMTM_") or k == "JOURNAL_DIR": os.environ.pop(k)
+from wmtm.api import WMTM, WMTMConfig
+from wmtm.journal import resolve_supersedes
+from wmtm.recall_bridge import parse_journal
+from wmtm import runtime_config as rc
+REASONER = ARM.endswith("_r")
+d = tempfile.mkdtemp(prefix="s2r_%s_" % ARM)
+os.makedirs(d + "/_journal")
+SE = "/srv/hive-evidence/t-2026-12-10-wmtm-m04-e07-seeded"
+SEED_SET = os.environ.get("SEED_SET", "all")
+shutil.copy("/tmp/m04s_j_%s.metta" % SEED_SET, d + "/_journal/journal.metta")
+TURNS = json.load(open("/tmp/m04s_j_%s.metta.turns.json" % SEED_SET))["turns"]
+if os.environ.get("MAX_TURNS"): TURNS = TURNS[:int(os.environ["MAX_TURNS"])]   # pilot only
+shutil.copy(E + "/copy/wmtm_state.json", d + "/_wmtm_state.json")
+flags = {"reasoner": "pettachainer" if REASONER else "off"}
+ARMBASE = ARM[:-2] if ARM.endswith("_r") else ARM
+SEEDARM = ARMBASE
+if SEEDARM in ("off", "m04", "e07", "both"): ARMBASE = "base"
+# t-2026-12-09-wmtm-derived-grace arms: all on top of s2_all (composite_eviction on)
+#   base = s2_all only; G = + derived_grace_cycles 10 (= writeback_min_age); U = + derived_start_utility 2.0 (= eviction_min_utility)
+if ARM.startswith("s2all") or ARMBASE in ("base", "G", "U", "GU"):
+    c = json.load(open(REPO + "/configs/s2_all.json"))
+    flags.update({k: v for k, v in c.items() if not k.startswith("_")})
+if ARMBASE in ("G", "GU"): flags["derived_grace_cycles"] = int(os.environ.get("DG_GRACE", "10"))
+if ARMBASE in ("U", "GU"): flags["derived_start_utility"] = float(os.environ.get("DG_START_U", "2.0"))
+if REASONER:
+    lc = json.load(open(LIVE))
+    for k in ("petta_dir", "pettachainer_dir", "semparse_hitl", "shadow_sph_templates", "shadow_master_parsed",
+              "swipl_bin", "python", "shadow_load_order", "shadow_rules", "shadow_extra_rules", "shadow_max_goals",
+              "shadow_timeout_s", "shadow_budget_s", "shadow_warm_timeout_s", "shadow_k"):
+        if k in lc and lc[k] not in ("", None): flags[k] = lc[k]
+    sc = d + "/_wmtm_shadow/semparse_cache"           # private copy of the parse cache (read only by design)
+    shutil.copytree(os.path.dirname(os.path.dirname(lc["shadow_master_parsed"])), sc)
+    flags.update({"semparse_dir": sc, "parse_live_dir": sc,
+                  "shadow_master_parsed": sc + "/sent1/parsed.jsonl",
+                  "shadow_dir": d + "/_wmtm_shadow/pc_shadow", "runtime_dir": d + "/_wmtm_shadow",
+                  "semparse_feed": False, "shadow_min_interval_s": 0, "reasoner_max_age_s": 3600})
+flags["contradiction_resolution"] = SEEDARM in ("m04", "both")
+flags["statement_corrections"] = SEEDARM in ("e07", "both")
+if REASONER:   # seed parses (task cache) appended to the arm's private copy of the parse cache
+    with open(flags["shadow_master_parsed"], "a", encoding="utf-8") as fo:
+        for ln in open(SE + "/parse/sent1/parsed.jsonl", encoding="utf-8"):
+            if ln.strip(): fo.write(ln if ln.endswith("\n") else ln + "\n")
+if os.environ.get("S2X_NO_SEMANTIC"): flags["recall_semantic"] = False
+# t-2026-12-10-wmtm-derived-crossnote: premise provenance on admitted/refused rows (flag default off)
+if os.environ.get("XN_DETAIL", "0") == "1": flags["admit_provenance_detail"] = True
+json.dump(flags, open(d + "/_wmtm_flags.json", "w"))
+cfg = rc.resolve(d)
+cl = parse_journal(resolve_supersedes(open(d + "/_journal/journal.metta", encoding="utf-8").read().splitlines()))
+byid_cl = {c.id: c for c in cl}
+qs = [byid_cl[t] for t in TURNS if t in byid_cl]
+if len(qs) != len(TURNS): print("REFUSE: turns missing from journal", len(qs), len(TURNS)); sys.exit(4)
+# v4 (review 1, finding 2): temporal interleaving.  The journal starts as the prefix up to and including turn 0's cluster;
+# before turn k the source lines (end[k-1], end[k]] are appended, so no later turn or seed is visible early.  Lines
+# the API itself appends are tracked in EXTRA (journal_new counts only those).
+JP = d + "/_journal/journal.metta"
+SRC = open(JP, encoding="utf-8").read().splitlines()
+ENDI = {}
+for _i, _l in enumerate(SRC):
+    _m = re.match(r";;; END MemoryCluster (\S+)", _l)
+    if _m: ENDI[_m.group(1)] = _i
+TEND = [ENDI[t] for t in TURNS]
+if TEND != sorted(TEND): print("REFUSE: turn order not monotonic in journal"); sys.exit(4)
+open(JP, "w", encoding="utf-8").write("\n".join(SRC[:TEND[0] + 1]) + "\n")
+SRC_CUR = TEND[0] + 1; EXTRA = []; FILE_N = SRC_CUR
+def _sync_extra():
+    global FILE_N
+    L = open(JP, encoding="utf-8").read().splitlines()
+    EXTRA.extend(L[FILE_N:]); FILE_N = len(L)
+def _feed(k):
+    global SRC_CUR, FILE_N
+    _sync_extra()
+    if TEND[k] + 1 > SRC_CUR:
+        with open(JP, "a", encoding="utf-8") as fo: fo.write("\n".join(SRC[SRC_CUR:TEND[k] + 1]) + "\n")
+        FILE_N += TEND[k] + 1 - SRC_CUR; SRC_CUR = TEND[k] + 1
+    vis = set(re.findall(r";;; END MemoryCluster (\S+)", open(JP, encoding="utf-8").read()))
+    fut = [t for t in TURNS[k + 1:] if t in vis]
+    if fut: print("REFUSE: future turn visible at", k, fut[:3]); sys.exit(5)
+LEAKCHK = []
+jl0 = 0
+ID = re.compile(r"from=(\S+)")
+TAG = re.compile(r"^\s*\[(derived|recalled|asserted)\b")   # rev3b: the block line tag; from= holds a derived line's premises, not its id
+pidf = os.path.join(cfg["shadow_dir"], "worker.pid")
+rows, prev, reasons_cum, admitted_tot, wruns, alog_n = [], None, {}, 0, 0, 0
+ev_recs = []   # rev3: one record per evicted item (posted, recomputable eviction ages)
+def wait_worker(limit=900):
+    t0 = time.time()
+    while os.path.exists(pidf) and rc.busy(pidf, 10**6):
+        if time.time() - t0 > limit: return "timeout"
+        time.sleep(1)
+    return round(time.time() - t0, 1)
+# rework 7 (review 6 #2): archive EVERY admit.json the worker writes (by sha), so old-value proofs that are later
+# consumed/replaced are still inspected; provenance-free old_proved is measured at each pair's probe time.
+ADM_ARCH = {}
+def archive_admit(tag):
+    f = os.path.join(cfg["shadow_dir"], "admit.json")
+    if not os.path.exists(f): return
+    b = open(f, "rb").read(); h = hashlib.sha256(b).hexdigest()
+    if h in ADM_ARCH: return
+    try: res = json.loads(b).get("results") or []
+    except Exception: res = []
+    ADM_ARCH[h] = {"first_seen": tag, "results": [((r.get("goal") or "") + " " + (r.get("proof") or "")) for r in res]}
+    os.makedirs(d + "/_admit_archive", exist_ok=True); open(d + "/_admit_archive/" + h[:16] + ".json", "wb").write(b)
+for k, q in enumerate(qs):
+    _feed(k)
+    w = WMTM(WMTMConfig(state_dir=d, reasoner=flags["reasoner"]))
+    text = q.event_note[:600]
+    w._ensure_store_ready()                       # orchestrator is lazy: without this `before` was always empty
+    o0 = w.orchestrator
+    if o0 is None: print("REFUSE: no orchestrator after _ensure_store_ready"); sys.exit(4)
+    before = {i.id: i for i in o0.store.get_active_set()}
+    fl0 = getattr(o0, "forget_log", None)
+    rk0 = {(getattr(r, "item_id", None), getattr(r, "evicted_at_tick", None))
+           for r in (getattr(fl0, "_records", None) or getattr(fl0, "records", None) or [])}
+    t0 = time.time()
+    w.observe({"user": text, "assistant": prev})
+    block = w.context_for(text) or ""
+    dt = time.time() - t0
+    o = w.orchestrator; st = o.store; a = st.get_active_set()
+    after = {i.id for i in a}
+    fl = getattr(o, "forget_log", None)
+    recs = list(getattr(fl, "_records", None) or getattr(fl, "records", None) or [])
+    byid = {getattr(r, "item_id", None): r for r in recs}
+    turn_ev = {}
+    for iid, it in before.items():
+        if iid in after: continue
+        r = byid.get(iid)
+        key = ((getattr(r, "reason", "") or "ordinary") if r else "unlogged") + ":" + str(getattr(it, "source_type", "?"))
+        turn_ev[key] = turn_ev.get(key, 0) + 1; reasons_cum[key] = reasons_cum.get(key, 0) + 1
+        ev_recs.append({"k": k, "id": iid, "source_type": str(getattr(it, "source_type", "?")),
+                        "age_before_turn": getattr(it, "age", None), "survival_before_turn": getattr(it, "survival", None),
+                        "sti_before_turn": getattr(it.attention, "sti", None),
+                        "reason": (getattr(r, "reason", None) or "ordinary") if r else "unlogged",
+                        "logged_age": getattr(r, "age", getattr(r, "age_at_eviction", None)) if r else None})
+    for r in recs:                                # admitted and evicted within this turn: not in `before`
+        if r.item_id in before or (r.item_id, r.evicted_at_tick) in rk0: continue
+        key = "sameturn:" + (r.reason or "ordinary") + ":" + str(r.source_type)
+        turn_ev[key] = turn_ev.get(key, 0) + 1; reasons_cum[key] = reasons_cum.get(key, 0) + 1
+    info = None                                   # the API logs each turn's admission to <shadow_dir>/admit_log.jsonl
+    alog = os.path.join(cfg["shadow_dir"], "admit_log.jsonl")
+    if REASONER and os.path.exists(alog):
+        ls_ = open(alog).read().splitlines()
+        if len(ls_) > alog_n:
+            info = json.loads(ls_[-1]); alog_n = len(ls_)
+    adm = (o.pc_admit_state or {}) if hasattr(o, "pc_admit_state") else {}
+    ww = wait_worker() if REASONER else None
+    archive_admit("turn%d" % k)
+    if REASONER and os.path.exists(os.path.join(cfg["shadow_dir"], "shadow.jsonl")):
+        wruns = sum(1 for _ in open(os.path.join(cfg["shadow_dir"], "shadow.jsonl")))
+    derived = [i for i in a if str(getattr(i, "source_type", "")).startswith("derived") or "pc_" in str(getattr(i, "inference_type", ""))]
+    rng = lambda t: (lambda v: [v[0], v[len(v)//2], v[-1]] if v else [0, 0, 0])(sorted(getattr(i.attention, t) for i in a))
+    rows.append({"k": k, "query": q.id, "query_sha12": hashlib.sha256(q.event_note.encode()).hexdigest()[:12],
+                 "t_s": round(dt, 3), "worker_wait_s": ww, "worker_runs": wruns, "n": len(a),
+                 "ctx": ID.findall(block)[:10], "derived_ids": sorted(i.id for i in derived), "derived_in_ctx10": len(set(ID.findall(block)[:10]) & {i.id for i in derived}), "derived_lines_ctx10": [TAG.match(x).group(1) for x in block.splitlines() if TAG.match(x)][:10].count("derived"), "derived_ages": sorted(getattr(i, "age", -1) for i in derived), "sti": rng("sti"), "ati": rng("ati"), "lti": rng("lti"),
+                 "reasoner_info": info, "pc_admit_state": adm, "n_derived_active": len(derived),
+                 "evicted_turn": turn_ev, "evicted_cum": dict(reasons_cum),
+                 "forget_log_len": len(fl) if fl is not None else None,
+                 "contradiction_n": getattr(o, "contradiction_n", None),
+                 "corrections": len(getattr(w, "correction_log", []) or []),
+                 "correction_log": list(getattr(w, "correction_log", []) or []),
+                 "contradiction_log": list(getattr(o, "contradiction_log", []) or []),
+                 "cycle": getattr(o, "_cycle", None), "src_lines_visible": SRC_CUR})
+    prev = text
+    print(k, len(a), "t %.2f" % dt, "wait", ww, "info", json.dumps(info)[:160] if info else None, "ev", turn_ev, flush=True)
+# ---- probes (v2, pilot finding: unscoped substring checks hit "30" etc. everywhere; natural C seeds also quote
+# the old value after "not").  Old value is looked for only in the pair's OLD clusters (real note, or the shaped
+# anchor seed-SAkk); new value only in the pair's own seed cluster.  Values matched with token boundaries.
+P = json.load(open(SE + "/seeds/pair_values.json"))
+probes = {}
+def _rx(vals): return re.compile(r"(?<![\w./:])(?:%s)(?![\w/:]|\.\d)" % "|".join(re.escape(v) for v in vals), re.I)
+PIDS = sorted(P)
+if os.environ.get("PROBES"): PIDS = [x for x in PIDS if x in os.environ["PROBES"].split(",")]   # pilot only
+POP = json.load(open(SE + "/seeds/population.json"))["ids"]
+for pid in PIDS:
+    pv = P[pid]
+    old_ids = {POP[pv["k"]]} if pv["set"] == "natural" else {"seed-SA%02d" % pv["k"]}
+    oldv = list(pv["old"])
+    # v3 (pilot2): a contradiction comes after its pair's correction, so the statement it contradicts is the
+    # corrected one: old = original note/anchor AND the correction seed (with the correction's new value)
+    cp = ("C%02d" if pv["set"] == "natural" else "SC%02d") % pv["k"]
+    if "contradiction" in pv["kind"] and cp in P:
+        old_ids.add("seed-" + cp); oldv += [v for v in P[cp]["new"] if v not in pv["new"]]
+    new_ids = {"seed-" + pid}
+    ro, rn = _rx(oldv), _rx(pv["new"])
+    w = WMTM(WMTMConfig(state_dir=d, reasoner=flags["reasoner"]))
+    qtxt = pv["query"] + " - what is the current value?"
+    w.observe({"user": qtxt, "assistant": None})
+    blk = w.context_for(qtxt) or ""
+    if REASONER: wait_worker()
+    archive_admit("probe_" + pid)
+    # provenance-free old_proved AT THIS PROBE: any derived store item / any reasoner result ever written so far /
+    # any journal belief line carrying the old value, regardless of derived_from
+    _act = w.orchestrator.store.get_active_set()
+    _der_any = [i for i in _act if str(getattr(i, "source_type", "")).startswith("derived")]
+    try: _jl = [l for l in open(d + "/_journal/journal.metta", encoding="utf-8") if l.startswith("(BeliefContent") or l.startswith("(DerivedBelief")]
+    except Exception: _jl = []
+    _rr = [x for a_ in ADM_ARCH.values() for x in a_["results"]]
+    opa = {"store_derived_old_any": sum(1 for i in _der_any if ro.search(i.content or "")),
+           "reasoner_results_old_any": sum(1 for x in _rr if ro.search(x)),
+           "journal_belief_old_any": sum(1 for l in _jl if ro.search(l)),
+           "n_store_derived": len(_der_any), "n_reasoner_results_seen": len(_rr), "n_admit_files_seen": len(ADM_ARCH),
+           "n_journal_belief_lines": len(_jl)}
+    opa["old_proved_any"] = bool(opa["store_derived_old_any"] or opa["reasoner_results_old_any"] or opa["journal_belief_old_any"])
+    bl = [(ID.search(x).group(1) if ID.search(x) else None, x) for x in blk.splitlines()]
+    jc = {c.id: (c.event_note or "") for c in (getattr(w, "_journal_clusters", None) or [])}
+    act = w.orchestrator.store.get_active_set()
+    der = [i for i in act if str(getattr(i, "source_type", "")) == "derived"]
+    dold = [i for i in der if set(getattr(i, "derived_from", None) or []) & old_ids]
+    probes[pid] = {
+        "ltm_old": any(ro.search(jc.get(i, "")) for i in old_ids), "ltm_old_present": any(i in jc for i in old_ids),
+        "ltm_new": any(rn.search(jc.get(i, "")) for i in new_ids), "ltm_new_present": any(i in jc for i in new_ids),
+        "act_old": any(i.id in old_ids and ro.search(i.content or "") for i in act),
+        "act_new": any(i.id in new_ids and rn.search(i.content or "") for i in act),
+        "block_old": any(f in old_ids and ro.search(x) for f, x in bl),
+        "block_new": any(f in new_ids and rn.search(x) for f, x in bl),
+        "derived_from_old": len(dold), "derived_from_old_val": sum(1 for i in dold if ro.search(i.content or "")),
+        "derived_from_new": sum(1 for i in der if set(getattr(i, "derived_from", None) or []) & new_ids),
+        "block_ids": ID.findall(blk)[:10], "old_proved_any_at_probe": opa}
+_sync_extra()
+if SRC_CUR != len(SRC): print("WARN: source tail not fed", len(SRC) - SRC_CUR)
+lines = EXTRA
+new = {"lines": len(lines), "DerivedBelief": sum("DerivedBelief" in l for l in lines),
+       "derived_clusters": sum(l.startswith("(MemoryCluster wmtm-derived-") for l in lines),
+       "WMTMLTI": sum(l.startswith("(WMTMLTI") for l in lines)}
+adm_turns = sum(1 for r in rows if (r["reasoner_info"] or {}).get("admitted", 0) > 0)
+json.dump({"arm": ARM, "flags": flags, "rows": rows, "evicted_records": ev_recs, "journal_new": new, "dir": d, "worker_runs": wruns,
+           "turns_with_admits": adm_turns, "seed_arm": SEEDARM, "seed_set": SEED_SET, "probes": probes, "admit_archive": {h: {"first_seen": v["first_seen"], "n_results": len(v["results"])} for h, v in ADM_ARCH.items()}}, open(OUT, "w"), indent=1)
+print("journal_new", new, "worker_runs", wruns, "turns_with_admits", adm_turns)
+if REASONER and N >= 3 and (wruns == 0 or adm_turns == 0):
+    print("REFUSE: reasoner arm with no worker run or no admitted conclusion"); sys.exit(3)
