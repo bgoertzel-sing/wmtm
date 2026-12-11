@@ -204,10 +204,15 @@ for pid in PIDS:
     ro, rn = _rx(oldv), _rx(pv["new"])
     w = WMTM(WMTMConfig(state_dir=d, reasoner=flags["reasoner"]))
     qtxt = pv["query"] + " - what is the current value?"
-    w.observe({"user": qtxt, "assistant": None})
-    if REASONER: wait_worker()                    # rework 8 (review 1 #1): wait BEFORE context_for
+    # rework 8b: sync with the worker BEFORE observe(); observe() starts the turn clock (t0) and context_for() skips
+    # journal/recall once time_budget (20 s) has passed, so a wait between them silently empties LTM recall.
+    if REASONER: wait_worker()
     archive_admit("probe_" + pid)
+    w.observe({"user": qtxt, "assistant": None})
     blk = w.context_for(qtxt) or ""
+    if getattr(w, "_journal_clusters", None) is None or not w._budget_ok():
+        print("REFUSE: probe %s built without journal recall (journal_clusters=%r, budget_ok=%r)"
+              % (pid, None if w._journal_clusters is None else len(w._journal_clusters), w._budget_ok()), flush=True); sys.exit(5)
     # provenance-free old_proved AT THIS PROBE: any derived store item / any reasoner result ever written so far /
     # any journal belief line carrying the old value, regardless of derived_from
     _act = w.orchestrator.store.get_active_set()
