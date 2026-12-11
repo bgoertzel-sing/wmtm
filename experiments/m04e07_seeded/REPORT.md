@@ -165,3 +165,18 @@ Same arm across the two runs: 45-47/60 probes differ in block_ids. Arms within a
 - Turn-by-turn feeding puts writeback clusters between anchor and correction, which breaks E-07 WINDOW=1.
 - The v1 results leaked future turns and are superseded. They were removed from this branch (they also quoted cue text). The full v2 outputs and logs stay in /srv/hive-evidence/t-2026-12-10-wmtm-m04-e07-seeded/obs, pinned by sha256 in v2_probes.json.
 - Targeted tests (reviewer, on 23dab01): test_m04_contradiction, test_e07_corrections and test_pc_admit gave 51 passed, 1 skipped. The code under test is unchanged.
+
+## Rework 7 (review 6): real located pairs, 4 arms x 2 runs
+Run: obs/chain_real7.sh, replay_real.py, the same path as the v2 replay. 8 runs, all rc=0, 0 Traceback, 0 REFUSE. The pair file pair_values_real_all.json has 30 pairs (R04 R07 R14 R17 R18 R25 R33 R34 R35 and X00-X17, X19-X21). The chain header says 31 (9 + 22) but X18 is not in the file, so the analysis uses n=30.
+
+| run | n | ltm_old | ltm_new | block_old | block_new | evicted | per-pair same as off_1 |
+|---|---|---|---|---|---|---|---|
+| off_1, off_2, m04_1, m04_2, e07_1, e07_2, both_1, both_2 | 30 | 27 | 27 | 13 | 14 | 222 | yes (all 8) |
+
+(rework7/real7_summary.json gives a per-pair bit string ltm_old/ltm_new/block_old/block_new for each run.)
+
+Why they are identical (rework7/real_coverage.py and .json, counts only): across the 30 pairs, E-07 matches 0/616 sentences (keyed form or correction form). M-04 finds 0 negative-polarity notes and 0 old/new pairs that share a conflict key. The whole journal has 0 notes starting with "unlikely:". Both flags are switched on but can never fire on these inputs, so the identical results come from the design, not from a crash.
+
+Seeded-journal re-run (v2r7): in progress. 135 turns per run at a measured 38 s/turn, about 86 min per pair, 4 pairs in sequence. Results will be added here.
+
+Push: the commit is local only. origin push failed on this host (no GitHub credentials).
