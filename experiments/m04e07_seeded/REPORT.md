@@ -183,7 +183,15 @@ Seeded-journal re-run (v2r7): obs/chain_v2r7.sh, replay_seeded_v2.py (rework 7 a
 |---|---|---|---|---|---|---|---|---|---|
 | off_1, m04_1, off_2, m04_2 | 60 | 56 | 59 | 33 | 26 | 60 | 0 | 489 | 13 |
 
-off vs m04 within a pair: 0/60 probes differ in any flag, and 0/60 differ in block_ids (both pairs). Flags were checked per run: contradiction_resolution False/True as intended. Pairs 3 (e07, both) and 4: PENDING.
+off vs m04 within a pair: 0/60 probes differ in any flag, and 0/60 differ in block_ids (both pairs). Flags were checked per run: contradiction_resolution False/True as intended. Pair 3 (e07_1, both_1) done 00:29, rc=0, 0 Traceback/REFUSE. Pair 4 (e07_2, both_2): PENDING.
+
+| run | n | ltm_old | ltm_new | block_old | block_new | old_proved_any | contradiction_log | corrections | derived_ids |
+|---|---|---|---|---|---|---|---|---|---|
+| off_1 (ref) | 60 | 56 | 59 | 33 | 26 | 60 | 0 | - | 489 |
+| e07_1 (cr=False, sc=True) | 60 | 46 | 58 | 27 | 28 | 60 | 0 | 595 | 463 |
+| both_1 (cr=True, sc=True) | 60 | 46 | 58 | 27 | 28 | 60 | 0 | 595 | 463 |
+
+e07_1 vs both_1: 0/60 probes differ in flags, 0/60 in block_ids (M-04 adds nothing on top of E-07, consistent with the unreachability argument below). off_1 vs e07_1: 24/60 probes differ in flags, 58/60 in block_ids. Because v2r7 is deterministic (see Noise floor revisited), these off-vs-e07 differences are attributable to E-07 (statement corrections active, 595 corrections logged), not to probe timing. Direction: E-07 lowers ltm_old 56->46 and block_old 33->27, raises block_new 26->28. Effective n=1 per arm; pair 4 is the reproducibility check.
 
 Why M-04 is identical to off (code reading, obs/ notes 21:25): conflicts() needs a shared key AND opposite polarity. Negative polarity only comes from an 'unlikely:' prefix, provenance.polarity=negative (set only when reasoner_negation='unlikely'; the default is 'skip'), or a '(not ...)' goal. The seeds contain none of these and the runs do not set reasoner_negation, so M-04 cannot fire. off==m04 here is not evidence about M-04's effect.
 
