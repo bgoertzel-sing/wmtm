@@ -147,6 +147,7 @@ class WMTM:
         self._orchestrator = None
         self._recall_bridge = None
         self._journal_clusters = None
+        self.supersession_log = []         # M-04 value supersession (flag value_supersession)
         self.correction_log = []           # E-07: [{cluster, stmt, hash, by_cluster, by_stmt, reason}] of the last parse
         self._last_refresh = 0
         self._lock = threading.Lock()
@@ -191,9 +192,18 @@ class WMTM:
             from .recall_bridge import parse_journal, RecallBridge
             lines = self.journal.read_lines()
             clusters = parse_journal(resolve_supersedes(lines))
-            if self._flags().get("statement_corrections"):     # E-07 (off by default): newer statement supersedes older
+            _fl = self._flags()
+            self.correction_log, self.supersession_log = [], []
+            if _fl.get("statement_corrections"):     # E-07 (off by default): newer statement supersedes older
                 from .corrections import apply as _corr
                 clusters, self.correction_log = _corr(clusters)
+            if _fl.get("statement_corrections_v2"):  # E-07 v2 (off by default): real cue forms, subject+slot match
+                from .corrections_v2 import apply as _corr2
+                clusters, _log2 = _corr2(clusters)
+                self.correction_log = self.correction_log + _log2
+            if _fl.get("value_supersession"):        # M-04 value supersession (off by default)
+                from .supersession import apply as _sup
+                clusters, self.supersession_log = _sup(clusters)
             self._journal_clusters = clusters
             self._last_refresh = time.time()
             self._recall_bridge = RecallBridge(clusters)
