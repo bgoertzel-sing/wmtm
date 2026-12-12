@@ -4044,48 +4044,68 @@
  "false_resolutions": {
   "both": [
    {
-    "file": "v2r8b_both_1.json",
-    "e07_unseeded": [],
+    "file": "/srv/hive-evidence/t-2026-12-10-wmtm-m04-e07-seeded/obs/v2r8b_both_1.json",
+    "e07_unseeded": [
+     [
+      "seed-SX26",
+      0
+     ]
+    ],
     "m04_actions": []
    },
    {
-    "file": "v2r8b_both_2.json",
-    "e07_unseeded": [],
+    "file": "/srv/hive-evidence/t-2026-12-10-wmtm-m04-e07-seeded/obs/v2r8b_both_2.json",
+    "e07_unseeded": [
+     [
+      "seed-SX26",
+      0
+     ]
+    ],
     "m04_actions": []
    }
   ],
   "e07": [
    {
-    "file": "v2r8b_e07_1.json",
-    "e07_unseeded": [],
+    "file": "/srv/hive-evidence/t-2026-12-10-wmtm-m04-e07-seeded/obs/v2r8b_e07_1.json",
+    "e07_unseeded": [
+     [
+      "seed-SX26",
+      0
+     ]
+    ],
     "m04_actions": []
    },
    {
-    "file": "v2r8b_e07_2.json",
-    "e07_unseeded": [],
+    "file": "/srv/hive-evidence/t-2026-12-10-wmtm-m04-e07-seeded/obs/v2r8b_e07_2.json",
+    "e07_unseeded": [
+     [
+      "seed-SX26",
+      0
+     ]
+    ],
     "m04_actions": []
    }
   ],
   "m04": [
    {
-    "file": "v2r8b_m04_1.json",
+    "file": "/srv/hive-evidence/t-2026-12-10-wmtm-m04-e07-seeded/obs/v2r8b_m04_1.json",
     "e07_unseeded": [],
     "m04_actions": []
    },
    {
-    "file": "v2r8b_m04_2.json",
+    "file": "/srv/hive-evidence/t-2026-12-10-wmtm-m04-e07-seeded/obs/v2r8b_m04_2.json",
     "e07_unseeded": [],
     "m04_actions": []
    }
   ],
   "off": [
    {
-    "file": "v2r8b_off_1.json",
+    "file": "/srv/hive-evidence/t-2026-12-10-wmtm-m04-e07-seeded/obs/v2r8b_off_1.json",
     "e07_unseeded": [],
     "m04_actions": []
    },
    {
-    "file": "v2r8b_off_2.json",
+    "file": "/srv/hive-evidence/t-2026-12-10-wmtm-m04-e07-seeded/obs/v2r8b_off_2.json",
     "e07_unseeded": [],
     "m04_actions": []
    }

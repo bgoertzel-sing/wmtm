@@ -13,5 +13,5 @@ for pair in "off m04" "e07 both"; do
     run $1 $rep & run $2 $rep & wait
   done
 done
-python3 analyze_seeded.py v2r8_summary.json v2r8_*_[12].json >> chain_v2r8.log 2>&1
+python3 /home/openclaw/research-agent/projects/omegaclaw/m04s/wt/experiments/m04e07_seeded/analyze_seeded.py v2r8_summary.json v2r8_*_[12].json >> chain_v2r8.log 2>&1
 touch v2r8_done.txt
