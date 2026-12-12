@@ -42,11 +42,15 @@ False resolutions, by id:
 - FR-B sup: the 4 FR-A notes above plus the designed C03 and C28. FR-B v2both: the 14 from e07v2 plus the 4 sup real notes.
 - contradiction actions: 0 in every arm (contradiction_resolution is off).
 
-## Rework 1 re-run on 00a441c (run 1 of 2 so far; run 2 in progress)
+## Rework 1 re-run on 00a441c (runs 1 and 2; results/rw1_analysis.json)
 | arm | nat current | nat query | shaped current | shaped query | old_proved | retirements | FR-A | FR-B |
 |---|---|---|---|---|---|---|---|---|
-| e07v2 | 15 | 12 | 1 | 1 | 0 | 15 | 0 | 14 |
-| v2both | 15 | 12 | 9 | 7 | 0 | 28 | 4 | 18 |
+| e07v2 | 15/15 | 12/13 | 1/1 | 1/1 | 0/0 | 15/15 | 0/0 | 14/14 |
+| v2both | 15/15 | 12/12 | 9/9 | 7/6 | 0/0 | 28/28 | 4/4 | 18/18 |
+
+Cells are run 1/run 2.
+
+- Determinism: retirements, FR-A, FR-B, old_proved and all current-right counts are identical across the two runs. Only query-right differs: e07v2 natural X26 (12 vs 13), and v2both shaped SX03/SX30/SX51 (7 vs 6). These are recall-stage differences in the query path, not supersession differences.
 
 - The table above replaces the e07v2 and v2both shaped columns of the e72e3f3 table: those numbers do not describe the code under review.
 - Natural pairs are unchanged. Shaped e07v2: SC09/SX09 only. Shaped v2both current: SC03 SC06 SC09 SC15 SC19 SC26 SC30 SC41 SC51.
