@@ -10,7 +10,7 @@ Functional slots (one value per subject at a time, so a newer value replaces the
   date, time   - a point in time of one event ("the restart was at 01:33")
   count        - one quantity of one thing at one moment ("the passed count is 1724")
   status       - one state of one task/process ("the task is blocked")
-  name         - one identifier bound to one role ("the chain pid is 1060334")
+  name         - one identifier bound to one role ("the widget pid is 4242")
 Free-text values have no slot and are never superseded (a different free text is more often a different fact).
 The subject key is the normalised subject (determiners dropped) and must match exactly; the value shape (digit runs
 collapsed) must match too, so "4" does not supersede "31/72".  No model calls.  Never raises.
