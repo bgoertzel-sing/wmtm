@@ -1,4 +1,4 @@
-# t-2026-12-10-wmtm-m04-e07-seeded (rework 6): seeded replay of M-04 and E-07
+# t-2026-12-10-wmtm-m04-e07-seeded (rework 8b): seeded replay of M-04 and E-07
 
 ## Summary
 The question was whether M-04 (contradiction resolution) and E-07 (statement corrections) resolve planted old/new value pairs when the journal is replayed turn by turn (v2 replay, no future-turn leak). **E-07 helps only on the shaped seeds, not on the natural/real-style pairs.** On the 30 natural pairs, current_right is 3 in every arm (off, m04, e07, both): E-07 improves none of the real-note follow-ups. On the 30 shaped pairs, E-07 raises current_right from 0 to 9-10, and query_right from 0 to 4-5. No arm proves an old value: the provenance-scoped old_proved is 0 everywhere, and the rework-6 provenance-free check (any derived item, reasoner result or journal belief carrying the old value) finds 0/9 on real pairs and 6-7/60 raw regex hits on v2, all 7 of which are unrelated numbers on hand-check (rework6/old_proved_any*.json). **On the 9 real correction pairs (four-arm replay, 2 runs each) all arms are identical: current_right 0/9, query_right 0/9, the old value still shows in 6/9 answers; neither flag fires on any real pair.** **M-04 does not answer the ordered question.** It takes 0 actions in all 8 runs. In wmtm/orchestrator.py, M-04 runs only when a derived candidate is admitted, and it compares that incoming candidate with the residents. It never resolves a newer parsed journal statement against an older resident, so the seeded ordered pairs never reach it. The separate canary (obs-mirrored m04_canary.json) confirms this: it fires 20/20 on the synthetic case where the incoming item is the less likely one, and 0/20 when the new seed value is admitted as derived against the old resident. This diagnoses the limitation. It does not show store/query handling of the ordered pairs, so that order item is still **unanswered**.
@@ -10,7 +10,7 @@ The question was whether M-04 (contradiction resolution) and E-07 (statement cor
 Open for decision: (1) Should M-04 get a path that retires an older resident when a newer parsed statement arrives? Without it, M-04 cannot be evaluated on this question. (2) E-07 is blind to the real cue forms in the journal (0 matches; see seed_manifest.json cue_class_counts, recorded as opaque codes only), and WINDOW=1 is broken by interleaved writeback clusters. Both are needed before E-07 can help on real notes.
 
 ## Base and branch
-Branch hive/t-2026-12-10-wmtm-m04-e07-seeded, base 27d54df (the parent of the first task commit). Diff with `git diff 27d54df..HEAD -- experiments/m04e07_seeded`. Push status: review 5 reports the branch is present on origin (a git ls-remote from this host at 16:52 did not list it, so this host's view of origin may lag or differ; the reviewer's check is authoritative). A verified bundle (m04e07_seeded.bundle) is also in the task evidence dir.
+Branch hive/t-2026-12-10-wmtm-m04-e07-seeded, base 27d54df (the parent of the first task commit). Diff with `git diff 27d54df..HEAD -- experiments/m04e07_seeded`.
 
 ## Setup (v2 replay)
 - replay_seeded_v2.py feeds the journal turn by turn and exits 5 (REFUSE) if a future turn is visible. 0 REFUSE and 0 tracebacks in all 8 runs. chain_arms_v2.log (in this directory) shows rc=0 for all 8.
@@ -259,4 +259,3 @@ Replicates: in v2r7, off/m04 reproduced exactly and E-07 did not (12/60 block fl
 
 Conclusion (unchanged in direction, now on valid probes): M-04 cannot fire on these seeds (no opposite polarity, see above; the direct test in rework8/m04_direct_r8.json shows that it does refuse or evict when given an 'unlikely:' candidate). E-07 changes 21/60 probes reproducibly, but it improves correctness only on shaped seeds, not on natural pairs.
 
-Push: the commit is local only. origin push failed on this host (no GitHub credentials).
