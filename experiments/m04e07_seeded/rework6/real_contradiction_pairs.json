@@ -1,0 +1,291 @@
+{
+ "n_contradicts_mentions": 157,
+ "located": [
+  {
+   "new": "ep-note-20261028T121808Z",
+   "old": [
+    "ep-note-20261028T120404Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261028T122745Z",
+   "old": [
+    "ep-note-20261028T121628Z",
+    "ep-note-20261028T121808Z",
+    "ep-note-20261028T122033Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261028T184112Z",
+   "old": [
+    "ep-note-20261028T124601Z",
+    "ep-note-20261028T124647Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261028T185132Z",
+   "old": [
+    "ep-note-20261028T183317Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261028T185959Z",
+   "old": [
+    "ep-note-20261028T185403Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261103T012035Z",
+   "old": [
+    "ep-note-20261103T011050Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261119T050440Z",
+   "old": [
+    "ep-note-20261119T034133Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261119T071123Z",
+   "old": [
+    "ep-note-20261119T062855Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261119T081003Z",
+   "old": [
+    "ep-note-20261119T072742Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261119T123617Z",
+   "old": [
+    "ep-note-20261119T015630Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261119T160516Z",
+   "old": [
+    "ep-note-20261119T144122Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261119T192904Z",
+   "old": [
+    "ep-note-20261119T160516Z",
+    "ep-note-20261119T185344Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261120T010140Z",
+   "old": [
+    "ep-note-20261119T001142Z",
+    "ep-note-20261120T001225Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261120T040613Z",
+   "old": [
+    "ep-note-20261119T123439Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261120T141412Z",
+   "old": [
+    "ep-note-20261119T204620Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261122T154308Z",
+   "old": [
+    "ep-note-20261122T145219Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261124T065413Z",
+   "old": [
+    "ep-note-20261124T061615Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261124T144504Z",
+   "old": [
+    "ep-note-20261124T144406Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261124T175339Z",
+   "old": [
+    "ep-note-20261124T173718Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261130T221306Z",
+   "old": [
+    "ep-note-20261130T214339Z"
+   ],
+   "how": "time_ref"
+  },
+  {
+   "new": "ep-note-20261201T170136Z",
+   "old": [
+    "ep-note-20261201T122843Z",
+    "ep-note-20261201T143742Z"
+   ],
+   "how": "explicit_id"
+  },
+  {
+   "new": "ep-note-20261201T172205Z",
+   "old": [
+    "ep-note-20261201T005630Z"
+   ],
+   "how": "explicit_id"
+  }
+ ],
+ "unlocated_n": 135,
+ "unlocated_new_ids": [
+  "ep-20260903063009307968",
+  "ep-note-20260905T111544Z",
+  "ep-note-20260905T111804Z",
+  "ep-note-20260905T112350Z",
+  "ep-note-20260905T155728Z",
+  "ep-note-20260905T164615Z",
+  "ep-note-20260905T222504Z",
+  "ep-note-20260905T223158Z",
+  "ep-note-20260905T225912Z",
+  "ep-note-20260906T012835Z",
+  "ep-note-20260906T015348Z",
+  "ep-note-20260906T020135Z",
+  "ep-note-20260906T020744Z",
+  "ep-note-20260906T021355Z",
+  "ep-note-20260906T021721Z",
+  "ep-note-20260906T022433Z",
+  "ep-note-20260906T022509Z",
+  "ep-note-20260906T022744Z",
+  "ep-note-20260906T022822Z",
+  "ep-note-20260906T022855Z",
+  "ep-note-20260906T023210Z",
+  "ep-note-20260906T083322Z",
+  "ep-note-20260906T084828Z",
+  "ep-note-20260906T085802Z",
+  "ep-note-20260906T090926Z",
+  "ep-note-20260906T091123Z",
+  "ep-note-20260906T091621Z",
+  "ep-note-20260906T091750Z",
+  "ep-note-20260906T092040Z",
+  "ep-note-20260906T092203Z",
+  "ep-note-20260906T092627Z",
+  "ep-note-20260906T093745Z",
+  "ep-note-20260906T094153Z",
+  "ep-note-20260906T095323Z",
+  "ep-note-20260906T095448Z",
+  "ep-note-20260906T095729Z",
+  "ep-note-20260906T100119Z",
+  "ep-note-20260906T103920Z",
+  "ep-note-20260906T125907Z",
+  "ep-note-20260906T225737Z",
+  "ep-note-20260906T225750Z",
+  "ep-note-20260906T225820Z",
+  "ep-note-20260906T230402Z",
+  "ep-note-20260906T230449Z",
+  "ep-note-20260906T230657Z",
+  "ep-note-20260906T230720Z",
+  "ep-note-20260906T231207Z",
+  "ep-note-20260908T045118Z",
+  "ep-note-20260908T050020Z",
+  "ep-note-20260908T054430Z",
+  "ep-note-20260908T113707Z",
+  "ep-note-20260909T032444Z",
+  "ep-note-20260909T032503Z",
+  "ep-note-20260909T032622Z",
+  "ep-note-20260909T040238Z",
+  "ep-note-20260909T041355Z",
+  "ep-note-20260909T041430Z",
+  "ep-note-20260909T041755Z",
+  "ep-note-20260909T041908Z",
+  "ep-note-20260909T042829Z",
+  "ep-note-20260909T043427Z",
+  "ep-note-20260909T043441Z",
+  "ep-note-20260910T134214Z",
+  "ep-note-20260911T092740Z",
+  "ep-note-20260911T223610Z",
+  "ep-note-20260912T060852Z",
+  "ep-note-20260912T060858Z",
+  "ep-note-20260912T062141Z",
+  "ep-note-20260913T091118Z",
+  "ep-note-20260914T063145Z",
+  "ep-note-20260919T220729Z",
+  "ep-note-20260920T134447Z",
+  "ep-note-20260920T161036Z",
+  "ep-note-20260921T064140Z",
+  "ep-note-20260921T222153Z",
+  "ep-note-20260921T222234Z",
+  "ep-note-20260921T222306Z",
+  "ep-note-20260921T222332Z",
+  "ep-note-20260921T222423Z",
+  "ep-note-20260922T015801Z",
+  "ep-note-20260922T015835Z",
+  "ep-note-20260922T015852Z",
+  "ep-note-20261005T202801Z",
+  "ep-note-20261006T025816Z",
+  "ep-note-20261012T023122Z",
+  "ep-note-20261012T163831Z",
+  "ep-note-20261017T022738Z",
+  "ep-note-20261019T001154Z",
+  "ep-note-20261019T185509Z",
+  "ep-note-20261020T222621Z",
+  "ep-note-20261020T231009Z",
+  "ep-note-20261028T153222Z",
+  "ep-note-20261029T172143Z",
+  "ep-note-20261103T011050Z",
+  "ep-note-20261103T020122Z",
+  "ep-note-20261104T044738Z",
+  "ep-note-20261104T050603Z",
+  "ep-note-20261104T154306Z",
+  "ep-note-20261104T154727Z",
+  "ep-note-20261104T181649Z",
+  "ep-note-20261105T001105Z",
+  "ep-note-20261106T210701Z",
+  "ep-note-20261106T212141Z",
+  "ep-note-20261108T033014Z",
+  "ep-note-20261109T204120Z",
+  "ep-note-20261110T003404Z",
+  "ep-note-20261114T174540Z",
+  "ep-note-20261117T181514Z",
+  "ep-note-20261119T001142Z",
+  "ep-note-20261119T034133Z",
+  "ep-note-20261120T001225Z",
+  "ep-note-20261122T053109Z",
+  "ep-note-20261122T094623Z",
+  "ep-note-20261122T125657Z",
+  "ep-note-20261122T171754Z",
+  "ep-note-20261122T181031Z",
+  "ep-note-20261122T183636Z",
+  "ep-note-20261124T062041Z",
+  "ep-note-20261127T002238Z",
+  "ep-note-20261127T042911Z",
+  "ep-note-20261130T212746Z",
+  "ep-note-20261201T005630Z",
+  "ep-note-20261201T051549Z"
+ ]
+}

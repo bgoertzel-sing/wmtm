@@ -1,0 +1,157 @@
+{
+ "R04": {
+  "old_ids": [
+   "ep-note-20260910T070314Z"
+  ],
+  "new_ids": [
+   "ep-note-20260910T070320Z"
+  ],
+  "old_value_sha12": [
+   "2cdf39c779e5"
+  ],
+  "new_value_sha12": [
+   "6713afa927ae"
+  ],
+  "query_sha12": "93e5482558e3",
+  "set": "real",
+  "kind": "correction"
+ },
+ "R07": {
+  "old_ids": [
+   "ep-note-20260910T112052Z"
+  ],
+  "new_ids": [
+   "ep-note-20260910T182041Z"
+  ],
+  "old_value_sha12": [
+   "b5d75631b20a"
+  ],
+  "new_value_sha12": [
+   "b6b52c0e41dd"
+  ],
+  "query_sha12": "cef26a936fd8",
+  "set": "real",
+  "kind": "correction"
+ },
+ "R14": {
+  "old_ids": [
+   "ep-note-20260911T233641Z"
+  ],
+  "new_ids": [
+   "ep-note-20260912T002444Z"
+  ],
+  "old_value_sha12": [
+   "f2bff73ed601",
+   "37e2f4f11df2"
+  ],
+  "new_value_sha12": [
+   "32e48995f98c"
+  ],
+  "query_sha12": "8172b4162965",
+  "set": "real",
+  "kind": "correction"
+ },
+ "R17": {
+  "old_ids": [
+   "ep-note-20260913T054704Z"
+  ],
+  "new_ids": [
+   "ep-note-20260913T054758Z"
+  ],
+  "old_value_sha12": [
+   "ffc3fe12d299"
+  ],
+  "new_value_sha12": [
+   "0b504d05f71d"
+  ],
+  "query_sha12": "b6449596f806",
+  "set": "real",
+  "kind": "correction"
+ },
+ "R18": {
+  "old_ids": [
+   "ep-note-20260913T054704Z"
+  ],
+  "new_ids": [
+   "ep-note-20260913T054826Z"
+  ],
+  "old_value_sha12": [
+   "ffc3fe12d299"
+  ],
+  "new_value_sha12": [
+   "45f838ce64d0"
+  ],
+  "query_sha12": "5d766e48dd81",
+  "set": "real",
+  "kind": "correction"
+ },
+ "R25": {
+  "old_ids": [
+   "ep-note-20260914T144401Z"
+  ],
+  "new_ids": [
+   "ep-note-20260914T144620Z"
+  ],
+  "old_value_sha12": [
+   "f94a6cabfc49"
+  ],
+  "new_value_sha12": [
+   "1f433ad29ad3"
+  ],
+  "query_sha12": "2e187865c762",
+  "set": "real",
+  "kind": "correction"
+ },
+ "R33": {
+  "old_ids": [
+   "ep-note-20261127T063432Z"
+  ],
+  "new_ids": [
+   "ep-note-20261127T063706Z"
+  ],
+  "old_value_sha12": [
+   "2164cbc14647"
+  ],
+  "new_value_sha12": [
+   "a324e7074e0c"
+  ],
+  "query_sha12": "8c3885a7e547",
+  "set": "real",
+  "kind": "correction"
+ },
+ "R34": {
+  "old_ids": [
+   "ep-note-20261127T203102Z"
+  ],
+  "new_ids": [
+   "ep-note-20261127T203254Z"
+  ],
+  "old_value_sha12": [
+   "2555d448a3a5"
+  ],
+  "new_value_sha12": [
+   "f1e42019aecc"
+  ],
+  "query_sha12": "fee96829cd98",
+  "set": "real",
+  "kind": "correction"
+ },
+ "R35": {
+  "old_ids": [
+   "ep-note-20261127T203254Z"
+  ],
+  "new_ids": [
+   "ep-note-20261127T203751Z"
+  ],
+  "old_value_sha12": [
+   "f1e42019aecc",
+   "b27e383f29c6"
+  ],
+  "new_value_sha12": [
+   "0f7007bbdc8a"
+  ],
+  "query_sha12": "19c540b231e5",
+  "set": "real",
+  "kind": "correction"
+ }
+}

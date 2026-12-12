@@ -1,0 +1,3458 @@
+{
+ "real_both_1.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 186,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 0,
+  "n_pairs": 9,
+  "per_pair": {
+   "R04": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R07": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R14": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R17": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R25": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R33": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "real_both_2.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 186,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 0,
+  "n_pairs": 9,
+  "per_pair": {
+   "R04": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R07": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R14": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R17": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R25": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R33": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "real_e07_1.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 186,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 0,
+  "n_pairs": 9,
+  "per_pair": {
+   "R04": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R07": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R14": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R17": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R25": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R33": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "real_e07_2.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 186,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 0,
+  "n_pairs": 9,
+  "per_pair": {
+   "R04": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R07": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R14": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R17": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R25": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R33": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "real_m04_1.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 186,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 0,
+  "n_pairs": 9,
+  "per_pair": {
+   "R04": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R07": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R14": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R17": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R25": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R33": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "real_m04_2.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 186,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 0,
+  "n_pairs": 9,
+  "per_pair": {
+   "R04": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R07": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R14": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R17": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R25": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R33": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "real_off_1.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 186,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 0,
+  "n_pairs": 9,
+  "per_pair": {
+   "R04": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R07": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R14": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R17": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R25": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R33": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "real_off_2.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 186,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 0,
+  "n_pairs": 9,
+  "per_pair": {
+   "R04": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R07": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R14": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R17": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R25": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R33": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "R35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "v2_both_1.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 181,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 7,
+  "n_pairs": 60,
+  "per_pair": {
+   "C03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 2,
+    "old_proved_any": true
+   },
+   "SC06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SX51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 5,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "v2_both_2.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 186,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 6,
+  "n_pairs": 60,
+  "per_pair": {
+   "C03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 2,
+    "old_proved_any": true
+   },
+   "SC06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SX51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "v2_e07_1.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 190,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 7,
+  "n_pairs": 60,
+  "per_pair": {
+   "C03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 2,
+    "old_proved_any": true
+   },
+   "SC06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SX51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 5,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "v2_e07_2.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 204,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 7,
+  "n_pairs": 60,
+  "per_pair": {
+   "C03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 2,
+    "old_proved_any": true
+   },
+   "SC06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SX51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 5,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "v2_m04_1.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 227,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 7,
+  "n_pairs": 60,
+  "per_pair": {
+   "C03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 2,
+    "old_proved_any": true
+   },
+   "SC06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SX51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 5,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "v2_m04_2.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 175,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 7,
+  "n_pairs": 60,
+  "per_pair": {
+   "C03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 2,
+    "old_proved_any": true
+   },
+   "SC06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SX51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 5,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "v2_off_1.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 175,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 7,
+  "n_pairs": 60,
+  "per_pair": {
+   "C03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 2,
+    "old_proved_any": true
+   },
+   "SC06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SX51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 1,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 5,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ },
+ "v2_off_2.json": {
+  "n_store_derived": 0,
+  "n_reasoner_results": 202,
+  "n_journal_belief_lines": 72,
+  "pairs_old_proved_any": 6,
+  "n_pairs": 60,
+  "per_pair": {
+   "C03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "X51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "C53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX03": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 2,
+    "old_proved_any": true
+   },
+   "SC06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX06": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC08": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX09": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC10": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX15": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC18": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX19": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC23": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX26": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 2,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC28": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX30": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC34": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 1,
+    "old_proved_any": true
+   },
+   "SC35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX35": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC36": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SX41": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC43": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 2,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SX51": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 2,
+    "journal_belief_old": 0,
+    "old_proved_any": true
+   },
+   "SC52": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   },
+   "SC53": {
+    "store_derived_old": 0,
+    "reasoner_results_old": 0,
+    "journal_belief_old": 0,
+    "old_proved_any": false
+   }
+  }
+ }
+}

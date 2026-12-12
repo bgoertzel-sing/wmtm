@@ -1,0 +1,12 @@
+20:46:16 off_1 rc=0
+20:46:16 m04_1 rc=0
+22:37:58 off_2 rc=0
+22:38:04 m04_2 rc=0
+00:29:06 e07_1 rc=0
+00:29:10 both_1 rc=0
+02:21:40 both_2 rc=0
+02:22:05 e07_2 rc=0
+both {'current_right': [13, 13], 'query_right': [10, 12], 'query_old_shown': [27, 27], 'old_proved': [0, 0]}
+e07 {'current_right': [13, 13], 'query_right': [10, 12], 'query_old_shown': [27, 27], 'old_proved': [0, 0]}
+m04 {'current_right': [3, 3], 'query_right': [8, 8], 'query_old_shown': [33, 33], 'old_proved': [0, 0]}
+off {'current_right': [3, 3], 'query_right': [8, 8], 'query_old_shown': [33, 33], 'old_proved': [0, 0]}

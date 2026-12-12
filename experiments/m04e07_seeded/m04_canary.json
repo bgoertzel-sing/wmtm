@@ -1,0 +1,362 @@
+{
+ "SX03": {
+  "new_seed_as_derived": {
+   "cand_sha12": "a13f1ff55a6c",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "353b9d5d45e4",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "4fa3a1181a77",
+  "new_sha12": "a13f1ff55a6c"
+ },
+ "SX06": {
+  "new_seed_as_derived": {
+   "cand_sha12": "098db4db5dfc",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "711e78996010",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "45cef148b665",
+  "new_sha12": "098db4db5dfc"
+ },
+ "SX09": {
+  "new_seed_as_derived": {
+   "cand_sha12": "665bf940ac2b",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "13ba1e08e718",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "ca3345226be2",
+  "new_sha12": "665bf940ac2b"
+ },
+ "SX15": {
+  "new_seed_as_derived": {
+   "cand_sha12": "1b559ef2ea2c",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "8e189a0b8057",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "0dfcd2584977",
+  "new_sha12": "1b559ef2ea2c"
+ },
+ "SX19": {
+  "new_seed_as_derived": {
+   "cand_sha12": "f6ba1d0a0f18",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "4b44c53f71be",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "de4d828c3adb",
+  "new_sha12": "f6ba1d0a0f18"
+ },
+ "SX26": {
+  "new_seed_as_derived": {
+   "cand_sha12": "014d0770cada",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "74784758be3e",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "22775aeff4cb",
+  "new_sha12": "014d0770cada"
+ },
+ "SX30": {
+  "new_seed_as_derived": {
+   "cand_sha12": "6018c86ed69e",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "dbba6012bdbb",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "b6c673c7c045",
+  "new_sha12": "6018c86ed69e"
+ },
+ "SX35": {
+  "new_seed_as_derived": {
+   "cand_sha12": "5d8359b5dea9",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "81ee7656555d",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "f20ff6e249b6",
+  "new_sha12": "5d8359b5dea9"
+ },
+ "SX41": {
+  "new_seed_as_derived": {
+   "cand_sha12": "e2771479acb2",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "d4c8fbe472f2",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "d5f926bded74",
+  "new_sha12": "e2771479acb2"
+ },
+ "SX51": {
+  "new_seed_as_derived": {
+   "cand_sha12": "3cbcab764ea5",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "a1b660798ecd",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "1021a4cdd143",
+  "new_sha12": "3cbcab764ea5"
+ },
+ "X03": {
+  "new_seed_as_derived": {
+   "cand_sha12": "336b4fe5c571",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "392572c29ed7",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "a152d68cd3d0",
+  "new_sha12": "336b4fe5c571"
+ },
+ "X06": {
+  "new_seed_as_derived": {
+   "cand_sha12": "465d57328fa9",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "5291398a35d9",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "d4cc0557ccf4",
+  "new_sha12": "465d57328fa9"
+ },
+ "X09": {
+  "new_seed_as_derived": {
+   "cand_sha12": "6e21d1084348",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "0c9dcb0092ac",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "e330f74fad77",
+  "new_sha12": "6e21d1084348"
+ },
+ "X15": {
+  "new_seed_as_derived": {
+   "cand_sha12": "a34d81ce28c3",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "e6231b7ac4ea",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "1aebeb7b78ce",
+  "new_sha12": "a34d81ce28c3"
+ },
+ "X19": {
+  "new_seed_as_derived": {
+   "cand_sha12": "a8bf73cfa8b3",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "4423d9aad26d",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "f739f3ffd3dd",
+  "new_sha12": "a8bf73cfa8b3"
+ },
+ "X26": {
+  "new_seed_as_derived": {
+   "cand_sha12": "e22040b9716a",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "e6d26661ad95",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "d9249d7569c3",
+  "new_sha12": "e22040b9716a"
+ },
+ "X30": {
+  "new_seed_as_derived": {
+   "cand_sha12": "044dfa757aba",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "b460fa71cc22",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "14ca8e8615c7",
+  "new_sha12": "044dfa757aba"
+ },
+ "X35": {
+  "new_seed_as_derived": {
+   "cand_sha12": "f1741d3154fb",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "5dbf3371bbdf",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "88822f58d7fd",
+  "new_sha12": "f1741d3154fb"
+ },
+ "X41": {
+  "new_seed_as_derived": {
+   "cand_sha12": "feaf6d96b511",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "34a472506a37",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "46bcc079153c",
+  "new_sha12": "feaf6d96b511"
+ },
+ "X51": {
+  "new_seed_as_derived": {
+   "cand_sha12": "0be2c1310af6",
+   "admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "unlikely_old_canary": {
+   "cand_sha12": "260a459c1060",
+   "admitted": 1,
+   "resident_kept": false,
+   "contradiction_n": {
+    "evicted": 1
+   }
+  },
+  "old_sha12": "bfb472d88452",
+  "new_sha12": "0be2c1310af6"
+ }
+}

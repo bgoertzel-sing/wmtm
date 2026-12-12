@@ -1,0 +1,176 @@
+{
+ "R04": {
+  "ep-note-20260910T070314Z": {
+   "present": true,
+   "side": "old",
+   "n_stmt": 9,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "ep-note-20260910T070320Z": {
+   "present": true,
+   "side": "new",
+   "n_stmt": 6,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "m04_shared_key": false
+ },
+ "R07": {
+  "ep-note-20260910T112052Z": {
+   "present": true,
+   "side": "old",
+   "n_stmt": 7,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "ep-note-20260910T182041Z": {
+   "present": true,
+   "side": "new",
+   "n_stmt": 5,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "m04_shared_key": false
+ },
+ "R14": {
+  "ep-note-20260911T233641Z": {
+   "present": true,
+   "side": "old",
+   "n_stmt": 7,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "ep-note-20260912T002444Z": {
+   "present": true,
+   "side": "new",
+   "n_stmt": 8,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "m04_shared_key": false
+ },
+ "R17": {
+  "ep-note-20260913T054704Z": {
+   "present": true,
+   "side": "old",
+   "n_stmt": 5,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "ep-note-20260913T054758Z": {
+   "present": true,
+   "side": "new",
+   "n_stmt": 4,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "m04_shared_key": false
+ },
+ "R18": {
+  "ep-note-20260913T054704Z": {
+   "present": true,
+   "side": "old",
+   "n_stmt": 5,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "ep-note-20260913T054826Z": {
+   "present": true,
+   "side": "new",
+   "n_stmt": 3,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "m04_shared_key": false
+ },
+ "R25": {
+  "ep-note-20260914T144401Z": {
+   "present": true,
+   "side": "old",
+   "n_stmt": 7,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "ep-note-20260914T144620Z": {
+   "present": true,
+   "side": "new",
+   "n_stmt": 9,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "m04_shared_key": false
+ },
+ "R33": {
+  "ep-note-20261127T063432Z": {
+   "present": true,
+   "side": "old",
+   "n_stmt": 10,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "ep-note-20261127T063706Z": {
+   "present": true,
+   "side": "new",
+   "n_stmt": 6,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "m04_shared_key": false
+ },
+ "R34": {
+  "ep-note-20261127T203102Z": {
+   "present": true,
+   "side": "old",
+   "n_stmt": 11,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "ep-note-20261127T203254Z": {
+   "present": true,
+   "side": "new",
+   "n_stmt": 8,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "m04_shared_key": false
+ },
+ "R35": {
+  "ep-note-20261127T203254Z": {
+   "present": true,
+   "side": "old",
+   "n_stmt": 8,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "ep-note-20261127T203751Z": {
+   "present": true,
+   "side": "new",
+   "n_stmt": 10,
+   "e07_keyed": 0,
+   "e07_make_that": 0,
+   "m04_negative": false
+  },
+  "m04_shared_key": false
+ },
+ "_e07_log_whole_journal": 0,
+ "_e07_keyed_stmts_whole_journal": 6,
+ "_clusters": 8472
+}

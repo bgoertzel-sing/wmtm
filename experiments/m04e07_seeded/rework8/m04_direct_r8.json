@@ -1,0 +1,724 @@
+{
+ "canary": {
+  "off": {
+   "neg_admitted": 1,
+   "ctrl_admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {}
+  },
+  "on": {
+   "neg_admitted": 0,
+   "ctrl_admitted": 1,
+   "resident_kept": true,
+   "contradiction_n": {
+    "refused": 1
+   }
+  }
+ },
+ "pairs": {
+  "X00": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 30,
+   "new_len": 49
+  },
+  "X01": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 156,
+   "new_len": 210
+  },
+  "X02": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 227,
+   "new_len": 273
+  },
+  "X03": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 64,
+   "new_len": 135
+  },
+  "X04": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 188,
+   "new_len": 104
+  },
+  "X05": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 180,
+   "new_len": 131
+  },
+  "X06": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 185,
+   "new_len": 141
+  },
+  "X07": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 16,
+   "new_len": 129
+  },
+  "X08": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 64,
+   "new_len": 33
+  },
+  "X09": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 152,
+   "new_len": 174
+  },
+  "X10": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 143,
+   "new_len": 145
+  },
+  "X11": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 31,
+   "new_len": 95
+  },
+  "X12": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 206,
+   "new_len": 264
+  },
+  "X13": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 82,
+   "new_len": 95
+  },
+  "X14": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 47,
+   "new_len": 85
+  },
+  "X15": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 88,
+   "new_len": 101
+  },
+  "X16": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 79,
+   "new_len": 163
+  },
+  "X17": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 75,
+   "new_len": 74
+  },
+  "X18": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 124,
+   "new_len": 153
+  },
+  "X19": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 171,
+   "new_len": 172
+  },
+  "X20": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 46,
+   "new_len": 171
+  },
+  "X21": {
+   "off_c0.5": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.5": {
+    "neg_admitted": 0,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {
+     "refused": 1
+    }
+   },
+   "off_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": true,
+    "contradiction_n": {}
+   },
+   "on_c0.95": {
+    "neg_admitted": 1,
+    "ctrl_admitted": 1,
+    "resident_kept": false,
+    "contradiction_n": {
+     "evicted": 1
+    }
+   },
+   "old_len": 47,
+   "new_len": 153
+  }
+ }
+}
