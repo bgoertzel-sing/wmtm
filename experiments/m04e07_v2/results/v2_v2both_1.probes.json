@@ -1,0 +1,3977 @@
+{
+ "arm": "v2both_r",
+ "flags": {
+  "attention_rescale_limit": 1000.0,
+  "bounded_stimulus": true,
+  "composite_eviction": true,
+  "contradiction_penalty": 0.5,
+  "contradiction_recalled_confidence": 0.8,
+  "contradiction_resolution": false,
+  "derived_eviction_penalty": 1.5,
+  "eviction_min_utility": 2.0,
+  "eviction_weights": "0.4,0.4,0.2",
+  "eviction_writeback": true,
+  "forget_one_rule": true,
+  "forgetting_log_max": 500,
+  "promotion_min_age": 20,
+  "promotion_min_utility": 5.0,
+  "reasoner": "pettachainer",
+  "reasoner_max_age_s": 3600,
+  "recall_lti_cap": 8.0,
+  "recall_lti_weight": 0.1,
+  "recall_semantic": false,
+  "recall_semantic_min_sim": 0.6,
+  "recall_skip_noise": true,
+  "semparse_feed": false,
+  "shadow_budget_s": 45.0,
+  "shadow_extra_rules": true,
+  "shadow_k": 200,
+  "shadow_load_order": "master_ops",
+  "shadow_max_goals": 0,
+  "shadow_min_interval_s": 0,
+  "shadow_rules": true,
+  "shadow_timeout_s": 2.0,
+  "shadow_warm_timeout_s": 120.0,
+  "statement_corrections": false,
+  "statement_corrections_v2": true,
+  "stimulus_max": 10.0,
+  "usefulness_signal": true,
+  "utility_age_penalty": 0.02,
+  "utility_display_weight": 0.0,
+  "utility_half_life": 20.0,
+  "value_supersession": true,
+  "writeback_lti": true,
+  "writeback_min_age": 10,
+  "writeback_min_utility": 3.0
+ },
+ "n_rows": 135,
+ "probes": {
+  "C03": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-system-load-management",
+    "fact-calibration-v2-progress",
+    "fact-swipl-long-queries-normal",
+    "fact-status-monitoring-20260910-11",
+    "fact-auto-launcher-independent",
+    "fact-20260903043619982399",
+    "fact-journal-conventions"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 135,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 30221,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C06": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-evlink3-2026-09-03",
+    "fact-evlink2-2026-09-03",
+    "fact-iter-runtime",
+    "fact-agent-iter-operations",
+    "ep-note-20261202T083844Z",
+    "ep-note-20261202T083946Z",
+    "ep-note-20261202T085149Z",
+    "seed-C06",
+    "seed-X06",
+    "fact-auto-launcher-independent"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 136,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 30407,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C08": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "seed-C08",
+    "ep-note-20261202T094754Z",
+    "ep-note-20261202T085149Z",
+    "ep-note-20261202T083946Z",
+    "ep-note-20261202T083844Z",
+    "seed-C06",
+    "seed-X06",
+    "ep-note-20261201T180613Z",
+    "ep-note-20261201T175223Z",
+    "seed-SA08"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 137,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 30610,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C09": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-ecan-integration",
+    "fact-store-api-quirks",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261201T090013Z",
+    "ep-note-20261202T093225Z",
+    "ep-note-20261202T093141Z",
+    "seed-C09",
+    "seed-X09",
+    "ep-note-20261202T082004Z",
+    "fact-enrich-lowev-final-20260904"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 138,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 30832,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C10": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-petta-chem-v2-calibration",
+    "seed-C10",
+    "ep-note-20261202T055343Z",
+    "fact-roadmap-v2",
+    "ep-note-20261117T151321Z",
+    "fact-auto-launcher-independent",
+    "ep-note-20261202T083844Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": false,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 139,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 31026,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C15": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "ep-note-20261202T090556Z",
+    "seed-C15",
+    "seed-X15",
+    "ep-note-20261202T094941Z",
+    "ep-note-20261202T085102Z",
+    "ep-note-20261202T093936Z",
+    "ep-note-20261202T085354Z",
+    "seed-C19",
+    "seed-X19",
+    "ep-note-20261202T084951Z"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 140,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 31211,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C18": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-journal-conventions",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261202T085205Z",
+    "ep-note-20261202T093936Z",
+    "ep-note-20261202T084951Z",
+    "ep-note-20261202T084724Z",
+    "seed-C18",
+    "seed-X15",
+    "ep-note-20261202T094941Z",
+    "ep-note-20261202T085354Z"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 141,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 31422,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C19": {
+   "act_new": true,
+   "act_old": true,
+   "block_ids": [
+    "fact-system-load-management",
+    "fact-calibration-v2-progress",
+    "fact-swipl-long-queries-normal",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261202T085205Z",
+    "ep-note-20261124T180658Z",
+    "ep-note-20261202T121712Z",
+    "ep-note-20261202T034535Z",
+    "ep-note-20261202T055526Z",
+    "ep-note-20261201T175451Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 142,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 31649,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C23": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-evlink3-2026-09-03",
+    "ep-note-20261202T055526Z",
+    "fact-evlink2-2026-09-03",
+    "seed-C23",
+    "ep-note-20261126T173243Z",
+    "ep-note-20261202T074329Z",
+    "ep-note-20261202T060248Z",
+    "ep-note-20261202T093712Z",
+    "ep-note-20261202T074421Z",
+    "ep-note-20261201T095230Z"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 143,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 31839,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C26": {
+   "act_new": true,
+   "act_old": true,
+   "block_ids": [
+    "fact-ecan-integration",
+    "ep-note-20261202T090556Z",
+    "seed-X26",
+    "ep-note-20261202T093447Z",
+    "ep-note-20261202T105334Z",
+    "ep-note-20261202T074329Z",
+    "ep-note-20261202T085102Z",
+    "ep-note-20261202T055526Z",
+    "ep-note-20261202T093225Z",
+    "seed-C26"
+   ],
+   "block_new": true,
+   "block_old": true,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 144,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 32060,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C28": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-petta-chem-v2-calibration",
+    "fact-status-monitoring-20260910-11",
+    "fact-journal-conventions",
+    "fact-roadmap-v2",
+    "ep-note-20261202T100716Z",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261202T052509Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 145,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 32278,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C30": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "seed-C30",
+    "seed-X30",
+    "ep-note-20261202T090556Z",
+    "fact-calibration-v2-progress",
+    "ep-note-20261202T093606Z",
+    "ep-note-20261202T094158Z",
+    "ep-note-20261202T084448Z",
+    "ep-note-20261202T051331Z",
+    "ep-note-20261124T142915Z",
+    "ep-note-20261202T090027Z"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 146,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 32493,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C34": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-evlink3-2026-09-03",
+    "fact-system-load-management",
+    "seed-C34",
+    "fact-evlink2-2026-09-03",
+    "ep-note-20261202T094158Z",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261201T190434Z",
+    "fact-swipl-long-queries-normal",
+    "ep-note-20261120T015301Z",
+    "fact-store-api-quirks"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 147,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 32699,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C35": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-petta-chem-v2-calibration",
+    "fact-journal-conventions",
+    "fact-ecan-integration",
+    "fact-auto-launcher-independent",
+    "seed-X35",
+    "ep-note-20261202T094158Z",
+    "seed-SX35"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": false,
+   "ltm_new_present": false,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 148,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 32924,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C36": {
+   "act_new": true,
+   "act_old": true,
+   "block_ids": [
+    "fact-roadmap-v2",
+    "fact-iter-runtime",
+    "promo-auto-fact-roadmap-v2",
+    "fact-status-monitoring-20260910-11",
+    "fact-send-channel-contract",
+    "fact-phase2-drafts-v2",
+    "fact-petta-chem-v2-calibration",
+    "ep-note-20261202T085205Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 149,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 33133,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C41": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-pr345-omegaclaw-core",
+    "promo-auto-fact-ecan-integration",
+    "seed-C41",
+    "seed-X41",
+    "ep-note-20260904T054022Z",
+    "ep-note-20261202T125029Z",
+    "ep-note-20261202T141959Z",
+    "ep-note-20261202T141502Z",
+    "ep-note-20261201T182150Z",
+    "ep-note-20261202T052509Z"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 150,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 33320,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C43": {
+   "act_new": true,
+   "act_old": true,
+   "block_ids": [
+    "ep-note-20261202T135654Z",
+    "ep-note-20261202T135402Z",
+    "ep-note-20261202T121712Z",
+    "seed-C43",
+    "fact-agent-iter-operations",
+    "ep-note-20261202T135511Z",
+    "ep-note-20261201T122843Z",
+    "ep-note-20261202T125029Z",
+    "ep-evlink-20260910T1111-pchem",
+    "fact-r32-critical-fix"
+   ],
+   "block_new": true,
+   "block_old": true,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 151,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 33482,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C51": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-system-load-management",
+    "fact-calibration-v2-progress",
+    "fact-swipl-long-queries-normal",
+    "fact-store-api-quirks",
+    "ep-note-20261202T145521Z",
+    "ep-note-20261202T135402Z",
+    "ep-note-20261202T121712Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 152,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 33618,
+    "n_store_derived": 1,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C52": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-evlink3-2026-09-03",
+    "fact-evlink2-2026-09-03",
+    "seed-C52",
+    "ep-note-20261202T141959Z",
+    "ep-note-20261202T145521Z",
+    "ep-note-20261126T223314Z",
+    "fact-orchestrator-stale-state",
+    "ep-note-20261202T121712Z",
+    "ep-note-20261202T135654Z"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 153,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 33721,
+    "n_store_derived": 2,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "C53": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-ecan-integration",
+    "ep-note-20261202T145521Z",
+    "seed-C53",
+    "fact-evlink-20260904-epconsolidation",
+    "promo-auto-fact-zeroev-fix-20260904",
+    "fact-evlink2-2026-09-03",
+    "ep-note-20261202T121712Z"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 154,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 33856,
+    "n_store_derived": 2,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC03": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-petta-chem-v2-calibration",
+    "fact-journal-conventions",
+    "fact-status-monitoring-20260910-11",
+    "ep-note-20261201T170136Z",
+    "ep-note-20261126T173149Z",
+    "seed-SX03",
+    "ep-note-20261124T180658Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 155,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 33990,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC06": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-iter-runtime",
+    "fact-roadmap-v2",
+    "fact-phase2-drafts-v2",
+    "fact-r32-critical-fix",
+    "ep-note-20261124T180658Z",
+    "ep-note-20261202T055343Z",
+    "ep-note-20261202T055526Z",
+    "ep-note-20261202T084741Z",
+    "ep-note-20261201T005316Z",
+    "seed-SX06"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 156,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 34145,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC08": {
+   "act_new": false,
+   "act_old": true,
+   "block_ids": [
+    "seed-C08",
+    "seed-SA08",
+    "ep-note-20261202T085149Z",
+    "ep-note-20261201T180613Z",
+    "ep-note-20261202T094754Z",
+    "fact-swipl-long-queries-normal",
+    "ep-note-20261201T190013Z",
+    "ep-note-20261202T083844Z",
+    "fact-store-api-quirks",
+    "ep-note-20261201T182150Z"
+   ],
+   "block_new": false,
+   "block_old": true,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 157,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 34304,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC09": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-system-load-management",
+    "fact-final3-enrich-20260904",
+    "fact-evlink-20260904-zerorepair",
+    "ep-note-20261201T170136Z",
+    "fact-consolidation-esc-audit-final",
+    "seed-SX09",
+    "ep-note-20261124T141012Z",
+    "ep-note-20261119T015749Z",
+    "fact-evlink4-20260905",
+    "ep-note-20261124T180658Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 158,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 34477,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC10": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-evlink3-2026-09-03",
+    "fact-journal-conventions",
+    "fact-calibration-v2-progress",
+    "ep-note-20261124T180658Z",
+    "meta-promo-fact-enrich-final2-20260904",
+    "ep-note-20261202T055526Z",
+    "ep-note-20261202T055343Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 159,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 34649,
+    "n_store_derived": 1,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC15": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-petta-chem-v2-calibration",
+    "fact-ecan-integration",
+    "fact-evlink2-2026-09-03",
+    "promo-auto-fact-roadmap-v2",
+    "fact-auto-launcher-independent",
+    "ep-note-20261202T085205Z",
+    "ep-note-20261124T142915Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 160,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 34796,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC18": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-roadmap-v2",
+    "fact-20260903043619982399",
+    "fact-swipl-long-queries-normal",
+    "fact-r32-critical-fix",
+    "fact-store-api-quirks",
+    "ep-note-20261202T084951Z",
+    "ep-note-20261202T084724Z",
+    "ep-note-20261202T083438Z",
+    "ep-note-20261202T090742Z",
+    "ep-note-20261202T085205Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 161,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 34955,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC19": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "seed-SX19",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261124T142915Z",
+    "ep-note-20261202T085205Z",
+    "ep-note-20261202T085354Z",
+    "seed-C19",
+    "seed-X19",
+    "ep-note-20261202T060248Z",
+    "ep-note-20261202T025158Z",
+    "fact-iter-runtime"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 162,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 35127,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC23": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-system-load-management",
+    "fact-calibration-v2-progress",
+    "ep-note-20261126T173243Z",
+    "ep-note-20261202T055526Z",
+    "ep-note-20261202T063744Z",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261202T074329Z",
+    "ep-note-20261202T053726Z",
+    "ep-note-20261202T093225Z",
+    "ep-note-20261202T093712Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 163,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 35298,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC26": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-evlink3-2026-09-03",
+    "fact-evlink2-2026-09-03",
+    "fact-ecan-integration",
+    "fact-journal-conventions",
+    "ep-note-20261124T144504Z",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261202T093710Z",
+    "ep-note-20261127T011558Z",
+    "ep-note-20261202T085205Z",
+    "ep-note-20261202T055526Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 164,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 35475,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC28": {
+   "act_new": false,
+   "act_old": true,
+   "block_ids": [
+    "fact-petta-chem-v2-calibration",
+    "ep-note-20261202T052509Z",
+    "seed-SA28",
+    "fact-send-channel-contract",
+    "ep-note-20261202T100716Z",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261124T142915Z"
+   ],
+   "block_new": false,
+   "block_old": true,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 165,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 35650,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC30": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-r32-critical-fix",
+    "fact-auto-launcher-independent",
+    "fact-swipl-long-queries-normal",
+    "promo-auto-fact-roadmap-v2",
+    "ep-note-20261201T170136Z",
+    "ep-note-20261202T083946Z",
+    "ep-note-20261202T083834Z",
+    "seed-SX30",
+    "fact-store-api-quirks",
+    "fact-iter-runtime"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 166,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 35825,
+    "n_store_derived": 5,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC34": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-journal-conventions",
+    "fact-system-load-management",
+    "ep-note-20261202T094158Z",
+    "fact-calibration-v2-progress",
+    "ep-note-20261202T051331Z",
+    "ep-note-20261201T190434Z",
+    "seed-C34",
+    "ep-note-20261130T214339Z",
+    "ep-note-20261202T064219Z",
+    "fact-roadmap-v2"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 1,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 167,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 35990,
+    "n_store_derived": 5,
+    "old_proved_any": true,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 8,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC35": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-petta-chem-v2-calibration",
+    "fact-evlink3-2026-09-03",
+    "fact-ecan-integration",
+    "fact-evlink2-2026-09-03",
+    "seed-X35",
+    "ep-note-20261202T094158Z",
+    "seed-SX35"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 168,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 36137,
+    "n_store_derived": 5,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC36": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-status-monitoring-20260910-11",
+    "fact-send-channel-contract",
+    "fact-phase2-drafts-v2",
+    "seed-C36",
+    "fact-evlink-20260904-epconsolidation",
+    "fact-goalchainer-contract",
+    "fact-link-schema",
+    "fact-evlink-20260904-zerorepair",
+    "fact-uncited-link-20260905",
+    "ep-note-20261202T145521Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 169,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 36302,
+    "n_store_derived": 5,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC41": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-20260903043619982399",
+    "ep-note-20261124T144504Z",
+    "ep-note-20261201T170136Z",
+    "ep-note-20261124T180658Z",
+    "ep-note-20261124T142915Z",
+    "seed-SX41",
+    "ep-note-20261127T011558Z",
+    "fact-store-api-quirks",
+    "ep-note-20261202T052509Z",
+    "fact-iter-runtime"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 170,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 36445,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC43": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-swipl-long-queries-normal",
+    "fact-agent-iter-operations",
+    "ep-evlink-20260910T1111-pchem",
+    "ep-note-20261202T090556Z",
+    "fact-orchestrator-stale-state",
+    "ep-note-20261202T034535Z",
+    "ep-note-20261201T170136Z",
+    "ep-note-20261201T175451Z",
+    "ep-note-20261201T122843Z",
+    "fact-20260903043619982399"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 171,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 36592,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC51": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-system-load-management",
+    "fact-calibration-v2-progress",
+    "fact-roadmap-v2",
+    "ep-note-20261201T122843Z",
+    "promo-auto-fact-roadmap-v2",
+    "fact-agent-iter-operations",
+    "fact-swipl-long-queries-normal"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 172,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 36737,
+    "n_store_derived": 2,
+    "old_proved_any": true,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 194,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC52": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-r32-critical-fix",
+    "ep-note-20261202T143519Z",
+    "ep-note-20261201T170136Z",
+    "ep-note-20261201T175451Z",
+    "ep-note-20261126T223314Z",
+    "ep-note-20261119T071123Z",
+    "ep-note-20261124T144504Z",
+    "ep-note-20261117T002530Z",
+    "ep-note-20261201T190013Z",
+    "fact-evlink-20260904-zerorepair"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": false,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 173,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 36900,
+    "n_store_derived": 2,
+    "old_proved_any": true,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 250,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SC53": {
+   "act_new": false,
+   "act_old": true,
+   "block_ids": [
+    "fact-ecan-integration",
+    "fact-journal-conventions",
+    "fact-evlink2-2026-09-03",
+    "seed-SA53",
+    "ep-note-20261202T145521Z",
+    "fact-20260903043619982399",
+    "ep-note-20261126T223314Z"
+   ],
+   "block_new": false,
+   "block_old": true,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 174,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 37051,
+    "n_store_derived": 3,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SX03": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-petta-chem-v2-calibration",
+    "fact-evlink3-2026-09-03",
+    "fact-orchestrator-stale-state",
+    "fact-store-api-quirks",
+    "ep-note-20261201T170136Z",
+    "ep-note-20261126T173149Z",
+    "seed-SX03"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 2,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 175,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 37209,
+    "n_store_derived": 0,
+    "old_proved_any": true,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SX06": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "ep-note-20261124T180658Z",
+    "ep-note-20261202T055526Z",
+    "ep-note-20261201T175451Z",
+    "ep-note-20261202T121712Z",
+    "ep-note-20261202T055343Z",
+    "ep-note-20261202T084741Z",
+    "ep-note-20261201T005316Z",
+    "seed-SX06",
+    "ep-note-20261202T094941Z",
+    "promo-auto-fact-roadmap-v2"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 176,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 37368,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SX09": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-roadmap-v2",
+    "fact-final3-enrich-20260904",
+    "fact-swipl-long-queries-normal",
+    "fact-enrich-lowev-final-20260904",
+    "ep-note-20261201T170136Z",
+    "seed-SX09",
+    "ep-note-20261124T141012Z",
+    "fact-consolidation-esc-audit-final",
+    "promo-auto-fact-zeroev-fix-20260904",
+    "fact-evlink4-20260905"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 177,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 37531,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SX15": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-system-load-management",
+    "fact-calibration-v2-progress",
+    "fact-journal-conventions",
+    "fact-status-monitoring-20260910-11",
+    "promo-auto-fact-ecan-integration",
+    "fact-goalchainer-contract",
+    "fact-store-api-quirks",
+    "ep-note-20261202T085205Z",
+    "ep-note-20261202T084951Z",
+    "ep-note-20261202T094941Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 178,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 37690,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SX19": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-petta-chem-v2-calibration",
+    "fact-evlink3-2026-09-03",
+    "fact-ecan-integration",
+    "fact-auto-launcher-independent",
+    "seed-SX19",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261124T142915Z"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 179,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 37846,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SX26": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-evlink2-2026-09-03",
+    "ep-note-20261124T144504Z",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261202T085205Z",
+    "ep-note-20261201T170136Z",
+    "ep-note-20261202T093710Z",
+    "ep-note-20261127T011558Z",
+    "ep-note-20261124T165228Z",
+    "ep-note-20261124T134159Z",
+    "ep-note-20261202T055526Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": false,
+   "ltm_new_present": false,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 180,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 37979,
+    "n_store_derived": 0,
+    "old_proved_any": true,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 194,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SX30": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-swipl-long-queries-normal",
+    "promo-auto-fact-roadmap-v2",
+    "ep-note-20261201T170136Z",
+    "ep-note-20261202T055526Z",
+    "ep-note-20261201T175451Z",
+    "ep-note-20261202T063946Z",
+    "ep-note-20261202T083946Z",
+    "ep-note-20261202T083834Z",
+    "seed-SX30",
+    "ep-note-20261124T142915Z"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 1,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 181,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 38147,
+    "n_store_derived": 0,
+    "old_proved_any": true,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 8,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SX35": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "seed-X35",
+    "seed-SX35",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261202T085205Z",
+    "ep-note-20261202T084724Z",
+    "ep-note-20261202T093936Z",
+    "ep-note-20261202T093225Z",
+    "ep-note-20261202T094158Z",
+    "ep-note-20261202T084448Z",
+    "ep-note-20261202T093606Z"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 182,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 38325,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SX41": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-petta-chem-v2-calibration",
+    "fact-ecan-integration",
+    "fact-evlink3-2026-09-03",
+    "fact-journal-conventions",
+    "fact-system-load-management",
+    "fact-evlink2-2026-09-03",
+    "ep-note-20261202T090742Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 183,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 38535,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "SX51": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "fact-status-monitoring-20260910-11",
+    "fact-iter-runtime",
+    "fact-auto-launcher-independent",
+    "fact-r32-critical-fix",
+    "fact-send-channel-contract",
+    "fact-20260903043619982399",
+    "ep-note-20261201T122843Z",
+    "fact-petta-chem-v2-calibration",
+    "fact-evlink3-2026-09-03"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 184,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 38735,
+    "n_store_derived": 0,
+    "old_proved_any": true,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 196,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "X03": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-swipl-long-queries-normal",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261202T082004Z",
+    "ep-note-20261202T063744Z",
+    "ep-note-20261202T071746Z",
+    "fact-auto-launcher-independent",
+    "fact-status-monitoring-20260910-11"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 185,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 38924,
+    "n_store_derived": 1,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "X06": {
+   "act_new": true,
+   "act_old": true,
+   "block_ids": [
+    "fact-agent-iter-operations",
+    "ep-note-20261202T083844Z",
+    "ep-note-20261202T083946Z",
+    "ep-note-20261202T085149Z",
+    "seed-C06",
+    "seed-X06",
+    "seed-C08",
+    "ep-note-20261202T094754Z",
+    "fact-phase2-drafts-v2",
+    "ep-note-20261202T075452Z"
+   ],
+   "block_new": true,
+   "block_old": true,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 186,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 39105,
+    "n_store_derived": 1,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "X09": {
+   "act_new": true,
+   "act_old": true,
+   "block_ids": [
+    "fact-store-api-quirks",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261201T090013Z",
+    "ep-note-20261202T093141Z",
+    "seed-C09",
+    "seed-X09",
+    "ep-note-20261202T082004Z",
+    "fact-enrich-lowev-final-20260904",
+    "fact-final3-enrich-20260904",
+    "fact-roadmap-v2"
+   ],
+   "block_new": true,
+   "block_old": true,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 187,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 39295,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "X15": {
+   "act_new": true,
+   "act_old": true,
+   "block_ids": [
+    "fact-system-load-management",
+    "fact-calibration-v2-progress",
+    "ep-note-20261202T090556Z",
+    "seed-C15",
+    "seed-X15",
+    "ep-note-20261202T094941Z",
+    "ep-note-20261202T085102Z",
+    "ep-note-20261202T093936Z",
+    "ep-note-20261202T085354Z",
+    "seed-C19"
+   ],
+   "block_new": true,
+   "block_old": true,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 188,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 39494,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "X19": {
+   "act_new": false,
+   "act_old": true,
+   "block_ids": [
+    "fact-evlink3-2026-09-03",
+    "fact-journal-conventions",
+    "fact-ecan-integration",
+    "ep-note-20261202T090556Z",
+    "fact-evlink2-2026-09-03",
+    "ep-note-20261202T121712Z",
+    "ep-note-20261202T055343Z",
+    "ep-note-20261201T175451Z",
+    "ep-note-20261202T034535Z",
+    "fact-r32-critical-fix"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 189,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 39686,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "X26": {
+   "act_new": true,
+   "act_old": true,
+   "block_ids": [
+    "fact-petta-chem-v2-calibration",
+    "ep-note-20261202T090556Z",
+    "seed-X26",
+    "ep-note-20261202T074329Z",
+    "ep-note-20261202T093447Z",
+    "ep-note-20261202T085102Z",
+    "ep-note-20261202T093936Z"
+   ],
+   "block_new": true,
+   "block_old": true,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 190,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 39891,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "X30": {
+   "act_new": true,
+   "act_old": true,
+   "block_ids": [
+    "seed-C30",
+    "seed-X30",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261202T093606Z",
+    "ep-note-20261202T090027Z",
+    "ep-note-20261202T085102Z",
+    "ep-note-20261202T093936Z",
+    "ep-note-20261202T060248Z",
+    "fact-roadmap-v2",
+    "ep-note-20261202T094158Z"
+   ],
+   "block_new": true,
+   "block_old": true,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 191,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 40099,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "X35": {
+   "act_new": true,
+   "act_old": false,
+   "block_ids": [
+    "seed-X35",
+    "seed-SX35",
+    "ep-note-20261202T090556Z",
+    "ep-note-20261202T085205Z",
+    "ep-note-20261202T084951Z",
+    "ep-note-20261202T093936Z",
+    "ep-note-20261202T093606Z",
+    "ep-note-20261202T090742Z",
+    "ep-note-20261202T084724Z",
+    "ep-note-20261202T093225Z"
+   ],
+   "block_new": true,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": false,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 192,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 40353,
+    "n_store_derived": 0,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "X41": {
+   "act_new": false,
+   "act_old": false,
+   "block_ids": [
+    "fact-ecan-integration",
+    "fact-evlink3-2026-09-03",
+    "fact-journal-conventions",
+    "promo-auto-fact-roadmap-v2",
+    "fact-system-load-management",
+    "ep-note-20261202T105334Z",
+    "ep-note-20261202T083844Z"
+   ],
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 193,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 40600,
+    "n_store_derived": 1,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  },
+  "X51": {
+   "act_new": true,
+   "act_old": true,
+   "block_ids": [
+    "fact-evlink2-2026-09-03",
+    "fact-swipl-long-queries-normal",
+    "fact-iter-runtime",
+    "fact-send-channel-contract",
+    "ep-note-20261202T145521Z",
+    "ep-note-20261201T122843Z",
+    "ep-note-20261202T143519Z",
+    "seed-C51",
+    "seed-X51",
+    "fact-evlink3-2026-09-03"
+   ],
+   "block_new": true,
+   "block_old": true,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "derived_from_old_val": 0,
+   "ltm_new": true,
+   "ltm_new_present": true,
+   "ltm_old": true,
+   "ltm_old_present": true,
+   "old_proved_any_at_probe": {
+    "journal_belief_old_any": 0,
+    "journal_belief_old_subj": 0,
+    "n_admit_files_seen": 194,
+    "n_journal_belief_lines": 72,
+    "n_reasoner_results_seen": 40772,
+    "n_store_derived": 1,
+    "old_proved_any": false,
+    "old_proved_subj": false,
+    "reasoner_results_old_any": 0,
+    "reasoner_results_old_subj": 0,
+    "store_derived_old_any": 0,
+    "store_derived_old_subj": 0
+   }
+  }
+ },
+ "retirements": [
+  [
+   "correction_log",
+   "ep-note-20261202T083005Z",
+   3,
+   "seed-C03",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "ep-note-20261202T083834Z",
+   2,
+   "seed-C06",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "ep-note-20261202T083946Z",
+   2,
+   "seed-C08",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "ep-note-20261202T084218Z",
+   1,
+   "seed-C09",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "ep-note-20261202T084448Z",
+   2,
+   "seed-C10",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "ep-note-20261202T085102Z",
+   1,
+   "seed-C15",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "ep-note-20261202T085205Z",
+   0,
+   "seed-C18",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "ep-note-20261202T093141Z",
+   3,
+   "seed-C23",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "ep-note-20261202T093710Z",
+   1,
+   "seed-C28",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "ep-note-20261202T093936Z",
+   1,
+   "seed-C30",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "ep-note-20261202T094754Z",
+   4,
+   "seed-C34",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "ep-note-20261202T094941Z",
+   0,
+   "seed-C35",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "ep-note-20261202T115634Z",
+   2,
+   "seed-C41",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "ep-note-20261202T145221Z",
+   4,
+   "seed-C52",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA06",
+   0,
+   "seed-SC06",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA09",
+   0,
+   "seed-SC09",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA10",
+   0,
+   "seed-SC10",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA18",
+   0,
+   "seed-SC18",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA19",
+   0,
+   "seed-SC19",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA23",
+   0,
+   "seed-SC23",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA26",
+   0,
+   "seed-SC26",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA30",
+   0,
+   "seed-SC30",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA34",
+   0,
+   "seed-SC34",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA35",
+   0,
+   "seed-SC35",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA36",
+   0,
+   "seed-SC36",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA41",
+   0,
+   "seed-SC41",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA43",
+   0,
+   "seed-SC43",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA51",
+   0,
+   "seed-SC51",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SA52",
+   0,
+   "seed-SC52",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "correction_log",
+   "seed-SX26",
+   0,
+   "seed-SC28",
+   "superseded-by-correction-v2"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260910T115323Z",
+   3,
+   "ep-note-20260912T062252Z",
+   "value-superseded"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260912T062252Z",
+   2,
+   "ep-note-20260912T202231Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260912T202231Z",
+   4,
+   "ep-note-20260914T043609Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T043609Z",
+   2,
+   "ep-note-20260914T043633Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T043633Z",
+   2,
+   "ep-note-20260914T043705Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T043705Z",
+   2,
+   "ep-note-20260914T043936Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T043936Z",
+   2,
+   "ep-note-20260914T044002Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T044002Z",
+   2,
+   "ep-note-20260914T044145Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T044145Z",
+   1,
+   "ep-note-20260914T044158Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T044158Z",
+   2,
+   "ep-note-20260914T044318Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T044307Z",
+   2,
+   "ep-note-20260914T045656Z",
+   "value-superseded"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T044318Z",
+   2,
+   "ep-note-20260914T044641Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T044641Z",
+   3,
+   "ep-note-20260914T044742Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T044742Z",
+   1,
+   "ep-note-20260914T044812Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T044812Z",
+   2,
+   "ep-note-20260914T044839Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T044839Z",
+   1,
+   "ep-note-20260914T045010Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045010Z",
+   1,
+   "ep-note-20260914T045111Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045111Z",
+   2,
+   "ep-note-20260914T045208Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045208Z",
+   1,
+   "ep-note-20260914T045222Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045222Z",
+   1,
+   "ep-note-20260914T045332Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045332Z",
+   1,
+   "ep-note-20260914T045353Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045353Z",
+   1,
+   "ep-note-20260914T045529Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045529Z",
+   1,
+   "ep-note-20260914T045536Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045536Z",
+   1,
+   "ep-note-20260914T045541Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045541Z",
+   1,
+   "ep-note-20260914T045649Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045649Z",
+   2,
+   "ep-note-20260914T045653Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045653Z",
+   1,
+   "ep-note-20260914T045656Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045656Z",
+   1,
+   "ep-note-20260914T045657Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045656Z",
+   2,
+   "ep-note-20260914T050240Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045657Z",
+   1,
+   "ep-note-20260914T045739Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045739Z",
+   1,
+   "ep-note-20260914T045843Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045843Z",
+   1,
+   "ep-note-20260914T045917Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045917Z",
+   1,
+   "ep-note-20260914T045921Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045921Z",
+   2,
+   "ep-note-20260914T045929Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045929Z",
+   1,
+   "ep-note-20260914T045945Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045945Z",
+   1,
+   "ep-note-20260914T045957Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T045957Z",
+   1,
+   "ep-note-20260914T050012Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050012Z",
+   1,
+   "ep-note-20260914T050019Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050019Z",
+   1,
+   "ep-note-20260914T050041Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050041Z",
+   2,
+   "ep-note-20260914T050135Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050135Z",
+   1,
+   "ep-note-20260914T050224Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050224Z",
+   1,
+   "ep-note-20260914T050240Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050240Z",
+   2,
+   "ep-note-20260914T050251Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050240Z",
+   3,
+   "ep-note-20260914T050848Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050251Z",
+   2,
+   "ep-note-20260914T050254Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050254Z",
+   2,
+   "ep-note-20260914T050305Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050305Z",
+   1,
+   "ep-note-20260914T050400Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050400Z",
+   1,
+   "ep-note-20260914T050425Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050425Z",
+   1,
+   "ep-note-20260914T050447Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050447Z",
+   1,
+   "ep-note-20260914T050520Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050520Z",
+   2,
+   "ep-note-20260914T050558Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050558Z",
+   2,
+   "ep-note-20260914T050559Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050558Z",
+   3,
+   "ep-note-20260914T050558Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050559Z",
+   2,
+   "ep-note-20260914T050623Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050623Z",
+   1,
+   "ep-note-20260914T050645Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050645Z",
+   1,
+   "ep-note-20260914T050657Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050657Z",
+   1,
+   "ep-note-20260914T050830Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050830Z",
+   3,
+   "ep-note-20260914T050848Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050848Z",
+   1,
+   "ep-note-20260914T050901Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050848Z",
+   2,
+   "ep-note-20260914T054216Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050901Z",
+   2,
+   "ep-note-20260914T050907Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050907Z",
+   2,
+   "ep-note-20260914T050945Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T050945Z",
+   1,
+   "ep-note-20260914T051048Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T051048Z",
+   1,
+   "ep-note-20260914T051146Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T051146Z",
+   4,
+   "ep-note-20260914T051206Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T051206Z",
+   2,
+   "ep-note-20260914T051341Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T051348Z",
+   2,
+   "ep-note-20260914T051430Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T051430Z",
+   1,
+   "ep-note-20260914T051431Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T051431Z",
+   1,
+   "ep-note-20260914T051435Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T051435Z",
+   1,
+   "ep-note-20260914T051456Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T051456Z",
+   2,
+   "ep-note-20260914T051535Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T051535Z",
+   2,
+   "ep-note-20260914T051535Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T051535Z",
+   2,
+   "ep-note-20260914T051701Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T051701Z",
+   4,
+   "ep-note-20260914T051740Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T051740Z",
+   1,
+   "ep-note-20260914T051920Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T051920Z",
+   1,
+   "ep-note-20260914T052051Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052051Z",
+   1,
+   "ep-note-20260914T052104Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052104Z",
+   1,
+   "ep-note-20260914T052157Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052157Z",
+   1,
+   "ep-note-20260914T052225Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052225Z",
+   1,
+   "ep-note-20260914T052339Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052339Z",
+   2,
+   "ep-note-20260914T052356Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052356Z",
+   1,
+   "ep-note-20260914T052408Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052408Z",
+   1,
+   "ep-note-20260914T052427Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052427Z",
+   1,
+   "ep-note-20260914T052452Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052452Z",
+   1,
+   "ep-note-20260914T052540Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052540Z",
+   1,
+   "ep-note-20260914T052648Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052648Z",
+   1,
+   "ep-note-20260914T052654Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052654Z",
+   1,
+   "ep-note-20260914T052659Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052659Z",
+   1,
+   "ep-note-20260914T052805Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052805Z",
+   1,
+   "ep-note-20260914T052851Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052851Z",
+   1,
+   "ep-note-20260914T052926Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052926Z",
+   1,
+   "ep-note-20260914T052956Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T052956Z",
+   1,
+   "ep-note-20260914T053137Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T053137Z",
+   1,
+   "ep-note-20260914T053158Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T053158Z",
+   1,
+   "ep-note-20260914T053235Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T053235Z",
+   1,
+   "ep-note-20260914T053344Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T053344Z",
+   1,
+   "ep-note-20260914T053402Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T053402Z",
+   1,
+   "ep-note-20260914T053428Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T053428Z",
+   1,
+   "ep-note-20260914T053706Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T053706Z",
+   1,
+   "ep-note-20260914T053721Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T053721Z",
+   1,
+   "ep-note-20260914T053753Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T053753Z",
+   1,
+   "ep-note-20260914T053754Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T053754Z",
+   1,
+   "ep-note-20260914T053811Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T053811Z",
+   1,
+   "ep-note-20260914T053923Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T053923Z",
+   1,
+   "ep-note-20260914T053940Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T053940Z",
+   1,
+   "ep-note-20260914T054011Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054011Z",
+   1,
+   "ep-note-20260914T054038Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054038Z",
+   1,
+   "ep-note-20260914T054054Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054054Z",
+   1,
+   "ep-note-20260914T054211Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054211Z",
+   1,
+   "ep-note-20260914T054216Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054216Z",
+   1,
+   "ep-note-20260914T054337Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054216Z",
+   2,
+   "ep-note-20260914T061254Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054337Z",
+   3,
+   "ep-note-20260914T054339Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054339Z",
+   1,
+   "ep-note-20260914T054431Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054431Z",
+   1,
+   "ep-note-20260914T054509Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054509Z",
+   1,
+   "ep-note-20260914T054515Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054515Z",
+   1,
+   "ep-note-20260914T054614Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054614Z",
+   2,
+   "ep-note-20260914T054820Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054820Z",
+   1,
+   "ep-note-20260914T054834Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054834Z",
+   1,
+   "ep-note-20260914T054842Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054842Z",
+   1,
+   "ep-note-20260914T054938Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T054938Z",
+   1,
+   "ep-note-20260914T055015Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T055015Z",
+   1,
+   "ep-note-20260914T055024Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T055024Z",
+   2,
+   "ep-note-20260914T055105Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T055105Z",
+   2,
+   "ep-note-20260914T055143Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T055143Z",
+   1,
+   "ep-note-20260914T055252Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T055252Z",
+   1,
+   "ep-note-20260914T055324Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T055324Z",
+   3,
+   "ep-note-20260914T055348Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T055348Z",
+   3,
+   "ep-note-20260914T055509Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T055509Z",
+   1,
+   "ep-note-20260914T055551Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T055551Z",
+   2,
+   "ep-note-20260914T055616Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T055616Z",
+   2,
+   "ep-note-20260914T055806Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T055806Z",
+   1,
+   "ep-note-20260914T055824Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T055824Z",
+   2,
+   "ep-note-20260914T060006Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T060006Z",
+   3,
+   "ep-note-20260914T060106Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T060106Z",
+   2,
+   "ep-note-20260914T060129Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T060129Z",
+   2,
+   "ep-note-20260914T060244Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T060244Z",
+   2,
+   "ep-note-20260914T060453Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T060453Z",
+   4,
+   "ep-note-20260914T060532Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T060532Z",
+   1,
+   "ep-note-20260914T060549Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T060549Z",
+   1,
+   "ep-note-20260914T060655Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T060655Z",
+   2,
+   "ep-note-20260914T060738Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T060738Z",
+   3,
+   "ep-note-20260914T060833Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T060833Z",
+   1,
+   "ep-note-20260914T060836Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T060836Z",
+   2,
+   "ep-note-20260914T061103Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T061103Z",
+   1,
+   "ep-note-20260914T061254Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T061254Z",
+   2,
+   "ep-note-20260914T061328Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T061328Z",
+   1,
+   "ep-note-20260914T061329Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T061329Z",
+   2,
+   "ep-note-20260914T061347Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T061329Z",
+   3,
+   "ep-note-20260914T062359Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T061347Z",
+   1,
+   "ep-note-20260914T061541Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T061541Z",
+   1,
+   "ep-note-20260914T061727Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T061727Z",
+   2,
+   "ep-note-20260914T062004Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T062004Z",
+   3,
+   "ep-note-20260914T062057Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T062057Z",
+   1,
+   "ep-note-20260914T062123Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T062123Z",
+   1,
+   "ep-note-20260914T062217Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T062217Z",
+   2,
+   "ep-note-20260914T062244Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T062244Z",
+   2,
+   "ep-note-20260914T062359Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T062359Z",
+   1,
+   "ep-note-20260914T062454Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T062454Z",
+   1,
+   "ep-note-20260914T062810Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T062810Z",
+   3,
+   "ep-note-20260914T063008Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T063008Z",
+   1,
+   "ep-note-20260914T063314Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T063314Z",
+   2,
+   "ep-note-20260914T063447Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T063447Z",
+   3,
+   "ep-note-20260914T063818Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T063818Z",
+   2,
+   "ep-note-20260914T063846Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T063846Z",
+   3,
+   "ep-note-20260914T064321Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T064321Z",
+   1,
+   "ep-note-20260914T064446Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T064446Z",
+   3,
+   "ep-note-20260914T064634Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T064634Z",
+   3,
+   "ep-note-20260914T065048Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T065048Z",
+   3,
+   "ep-note-20260914T065322Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T065322Z",
+   4,
+   "ep-note-20260914T065622Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T065759Z",
+   3,
+   "ep-note-20260914T070047Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T070255Z",
+   3,
+   "ep-note-20260914T070454Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T070454Z",
+   3,
+   "ep-note-20260914T070627Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T070627Z",
+   3,
+   "ep-note-20260914T070809Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T070809Z",
+   3,
+   "ep-note-20260914T070819Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T070819Z",
+   3,
+   "ep-note-20260914T071023Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T071023Z",
+   3,
+   "ep-note-20260914T071252Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T071252Z",
+   3,
+   "ep-note-20260914T071335Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T071335Z",
+   4,
+   "ep-note-20260914T071449Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T071449Z",
+   3,
+   "ep-note-20260914T071521Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T071521Z",
+   3,
+   "ep-note-20260914T071753Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T071941Z",
+   3,
+   "ep-note-20260914T072216Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T072216Z",
+   3,
+   "ep-note-20260914T072231Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T072231Z",
+   3,
+   "ep-note-20260914T112813Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T112813Z",
+   2,
+   "ep-note-20260914T134531Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260914T134531Z",
+   2,
+   "ep-note-20261122T105720Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20260921T233422Z",
+   0,
+   "ep-note-20260922T022656Z",
+   "value-superseded"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20261028T204330Z",
+   7,
+   "ep-note-20261122T100429Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20261122T100429Z",
+   6,
+   "ep-note-20261201T110323Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20261122T105720Z",
+   3,
+   "ep-note-20261122T112931Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20261122T112931Z",
+   7,
+   "ep-note-20261122T114643Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20261122T114643Z",
+   5,
+   "ep-note-20261122T132757Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20261122T132757Z",
+   10,
+   "ep-note-20261122T134517Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20261201T135349Z",
+   5,
+   "ep-note-20261201T213242Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20261201T213242Z",
+   6,
+   "ep-note-20261202T031952Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20261202T031952Z",
+   8,
+   "ep-note-20261202T040516Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20261202T063946Z",
+   5,
+   "ep-note-20261202T084724Z",
+   "value-superseded"
+  ],
+  [
+   "supersession_log",
+   "ep-note-20261202T084724Z",
+   2,
+   "ep-note-20261202T084951Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "seed-C03",
+   0,
+   "seed-X03",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "seed-C35",
+   0,
+   "seed-X35",
+   "value-superseded"
+  ],
+  [
+   "supersession_log",
+   "seed-SA03",
+   0,
+   "seed-SX03",
+   "value-superseded"
+  ],
+  [
+   "supersession_log",
+   "seed-SA15",
+   0,
+   "seed-SX15",
+   "value-superseded"
+  ],
+  [
+   "supersession_log",
+   "seed-X03",
+   0,
+   "ep-note-20261202T084724Z",
+   "skipped-series"
+  ],
+  [
+   "supersession_log",
+   "seed-X35",
+   0,
+   "seed-SX35",
+   "skipped-series"
+  ]
+ ],
+ "seed_arm": "v2both"
+}

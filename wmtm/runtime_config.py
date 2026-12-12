@@ -295,6 +295,12 @@ SPEC = {
     "contradiction_recalled_confidence": ("WMTM_CONTRADICTION_RECALLED_CONFIDENCE", float, 0.8, None),
     # E-07 (with M-04): statement-level corrections in the journal, newer supersedes older (wmtm/corrections.py), off.
     "statement_corrections": ("WMTM_STATEMENT_CORRECTIONS", bool, False, None),
+    # t-2026-12-12-wmtm-m04-e07-v2 (idea from Khellar Crawford's Parser Clerk, E-07/M-04), both off by default:
+    # E-07 v2: real cue forms ("Correction: <new>, not <old>"), window over journal notes only, subject+slot match.
+    "statement_corrections_v2": ("WMTM_STATEMENT_CORRECTIONS_V2", bool, False, None),
+    # M-04 value supersession: a newer statement with the same subject and functional slot and a different value
+    # retires the older one (wmtm/supersession.py).
+    "value_supersession": ("WMTM_VALUE_SUPERSESSION", bool, False, None),
 }
 
 

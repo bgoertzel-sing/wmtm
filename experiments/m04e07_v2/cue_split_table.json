@@ -1,0 +1,382 @@
+{
+ "seed": 20261212,
+ "rows": [
+  {
+   "id": "ep-20260902233127694282",
+   "si": 0,
+   "sha12": "d1a280ce640b",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260909T023308Z",
+   "si": 0,
+   "sha12": "93e8b2ef30b2",
+   "split": "heldout",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260909T140420Z",
+   "si": 0,
+   "sha12": "b18347437929",
+   "split": "heldout",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260909T150330Z",
+   "si": 1,
+   "sha12": "f3ec60a7e586",
+   "split": "fit",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260910T070320Z",
+   "si": 0,
+   "sha12": "826c83c3b61d",
+   "split": "heldout",
+   "cue": "label",
+   "old_given": false,
+   "slot": "status"
+  },
+  {
+   "id": "ep-note-20260910T071029Z",
+   "si": 0,
+   "sha12": "59d2499c0789",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": "status"
+  },
+  {
+   "id": "ep-note-20260910T071547Z",
+   "si": 0,
+   "sha12": "7c68dcb26bdd",
+   "split": "fit",
+   "cue": "label",
+   "old_given": true,
+   "slot": "count"
+  },
+  {
+   "id": "ep-note-20260910T182041Z",
+   "si": 0,
+   "sha12": "12823b25a814",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260910T194059Z",
+   "si": 0,
+   "sha12": "80ff920f49b0",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260911T064500Z",
+   "si": 0,
+   "sha12": "6d58ede7ed88",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260911T073547Z",
+   "si": 1,
+   "sha12": "44029957598f",
+   "split": "fit",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260911T100000Z",
+   "si": 0,
+   "sha12": "8ebd6ad9c693",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260911T222742Z",
+   "si": 0,
+   "sha12": "a59196686c60",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260912T001243Z",
+   "si": 0,
+   "sha12": "afe650c96433",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260912T002444Z",
+   "si": 5,
+   "sha12": "840e34d26e53",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260912T062544Z",
+   "si": 1,
+   "sha12": "0ce1cdb4c984",
+   "split": "fit",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260912T202447Z",
+   "si": 4,
+   "sha12": "b43f87d7eb9a",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260913T054758Z",
+   "si": 0,
+   "sha12": "951119a7d5d6",
+   "split": "fit",
+   "cue": "label",
+   "old_given": true,
+   "slot": "name"
+  },
+  {
+   "id": "ep-note-20260913T054826Z",
+   "si": 0,
+   "sha12": "f359c3dde943",
+   "split": "fit",
+   "cue": "label",
+   "old_given": true,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260914T035923Z",
+   "si": 0,
+   "sha12": "f759d0e3aea8",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260914T040010Z",
+   "si": 0,
+   "sha12": "963b26397bf2",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260914T041504Z",
+   "si": 0,
+   "sha12": "95b4c954bff5",
+   "split": "heldout",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260914T043007Z",
+   "si": 0,
+   "sha12": "20e24fd26820",
+   "split": "heldout",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260914T044806Z",
+   "si": 0,
+   "sha12": "89fa4e4d02b4",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260914T055347Z",
+   "si": 0,
+   "sha12": "4d83ceda398e",
+   "split": "heldout",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260914T144620Z",
+   "si": 0,
+   "sha12": "2b096fb7d7c7",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260917T044623Z",
+   "si": 5,
+   "sha12": "09f4734df67b",
+   "split": "heldout",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260922T022234Z",
+   "si": 6,
+   "sha12": "9d3016a970ad",
+   "split": "heldout",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20260922T092754Z",
+   "si": 3,
+   "sha12": "b5732b94e183",
+   "split": "heldout",
+   "cue": "label",
+   "old_given": true,
+   "slot": "status"
+  },
+  {
+   "id": "ep-note-20261006T193330Z",
+   "si": 2,
+   "sha12": "6f55fe3ca301",
+   "split": "fit",
+   "cue": "label",
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20261022T025319Z",
+   "si": 9,
+   "sha12": "e5ea52643e5b",
+   "split": "heldout",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20261119T010405Z",
+   "si": 5,
+   "sha12": "6b952d485ed2",
+   "split": "fit",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20261126T193904Z",
+   "si": 0,
+   "sha12": "68e32195f27c",
+   "split": "fit",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20261127T063706Z",
+   "si": 3,
+   "sha12": "79b88933efcc",
+   "split": "heldout",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20261127T203254Z",
+   "si": 4,
+   "sha12": "5d8769fcb7e6",
+   "split": "fit",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20261127T203751Z",
+   "si": 0,
+   "sha12": "654703e89709",
+   "split": "fit",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20261127T203751Z",
+   "si": 4,
+   "sha12": "f80910906ba4",
+   "split": "heldout",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20261130T212746Z",
+   "si": 0,
+   "sha12": "47cddddc8ddb",
+   "split": "heldout",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20261130T214339Z",
+   "si": 3,
+   "sha12": "65c39082a157",
+   "split": "fit",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20261201T190013Z",
+   "si": 3,
+   "sha12": "522f876d87d8",
+   "split": "fit",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  },
+  {
+   "id": "ep-note-20261202T135402Z",
+   "si": 5,
+   "sha12": "fcfce4e8c04f",
+   "split": "fit",
+   "cue": null,
+   "old_given": false,
+   "slot": null
+  }
+ ],
+ "counts": {
+  "fit|cue=False|slot=False": 10,
+  "fit|cue=True|slot=False": 15,
+  "fit|cue=True|slot=True": 3,
+  "heldout|cue=False|slot=False": 9,
+  "heldout|cue=True|slot=False": 2,
+  "heldout|cue=True|slot=True": 2
+ }
+}
