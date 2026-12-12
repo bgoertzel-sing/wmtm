@@ -5,6 +5,8 @@ The question was whether M-04 (contradiction resolution) and E-07 (statement cor
 
 **Rework 7 (seeded v2r7 re-run, deterministic probes).** With a per-probe wait on the worker, off and m04 are identical (0/60 probe differences in both pairs) and reproduce across pairs; e07 and both are identical within each pair (0/60) but e07 does NOT fully reproduce across pairs (12/60 block flags flip, ltm flags stable). E-07 does change seeded results relative to off: 17/60 probes differ in both pairs (24 and 19 per pair); ltm_old 56->46 and block_old 33->27 in both pairs, block_new 26->28 / 26->30; 595 corrections logged, while M-04 adds nothing on top of off or E-07 because it cannot fire here (needs opposite polarity; reasoner_negation defaults to 'skip'). The earlier v2 noise floor (14-22/60 within a run) was a probe/worker race, not run-to-run variance; the off/m04 replicates are exact, but the E-07 replicates are not (12/60 block flags flip between pairs), so the stable E-07 effect is the 17 probes that differ from off in both pairs. Pair 4 confirms the ltm_old effect; the block-level E-07 effect is partly run-dependent.
 
+**Rework 8b (v2r8b, worker synced before observe, REFUSE on empty recall).** The v2r8 probes were invalid: the per-probe worker wait ran past the 20 s time budget, so journal recall was skipped (ltm_old_present 30/60). With the fix (be32836), all 8 runs are complete with 0 REFUSE and 0 Traceback. M-04 is still a no-op (off=m04 and e07=both, 0/60 in both pairs). E-07 now reproduces across pairs (0/60 flag diffs, 1/60 block_ids), and its effect against off is the same 21 probes in both pairs (ltm_old 56->47, block_old 33->29). Only 3 of those 21 are natural pairs (C28, X41, X51). The gains in current_right (3->12) and query_right (7->12) all come from shaped seeds: natural is 3->3 and 7->7. This confirms that **E-07 helps only on shaped seeds**. The off arm itself varies slightly between pairs (6/60 flags, 52/60 block_ids), so block_ids differences are not a reliable signal. No false resolutions in any run.
+
 Open for decision: (1) Should M-04 get a path that retires an older resident when a newer parsed statement arrives? Without it, M-04 cannot be evaluated on this question. (2) E-07 is blind to the real cue forms in the journal (0 matches; see seed_manifest.json cue_class_counts, recorded as opaque codes only), and WINDOW=1 is broken by interleaved writeback clusters. Both are needed before E-07 can help on real notes.
 
 ## Base and branch
@@ -209,5 +211,52 @@ Why M-04 is identical to off (code reading, obs/ notes 21:25): conflicts() needs
 
 ### Noise floor revisited (v2 vs v2r7)
 The v2 noise floor above (14-22/60 within a run, 45-47/60 across runs) is a probe-timing artifact, not run-to-run variance. replay_seeded_v2.r6.py waited for the detached worker only once per turn, so probes could read admit.json and the store while the worker was still writing. In v2 both arms of a pair already had equal worker_runs (13/13, 11/11) and still differed on 22/60 and 17/60 probes. With the per-probe wait, v2r7 gives 0/60 within-pair differences and identical counts across pairs. Consequences: the v2 within-pair flag flips (SX06, SX09, SX51, X41) are race noise; In v2r7 the off and m04 replicates are deterministic (0/60 flags, 1/60 block_ids); the E-07 replicates are not fully (12/60 flags, 59/60 block_ids, block flags only), so for E-07 the second run is a real sample, not just a check.
+
+
+## Rework 8b (review 7): v2r8b, 4 arms x 2 runs, worker synced before observe
+Fix (be32836): replay_seeded_v2.py waits for the worker before observe() (not between observe and context_for, which overran time_budget=20 s and skipped journal recall in v2r8: ltm_old_present 30/60), and REFUSEs a probe if journal recall is empty. Pilot pilot8d_off passed (5/5 probes with ltm_old/new present). Chain: rework8/chain_v2r8b.sh, log rework8/chain_v2r8b.log; all 8 runs rc=0, 0 REFUSE, 0 Traceback, 135 turns each.
+
+| run | cr/sc | n | ltm_old | ltm_new | block_old | block_new | act_old | act_new | old_proved_any | old_proved_subj | journal lines | worker_runs | evicted |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| off_1 | False/False | 60 | 56 | 59 | 33 | 28 | 45 | 32 | 7 | 0 | 1533 | 16 | 1711 |
+| m04_1 | True/False | 60 | 56 | 59 | 33 | 28 | 45 | 32 | 7 | 0 | 1533 | 16 | 1711 |
+| off_2 | False/False | 60 | 56 | 59 | 33 | 27 | 46 | 31 | 7 | 0 | 1554 | 14 | 1728 |
+| m04_2 | True/False | 60 | 56 | 59 | 33 | 27 | 46 | 31 | 7 | 0 | 1554 | 14 | 1728 |
+| e07_1 | False/True | 60 | 47 | 58 | 29 | 28 | 39 | 42 | 7 | 0 | 1554 | 22 | 1699 |
+| both_1 | True/True | 60 | 47 | 58 | 29 | 28 | 39 | 42 | 7 | 0 | 1554 | 22 | 1699 |
+| e07_2 | False/True | 60 | 47 | 58 | 29 | 28 | 39 | 42 | 7 | 0 | 1554 | 22 | 1699 |
+| both_2 | True/True | 60 | 47 | 58 | 29 | 28 | 39 | 42 | 7 | 0 | 1554 | 22 | 1699 |
+
+| comparison | probes with a flag diff | probes with a block_ids diff | probes with an old_proved diff |
+|---|---|---|---|
+| off_1 vs m04_1 | 0/60 | 0/60 | 0/60 |
+| off_2 vs m04_2 | 0/60 | 0/60 | 0/60 |
+| e07_1 vs both_1 | 0/60 | 0/60 | 0/60 |
+| e07_2 vs both_2 | 0/60 | 0/60 | 0/60 |
+| off_1 vs off_2 | 6/60 | 52/60 | 4/60 |
+| m04_1 vs m04_2 | 6/60 | 52/60 | 4/60 |
+| e07_1 vs e07_2 | 0/60 | 1/60 | 0/60 |
+| both_1 vs both_2 | 0/60 | 1/60 | 0/60 |
+| off_1 vs e07_1 | 22/60 | 49/60 | 6/60 |
+| off_2 vs e07_2 | 25/60 | 57/60 | 5/60 |
+
+E-07 vs off, flag diffs in both pairs: 21 (C28, SC09, SC18, SC19, SC26, SC28, SC30, SC34, SC36, SC41, SC43, SC51, SC52, SX03, SX09, SX26, SX30, SX41, SX51, X41, X51); of these not flipping between e07 replicates: 21 (C28, SC09, SC18, SC19, SC26, SC28, SC30, SC34, SC36, SC41, SC43, SC51, SC52, SX03, SX09, SX26, SX30, SX41, SX51, X41, X51).
+e07_1 vs e07_2 flag flips: 0 ().
+
+Natural vs shaped (rework8/v2r8b_summary.json, by_pair; both runs agree, range [x,x]):
+
+| metric | off natural | off shaped | e07 natural | e07 shaped |
+|---|---|---|---|---|
+| current_right | 3 | 0 | 3 | 9 |
+| query_right | 7 | 0 | 7 | 5 |
+| query_old_shown | 14 | 19 | 15 | 14 |
+
+Of the 21 probes where E-07 differs from off in both pairs, 3 are natural (C28, X41, X51) and 18 are shaped. false_resolutions (e07_unseeded, m04_actions): empty in all 8 runs.
+
+v2r8 -> v2r8b (rework8/v2r8_vs_v2r8b.json): off/m04 current_right 1->3, query_right 4->7; e07/both current_right 5->12, query_right 6-9 -> 12. The v2r8 numbers are superseded (invalid probes).
+
+Replicates: in v2r7, off/m04 reproduced exactly and E-07 did not (12/60 block flags). In v2r8b this reverses: E-07 reproduces (0/60 flags) and off varies a little (6/60 flags, block_new 28 vs 27; 52/60 block_ids). Treat flag counts as the primary measure. Treat block_ids as noisy in every arm.
+
+Conclusion (unchanged in direction, now on valid probes): M-04 cannot fire on these seeds (no opposite polarity, see above; the direct test in rework8/m04_direct_r8.json shows that it does refuse or evict when given an 'unlikely:' candidate). E-07 changes 21/60 probes reproducibly, but it improves correctness only on shaped seeds, not on natural pairs.
 
 Push: the commit is local only. origin push failed on this host (no GitHub credentials).

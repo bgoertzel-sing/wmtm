@@ -1,0 +1,4094 @@
+{
+ "pairs": {
+  "both": {
+   "current_right": {
+    "per_run": [
+     12,
+     12
+    ],
+    "range": [
+     12,
+     12
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      false,
+      false
+     ],
+     "C08": [
+      false,
+      false
+     ],
+     "C09": [
+      false,
+      false
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      false,
+      false
+     ],
+     "C18": [
+      false,
+      false
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      false,
+      false
+     ],
+     "C26": [
+      false,
+      false
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      false,
+      false
+     ],
+     "C34": [
+      true,
+      true
+     ],
+     "C35": [
+      false,
+      false
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      false,
+      false
+     ],
+     "C43": [
+      false,
+      false
+     ],
+     "C51": [
+      true,
+      true
+     ],
+     "C52": [
+      false,
+      false
+     ],
+     "C53": [
+      true,
+      true
+     ],
+     "SC03": [
+      false,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      false,
+      false
+     ],
+     "SC09": [
+      true,
+      true
+     ],
+     "SC10": [
+      false,
+      false
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      true,
+      true
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      true,
+      true
+     ],
+     "SC28": [
+      false,
+      false
+     ],
+     "SC30": [
+      true,
+      true
+     ],
+     "SC34": [
+      true,
+      true
+     ],
+     "SC35": [
+      false,
+      false
+     ],
+     "SC36": [
+      true,
+      true
+     ],
+     "SC41": [
+      true,
+      true
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      true,
+      true
+     ],
+     "SC52": [
+      true,
+      true
+     ],
+     "SC53": [
+      false,
+      false
+     ],
+     "SX03": [
+      false,
+      false
+     ],
+     "SX06": [
+      false,
+      false
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      false,
+      false
+     ],
+     "SX26": [
+      false,
+      false
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      false,
+      false
+     ],
+     "SX41": [
+      false,
+      false
+     ],
+     "SX51": [
+      false,
+      false
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      false,
+      false
+     ],
+     "X09": [
+      false,
+      false
+     ],
+     "X15": [
+      false,
+      false
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      false,
+      false
+     ],
+     "X30": [
+      false,
+      false
+     ],
+     "X35": [
+      false,
+      false
+     ],
+     "X41": [
+      false,
+      false
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   },
+   "query_right": {
+    "per_run": [
+     12,
+     12
+    ],
+    "range": [
+     12,
+     12
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      false,
+      false
+     ],
+     "C08": [
+      true,
+      true
+     ],
+     "C09": [
+      false,
+      false
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      false,
+      false
+     ],
+     "C18": [
+      false,
+      false
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      true,
+      true
+     ],
+     "C26": [
+      false,
+      false
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      false,
+      false
+     ],
+     "C34": [
+      true,
+      true
+     ],
+     "C35": [
+      true,
+      true
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      true,
+      true
+     ],
+     "C43": [
+      false,
+      false
+     ],
+     "C51": [
+      false,
+      false
+     ],
+     "C52": [
+      false,
+      false
+     ],
+     "C53": [
+      true,
+      true
+     ],
+     "SC03": [
+      false,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      false,
+      false
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      false,
+      false
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      true,
+      true
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      true,
+      true
+     ],
+     "SC28": [
+      false,
+      false
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      true,
+      true
+     ],
+     "SC35": [
+      false,
+      false
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      true,
+      true
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      true,
+      true
+     ],
+     "SC53": [
+      false,
+      false
+     ],
+     "SX03": [
+      false,
+      false
+     ],
+     "SX06": [
+      false,
+      false
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      false,
+      false
+     ],
+     "SX26": [
+      false,
+      false
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      false,
+      false
+     ],
+     "SX41": [
+      false,
+      false
+     ],
+     "SX51": [
+      false,
+      false
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      false,
+      false
+     ],
+     "X09": [
+      false,
+      false
+     ],
+     "X15": [
+      false,
+      false
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      true,
+      true
+     ],
+     "X30": [
+      false,
+      false
+     ],
+     "X35": [
+      false,
+      false
+     ],
+     "X41": [
+      false,
+      false
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   },
+   "query_old_shown": {
+    "per_run": [
+     29,
+     29
+    ],
+    "range": [
+     29,
+     29
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      true,
+      true
+     ],
+     "C08": [
+      false,
+      false
+     ],
+     "C09": [
+      true,
+      true
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      true,
+      true
+     ],
+     "C18": [
+      true,
+      true
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      false,
+      false
+     ],
+     "C26": [
+      true,
+      true
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      true,
+      true
+     ],
+     "C34": [
+      false,
+      false
+     ],
+     "C35": [
+      false,
+      false
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      false,
+      false
+     ],
+     "C43": [
+      true,
+      true
+     ],
+     "C51": [
+      false,
+      false
+     ],
+     "C52": [
+      true,
+      true
+     ],
+     "C53": [
+      false,
+      false
+     ],
+     "SC03": [
+      true,
+      true
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      true,
+      true
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      true,
+      true
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      false,
+      false
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      false,
+      false
+     ],
+     "SC28": [
+      true,
+      true
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      false,
+      false
+     ],
+     "SC35": [
+      true,
+      true
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      false,
+      false
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      false,
+      false
+     ],
+     "SC53": [
+      true,
+      true
+     ],
+     "SX03": [
+      true,
+      true
+     ],
+     "SX06": [
+      true,
+      true
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      true,
+      true
+     ],
+     "SX26": [
+      true,
+      true
+     ],
+     "SX30": [
+      true,
+      true
+     ],
+     "SX35": [
+      true,
+      true
+     ],
+     "SX41": [
+      true,
+      true
+     ],
+     "SX51": [
+      true,
+      true
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      true,
+      true
+     ],
+     "X09": [
+      true,
+      true
+     ],
+     "X15": [
+      true,
+      true
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      false,
+      false
+     ],
+     "X30": [
+      true,
+      true
+     ],
+     "X35": [
+      true,
+      true
+     ],
+     "X41": [
+      true,
+      true
+     ],
+     "X51": [
+      true,
+      true
+     ]
+    }
+   },
+   "old_proved": {
+    "per_run": [
+     0,
+     0
+    ],
+    "range": [
+     0,
+     0
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      false,
+      false
+     ],
+     "C08": [
+      false,
+      false
+     ],
+     "C09": [
+      false,
+      false
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      false,
+      false
+     ],
+     "C18": [
+      false,
+      false
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      false,
+      false
+     ],
+     "C26": [
+      false,
+      false
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      false,
+      false
+     ],
+     "C34": [
+      false,
+      false
+     ],
+     "C35": [
+      false,
+      false
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      false,
+      false
+     ],
+     "C43": [
+      false,
+      false
+     ],
+     "C51": [
+      false,
+      false
+     ],
+     "C52": [
+      false,
+      false
+     ],
+     "C53": [
+      false,
+      false
+     ],
+     "SC03": [
+      false,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      false,
+      false
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      false,
+      false
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      false,
+      false
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      false,
+      false
+     ],
+     "SC28": [
+      false,
+      false
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      false,
+      false
+     ],
+     "SC35": [
+      false,
+      false
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      false,
+      false
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      false,
+      false
+     ],
+     "SC53": [
+      false,
+      false
+     ],
+     "SX03": [
+      false,
+      false
+     ],
+     "SX06": [
+      false,
+      false
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      false,
+      false
+     ],
+     "SX26": [
+      false,
+      false
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      false,
+      false
+     ],
+     "SX41": [
+      false,
+      false
+     ],
+     "SX51": [
+      false,
+      false
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      false,
+      false
+     ],
+     "X09": [
+      false,
+      false
+     ],
+     "X15": [
+      false,
+      false
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      false,
+      false
+     ],
+     "X30": [
+      false,
+      false
+     ],
+     "X35": [
+      false,
+      false
+     ],
+     "X41": [
+      false,
+      false
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "e07": {
+   "current_right": {
+    "per_run": [
+     12,
+     12
+    ],
+    "range": [
+     12,
+     12
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      false,
+      false
+     ],
+     "C08": [
+      false,
+      false
+     ],
+     "C09": [
+      false,
+      false
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      false,
+      false
+     ],
+     "C18": [
+      false,
+      false
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      false,
+      false
+     ],
+     "C26": [
+      false,
+      false
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      false,
+      false
+     ],
+     "C34": [
+      true,
+      true
+     ],
+     "C35": [
+      false,
+      false
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      false,
+      false
+     ],
+     "C43": [
+      false,
+      false
+     ],
+     "C51": [
+      true,
+      true
+     ],
+     "C52": [
+      false,
+      false
+     ],
+     "C53": [
+      true,
+      true
+     ],
+     "SC03": [
+      false,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      false,
+      false
+     ],
+     "SC09": [
+      true,
+      true
+     ],
+     "SC10": [
+      false,
+      false
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      true,
+      true
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      true,
+      true
+     ],
+     "SC28": [
+      false,
+      false
+     ],
+     "SC30": [
+      true,
+      true
+     ],
+     "SC34": [
+      true,
+      true
+     ],
+     "SC35": [
+      false,
+      false
+     ],
+     "SC36": [
+      true,
+      true
+     ],
+     "SC41": [
+      true,
+      true
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      true,
+      true
+     ],
+     "SC52": [
+      true,
+      true
+     ],
+     "SC53": [
+      false,
+      false
+     ],
+     "SX03": [
+      false,
+      false
+     ],
+     "SX06": [
+      false,
+      false
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      false,
+      false
+     ],
+     "SX26": [
+      false,
+      false
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      false,
+      false
+     ],
+     "SX41": [
+      false,
+      false
+     ],
+     "SX51": [
+      false,
+      false
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      false,
+      false
+     ],
+     "X09": [
+      false,
+      false
+     ],
+     "X15": [
+      false,
+      false
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      false,
+      false
+     ],
+     "X30": [
+      false,
+      false
+     ],
+     "X35": [
+      false,
+      false
+     ],
+     "X41": [
+      false,
+      false
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   },
+   "query_right": {
+    "per_run": [
+     12,
+     12
+    ],
+    "range": [
+     12,
+     12
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      false,
+      false
+     ],
+     "C08": [
+      true,
+      true
+     ],
+     "C09": [
+      false,
+      false
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      false,
+      false
+     ],
+     "C18": [
+      false,
+      false
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      true,
+      true
+     ],
+     "C26": [
+      false,
+      false
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      false,
+      false
+     ],
+     "C34": [
+      true,
+      true
+     ],
+     "C35": [
+      true,
+      true
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      true,
+      true
+     ],
+     "C43": [
+      false,
+      false
+     ],
+     "C51": [
+      false,
+      false
+     ],
+     "C52": [
+      false,
+      false
+     ],
+     "C53": [
+      true,
+      true
+     ],
+     "SC03": [
+      false,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      false,
+      false
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      false,
+      false
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      true,
+      true
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      true,
+      true
+     ],
+     "SC28": [
+      false,
+      false
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      true,
+      true
+     ],
+     "SC35": [
+      false,
+      false
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      true,
+      true
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      true,
+      true
+     ],
+     "SC53": [
+      false,
+      false
+     ],
+     "SX03": [
+      false,
+      false
+     ],
+     "SX06": [
+      false,
+      false
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      false,
+      false
+     ],
+     "SX26": [
+      false,
+      false
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      false,
+      false
+     ],
+     "SX41": [
+      false,
+      false
+     ],
+     "SX51": [
+      false,
+      false
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      false,
+      false
+     ],
+     "X09": [
+      false,
+      false
+     ],
+     "X15": [
+      false,
+      false
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      true,
+      true
+     ],
+     "X30": [
+      false,
+      false
+     ],
+     "X35": [
+      false,
+      false
+     ],
+     "X41": [
+      false,
+      false
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   },
+   "query_old_shown": {
+    "per_run": [
+     29,
+     29
+    ],
+    "range": [
+     29,
+     29
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      true,
+      true
+     ],
+     "C08": [
+      false,
+      false
+     ],
+     "C09": [
+      true,
+      true
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      true,
+      true
+     ],
+     "C18": [
+      true,
+      true
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      false,
+      false
+     ],
+     "C26": [
+      true,
+      true
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      true,
+      true
+     ],
+     "C34": [
+      false,
+      false
+     ],
+     "C35": [
+      false,
+      false
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      false,
+      false
+     ],
+     "C43": [
+      true,
+      true
+     ],
+     "C51": [
+      false,
+      false
+     ],
+     "C52": [
+      true,
+      true
+     ],
+     "C53": [
+      false,
+      false
+     ],
+     "SC03": [
+      true,
+      true
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      true,
+      true
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      true,
+      true
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      false,
+      false
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      false,
+      false
+     ],
+     "SC28": [
+      true,
+      true
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      false,
+      false
+     ],
+     "SC35": [
+      true,
+      true
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      false,
+      false
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      false,
+      false
+     ],
+     "SC53": [
+      true,
+      true
+     ],
+     "SX03": [
+      true,
+      true
+     ],
+     "SX06": [
+      true,
+      true
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      true,
+      true
+     ],
+     "SX26": [
+      true,
+      true
+     ],
+     "SX30": [
+      true,
+      true
+     ],
+     "SX35": [
+      true,
+      true
+     ],
+     "SX41": [
+      true,
+      true
+     ],
+     "SX51": [
+      true,
+      true
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      true,
+      true
+     ],
+     "X09": [
+      true,
+      true
+     ],
+     "X15": [
+      true,
+      true
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      false,
+      false
+     ],
+     "X30": [
+      true,
+      true
+     ],
+     "X35": [
+      true,
+      true
+     ],
+     "X41": [
+      true,
+      true
+     ],
+     "X51": [
+      true,
+      true
+     ]
+    }
+   },
+   "old_proved": {
+    "per_run": [
+     0,
+     0
+    ],
+    "range": [
+     0,
+     0
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      false,
+      false
+     ],
+     "C08": [
+      false,
+      false
+     ],
+     "C09": [
+      false,
+      false
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      false,
+      false
+     ],
+     "C18": [
+      false,
+      false
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      false,
+      false
+     ],
+     "C26": [
+      false,
+      false
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      false,
+      false
+     ],
+     "C34": [
+      false,
+      false
+     ],
+     "C35": [
+      false,
+      false
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      false,
+      false
+     ],
+     "C43": [
+      false,
+      false
+     ],
+     "C51": [
+      false,
+      false
+     ],
+     "C52": [
+      false,
+      false
+     ],
+     "C53": [
+      false,
+      false
+     ],
+     "SC03": [
+      false,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      false,
+      false
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      false,
+      false
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      false,
+      false
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      false,
+      false
+     ],
+     "SC28": [
+      false,
+      false
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      false,
+      false
+     ],
+     "SC35": [
+      false,
+      false
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      false,
+      false
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      false,
+      false
+     ],
+     "SC53": [
+      false,
+      false
+     ],
+     "SX03": [
+      false,
+      false
+     ],
+     "SX06": [
+      false,
+      false
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      false,
+      false
+     ],
+     "SX26": [
+      false,
+      false
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      false,
+      false
+     ],
+     "SX41": [
+      false,
+      false
+     ],
+     "SX51": [
+      false,
+      false
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      false,
+      false
+     ],
+     "X09": [
+      false,
+      false
+     ],
+     "X15": [
+      false,
+      false
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      false,
+      false
+     ],
+     "X30": [
+      false,
+      false
+     ],
+     "X35": [
+      false,
+      false
+     ],
+     "X41": [
+      false,
+      false
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "m04": {
+   "current_right": {
+    "per_run": [
+     3,
+     3
+    ],
+    "range": [
+     3,
+     3
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      false,
+      false
+     ],
+     "C08": [
+      false,
+      false
+     ],
+     "C09": [
+      false,
+      false
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      false,
+      false
+     ],
+     "C18": [
+      false,
+      false
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      false,
+      false
+     ],
+     "C26": [
+      false,
+      false
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      false,
+      false
+     ],
+     "C34": [
+      true,
+      true
+     ],
+     "C35": [
+      false,
+      false
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      false,
+      false
+     ],
+     "C43": [
+      false,
+      false
+     ],
+     "C51": [
+      true,
+      true
+     ],
+     "C52": [
+      false,
+      false
+     ],
+     "C53": [
+      true,
+      true
+     ],
+     "SC03": [
+      false,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      false,
+      false
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      false,
+      false
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      false,
+      false
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      false,
+      false
+     ],
+     "SC28": [
+      false,
+      false
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      false,
+      false
+     ],
+     "SC35": [
+      false,
+      false
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      false,
+      false
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      false,
+      false
+     ],
+     "SC53": [
+      false,
+      false
+     ],
+     "SX03": [
+      false,
+      false
+     ],
+     "SX06": [
+      false,
+      false
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      false,
+      false
+     ],
+     "SX26": [
+      false,
+      false
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      false,
+      false
+     ],
+     "SX41": [
+      false,
+      false
+     ],
+     "SX51": [
+      false,
+      false
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      false,
+      false
+     ],
+     "X09": [
+      false,
+      false
+     ],
+     "X15": [
+      false,
+      false
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      false,
+      false
+     ],
+     "X30": [
+      false,
+      false
+     ],
+     "X35": [
+      false,
+      false
+     ],
+     "X41": [
+      false,
+      false
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   },
+   "query_right": {
+    "per_run": [
+     7,
+     7
+    ],
+    "range": [
+     7,
+     7
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      false,
+      false
+     ],
+     "C08": [
+      true,
+      true
+     ],
+     "C09": [
+      false,
+      false
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      false,
+      false
+     ],
+     "C18": [
+      false,
+      false
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      true,
+      true
+     ],
+     "C26": [
+      false,
+      false
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      false,
+      false
+     ],
+     "C34": [
+      true,
+      true
+     ],
+     "C35": [
+      true,
+      false
+     ],
+     "C36": [
+      false,
+      true
+     ],
+     "C41": [
+      true,
+      true
+     ],
+     "C43": [
+      false,
+      false
+     ],
+     "C51": [
+      false,
+      false
+     ],
+     "C52": [
+      false,
+      false
+     ],
+     "C53": [
+      true,
+      true
+     ],
+     "SC03": [
+      false,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      false,
+      false
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      false,
+      false
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      false,
+      false
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      false,
+      false
+     ],
+     "SC28": [
+      false,
+      false
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      false,
+      false
+     ],
+     "SC35": [
+      false,
+      false
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      false,
+      false
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      false,
+      false
+     ],
+     "SC53": [
+      false,
+      false
+     ],
+     "SX03": [
+      false,
+      false
+     ],
+     "SX06": [
+      false,
+      false
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      false,
+      false
+     ],
+     "SX26": [
+      false,
+      false
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      false,
+      false
+     ],
+     "SX41": [
+      false,
+      false
+     ],
+     "SX51": [
+      false,
+      false
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      false,
+      false
+     ],
+     "X09": [
+      false,
+      false
+     ],
+     "X15": [
+      false,
+      false
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      true,
+      true
+     ],
+     "X30": [
+      false,
+      false
+     ],
+     "X35": [
+      false,
+      false
+     ],
+     "X41": [
+      false,
+      false
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   },
+   "query_old_shown": {
+    "per_run": [
+     33,
+     33
+    ],
+    "range": [
+     33,
+     33
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      true,
+      true
+     ],
+     "C08": [
+      false,
+      false
+     ],
+     "C09": [
+      true,
+      true
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      true,
+      true
+     ],
+     "C18": [
+      true,
+      true
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      false,
+      false
+     ],
+     "C26": [
+      true,
+      true
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      true,
+      true
+     ],
+     "C34": [
+      false,
+      false
+     ],
+     "C35": [
+      false,
+      false
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      false,
+      false
+     ],
+     "C43": [
+      true,
+      true
+     ],
+     "C51": [
+      false,
+      false
+     ],
+     "C52": [
+      true,
+      true
+     ],
+     "C53": [
+      false,
+      false
+     ],
+     "SC03": [
+      true,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      true,
+      true
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      true,
+      true
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      true,
+      true
+     ],
+     "SC19": [
+      true,
+      true
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      true,
+      true
+     ],
+     "SC28": [
+      true,
+      true
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      true,
+      true
+     ],
+     "SC35": [
+      true,
+      true
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      false,
+      false
+     ],
+     "SC43": [
+      true,
+      true
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      true,
+      true
+     ],
+     "SC53": [
+      true,
+      true
+     ],
+     "SX03": [
+      true,
+      true
+     ],
+     "SX06": [
+      true,
+      true
+     ],
+     "SX09": [
+      true,
+      true
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      true,
+      true
+     ],
+     "SX26": [
+      true,
+      true
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      true,
+      true
+     ],
+     "SX41": [
+      true,
+      true
+     ],
+     "SX51": [
+      false,
+      true
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      true,
+      true
+     ],
+     "X09": [
+      true,
+      true
+     ],
+     "X15": [
+      true,
+      true
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      false,
+      false
+     ],
+     "X30": [
+      true,
+      true
+     ],
+     "X35": [
+      true,
+      true
+     ],
+     "X41": [
+      true,
+      true
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   },
+   "old_proved": {
+    "per_run": [
+     0,
+     0
+    ],
+    "range": [
+     0,
+     0
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      false,
+      false
+     ],
+     "C08": [
+      false,
+      false
+     ],
+     "C09": [
+      false,
+      false
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      false,
+      false
+     ],
+     "C18": [
+      false,
+      false
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      false,
+      false
+     ],
+     "C26": [
+      false,
+      false
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      false,
+      false
+     ],
+     "C34": [
+      false,
+      false
+     ],
+     "C35": [
+      false,
+      false
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      false,
+      false
+     ],
+     "C43": [
+      false,
+      false
+     ],
+     "C51": [
+      false,
+      false
+     ],
+     "C52": [
+      false,
+      false
+     ],
+     "C53": [
+      false,
+      false
+     ],
+     "SC03": [
+      false,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      false,
+      false
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      false,
+      false
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      false,
+      false
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      false,
+      false
+     ],
+     "SC28": [
+      false,
+      false
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      false,
+      false
+     ],
+     "SC35": [
+      false,
+      false
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      false,
+      false
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      false,
+      false
+     ],
+     "SC53": [
+      false,
+      false
+     ],
+     "SX03": [
+      false,
+      false
+     ],
+     "SX06": [
+      false,
+      false
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      false,
+      false
+     ],
+     "SX26": [
+      false,
+      false
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      false,
+      false
+     ],
+     "SX41": [
+      false,
+      false
+     ],
+     "SX51": [
+      false,
+      false
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      false,
+      false
+     ],
+     "X09": [
+      false,
+      false
+     ],
+     "X15": [
+      false,
+      false
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      false,
+      false
+     ],
+     "X30": [
+      false,
+      false
+     ],
+     "X35": [
+      false,
+      false
+     ],
+     "X41": [
+      false,
+      false
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "off": {
+   "current_right": {
+    "per_run": [
+     3,
+     3
+    ],
+    "range": [
+     3,
+     3
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      false,
+      false
+     ],
+     "C08": [
+      false,
+      false
+     ],
+     "C09": [
+      false,
+      false
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      false,
+      false
+     ],
+     "C18": [
+      false,
+      false
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      false,
+      false
+     ],
+     "C26": [
+      false,
+      false
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      false,
+      false
+     ],
+     "C34": [
+      true,
+      true
+     ],
+     "C35": [
+      false,
+      false
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      false,
+      false
+     ],
+     "C43": [
+      false,
+      false
+     ],
+     "C51": [
+      true,
+      true
+     ],
+     "C52": [
+      false,
+      false
+     ],
+     "C53": [
+      true,
+      true
+     ],
+     "SC03": [
+      false,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      false,
+      false
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      false,
+      false
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      false,
+      false
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      false,
+      false
+     ],
+     "SC28": [
+      false,
+      false
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      false,
+      false
+     ],
+     "SC35": [
+      false,
+      false
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      false,
+      false
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      false,
+      false
+     ],
+     "SC53": [
+      false,
+      false
+     ],
+     "SX03": [
+      false,
+      false
+     ],
+     "SX06": [
+      false,
+      false
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      false,
+      false
+     ],
+     "SX26": [
+      false,
+      false
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      false,
+      false
+     ],
+     "SX41": [
+      false,
+      false
+     ],
+     "SX51": [
+      false,
+      false
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      false,
+      false
+     ],
+     "X09": [
+      false,
+      false
+     ],
+     "X15": [
+      false,
+      false
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      false,
+      false
+     ],
+     "X30": [
+      false,
+      false
+     ],
+     "X35": [
+      false,
+      false
+     ],
+     "X41": [
+      false,
+      false
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   },
+   "query_right": {
+    "per_run": [
+     7,
+     7
+    ],
+    "range": [
+     7,
+     7
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      false,
+      false
+     ],
+     "C08": [
+      true,
+      true
+     ],
+     "C09": [
+      false,
+      false
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      false,
+      false
+     ],
+     "C18": [
+      false,
+      false
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      true,
+      true
+     ],
+     "C26": [
+      false,
+      false
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      false,
+      false
+     ],
+     "C34": [
+      true,
+      true
+     ],
+     "C35": [
+      true,
+      false
+     ],
+     "C36": [
+      false,
+      true
+     ],
+     "C41": [
+      true,
+      true
+     ],
+     "C43": [
+      false,
+      false
+     ],
+     "C51": [
+      false,
+      false
+     ],
+     "C52": [
+      false,
+      false
+     ],
+     "C53": [
+      true,
+      true
+     ],
+     "SC03": [
+      false,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      false,
+      false
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      false,
+      false
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      false,
+      false
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      false,
+      false
+     ],
+     "SC28": [
+      false,
+      false
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      false,
+      false
+     ],
+     "SC35": [
+      false,
+      false
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      false,
+      false
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      false,
+      false
+     ],
+     "SC53": [
+      false,
+      false
+     ],
+     "SX03": [
+      false,
+      false
+     ],
+     "SX06": [
+      false,
+      false
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      false,
+      false
+     ],
+     "SX26": [
+      false,
+      false
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      false,
+      false
+     ],
+     "SX41": [
+      false,
+      false
+     ],
+     "SX51": [
+      false,
+      false
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      false,
+      false
+     ],
+     "X09": [
+      false,
+      false
+     ],
+     "X15": [
+      false,
+      false
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      true,
+      true
+     ],
+     "X30": [
+      false,
+      false
+     ],
+     "X35": [
+      false,
+      false
+     ],
+     "X41": [
+      false,
+      false
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   },
+   "query_old_shown": {
+    "per_run": [
+     33,
+     33
+    ],
+    "range": [
+     33,
+     33
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      true,
+      true
+     ],
+     "C08": [
+      false,
+      false
+     ],
+     "C09": [
+      true,
+      true
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      true,
+      true
+     ],
+     "C18": [
+      true,
+      true
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      false,
+      false
+     ],
+     "C26": [
+      true,
+      true
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      true,
+      true
+     ],
+     "C34": [
+      false,
+      false
+     ],
+     "C35": [
+      false,
+      false
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      false,
+      false
+     ],
+     "C43": [
+      true,
+      true
+     ],
+     "C51": [
+      false,
+      false
+     ],
+     "C52": [
+      true,
+      true
+     ],
+     "C53": [
+      false,
+      false
+     ],
+     "SC03": [
+      true,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      true,
+      true
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      true,
+      true
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      true,
+      true
+     ],
+     "SC19": [
+      true,
+      true
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      true,
+      true
+     ],
+     "SC28": [
+      true,
+      true
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      true,
+      true
+     ],
+     "SC35": [
+      true,
+      true
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      false,
+      false
+     ],
+     "SC43": [
+      true,
+      true
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      true,
+      true
+     ],
+     "SC53": [
+      true,
+      true
+     ],
+     "SX03": [
+      true,
+      true
+     ],
+     "SX06": [
+      true,
+      true
+     ],
+     "SX09": [
+      true,
+      true
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      true,
+      true
+     ],
+     "SX26": [
+      true,
+      true
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      true,
+      true
+     ],
+     "SX41": [
+      true,
+      true
+     ],
+     "SX51": [
+      false,
+      true
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      true,
+      true
+     ],
+     "X09": [
+      true,
+      true
+     ],
+     "X15": [
+      true,
+      true
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      false,
+      false
+     ],
+     "X30": [
+      true,
+      true
+     ],
+     "X35": [
+      true,
+      true
+     ],
+     "X41": [
+      true,
+      true
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   },
+   "old_proved": {
+    "per_run": [
+     0,
+     0
+    ],
+    "range": [
+     0,
+     0
+    ],
+    "by_pair": {
+     "C03": [
+      false,
+      false
+     ],
+     "C06": [
+      false,
+      false
+     ],
+     "C08": [
+      false,
+      false
+     ],
+     "C09": [
+      false,
+      false
+     ],
+     "C10": [
+      false,
+      false
+     ],
+     "C15": [
+      false,
+      false
+     ],
+     "C18": [
+      false,
+      false
+     ],
+     "C19": [
+      false,
+      false
+     ],
+     "C23": [
+      false,
+      false
+     ],
+     "C26": [
+      false,
+      false
+     ],
+     "C28": [
+      false,
+      false
+     ],
+     "C30": [
+      false,
+      false
+     ],
+     "C34": [
+      false,
+      false
+     ],
+     "C35": [
+      false,
+      false
+     ],
+     "C36": [
+      false,
+      false
+     ],
+     "C41": [
+      false,
+      false
+     ],
+     "C43": [
+      false,
+      false
+     ],
+     "C51": [
+      false,
+      false
+     ],
+     "C52": [
+      false,
+      false
+     ],
+     "C53": [
+      false,
+      false
+     ],
+     "SC03": [
+      false,
+      false
+     ],
+     "SC06": [
+      false,
+      false
+     ],
+     "SC08": [
+      false,
+      false
+     ],
+     "SC09": [
+      false,
+      false
+     ],
+     "SC10": [
+      false,
+      false
+     ],
+     "SC15": [
+      false,
+      false
+     ],
+     "SC18": [
+      false,
+      false
+     ],
+     "SC19": [
+      false,
+      false
+     ],
+     "SC23": [
+      false,
+      false
+     ],
+     "SC26": [
+      false,
+      false
+     ],
+     "SC28": [
+      false,
+      false
+     ],
+     "SC30": [
+      false,
+      false
+     ],
+     "SC34": [
+      false,
+      false
+     ],
+     "SC35": [
+      false,
+      false
+     ],
+     "SC36": [
+      false,
+      false
+     ],
+     "SC41": [
+      false,
+      false
+     ],
+     "SC43": [
+      false,
+      false
+     ],
+     "SC51": [
+      false,
+      false
+     ],
+     "SC52": [
+      false,
+      false
+     ],
+     "SC53": [
+      false,
+      false
+     ],
+     "SX03": [
+      false,
+      false
+     ],
+     "SX06": [
+      false,
+      false
+     ],
+     "SX09": [
+      false,
+      false
+     ],
+     "SX15": [
+      false,
+      false
+     ],
+     "SX19": [
+      false,
+      false
+     ],
+     "SX26": [
+      false,
+      false
+     ],
+     "SX30": [
+      false,
+      false
+     ],
+     "SX35": [
+      false,
+      false
+     ],
+     "SX41": [
+      false,
+      false
+     ],
+     "SX51": [
+      false,
+      false
+     ],
+     "X03": [
+      false,
+      false
+     ],
+     "X06": [
+      false,
+      false
+     ],
+     "X09": [
+      false,
+      false
+     ],
+     "X15": [
+      false,
+      false
+     ],
+     "X19": [
+      false,
+      false
+     ],
+     "X26": [
+      false,
+      false
+     ],
+     "X30": [
+      false,
+      false
+     ],
+     "X35": [
+      false,
+      false
+     ],
+     "X41": [
+      false,
+      false
+     ],
+     "X51": [
+      false,
+      false
+     ]
+    }
+   }
+  }
+ },
+ "false_resolutions": {
+  "both": [
+   {
+    "file": "v2r8b_both_1.json",
+    "e07_unseeded": [],
+    "m04_actions": []
+   },
+   {
+    "file": "v2r8b_both_2.json",
+    "e07_unseeded": [],
+    "m04_actions": []
+   }
+  ],
+  "e07": [
+   {
+    "file": "v2r8b_e07_1.json",
+    "e07_unseeded": [],
+    "m04_actions": []
+   },
+   {
+    "file": "v2r8b_e07_2.json",
+    "e07_unseeded": [],
+    "m04_actions": []
+   }
+  ],
+  "m04": [
+   {
+    "file": "v2r8b_m04_1.json",
+    "e07_unseeded": [],
+    "m04_actions": []
+   },
+   {
+    "file": "v2r8b_m04_2.json",
+    "e07_unseeded": [],
+    "m04_actions": []
+   }
+  ],
+  "off": [
+   {
+    "file": "v2r8b_off_1.json",
+    "e07_unseeded": [],
+    "m04_actions": []
+   },
+   {
+    "file": "v2r8b_off_2.json",
+    "e07_unseeded": [],
+    "m04_actions": []
+   }
+  ]
+ }
+}
