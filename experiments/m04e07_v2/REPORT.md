@@ -1,0 +1,50 @@
+# t-2026-12-12-wmtm-m04-e07-v2: result
+
+## Summary
+
+You asked for E-07 v2 (corrections recognised in real cue forms, inside a journal-note window, matched on subject and slot) and M-04 value supersession (a newer value for the same key retires the older one). Both are built behind flags that are off by default (`statement_corrections_v2`, `value_supersession`). Both were measured in a turn-by-turn replay with 4 arms and 2 runs per arm. The two runs in every arm gave identical results.
+
+Recommendation: **`statement_corrections_v2` is ready for a shadow trial.** With the flag on, current_right goes from 3/30 to 15/30 on natural pairs and from 0/30 to 15/30 on shaped pairs, and old_proved is 0. Its only false resolution among non-designed pairs is SX26 retired by SC28, which is a seeded pair, not a real note. **Keep `value_supersession` off.** It retires 4 real journal notes that no correction targets: a load reading, receipts, ltm.txt and the last hive progress. Open: 0 retirements happened in the held-out real-cue clusters. Statically, 4 of the 13 held-out cues are recognised, so the real-cue coverage of E-07 v2 is still unproven on live text.
+
+Idea from Khellar Crawford's Parser Clerk (built from scratch in wmtm; no Clerk code copied).
+
+## Code (branch hive/t-2026-12-12-wmtm-m04-e07-v2, base 2bfa232)
+- 082d376: wmtm/corrections_v2.py (flag statement_corrections_v2), wmtm/supersession.py (flag value_supersession), api.py hook, runtime_config, README flag rows, tests/test_e07v2_supersession.py.
+- 6e2468e: supersession treats a key with more than 2 distinct values as a series of readings, never superseded unless the newer statement is an explicit correction. This removed 196 static real-note retirements.
+- e72e3f3: series tests and a README row. 84b0c64: replay, chain and analysis scripts, plus the static tables (ids and counts only).
+- Full suite on the branch: 1866 passed, 85 skipped, 7 xfailed, 0 failed (base: 1848 passed).
+
+## Method
+- replay_v2.py feeds the journal turn by turn and refuses any future-visible context. The arms are off, e07v2 (statement_corrections_v2 only), sup (value_supersession only) and v2both. There are 2 runs per arm and 135 turns per run. The chain ran on code e72e3f3 from 21:04 to 04:52.
+- Sanity gate: the pilot11 canary (off: no retirements; v2both: retires the designed C03/X03/SX03). All 8 runs returned rc=0 with 0 REFUSE and 0 Traceback lines (results/chain_v2.log).
+- Metrics as in analyze_seeded.py (rework 8b probes): current_right = the new value is in LTM and the old one is not; query_right = the query block holds the new value and not the old one; old_proved = something derived from the old value.
+- False resolutions use both of the earlier definitions. FR-A: any retirement whose (retired, retiring) pair is not a designed pair. FR-B: any retirement of an unseeded (real journal) note.
+- Inputs (sha256) are in results/v2_inputs_sha256.txt. The held-out cue split uses seed 20261212: 28 fit cues and 13 held-out cues.
+
+## Results (counts out of 30 pairs; run 1 = run 2 in every cell)
+| arm | nat current | nat query | shaped current | shaped query | old_proved | retirements | FR-A | FR-B | held-out cue retirements |
+|---|---|---|---|---|---|---|---|---|---|
+| off | 3 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| e07v2 | 15 | 12 | 15 | 5 | 0 | 30 | 1 | 14 | 0 |
+| sup | 5 | 7 | 9 | 7 | 0 | 16 | 4 | 6 | 0 |
+| v2both | 15 | 12 | 17 | 6 | 0 | 37 | 5 | 18 | 0 |
+
+Pairs right, by id:
+- e07v2 natural current: C03 C06 C08 C09 C15 C18 C23 C28 C30 C34 C35 C41 C51 C52 C53. Shaped current: SC06 SC09 SC10 SC18 SC19 SC23 SC26 SC30 SC34 SC35 SC36 SC41 SC43 SC51 SC52. Shaped query: SX06 SX09 SX19 SX41 SX51.
+- sup natural current: C03 C28 C34 C51 C53. Shaped current: SC03 SC06 SC09 SC15 SC19 SC26 SC30 SC41 SC51.
+- v2both natural current: the e07v2 set minus C35, plus X35. Shaped current: SC03 SC06 SC09 SC10 SC15 SC18 SC19 SC23 SC26 SC30 SC34 SC35 SC36 SC41 SC43 SC51 SC52.
+- Not right in any flag arm: natural C10 C19 C26 C36 C43 and the X pairs except X26/X35.
+
+False resolutions, by id:
+- FR-A e07v2: seed-SX26 retired by seed-SC28. SC28 was skipped as ambiguous in the static check, but in the live replay it fired on the window.
+- FR-A sup: ep-note-20260910T115323Z by ep-note-20260912T062252Z, ep-note-20260914T044307Z by ep-note-20260914T045656Z, ep-note-20260921T233422Z by ep-note-20260922T022656Z, and ep-note-20261202T063946Z by ep-note-20261202T084724Z. All four are real notes retired by real notes.
+- FR-B e07v2: 14. All of them are designed natural C-pairs (C03 C06 C08 C09 C10 C15 C18 C23 C28 C30 C34 C35 C41 C52), where the retired old statement is the real journal note that the seed corrects. These are intended retirements; they count only because FR-B is defined over the retired note.
+- FR-B sup: the 4 FR-A notes above plus the designed C03 and C28. FR-B v2both: the 14 from e07v2 plus the 4 sup real notes.
+- contradiction actions: 0 in every arm (contradiction_resolution is off).
+
+## Recommendation per flag
+- statement_corrections_v2: enable in shadow; keep it off in production defaults until live cues are seen to fire. Fix SC28-style ambiguous windows: when the correction is ambiguous in the window, it should be skipped at replay time as well.
+- value_supersession: keep it off. Even with the series rule, it retires real readings that were never corrected. If it is revisited, it should require an explicit correction cue, which would make it a subset of E-07 v2.
+
+## Files
+experiments/m04e07_v2/results/: v2_analysis.json, v2_<arm>_<run>.probes.json (ids, booleans, counts and flags only; paths removed), chain_v2.log, v2_inputs_sha256.txt. SHA256SUMS covers results/ and the scripts.
