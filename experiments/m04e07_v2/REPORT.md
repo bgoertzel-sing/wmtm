@@ -61,6 +61,7 @@ Cells are run 1/run 2.
 ## Rework 2 on 69b4f26 (review 2)
 - Finding 1: rival filter restored (alive, same slot, same shape) with the union window kept; 3 synthetic tests (other-slot rival, other-shape rival, dead rival) fail on b95c868 and pass on 69b4f26. Static shaped: 18 superseded, 2 skipped-ambiguous; natural 15 (obs/rw2/static_retire_rw2.json).
 - Finding 2: note-derived literals removed from tests/test_e07v2_supersession.py, wmtm/corrections_v2.py and wmtm/supersession.py; every replacement literal counts 0 in the journal copy.
+- Static vs replay gap (static 18 shaped superseded, replay pair 1 13): in replay the runtime appends notes (ep-note-<replay date>*, 79 in pair 1, with an empty parsed event_note) between some seed SA/SC pairs. corrections_v2 counts these as journal notes in WINDOW=2, so for SA03/08/15/43/53 (2 to 13 appended notes in between) the target falls out of the window. Ablation on the pair 1 replay journal (experiments/m04e07_v2/ablate_window_rw2.py, results/rw2_window_ablation.txt), changing one thing: as-is 13 superseded + 2 skipped; empty-event_note clusters treated like writeback 18 + 2, the same 5 ids added. The gap comes from the target window depending on journal layout, not from the rival filter. Candidate fix (not applied, so the rw2 runs stay on 69b4f26): skip notes with no statements when counting the window, as writeback is skipped already.
 - Re-run (e07v2, v2both x2) on 69b4f26: RW2_TABLE_PENDING
 
 ## Recommendation per flag
