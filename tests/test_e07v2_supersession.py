@@ -21,49 +21,49 @@ def test_flags_default_off():
 
 
 def test_cue_label_not_form():
-    c = C2.cue("Correction: S1=1 is at 31/72, not 30/72.")
-    assert c["kind"] == "label" and c["new"] == "31/72" and c["old"] == "30/72" and C2.slot(c["new"]) == "count"
-    c = C2.cue("09:09Z CORRECTION: the task is blocked (not done).")
+    c = C2.cue("Correction: Qk7=2 is at 44/90, not 43/90.")
+    assert c["kind"] == "label" and c["new"] == "44/90" and c["old"] == "43/90" and C2.slot(c["new"]) == "count"
+    c = C2.cue("99:99Z CORRECTION: the gizmo is blocked (not done).")
     assert c["kind"] == "label" and c["old"] == "done" and C2.slot(c["new"]) == "status"
-    c = C2.cue("LTM-042 correction: the manifest is at a/b.json (not root).")
-    assert c is not None and c["old"] == "root"
+    c = C2.cue("LTM-917 correction: the zorbl file is at a/b.json (not home).")
+    assert c is not None and c["old"] == "home"
 
 
 def test_cue_short_forms():
     for t in ("Make that 5.", "No, make that 01:34.", "Actually, make that 04:20.", "Sorry, make that 1723."):
         assert C2.cue(t)["kind"] == "short"
-    assert C2.cue("The shard count is at 30.") is None
+    assert C2.cue("The blip count is at 30.") is None
 
 
 def test_label_with_old_retires_matching_subject():
-    out, log = _run(C2, [("ep-1", "Zq9=4 is at 30/72, 0 blue."), ("ep-2", "Correction: Zq9=4 is at 31/72, not 30/72.")])
+    out, log = _run(C2, [("ep-1", "Zq9=4 is at 43/90, 0 blue."), ("ep-2", "Correction: Zq9=4 is at 44/90, not 43/90.")])
     assert [(r["cluster"], r["by_cluster"]) for r in log] == [("ep-1", "ep-2")]
     assert [c.id for c in out] == ["ep-2"]
 
 
 def test_subject_mismatch_not_retired():
-    _, log = _run(C2, [("ep-1", "The cycle count is at 30."), ("ep-2", "Correction: the shard count is at 31, not 30.")])
+    _, log = _run(C2, [("ep-1", "The vorn count is at 30."), ("ep-2", "Correction: the blip count is at 31, not 30.")])
     assert log == []
 
 
 def test_window_skips_writeback_clusters():
-    notes = [("ep-1", "The shard count is at 30.")] + [("wmtm-derived-%d" % i, "x is 1.") for i in range(5)] + \
-            [("ep-2", "Correction: the shard count is at 31, not 30.")]
+    notes = [("ep-1", "The blip count is at 30.")] + [("wmtm-derived-%d" % i, "x is 1.") for i in range(5)] + \
+            [("ep-2", "Correction: the blip count is at 31, not 30.")]
     _, log = _run(C2, notes)
     assert [r["cluster"] for r in log] == ["ep-1"]
 
 
 def test_window_limit_journal_notes():
-    notes = [("ep-0", "The shard count is at 30.")] + [("ep-%d" % i, "Nothing here.") for i in range(1, 4)] + \
-            [("ep-9", "Correction: the shard count is at 31, not 30.")]
+    notes = [("ep-0", "The blip count is at 30.")] + [("ep-%d" % i, "Nothing here.") for i in range(1, 4)] + \
+            [("ep-9", "Correction: the blip count is at 31, not 30.")]
     _, log = _run(C2, notes)
     assert log == []
 
 
 def test_bare_make_that_ambiguous_refused():
-    # SA28 / SX26 / SC28 shape: two subjects of the same slot alive, the bare cue must not pick either
-    notes = [("seed-SA28", "The rerun progress is at 4."), ("seed-SX26", "The identical count is at 0."),
-             ("seed-SC28", "Make that 5.")]
+    # two subjects of the same slot alive, the bare cue must not pick either
+    notes = [("p-a", "The flurb tally is at 4."), ("p-x", "The quix count is at 0."),
+             ("p-c", "Make that 5.")]
     _, log = _run(C2, notes)
     assert all(r["reason"] != C2.REASON for r in log)
 
@@ -71,27 +71,27 @@ def test_bare_make_that_ambiguous_refused():
 def test_bare_make_that_ambiguous_refused_with_unkeyed_notes_between():
     # review 1 finding 2 (turn-73 layout): notes without a keyed value between the rival and the cue must not
     # push the rival out of view; the guard must not depend on journal layout
-    notes = [("r-a", "The rerun progress is at 4.")] + [("r-n%d" % i, "Nothing here.") for i in range(7)] + \
-            [("r-x", "The identical count is at 0."), ("r-c", "Make that 5.")]
+    notes = [("r-a", "The flurb tally is at 4.")] + [("r-n%d" % i, "Nothing here.") for i in range(7)] + \
+            [("r-x", "The quix count is at 0."), ("r-c", "Make that 5.")]
     _, log = _run(C2, notes)
     assert all(r["reason"] != C2.REASON for r in log)
     assert any(r["reason"] == "skipped-ambiguous" for r in log)
 
 
 def test_bare_make_that_unambiguous():
-    _, log = _run(C2, [("a", "The shard count is at 30."), ("b", "Actually, make that 31.")])
+    _, log = _run(C2, [("a", "The blip count is at 30."), ("b", "Actually, make that 37.")])
     assert [(r["cluster"], r["reason"]) for r in log] == [("a", C2.REASON)]
 
 
 def test_supersession_same_subject_slot():
-    out, log = _run(S, [("a", "The shard count is at 30."), ("b", "The shard count is at 28.")])
+    out, log = _run(S, [("a", "The blip count is at 30."), ("b", "The blip count is at 28.")])
     assert [(r["cluster"], r["slot"]) for r in log] == [("a", "count")]
     assert [c.id for c in out] == ["b"]
 
 
 def test_supersession_needs_same_subject_and_shape():
-    _, log = _run(S, [("a", "The shard count is at 30."), ("b", "The cycle count is at 28."),
-                      ("c", "The shard count is at 31/72.")])
+    _, log = _run(S, [("a", "The blip count is at 30."), ("b", "The vorn count is at 28."),
+                      ("c", "The blip count is at 44/90.")])
     assert log == []
 
 
@@ -101,7 +101,7 @@ def test_supersession_free_text_never():
 
 
 def test_supersession_skips_writeback():
-    _, log = _run(S, [("a", "The shard count is at 30."), ("wmtm-derived-1", "The shard count is at 28.")])
+    _, log = _run(S, [("a", "The blip count is at 30."), ("wmtm-derived-1", "The blip count is at 28.")])
     assert log == []
 
 
@@ -113,8 +113,8 @@ def _api(tmp_path, monkeypatch, env):
             monkeypatch.delenv(k, raising=False)
     for k in env:
         monkeypatch.setenv(k, "1")
-    notes = [("c1", "The shard count is at 30."), ("c2", "The shard count is at 28."),
-             ("c3", "Correction: the shard count is at 31, not 28.")]
+    notes = [("c1", "The blip count is at 30."), ("c2", "The blip count is at 28."),
+             ("c3", "Correction: the blip count is at 31, not 28.")]
     lines = []
     for cid, n in notes:
         lines += [f";;; BEGIN MemoryCluster {cid}", f"(MemoryCluster {cid})", f"(About {cid} x)",
@@ -159,3 +159,21 @@ def test_supersession_explicit_correction_beats_series():
              ("d", "Correction: the load is at 23.9, not 23.4.")]
     _, log = _run(S, notes)
     assert ("c", "d") in [(r["cluster"], r["by_cluster"]) for r in log if r["reason"] == S.REASON]
+
+
+# review 2 finding 1: a rival must be alive, of the same slot and of the same value shape
+def test_rival_other_slot_is_no_rival():
+    _, log = _run(C2, [("a", "The blip count is at 30."), ("b", "The flurb time is at 04:20."), ("c", "Make that 37.")])
+    assert [(r["cluster"], r["reason"]) for r in log] == [("a", C2.REASON)]
+
+
+def test_rival_other_shape_is_no_rival():
+    _, log = _run(C2, [("a", "The blip count is at 30."), ("b", "The quix count is at 44/90."), ("c", "Make that 37.")])
+    assert [(r["cluster"], r["reason"]) for r in log] == [("a", C2.REASON)]
+
+
+def test_dead_statement_is_no_rival():
+    _, log = _run(C2, [("r", "The quix count is at 7."), ("q", "Correction: the quix count is at 8, not 7."),
+                       ("s", "The blip count is at 30."), ("m", "Make that 37.")])
+    assert ("r", C2.REASON) in [(x["cluster"], x["reason"]) for x in log]
+    assert all("r" not in x.get("rivals", []) for x in log)
