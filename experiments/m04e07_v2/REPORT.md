@@ -4,7 +4,7 @@
 
 You asked for E-07 v2 (corrections recognised in real cue forms, inside a journal-note window, matched on subject and slot) and M-04 value supersession (a newer value for the same key retires the older one). Both are built behind flags that are off by default (`statement_corrections_v2`, `value_supersession`). Both were measured in a turn-by-turn replay with 4 arms and 2 runs per arm. The two runs in every arm gave identical results.
 
-Recommendation: **needs work.** `statement_corrections_v2` improves the probes (current_right goes from 3/30 to 15/30 on natural pairs and from 0/30 to 15/30 on shaped pairs, and old_proved is 0). However, the sanity gate that this report relied on does not pass on the code the chain ran. A re-run of the pilot11 v2both canary on 00a441c retires the designed C03 and SX03 pairs but not X03: seed-C03 → seed-X03 is logged as skipped-series by the series rule in 6e2468e, so the old value stays in LTM. Its only false resolution among non-designed pairs is SX26 retired by SC28, which is a seeded pair, not a real note. **Keep `value_supersession` off.** It retires 4 real journal notes that no correction targets. Open: X03 under the series rule, and 0 retirements in the held-out real-cue clusters (statically, 4 of the 13 held-out cues are recognised, so the real-cue coverage of E-07 v2 is still unproven on live text). The e07v2 and v2both arms are being re-run twice each on 00a441c (rework 1).
+Recommendation: **needs work.** `statement_corrections_v2` improves the probes (current_right goes from 3/30 to 15/30 on natural pairs and old_proved is 0). On shaped pairs it went from 0/30 to 15/30 on e72e3f3, but only to 1/30 on 00a441c, the code under review (rework 1 re-run, see below): the review-1 rival-window fix makes 19 shaped corrections ambiguous. Whether to keep that conservative window is an open decision. However, the sanity gate that this report relied on does not pass on the code the chain ran. A re-run of the pilot11 v2both canary on 00a441c retires the designed C03 and SX03 pairs but not X03: seed-C03 → seed-X03 is logged as skipped-series by the series rule in 6e2468e, so the old value stays in LTM. Its only false resolution among non-designed pairs is SX26 retired by SC28, which is a seeded pair, not a real note. **Keep `value_supersession` off.** It retires 4 real journal notes that no correction targets. Open: X03 under the series rule, and 0 retirements in the held-out real-cue clusters (statically, 4 of the 13 held-out cues are recognised, so the real-cue coverage of E-07 v2 is still unproven on live text). The e07v2 and v2both arms are being re-run twice each on 00a441c (rework 1).
 
 Idea from Khellar Crawford's Parser Clerk (built from scratch in wmtm; no Clerk code copied).
 
@@ -41,6 +41,18 @@ False resolutions, by id:
 - FR-B e07v2: 14. All of them are designed natural C-pairs (C03 C06 C08 C09 C10 C15 C18 C23 C28 C30 C34 C35 C41 C52), where the retired old statement is the real journal note that the seed corrects. These are intended retirements; they count only because FR-B is defined over the retired note.
 - FR-B sup: the 4 FR-A notes above plus the designed C03 and C28. FR-B v2both: the 14 from e07v2 plus the 4 sup real notes.
 - contradiction actions: 0 in every arm (contradiction_resolution is off).
+
+## Rework 1 re-run on 00a441c (run 1 of 2 so far; run 2 in progress)
+| arm | nat current | nat query | shaped current | shaped query | old_proved | retirements | FR-A | FR-B |
+|---|---|---|---|---|---|---|---|---|
+| e07v2 | 15 | 12 | 1 | 1 | 0 | 15 | 0 | 14 |
+| v2both | 15 | 12 | 9 | 7 | 0 | 28 | 4 | 18 |
+
+- The table above replaces the e07v2 and v2both shaped columns of the e72e3f3 table: those numbers do not describe the code under review.
+- Natural pairs are unchanged. Shaped e07v2: SC09/SX09 only. Shaped v2both current: SC03 SC06 SC09 SC15 SC19 SC26 SC30 SC41 SC51.
+- Cause (verified statically, results/rw1_static_skip_reasons.json): the review-1 fix in 00a441c adds the last 3 keyed notes of the same slot to the rival window. 19 shaped corrections (SA03..SA53 by SC*, and SX26 by SC28) are now skipped-ambiguous; their rivals come only from this new set (8 are real runtime notes holding same-slot values, the rest are neighbouring seeds). On e72e3f3 the same corrections were 19 superseded and 1 ambiguous.
+- Reading: the guard does what review finding 2 asked (unambiguity no longer depends on journal layout), and the SX26-by-SC28 FR-A is gone. The cost is shaped-seed recall. No new wrong retirements (old_proved 0).
+- Open decision for the reviewer: keep this conservative window, or narrow the keyed-note rivals (e.g. same subject family only) to recover shaped recall.
 
 ## Recommendation per flag
 - statement_corrections_v2: enable in shadow; keep it off in production defaults until live cues are seen to fire. Fix SC28-style ambiguous windows: when the correction is ambiguous in the window, it should be skipped at replay time as well.

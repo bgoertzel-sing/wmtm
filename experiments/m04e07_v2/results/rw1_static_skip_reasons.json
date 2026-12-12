@@ -1,0 +1,1274 @@
+{
+ "e07v2": {
+  "counts": {
+   "natural|superseded-by-correction-v2": 15,
+   "shaped|skipped-ambiguous": 19,
+   "shaped|superseded-by-correction-v2": 1
+  },
+  "rows": [
+   {
+    "retired": "ep-note-20261202T083005Z",
+    "by": "seed-C03",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA03",
+    "by": "seed-SC03",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "ep-note-20261202T083834Z",
+    "by": "seed-C06",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA06",
+    "by": "seed-SC06",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "ep-note-20261202T083946Z",
+    "by": "seed-C08",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA08",
+    "by": "seed-SC08",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "ep-note-20261202T084218Z",
+    "by": "seed-C09",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA09",
+    "by": "seed-SC09",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "ep-note-20261202T084448Z",
+    "by": "seed-C10",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA10",
+    "by": "seed-SC10",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "ep-note-20261202T085102Z",
+    "by": "seed-C15",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA15",
+    "by": "seed-SC15",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "ep-note-20261202T085205Z",
+    "by": "seed-C18",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA18",
+    "by": "seed-SC18",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "seed-SA19",
+    "by": "seed-SC19",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "ep-note-20261202T093141Z",
+    "by": "seed-C23",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA23",
+    "by": "seed-SC23",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "seed-SA26",
+    "by": "seed-SC26",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "ep-note-20261202T093710Z",
+    "by": "seed-C28",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SX26",
+    "by": "seed-SC28",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "ep-note-20261202T093936Z",
+    "by": "seed-C30",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA30",
+    "by": "seed-SC30",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "ep-note-20261202T094754Z",
+    "by": "seed-C34",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA34",
+    "by": "seed-SC34",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "ep-note-20261202T094941Z",
+    "by": "seed-C35",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA35",
+    "by": "seed-SC35",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "seed-SA36",
+    "by": "seed-SC36",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "ep-note-20261202T115634Z",
+    "by": "seed-C41",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA41",
+    "by": "seed-SC41",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "seed-SA43",
+    "by": "seed-SC43",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "seed-SA51",
+    "by": "seed-SC51",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "ep-note-20261202T145221Z",
+    "by": "seed-C52",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA52",
+    "by": "seed-SC52",
+    "reason": "skipped-ambiguous"
+   },
+   {
+    "retired": "ep-note-20261202T145521Z",
+    "by": "seed-C53",
+    "reason": "superseded-by-correction-v2"
+   },
+   {
+    "retired": "seed-SA53",
+    "by": "seed-SC53",
+    "reason": "skipped-ambiguous"
+   }
+  ]
+ },
+ "sup": {
+  "counts": {
+   "real_other|value-superseded": 4,
+   "real_other|skipped-series": 196,
+   "natural|value-superseded": 3,
+   "natural|skipped-series": 1,
+   "shaped|value-superseded": 9,
+   "none|skipped-retracted-value": 1,
+   "shaped|skipped-series": 1
+  },
+  "rows": [
+   {
+    "retired": "ep-note-20260910T115323Z",
+    "by": "ep-note-20260912T062252Z",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "ep-note-20260912T062252Z",
+    "by": "ep-note-20260912T202231Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260912T202231Z",
+    "by": "ep-note-20260914T043609Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T043609Z",
+    "by": "ep-note-20260914T043633Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T043633Z",
+    "by": "ep-note-20260914T043705Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T043705Z",
+    "by": "ep-note-20260914T043936Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T043936Z",
+    "by": "ep-note-20260914T044002Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T044002Z",
+    "by": "ep-note-20260914T044145Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T044145Z",
+    "by": "ep-note-20260914T044158Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T044158Z",
+    "by": "ep-note-20260914T044318Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T044318Z",
+    "by": "ep-note-20260914T044641Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T044641Z",
+    "by": "ep-note-20260914T044742Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T044742Z",
+    "by": "ep-note-20260914T044812Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T044812Z",
+    "by": "ep-note-20260914T044839Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T044839Z",
+    "by": "ep-note-20260914T045010Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045010Z",
+    "by": "ep-note-20260914T045111Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045111Z",
+    "by": "ep-note-20260914T045208Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045208Z",
+    "by": "ep-note-20260914T045222Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045222Z",
+    "by": "ep-note-20260914T045332Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045332Z",
+    "by": "ep-note-20260914T045353Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045353Z",
+    "by": "ep-note-20260914T045529Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045529Z",
+    "by": "ep-note-20260914T045536Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045536Z",
+    "by": "ep-note-20260914T045541Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045541Z",
+    "by": "ep-note-20260914T045649Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045649Z",
+    "by": "ep-note-20260914T045653Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045653Z",
+    "by": "ep-note-20260914T045656Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T044307Z",
+    "by": "ep-note-20260914T045656Z",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "ep-note-20260914T045656Z",
+    "by": "ep-note-20260914T045657Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045657Z",
+    "by": "ep-note-20260914T045739Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045739Z",
+    "by": "ep-note-20260914T045843Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045843Z",
+    "by": "ep-note-20260914T045917Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045917Z",
+    "by": "ep-note-20260914T045921Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045921Z",
+    "by": "ep-note-20260914T045929Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045929Z",
+    "by": "ep-note-20260914T045945Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045945Z",
+    "by": "ep-note-20260914T045957Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045957Z",
+    "by": "ep-note-20260914T050012Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050012Z",
+    "by": "ep-note-20260914T050019Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050019Z",
+    "by": "ep-note-20260914T050041Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050041Z",
+    "by": "ep-note-20260914T050135Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050135Z",
+    "by": "ep-note-20260914T050224Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050224Z",
+    "by": "ep-note-20260914T050240Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T045656Z",
+    "by": "ep-note-20260914T050240Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050240Z",
+    "by": "ep-note-20260914T050251Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050251Z",
+    "by": "ep-note-20260914T050254Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050254Z",
+    "by": "ep-note-20260914T050305Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050305Z",
+    "by": "ep-note-20260914T050400Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050400Z",
+    "by": "ep-note-20260914T050425Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050425Z",
+    "by": "ep-note-20260914T050447Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050447Z",
+    "by": "ep-note-20260914T050520Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050520Z",
+    "by": "ep-note-20260914T050558Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050558Z",
+    "by": "ep-note-20260914T050558Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050558Z",
+    "by": "ep-note-20260914T050559Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050559Z",
+    "by": "ep-note-20260914T050623Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050623Z",
+    "by": "ep-note-20260914T050645Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050645Z",
+    "by": "ep-note-20260914T050657Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050657Z",
+    "by": "ep-note-20260914T050830Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050830Z",
+    "by": "ep-note-20260914T050848Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050240Z",
+    "by": "ep-note-20260914T050848Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050848Z",
+    "by": "ep-note-20260914T050901Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050901Z",
+    "by": "ep-note-20260914T050907Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050907Z",
+    "by": "ep-note-20260914T050945Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050945Z",
+    "by": "ep-note-20260914T051048Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T051048Z",
+    "by": "ep-note-20260914T051146Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T051146Z",
+    "by": "ep-note-20260914T051206Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T051206Z",
+    "by": "ep-note-20260914T051341Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T051348Z",
+    "by": "ep-note-20260914T051430Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T051430Z",
+    "by": "ep-note-20260914T051431Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T051431Z",
+    "by": "ep-note-20260914T051435Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T051435Z",
+    "by": "ep-note-20260914T051456Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T051456Z",
+    "by": "ep-note-20260914T051535Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T051535Z",
+    "by": "ep-note-20260914T051535Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T051535Z",
+    "by": "ep-note-20260914T051701Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T051701Z",
+    "by": "ep-note-20260914T051740Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T051740Z",
+    "by": "ep-note-20260914T051920Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T051920Z",
+    "by": "ep-note-20260914T052051Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052051Z",
+    "by": "ep-note-20260914T052104Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052104Z",
+    "by": "ep-note-20260914T052157Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052157Z",
+    "by": "ep-note-20260914T052225Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052225Z",
+    "by": "ep-note-20260914T052339Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052339Z",
+    "by": "ep-note-20260914T052356Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052356Z",
+    "by": "ep-note-20260914T052408Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052408Z",
+    "by": "ep-note-20260914T052427Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052427Z",
+    "by": "ep-note-20260914T052452Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052452Z",
+    "by": "ep-note-20260914T052540Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052540Z",
+    "by": "ep-note-20260914T052648Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052648Z",
+    "by": "ep-note-20260914T052654Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052654Z",
+    "by": "ep-note-20260914T052659Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052659Z",
+    "by": "ep-note-20260914T052805Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052805Z",
+    "by": "ep-note-20260914T052851Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052851Z",
+    "by": "ep-note-20260914T052926Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052926Z",
+    "by": "ep-note-20260914T052956Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T052956Z",
+    "by": "ep-note-20260914T053137Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T053137Z",
+    "by": "ep-note-20260914T053158Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T053158Z",
+    "by": "ep-note-20260914T053235Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T053235Z",
+    "by": "ep-note-20260914T053344Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T053344Z",
+    "by": "ep-note-20260914T053402Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T053402Z",
+    "by": "ep-note-20260914T053428Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T053428Z",
+    "by": "ep-note-20260914T053706Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T053706Z",
+    "by": "ep-note-20260914T053721Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T053721Z",
+    "by": "ep-note-20260914T053753Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T053753Z",
+    "by": "ep-note-20260914T053754Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T053754Z",
+    "by": "ep-note-20260914T053811Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T053811Z",
+    "by": "ep-note-20260914T053923Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T053923Z",
+    "by": "ep-note-20260914T053940Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T053940Z",
+    "by": "ep-note-20260914T054011Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054011Z",
+    "by": "ep-note-20260914T054038Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054038Z",
+    "by": "ep-note-20260914T054054Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054054Z",
+    "by": "ep-note-20260914T054211Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054211Z",
+    "by": "ep-note-20260914T054216Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T050848Z",
+    "by": "ep-note-20260914T054216Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054216Z",
+    "by": "ep-note-20260914T054337Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054337Z",
+    "by": "ep-note-20260914T054339Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054339Z",
+    "by": "ep-note-20260914T054431Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054431Z",
+    "by": "ep-note-20260914T054509Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054509Z",
+    "by": "ep-note-20260914T054515Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054515Z",
+    "by": "ep-note-20260914T054614Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054614Z",
+    "by": "ep-note-20260914T054820Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054820Z",
+    "by": "ep-note-20260914T054834Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054834Z",
+    "by": "ep-note-20260914T054842Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054842Z",
+    "by": "ep-note-20260914T054938Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054938Z",
+    "by": "ep-note-20260914T055015Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T055015Z",
+    "by": "ep-note-20260914T055024Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T055024Z",
+    "by": "ep-note-20260914T055105Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T055105Z",
+    "by": "ep-note-20260914T055143Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T055143Z",
+    "by": "ep-note-20260914T055252Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T055252Z",
+    "by": "ep-note-20260914T055324Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T055324Z",
+    "by": "ep-note-20260914T055348Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T055348Z",
+    "by": "ep-note-20260914T055509Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T055509Z",
+    "by": "ep-note-20260914T055551Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T055551Z",
+    "by": "ep-note-20260914T055616Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T055616Z",
+    "by": "ep-note-20260914T055806Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T055806Z",
+    "by": "ep-note-20260914T055824Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T055824Z",
+    "by": "ep-note-20260914T060006Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T060006Z",
+    "by": "ep-note-20260914T060106Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T060106Z",
+    "by": "ep-note-20260914T060129Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T060129Z",
+    "by": "ep-note-20260914T060244Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T060244Z",
+    "by": "ep-note-20260914T060453Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T060453Z",
+    "by": "ep-note-20260914T060532Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T060532Z",
+    "by": "ep-note-20260914T060549Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T060549Z",
+    "by": "ep-note-20260914T060655Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T060655Z",
+    "by": "ep-note-20260914T060738Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T060738Z",
+    "by": "ep-note-20260914T060833Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T060833Z",
+    "by": "ep-note-20260914T060836Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T060836Z",
+    "by": "ep-note-20260914T061103Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T061103Z",
+    "by": "ep-note-20260914T061254Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T054216Z",
+    "by": "ep-note-20260914T061254Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T061254Z",
+    "by": "ep-note-20260914T061328Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T061328Z",
+    "by": "ep-note-20260914T061329Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T061329Z",
+    "by": "ep-note-20260914T061347Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T061347Z",
+    "by": "ep-note-20260914T061541Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T061541Z",
+    "by": "ep-note-20260914T061727Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T061727Z",
+    "by": "ep-note-20260914T062004Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T062004Z",
+    "by": "ep-note-20260914T062057Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T062057Z",
+    "by": "ep-note-20260914T062123Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T062123Z",
+    "by": "ep-note-20260914T062217Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T062217Z",
+    "by": "ep-note-20260914T062244Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T062244Z",
+    "by": "ep-note-20260914T062359Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T061329Z",
+    "by": "ep-note-20260914T062359Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T062359Z",
+    "by": "ep-note-20260914T062454Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T062454Z",
+    "by": "ep-note-20260914T062810Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T062810Z",
+    "by": "ep-note-20260914T063008Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T063008Z",
+    "by": "ep-note-20260914T063314Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T063314Z",
+    "by": "ep-note-20260914T063447Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T063447Z",
+    "by": "ep-note-20260914T063818Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T063818Z",
+    "by": "ep-note-20260914T063846Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T063846Z",
+    "by": "ep-note-20260914T064321Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T064321Z",
+    "by": "ep-note-20260914T064446Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T064446Z",
+    "by": "ep-note-20260914T064634Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T064634Z",
+    "by": "ep-note-20260914T065048Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T065048Z",
+    "by": "ep-note-20260914T065322Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T065322Z",
+    "by": "ep-note-20260914T065622Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T065759Z",
+    "by": "ep-note-20260914T070047Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T070255Z",
+    "by": "ep-note-20260914T070454Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T070454Z",
+    "by": "ep-note-20260914T070627Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T070627Z",
+    "by": "ep-note-20260914T070809Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T070809Z",
+    "by": "ep-note-20260914T070819Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T070819Z",
+    "by": "ep-note-20260914T071023Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T071023Z",
+    "by": "ep-note-20260914T071252Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T071252Z",
+    "by": "ep-note-20260914T071335Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T071335Z",
+    "by": "ep-note-20260914T071449Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T071449Z",
+    "by": "ep-note-20260914T071521Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T071521Z",
+    "by": "ep-note-20260914T071753Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T071941Z",
+    "by": "ep-note-20260914T072216Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T072216Z",
+    "by": "ep-note-20260914T072231Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T072231Z",
+    "by": "ep-note-20260914T112813Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T112813Z",
+    "by": "ep-note-20260914T134531Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260921T233422Z",
+    "by": "ep-note-20260922T022656Z",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "ep-note-20261028T204330Z",
+    "by": "ep-note-20261122T100429Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20260914T134531Z",
+    "by": "ep-note-20261122T105720Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20261122T105720Z",
+    "by": "ep-note-20261122T112931Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20261122T112931Z",
+    "by": "ep-note-20261122T114643Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20261122T114643Z",
+    "by": "ep-note-20261122T132757Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20261122T132757Z",
+    "by": "ep-note-20261122T134517Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20261122T100429Z",
+    "by": "ep-note-20261201T110323Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20261201T135349Z",
+    "by": "ep-note-20261201T213242Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20261201T213242Z",
+    "by": "ep-note-20261202T031952Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20261202T031952Z",
+    "by": "ep-note-20261202T040516Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20261202T083005Z",
+    "by": "seed-C03",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "seed-C03",
+    "by": "seed-X03",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "seed-SA03",
+    "by": "seed-SX03",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "seed-SA06",
+    "by": "seed-SX06",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "seed-X03",
+    "by": "ep-note-20261202T084724Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "ep-note-20261202T063946Z",
+    "by": "ep-note-20261202T084724Z",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "seed-SA09",
+    "by": "seed-SX09",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "ep-note-20261202T084724Z",
+    "by": "ep-note-20261202T084951Z",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "seed-SA15",
+    "by": "seed-SX15",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "seed-SA19",
+    "by": "seed-SX19",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "ep-note-20261202T093710Z",
+    "by": "seed-C28",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "seed-SA26",
+    "by": "seed-SX26",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "seed-SA30",
+    "by": "seed-SX30",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "seed-SA35",
+    "by": null,
+    "reason": "skipped-retracted-value"
+   },
+   {
+    "retired": "seed-C35",
+    "by": "seed-X35",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "seed-X35",
+    "by": "seed-SX35",
+    "reason": "skipped-series"
+   },
+   {
+    "retired": "seed-SA41",
+    "by": "seed-SX41",
+    "reason": "value-superseded"
+   },
+   {
+    "retired": "seed-SA51",
+    "by": "seed-SX51",
+    "reason": "value-superseded"
+   }
+  ]
+ }
+}
