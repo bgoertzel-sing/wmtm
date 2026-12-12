@@ -23,6 +23,7 @@ from dataclasses import replace
 from .corrections_v2 import split_value, slot, shape, shash, is_writeback, cue, _n
 
 REASON = "value-superseded"
+SERIES_MAX = 2      # a key with more distinct values than this so far is a series of readings; it is never superseded
 _LEAD = re.compile(r"^(?:(?:[A-Z][a-z]{2}\d{1,2}|\d{1,2}:\d{2}(?::\d{2})?Z?|[A-Z][a-z]{2} \d{1,2})[:,]?\s+(?:[-\u2014]\s+)?)+")
 _COPULA = re.compile(r"\s(?:is|are|was|were|will be)\s", re.I)
 SLOTS = ("date", "time", "count", "status", "name")
@@ -63,6 +64,7 @@ def apply(clusters):
 def _apply(clusters):
     from .semparse_sentence import sentences
     sents, log, latest = [], [], {}            # latest: (subject_key, slot) -> (ci, si, value)
+    seen_vals = {}                             # (subject_key, slot) -> distinct values seen so far (journal order)
     retracted = {}                             # (subject_key, slot) -> values an explicit correction said were wrong
     for ci, cl in enumerate(clusters):
         ss = [[s, True] for s in sentences(cl.event_note)] if cl.event_note else []
@@ -82,6 +84,15 @@ def _apply(clusters):
                             "slot": sl, "reason": "skipped-retracted-value"})
                 continue                           # restating a value a correction retracted never wins
             prev = latest.get((k, sl))
+            nvals = seen_vals.setdefault((k, sl), set())
+            nvals.add(val)
+            explicit = c is not None and c.get("kind") == "label"   # an explicit correction is never "just a reading"
+            if len(nvals) > SERIES_MAX and not explicit:   # a running reading (load, receipts, ...): history, not a correction
+                if prev is not None and prev[2] != val:
+                    log.append({"cluster": clusters[prev[0]].id, "stmt": prev[1], "hash": shash(sents[prev[0]][prev[1]][0]),
+                                "by_cluster": cl.id, "by_stmt": si, "slot": sl, "reason": "skipped-series"})
+                latest[(k, sl)] = (ci, si, val)
+                continue
             if prev is not None and prev[2] != val and shape(prev[2]) == shape(val) and sents[prev[0]][prev[1]][1]:
                 sents[prev[0]][prev[1]][1] = False
                 log.append({"cluster": clusters[prev[0]].id, "stmt": prev[1], "hash": shash(sents[prev[0]][prev[1]][0]),
