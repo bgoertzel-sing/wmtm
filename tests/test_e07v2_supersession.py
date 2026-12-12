@@ -36,7 +36,7 @@ def test_cue_short_forms():
 
 
 def test_label_with_old_retires_matching_subject():
-    out, log = _run(C2, [("ep-1", "S1=1 is at 30/72, 0 nonzero rc."), ("ep-2", "Correction: S1=1 is at 31/72, not 30/72.")])
+    out, log = _run(C2, [("ep-1", "Zq9=4 is at 30/72, 0 blue."), ("ep-2", "Correction: Zq9=4 is at 31/72, not 30/72.")])
     assert [(r["cluster"], r["by_cluster"]) for r in log] == [("ep-1", "ep-2")]
     assert [c.id for c in out] == ["ep-2"]
 
@@ -66,6 +66,16 @@ def test_bare_make_that_ambiguous_refused():
              ("seed-SC28", "Make that 5.")]
     _, log = _run(C2, notes)
     assert all(r["reason"] != C2.REASON for r in log)
+
+
+def test_bare_make_that_ambiguous_refused_with_unkeyed_notes_between():
+    # review 1 finding 2 (turn-73 layout): notes without a keyed value between the rival and the cue must not
+    # push the rival out of view; the guard must not depend on journal layout
+    notes = [("r-a", "The rerun progress is at 4.")] + [("r-n%d" % i, "Nothing here.") for i in range(7)] + \
+            [("r-x", "The identical count is at 0."), ("r-c", "Make that 5.")]
+    _, log = _run(C2, notes)
+    assert all(r["reason"] != C2.REASON for r in log)
+    assert any(r["reason"] == "skipped-ambiguous" for r in log)
 
 
 def test_bare_make_that_unambiguous():

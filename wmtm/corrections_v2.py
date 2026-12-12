@@ -184,8 +184,17 @@ def _apply(clusters):
                         if oslot != ns or shape(oval) != nsh or oval == c["new"]:
                             continue                       # other slot/shape: not this cue's subject, look further back
                         if True:
-                            rivals = [k for k in keyed if jpos[k[0]] is not None and jpos[k[0]] >= jn - WINDOW - 1
-                                      and sents[k[0]][k[1]][1] and k[4] == ns and shape(k[3]) == nsh
+                            # review 1 finding 2: journal notes without a keyed value (e.g. notes the runtime
+                            # appends between two seeds) must not push a rival out of view.  The rival window is the
+                            # union of the last WINDOW+1 journal notes and the last WINDOW+1 notes that hold a keyed
+                            # statement, so the guard no longer depends on journal layout.
+                            _kc = []
+                            for k in keyed:
+                                if jpos[k[0]] is not None and k[0] != ci and (not _kc or _kc[-1] != k[0]):
+                                    _kc.append(k[0])
+                            _recent = set(_kc[-(WINDOW + 1):])
+                            rivals = [k for k in keyed if jpos[k[0]] is not None
+                                      and (jpos[k[0]] >= jn - WINDOW - 1 or k[0] in _recent)
                                       and (k[0], k[1]) != (oci, osi) and not same_subject(k[2], osubj)
                                       and k[3].strip(" ~.") != c["new"].strip(" ~.")]   # a rival already holding the new value is no rival
                             if rivals:
