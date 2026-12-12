@@ -6,7 +6,7 @@ Off unless the runtime flag statement_corrections_v2 is on (statement_correction
 
 Cue forms (derived from the fit split of the 41 real cue sentences; the held-out third is never used for fitting):
   * a correction label: "Correction:", "CORRECTION:", "LTM-NNN correction:", "LTM correction:", optionally after a
-    time stamp ("09:09Z", "Dec2 05:17") -- the rest is the correcting statement;
+    time stamp ("HH:MMZ", "MonD HH:MM") -- the rest is the correcting statement;
   * the old value given inline: "<stmt>, not <old>", "<stmt> (not <old>)", "was <old>" at the end;
   * the v1 short form "(no|sorry|actually...) make that <value>".
 A correcting statement corrects the latest earlier statement that is alive, in the same note or the previous
@@ -67,7 +67,7 @@ def slot(val):
 
 
 def shape(val):
-    """Value shape: digit runs -> 9, so 4 and 5 match but 4 and 31/72 do not."""
+    """Value shape: digit runs -> 9, so 4 and 5 match but 4 and 44/90 do not."""
     return re.sub(r"9+", "9", re.sub(r"\d", "9", _n(val).strip(" .~")))
 
 
@@ -94,13 +94,13 @@ def cue(text):
 
 
 def split_value(stmt):
-    """'S1=1 is at 31/72' -> ('s1=1', '31/72'); value = text after the first copula/have-verb (to , or ;)."""
+    """'Qk7=2 is at 44/90' -> ('qk7=2', '44/90'); value = text after the first copula/have-verb (to , or ;)."""
     s = _n(stmt).rstrip(" .!")
     m = _VERB.search(" " + s)
     if m:
         subj, val = s[:m.start()].strip(), s[m.end() - 1:].strip()
     else:
-        toks = s.split(" ")                     # "5/12 cycles mismatch": leading value
+        toks = s.split(" ")                     # "7/19 widgets differ": leading value
         if toks and slot(toks[0]):
             return " ".join(toks[1:]), toks[0]
         return s, None
@@ -195,6 +195,7 @@ def _apply(clusters):
                             _recent = set(_kc[-(WINDOW + 1):])
                             rivals = [k for k in keyed if jpos[k[0]] is not None
                                       and (jpos[k[0]] >= jn - WINDOW - 1 or k[0] in _recent)
+                                      and sents[k[0]][k[1]][1] and k[4] == ns and shape(k[3]) == nsh   # alive, same slot, same shape (review 2 finding 1)
                                       and (k[0], k[1]) != (oci, osi) and not same_subject(k[2], osubj)
                                       and k[3].strip(" ~.") != c["new"].strip(" ~.")]   # a rival already holding the new value is no rival
                             if rivals:

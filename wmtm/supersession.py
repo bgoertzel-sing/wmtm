@@ -13,7 +13,7 @@ Functional slots (one value per subject at a time, so a newer value replaces the
   name         - one identifier bound to one role ("the widget pid is 4242")
 Free-text values have no slot and are never superseded (a different free text is more often a different fact).
 The subject key is the normalised subject (determiners dropped) and must match exactly; the value shape (digit runs
-collapsed) must match too, so "4" does not supersede "31/72".  No model calls.  Never raises.
+collapsed) must match too, so "4" does not supersede "44/90".  No model calls.  Never raises.
 """
 from __future__ import annotations
 
