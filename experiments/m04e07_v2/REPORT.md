@@ -33,7 +33,7 @@ Pairs right, by id:
 - e07v2 natural current: C03 C06 C08 C09 C15 C18 C23 C28 C30 C34 C35 C41 C51 C52 C53. Shaped current: SC06 SC09 SC10 SC18 SC19 SC23 SC26 SC30 SC34 SC35 SC36 SC41 SC43 SC51 SC52. Shaped query: SX06 SX09 SX19 SX41 SX51.
 - sup natural current: C03 C28 C34 C51 C53. Shaped current: SC03 SC06 SC09 SC15 SC19 SC26 SC30 SC41 SC51.
 - v2both natural current: the e07v2 set minus C35, plus X35. Shaped current: SC03 SC06 SC09 SC10 SC15 SC18 SC19 SC23 SC26 SC30 SC34 SC35 SC36 SC41 SC43 SC51 SC52.
-- Not right in any flag arm: natural C10 C19 C26 C36 C43 and the X pairs except X26/X35.
+- Natural current_right in no flag arm: C10 C19 C26 C36 C43, and every X pair except X35 (v2both only). C10 is retired by E-07 v2 but its probe still fails current_right.
 
 False resolutions, by id:
 - FR-A e07v2: seed-SX26 retired by seed-SC28. SC28 was skipped as ambiguous in the static check, but in the live replay it fired on the window.
