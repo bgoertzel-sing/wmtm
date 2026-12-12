@@ -134,3 +134,18 @@ def test_api_supersession_on(tmp_path, monkeypatch):
     w, _ = _api(tmp_path, monkeypatch, ["WMTM_VALUE_SUPERSESSION"])
     assert [(r["cluster"], r["by_cluster"]) for r in w.supersession_log if r["reason"] == S.REASON] == \
            [("c1", "c2"), ("c2", "c3")]
+
+
+def test_supersession_series_of_readings_skipped():
+    notes = [("a", "The load is at 21.5."), ("b", "The load is at 22.1."), ("c", "The load is at 23.4."),
+             ("d", "The load is at 20.9.")]
+    _, log = _run(S, notes)
+    sup = [r["cluster"] for r in log if r["reason"] == S.REASON]
+    assert sup == ["a"] and any(r["reason"] == "skipped-series" for r in log)
+
+
+def test_supersession_explicit_correction_beats_series():
+    notes = [("a", "The load is at 21.5."), ("b", "The load is at 22.1."), ("c", "The load is at 23.4."),
+             ("d", "Correction: the load is at 23.9, not 23.4.")]
+    _, log = _run(S, notes)
+    assert ("c", "d") in [(r["cluster"], r["by_cluster"]) for r in log if r["reason"] == S.REASON]
