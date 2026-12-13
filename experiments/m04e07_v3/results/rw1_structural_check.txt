@@ -1,0 +1,4 @@
+v3_off_1.json off 135 60 contig True bad 0 OK
+v3_off_2.json off 135 60 contig True bad 0 OK
+v3_e07v3_1.json e07v3 135 60 contig True bad 0 OK
+v3_e07v3_2.json e07v3 135 60 contig True bad 0 OK

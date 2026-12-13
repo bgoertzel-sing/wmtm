@@ -201,9 +201,13 @@ class WMTM:
                 from .corrections_v2 import apply as _corr2
                 clusters, _log2 = _corr2(clusters)
                 self.correction_log = self.correction_log + _log2
+            if _fl.get("statement_corrections_v3"):  # E-07 v3 (off by default): v2 + window fix, held-out-safe cues, X03
+                from .corrections_v3 import apply as _corr3
+                clusters, _log3 = _corr3(clusters)
+                self.correction_log = self.correction_log + _log3
             if _fl.get("value_supersession"):        # M-04 value supersession (off by default)
                 from .supersession import apply as _sup
-                clusters, self.supersession_log = _sup(clusters)
+                clusters, self.supersession_log = _sup(clusters, series_v3=bool(_fl.get("statement_corrections_v3")))
             self._journal_clusters = clusters
             self._last_refresh = time.time()
             self._recall_bridge = RecallBridge(clusters)
