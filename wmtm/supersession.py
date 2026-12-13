@@ -54,14 +54,14 @@ def key_value(text):
     return (k, _n(val), sl) if k else None
 
 
-def apply(clusters):
+def apply(clusters, series_v3=False):
     try:
-        return _apply(clusters)
+        return _apply(clusters, series_v3)
     except Exception:
         return clusters, []
 
 
-def _apply(clusters):
+def _apply(clusters, series_v3=False):
     from .semparse_sentence import sentences
     sents, log, latest = [], [], {}            # latest: (subject_key, slot) -> (ci, si, value)
     seen_vals = {}                             # (subject_key, slot) -> distinct values seen so far (journal order)
@@ -86,6 +86,9 @@ def _apply(clusters):
             prev = latest.get((k, sl))
             nvals = seen_vals.setdefault((k, sl), set())
             nvals.add(val)
+            if series_v3:   # E-07 v3 (X03): only same-shape values count, and values a correction retracted do not
+                _ret = retracted.get((k, sl), ())
+                nvals = {v for v in nvals if shape(v) == shape(val) and v.strip(" ~.") not in _ret}
             explicit = c is not None and c.get("kind") == "label"   # an explicit correction is never "just a reading"
             if len(nvals) > SERIES_MAX and not explicit:   # a running reading (load, receipts, ...): history, not a correction
                 if prev is not None and prev[2] != val:

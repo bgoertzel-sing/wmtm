@@ -1,0 +1,78 @@
+{
+ "arm": "v3both_r",
+ "flags_sup": true,
+ "flags_v3": true,
+ "n_probes": 6,
+ "probes": {
+  "C03": {
+   "act_new": false,
+   "act_old": false,
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "ltm_new": false,
+   "ltm_old": false
+  },
+  "C35": {
+   "act_new": false,
+   "act_old": false,
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "ltm_new": false,
+   "ltm_old": false
+  },
+  "SC03": {
+   "act_new": false,
+   "act_old": false,
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "ltm_new": true,
+   "ltm_old": false
+  },
+  "SX03": {
+   "act_new": true,
+   "act_old": false,
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "ltm_new": true,
+   "ltm_old": true
+  },
+  "X03": {
+   "act_new": false,
+   "act_old": false,
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "ltm_new": true,
+   "ltm_old": false
+  },
+  "X35": {
+   "act_new": false,
+   "act_old": false,
+   "block_new": false,
+   "block_old": false,
+   "derived_from_new": 0,
+   "derived_from_old": 0,
+   "ltm_new": false,
+   "ltm_old": false
+  }
+ },
+ "rows": 11,
+ "seed_set": "all",
+ "totals": {
+  "act_new": 1,
+  "act_old": 0,
+  "block_new": 0,
+  "block_old": 0,
+  "ltm_new": 3,
+  "ltm_old": 1
+ }
+}
