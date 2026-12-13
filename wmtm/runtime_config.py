@@ -229,6 +229,9 @@ SPEC = {
     # t-2026-12-12-wmtm-m04-e07-v2 (idea from Khellar Crawford's Parser Clerk, E-07/M-04), both off by default:
     # E-07 v2: real cue forms ("Correction: <new>, not <old>"), window over journal notes only, subject+slot match.
     "statement_corrections_v2": ("WMTM_STATEMENT_CORRECTIONS_V2", bool, False, None),
+    # t-2026-12-12-wmtm-e07-v3 (idea from Khellar Crawford's Parser Clerk, E-07), off by default:
+    # E-07 v3: v2 plus window fix (notes with no statements are not counted in WINDOW), cue and X03 fixes.
+    "statement_corrections_v3": ("WMTM_STATEMENT_CORRECTIONS_V3", bool, False, None),
     # M-04 value supersession: a newer statement with the same subject and functional slot and a different value
     # retires the older one (wmtm/supersession.py).
     "value_supersession": ("WMTM_VALUE_SUPERSESSION", bool, False, None),

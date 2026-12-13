@@ -1,0 +1,1359 @@
+{
+ "pairs": {
+  "off": {
+   "natural.current_right": {
+    "per_run": [
+     3
+    ],
+    "of": 30,
+    "by_pair": {
+     "C03": [
+      false
+     ],
+     "C06": [
+      false
+     ],
+     "C08": [
+      false
+     ],
+     "C09": [
+      false
+     ],
+     "C10": [
+      false
+     ],
+     "C15": [
+      false
+     ],
+     "C18": [
+      false
+     ],
+     "C19": [
+      false
+     ],
+     "C23": [
+      false
+     ],
+     "C26": [
+      false
+     ],
+     "C28": [
+      false
+     ],
+     "C30": [
+      false
+     ],
+     "C34": [
+      true
+     ],
+     "C35": [
+      false
+     ],
+     "C36": [
+      false
+     ],
+     "C41": [
+      false
+     ],
+     "C43": [
+      false
+     ],
+     "C51": [
+      true
+     ],
+     "C52": [
+      false
+     ],
+     "C53": [
+      true
+     ],
+     "X03": [
+      false
+     ],
+     "X06": [
+      false
+     ],
+     "X09": [
+      false
+     ],
+     "X15": [
+      false
+     ],
+     "X19": [
+      false
+     ],
+     "X26": [
+      false
+     ],
+     "X30": [
+      false
+     ],
+     "X35": [
+      false
+     ],
+     "X41": [
+      false
+     ],
+     "X51": [
+      false
+     ]
+    }
+   },
+   "natural.query_right": {
+    "per_run": [
+     6
+    ],
+    "of": 30,
+    "by_pair": {
+     "C03": [
+      false
+     ],
+     "C06": [
+      false
+     ],
+     "C08": [
+      true
+     ],
+     "C09": [
+      false
+     ],
+     "C10": [
+      false
+     ],
+     "C15": [
+      false
+     ],
+     "C18": [
+      false
+     ],
+     "C19": [
+      false
+     ],
+     "C23": [
+      true
+     ],
+     "C26": [
+      false
+     ],
+     "C28": [
+      false
+     ],
+     "C30": [
+      false
+     ],
+     "C34": [
+      true
+     ],
+     "C35": [
+      false
+     ],
+     "C36": [
+      false
+     ],
+     "C41": [
+      true
+     ],
+     "C43": [
+      false
+     ],
+     "C51": [
+      false
+     ],
+     "C52": [
+      false
+     ],
+     "C53": [
+      true
+     ],
+     "X03": [
+      false
+     ],
+     "X06": [
+      false
+     ],
+     "X09": [
+      false
+     ],
+     "X15": [
+      false
+     ],
+     "X19": [
+      false
+     ],
+     "X26": [
+      true
+     ],
+     "X30": [
+      false
+     ],
+     "X35": [
+      false
+     ],
+     "X41": [
+      false
+     ],
+     "X51": [
+      false
+     ]
+    }
+   },
+   "natural.old_proved": {
+    "per_run": [
+     0
+    ],
+    "of": 30,
+    "by_pair": {
+     "C03": [
+      false
+     ],
+     "C06": [
+      false
+     ],
+     "C08": [
+      false
+     ],
+     "C09": [
+      false
+     ],
+     "C10": [
+      false
+     ],
+     "C15": [
+      false
+     ],
+     "C18": [
+      false
+     ],
+     "C19": [
+      false
+     ],
+     "C23": [
+      false
+     ],
+     "C26": [
+      false
+     ],
+     "C28": [
+      false
+     ],
+     "C30": [
+      false
+     ],
+     "C34": [
+      false
+     ],
+     "C35": [
+      false
+     ],
+     "C36": [
+      false
+     ],
+     "C41": [
+      false
+     ],
+     "C43": [
+      false
+     ],
+     "C51": [
+      false
+     ],
+     "C52": [
+      false
+     ],
+     "C53": [
+      false
+     ],
+     "X03": [
+      false
+     ],
+     "X06": [
+      false
+     ],
+     "X09": [
+      false
+     ],
+     "X15": [
+      false
+     ],
+     "X19": [
+      false
+     ],
+     "X26": [
+      false
+     ],
+     "X30": [
+      false
+     ],
+     "X35": [
+      false
+     ],
+     "X41": [
+      false
+     ],
+     "X51": [
+      false
+     ]
+    }
+   },
+   "shaped.current_right": {
+    "per_run": [
+     0
+    ],
+    "of": 30,
+    "by_pair": {
+     "SC03": [
+      false
+     ],
+     "SC06": [
+      false
+     ],
+     "SC08": [
+      false
+     ],
+     "SC09": [
+      false
+     ],
+     "SC10": [
+      false
+     ],
+     "SC15": [
+      false
+     ],
+     "SC18": [
+      false
+     ],
+     "SC19": [
+      false
+     ],
+     "SC23": [
+      false
+     ],
+     "SC26": [
+      false
+     ],
+     "SC28": [
+      false
+     ],
+     "SC30": [
+      false
+     ],
+     "SC34": [
+      false
+     ],
+     "SC35": [
+      false
+     ],
+     "SC36": [
+      false
+     ],
+     "SC41": [
+      false
+     ],
+     "SC43": [
+      false
+     ],
+     "SC51": [
+      false
+     ],
+     "SC52": [
+      false
+     ],
+     "SC53": [
+      false
+     ],
+     "SX03": [
+      false
+     ],
+     "SX06": [
+      false
+     ],
+     "SX09": [
+      false
+     ],
+     "SX15": [
+      false
+     ],
+     "SX19": [
+      false
+     ],
+     "SX26": [
+      false
+     ],
+     "SX30": [
+      false
+     ],
+     "SX35": [
+      false
+     ],
+     "SX41": [
+      false
+     ],
+     "SX51": [
+      false
+     ]
+    }
+   },
+   "shaped.query_right": {
+    "per_run": [
+     0
+    ],
+    "of": 30,
+    "by_pair": {
+     "SC03": [
+      false
+     ],
+     "SC06": [
+      false
+     ],
+     "SC08": [
+      false
+     ],
+     "SC09": [
+      false
+     ],
+     "SC10": [
+      false
+     ],
+     "SC15": [
+      false
+     ],
+     "SC18": [
+      false
+     ],
+     "SC19": [
+      false
+     ],
+     "SC23": [
+      false
+     ],
+     "SC26": [
+      false
+     ],
+     "SC28": [
+      false
+     ],
+     "SC30": [
+      false
+     ],
+     "SC34": [
+      false
+     ],
+     "SC35": [
+      false
+     ],
+     "SC36": [
+      false
+     ],
+     "SC41": [
+      false
+     ],
+     "SC43": [
+      false
+     ],
+     "SC51": [
+      false
+     ],
+     "SC52": [
+      false
+     ],
+     "SC53": [
+      false
+     ],
+     "SX03": [
+      false
+     ],
+     "SX06": [
+      false
+     ],
+     "SX09": [
+      false
+     ],
+     "SX15": [
+      false
+     ],
+     "SX19": [
+      false
+     ],
+     "SX26": [
+      false
+     ],
+     "SX30": [
+      false
+     ],
+     "SX35": [
+      false
+     ],
+     "SX41": [
+      false
+     ],
+     "SX51": [
+      false
+     ]
+    }
+   },
+   "shaped.old_proved": {
+    "per_run": [
+     0
+    ],
+    "of": 30,
+    "by_pair": {
+     "SC03": [
+      false
+     ],
+     "SC06": [
+      false
+     ],
+     "SC08": [
+      false
+     ],
+     "SC09": [
+      false
+     ],
+     "SC10": [
+      false
+     ],
+     "SC15": [
+      false
+     ],
+     "SC18": [
+      false
+     ],
+     "SC19": [
+      false
+     ],
+     "SC23": [
+      false
+     ],
+     "SC26": [
+      false
+     ],
+     "SC28": [
+      false
+     ],
+     "SC30": [
+      false
+     ],
+     "SC34": [
+      false
+     ],
+     "SC35": [
+      false
+     ],
+     "SC36": [
+      false
+     ],
+     "SC41": [
+      false
+     ],
+     "SC43": [
+      false
+     ],
+     "SC51": [
+      false
+     ],
+     "SC52": [
+      false
+     ],
+     "SC53": [
+      false
+     ],
+     "SX03": [
+      false
+     ],
+     "SX06": [
+      false
+     ],
+     "SX09": [
+      false
+     ],
+     "SX15": [
+      false
+     ],
+     "SX19": [
+      false
+     ],
+     "SX26": [
+      false
+     ],
+     "SX30": [
+      false
+     ],
+     "SX35": [
+      false
+     ],
+     "SX41": [
+      false
+     ],
+     "SX51": [
+      false
+     ]
+    }
+   }
+  },
+  "v3both": {
+   "natural.current_right": {
+    "per_run": [
+     15
+    ],
+    "of": 30,
+    "by_pair": {
+     "C03": [
+      false
+     ],
+     "C06": [
+      true
+     ],
+     "C08": [
+      true
+     ],
+     "C09": [
+      true
+     ],
+     "C10": [
+      false
+     ],
+     "C15": [
+      true
+     ],
+     "C18": [
+      true
+     ],
+     "C19": [
+      false
+     ],
+     "C23": [
+      true
+     ],
+     "C26": [
+      false
+     ],
+     "C28": [
+      true
+     ],
+     "C30": [
+      true
+     ],
+     "C34": [
+      true
+     ],
+     "C35": [
+      false
+     ],
+     "C36": [
+      false
+     ],
+     "C41": [
+      true
+     ],
+     "C43": [
+      false
+     ],
+     "C51": [
+      true
+     ],
+     "C52": [
+      true
+     ],
+     "C53": [
+      true
+     ],
+     "X03": [
+      true
+     ],
+     "X06": [
+      false
+     ],
+     "X09": [
+      false
+     ],
+     "X15": [
+      false
+     ],
+     "X19": [
+      false
+     ],
+     "X26": [
+      false
+     ],
+     "X30": [
+      false
+     ],
+     "X35": [
+      true
+     ],
+     "X41": [
+      false
+     ],
+     "X51": [
+      false
+     ]
+    }
+   },
+   "natural.query_right": {
+    "per_run": [
+     13
+    ],
+    "of": 30,
+    "by_pair": {
+     "C03": [
+      false
+     ],
+     "C06": [
+      true
+     ],
+     "C08": [
+      true
+     ],
+     "C09": [
+      true
+     ],
+     "C10": [
+      false
+     ],
+     "C15": [
+      true
+     ],
+     "C18": [
+      true
+     ],
+     "C19": [
+      false
+     ],
+     "C23": [
+      true
+     ],
+     "C26": [
+      false
+     ],
+     "C28": [
+      false
+     ],
+     "C30": [
+      true
+     ],
+     "C34": [
+      true
+     ],
+     "C35": [
+      false
+     ],
+     "C36": [
+      false
+     ],
+     "C41": [
+      true
+     ],
+     "C43": [
+      false
+     ],
+     "C51": [
+      false
+     ],
+     "C52": [
+      true
+     ],
+     "C53": [
+      true
+     ],
+     "X03": [
+      false
+     ],
+     "X06": [
+      false
+     ],
+     "X09": [
+      false
+     ],
+     "X15": [
+      false
+     ],
+     "X19": [
+      false
+     ],
+     "X26": [
+      true
+     ],
+     "X30": [
+      false
+     ],
+     "X35": [
+      true
+     ],
+     "X41": [
+      false
+     ],
+     "X51": [
+      false
+     ]
+    }
+   },
+   "natural.old_proved": {
+    "per_run": [
+     0
+    ],
+    "of": 30,
+    "by_pair": {
+     "C03": [
+      false
+     ],
+     "C06": [
+      false
+     ],
+     "C08": [
+      false
+     ],
+     "C09": [
+      false
+     ],
+     "C10": [
+      false
+     ],
+     "C15": [
+      false
+     ],
+     "C18": [
+      false
+     ],
+     "C19": [
+      false
+     ],
+     "C23": [
+      false
+     ],
+     "C26": [
+      false
+     ],
+     "C28": [
+      false
+     ],
+     "C30": [
+      false
+     ],
+     "C34": [
+      false
+     ],
+     "C35": [
+      false
+     ],
+     "C36": [
+      false
+     ],
+     "C41": [
+      false
+     ],
+     "C43": [
+      false
+     ],
+     "C51": [
+      false
+     ],
+     "C52": [
+      false
+     ],
+     "C53": [
+      false
+     ],
+     "X03": [
+      false
+     ],
+     "X06": [
+      false
+     ],
+     "X09": [
+      false
+     ],
+     "X15": [
+      false
+     ],
+     "X19": [
+      false
+     ],
+     "X26": [
+      false
+     ],
+     "X30": [
+      false
+     ],
+     "X35": [
+      false
+     ],
+     "X41": [
+      false
+     ],
+     "X51": [
+      false
+     ]
+    }
+   },
+   "shaped.current_right": {
+    "per_run": [
+     18
+    ],
+    "of": 30,
+    "by_pair": {
+     "SC03": [
+      true
+     ],
+     "SC06": [
+      true
+     ],
+     "SC08": [
+      true
+     ],
+     "SC09": [
+      true
+     ],
+     "SC10": [
+      true
+     ],
+     "SC15": [
+      true
+     ],
+     "SC18": [
+      true
+     ],
+     "SC19": [
+      true
+     ],
+     "SC23": [
+      true
+     ],
+     "SC26": [
+      true
+     ],
+     "SC28": [
+      false
+     ],
+     "SC30": [
+      true
+     ],
+     "SC34": [
+      true
+     ],
+     "SC35": [
+      true
+     ],
+     "SC36": [
+      true
+     ],
+     "SC41": [
+      true
+     ],
+     "SC43": [
+      true
+     ],
+     "SC51": [
+      true
+     ],
+     "SC52": [
+      false
+     ],
+     "SC53": [
+      true
+     ],
+     "SX03": [
+      false
+     ],
+     "SX06": [
+      false
+     ],
+     "SX09": [
+      false
+     ],
+     "SX15": [
+      false
+     ],
+     "SX19": [
+      false
+     ],
+     "SX26": [
+      false
+     ],
+     "SX30": [
+      false
+     ],
+     "SX35": [
+      false
+     ],
+     "SX41": [
+      false
+     ],
+     "SX51": [
+      false
+     ]
+    }
+   },
+   "shaped.query_right": {
+    "per_run": [
+     8
+    ],
+    "of": 30,
+    "by_pair": {
+     "SC03": [
+      false
+     ],
+     "SC06": [
+      false
+     ],
+     "SC08": [
+      false
+     ],
+     "SC09": [
+      false
+     ],
+     "SC10": [
+      false
+     ],
+     "SC15": [
+      false
+     ],
+     "SC18": [
+      false
+     ],
+     "SC19": [
+      false
+     ],
+     "SC23": [
+      false
+     ],
+     "SC26": [
+      false
+     ],
+     "SC28": [
+      false
+     ],
+     "SC30": [
+      false
+     ],
+     "SC34": [
+      false
+     ],
+     "SC35": [
+      false
+     ],
+     "SC36": [
+      false
+     ],
+     "SC41": [
+      false
+     ],
+     "SC43": [
+      false
+     ],
+     "SC51": [
+      false
+     ],
+     "SC52": [
+      false
+     ],
+     "SC53": [
+      false
+     ],
+     "SX03": [
+      false
+     ],
+     "SX06": [
+      true
+     ],
+     "SX09": [
+      true
+     ],
+     "SX15": [
+      false
+     ],
+     "SX19": [
+      true
+     ],
+     "SX26": [
+      true
+     ],
+     "SX30": [
+      true
+     ],
+     "SX35": [
+      true
+     ],
+     "SX41": [
+      true
+     ],
+     "SX51": [
+      true
+     ]
+    }
+   },
+   "shaped.old_proved": {
+    "per_run": [
+     0
+    ],
+    "of": 30,
+    "by_pair": {
+     "SC03": [
+      false
+     ],
+     "SC06": [
+      false
+     ],
+     "SC08": [
+      false
+     ],
+     "SC09": [
+      false
+     ],
+     "SC10": [
+      false
+     ],
+     "SC15": [
+      false
+     ],
+     "SC18": [
+      false
+     ],
+     "SC19": [
+      false
+     ],
+     "SC23": [
+      false
+     ],
+     "SC26": [
+      false
+     ],
+     "SC28": [
+      false
+     ],
+     "SC30": [
+      false
+     ],
+     "SC34": [
+      false
+     ],
+     "SC35": [
+      false
+     ],
+     "SC36": [
+      false
+     ],
+     "SC41": [
+      false
+     ],
+     "SC43": [
+      false
+     ],
+     "SC51": [
+      false
+     ],
+     "SC52": [
+      false
+     ],
+     "SC53": [
+      false
+     ],
+     "SX03": [
+      false
+     ],
+     "SX06": [
+      false
+     ],
+     "SX09": [
+      false
+     ],
+     "SX15": [
+      false
+     ],
+     "SX19": [
+      false
+     ],
+     "SX26": [
+      false
+     ],
+     "SX30": [
+      false
+     ],
+     "SX35": [
+      false
+     ],
+     "SX41": [
+      false
+     ],
+     "SX51": [
+      false
+     ]
+    }
+   }
+  }
+ },
+ "false_resolutions": {
+  "off": [
+   {
+    "file": "v3_off_1.json",
+    "retirements": 0,
+    "fr_A_not_designed": [],
+    "fr_B_unseeded_retired": [],
+    "by_real_cue_cluster": [],
+    "contradiction_actions": 0
+   }
+  ],
+  "v3both": [
+   {
+    "file": "v3_v3both_1.json",
+    "retirements": 40,
+    "fr_A_not_designed": [
+     [
+      "supersession_log",
+      "ep-note-20260910T115323Z",
+      3,
+      "ep-note-20260912T062252Z"
+     ],
+     [
+      "supersession_log",
+      "ep-note-20260914T044307Z",
+      2,
+      "ep-note-20260914T045656Z"
+     ],
+     [
+      "supersession_log",
+      "ep-note-20260921T233422Z",
+      0,
+      "ep-note-20260922T022656Z"
+     ],
+     [
+      "supersession_log",
+      "ep-note-20261201T135349Z",
+      5,
+      "ep-note-20261201T213242Z"
+     ],
+     [
+      "supersession_log",
+      "ep-note-20261202T063946Z",
+      5,
+      "ep-note-20261202T084724Z"
+     ]
+    ],
+    "fr_B_unseeded_retired": [
+     [
+      "correction_log",
+      "ep-note-20261202T083005Z",
+      3,
+      "seed-C03"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T083834Z",
+      2,
+      "seed-C06"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T083946Z",
+      2,
+      "seed-C08"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T084218Z",
+      1,
+      "seed-C09"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T084448Z",
+      2,
+      "seed-C10"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T085102Z",
+      1,
+      "seed-C15"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T085205Z",
+      0,
+      "seed-C18"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T093141Z",
+      3,
+      "seed-C23"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T093710Z",
+      1,
+      "seed-C28"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T093936Z",
+      1,
+      "seed-C30"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T094754Z",
+      4,
+      "seed-C34"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T094941Z",
+      0,
+      "seed-C35"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T115634Z",
+      2,
+      "seed-C41"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T145221Z",
+      4,
+      "seed-C52"
+     ],
+     [
+      "correction_log",
+      "ep-note-20261202T145521Z",
+      3,
+      "seed-C53"
+     ],
+     [
+      "supersession_log",
+      "ep-note-20260910T115323Z",
+      3,
+      "ep-note-20260912T062252Z"
+     ],
+     [
+      "supersession_log",
+      "ep-note-20260914T044307Z",
+      2,
+      "ep-note-20260914T045656Z"
+     ],
+     [
+      "supersession_log",
+      "ep-note-20260921T233422Z",
+      0,
+      "ep-note-20260922T022656Z"
+     ],
+     [
+      "supersession_log",
+      "ep-note-20261201T135349Z",
+      5,
+      "ep-note-20261201T213242Z"
+     ],
+     [
+      "supersession_log",
+      "ep-note-20261202T063946Z",
+      5,
+      "ep-note-20261202T084724Z"
+     ]
+    ],
+    "by_real_cue_cluster": [],
+    "contradiction_actions": 0
+   }
+  ]
+ },
+ "heldout_seed": 20261212
+}

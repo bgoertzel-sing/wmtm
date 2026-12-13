@@ -1,0 +1,10 @@
+v3_v3both_2.json v3both 135 60 contig True bad 0 OK
+v3_v3both_3.json v3both 135 60 contig True bad 0 OK
+off {'natural.current_right': [3, 3], 'natural.query_right': [6, 6], 'natural.old_proved': [0, 0], 'shaped.current_right': [0, 0], 'shaped.query_right': [0, 0], 'shaped.old_proved': [0, 0]}
+   v3_off_1.json ret 0 FR-A 0 FR-B 0 realcue 0
+   v3_off_2.json ret 0 FR-A 0 FR-B 0 realcue 0
+v3both {'natural.current_right': [15, 15], 'natural.query_right': [13, 13], 'natural.old_proved': [0, 0], 'shaped.current_right': [18, 18], 'shaped.query_right': [8, 8], 'shaped.old_proved': [0, 0]}
+   v3_v3both_2.json ret 40 FR-A 5 FR-B 20 realcue 0
+   v3_v3both_3.json ret 40 FR-A 5 FR-B 20 realcue 0
+ANALYSIS_OK
+POST_DONE

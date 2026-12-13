@@ -1,0 +1,2 @@
+v3_v3both_2.json v3both 135 60 contig True bad 0 OK
+v3_v3both_3.json v3both 135 60 contig True bad 0 OK
