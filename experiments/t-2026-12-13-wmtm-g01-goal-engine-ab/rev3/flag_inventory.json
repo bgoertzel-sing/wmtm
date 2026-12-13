@@ -1,0 +1,274 @@
+[
+ {
+  "line": 64,
+  "flag": "speaker_link",
+  "env": "WMTM_SPEAKER_LINK",
+  "type": "bool",
+  "default": "False",
+  "note": ""
+ },
+ {
+  "line": 66,
+  "flag": "speaker_map",
+  "env": "WMTM_SPEAKER_MAP",
+  "type": "dict",
+  "default": "{}",
+  "note": ""
+ },
+ {
+  "line": 67,
+  "flag": "speaker_self",
+  "env": "WMTM_SPEAKER_SELF",
+  "type": "str",
+  "default": "\"\"",
+  "note": ""
+ },
+ {
+  "line": 70,
+  "flag": "goalchainer",
+  "env": "WMTM_GOALCHAINER",
+  "type": "bool",
+  "default": "False",
+  "note": ""
+ },
+ {
+  "line": 71,
+  "flag": "goalchainer_src",
+  "env": "WMTM_GOALCHAINER_SRC",
+  "type": "str",
+  "default": "\"\"",
+  "note": "OmegaClaw-GoalChainer/src (optional; local fallback)"
+ },
+ {
+  "line": 72,
+  "flag": "goal_weights",
+  "env": "WMTM_GOAL_WEIGHTS",
+  "type": "str",
+  "default": "\"1,1\"",
+  "note": "w_unc, w_comp"
+ },
+ {
+  "line": 73,
+  "flag": "goal_targets",
+  "env": "WMTM_GOAL_TARGETS",
+  "type": "str",
+  "default": "\"0.8,0.8\"",
+  "note": "target level per need (1 = nothing open)"
+ },
+ {
+  "line": 74,
+  "flag": "goal_scale",
+  "env": "WMTM_GOAL_SCALE",
+  "type": "float",
+  "default": "1.0",
+  "note": "load at which level = 0.5"
+ },
+ {
+  "line": 75,
+  "flag": "goal_age_cap_d",
+  "env": "WMTM_GOAL_AGE_CAP_D",
+  "type": "float",
+  "default": "7.0",
+  "note": ""
+ },
+ {
+  "line": 76,
+  "flag": "goal_max_proposals",
+  "env": "WMTM_GOAL_MAX_PROPOSALS",
+  "type": "int",
+  "default": "5",
+  "note": "per run"
+ },
+ {
+  "line": 77,
+  "flag": "goal_min_score",
+  "env": "WMTM_GOAL_MIN_SCORE",
+  "type": "float",
+  "default": "0.05",
+  "note": ""
+ },
+ {
+  "line": 78,
+  "flag": "goal_repeat_s",
+  "env": "WMTM_GOAL_REPEAT_S",
+  "type": "float",
+  "default": "21600.0",
+  "note": "same proposal not re-logged within 6 h"
+ },
+ {
+  "line": 79,
+  "flag": "goal_remind_after_s",
+  "env": "WMTM_GOAL_REMIND_AFTER_S",
+  "type": "float",
+  "default": "86400.0",
+  "note": "RemindPending only after 1 d w/o reply"
+ },
+ {
+  "line": 80,
+  "flag": "goal_reask_s",
+  "env": "WMTM_GOAL_REASK_S",
+  "type": "float",
+  "default": "259200.0",
+  "note": "same person+topic not re-proposed within 3 d"
+ },
+ {
+  "line": 81,
+  "flag": "goal_budget_s",
+  "env": "WMTM_GOAL_BUDGET_S",
+  "type": "float",
+  "default": "90.0",
+  "note": "wall-clock cap per goal run (SIGALRM; v0.7: 10 -> 90 for v2)"
+ },
+ {
+  "line": 85,
+  "flag": "goal_engine",
+  "env": "WMTM_GOAL_ENGINE",
+  "type": "str",
+  "default": "\"v2\"",
+  "note": "v2 | native"
+ },
+ {
+  "line": 86,
+  "flag": "goal_v2_python",
+  "env": "WMTM_GOAL_V2_PYTHON",
+  "type": "str",
+  "default": "\"\"",
+  "note": "<v2 env>/bin/python (absolute; flags file)"
+ },
+ {
+  "line": 87,
+  "flag": "goal_v2_runner",
+  "env": "WMTM_GOAL_V2_RUNNER",
+  "type": "str",
+  "default": "\"\"",
+  "note": "dev/test override of wmtm/goals/v2_runner.py"
+ },
+ {
+  "line": 88,
+  "flag": "goal_v2_release",
+  "env": "WMTM_GOAL_V2_RELEASE",
+  "type": "str",
+  "default": "\"\"",
+  "note": "release tag of the runtime (recorded per run)"
+ },
+ {
+  "line": 89,
+  "flag": "goal_v2_timeout_s",
+  "env": "WMTM_GOAL_V2_TIMEOUT_S",
+  "type": "float",
+  "default": "60.0",
+  "note": "hard kill of the runner process group"
+ },
+ {
+  "line": 90,
+  "flag": "goal_v2_mem_mb",
+  "env": "WMTM_GOAL_V2_MEM_MB",
+  "type": "int",
+  "default": "1536",
+  "note": "runner address-space cap"
+ },
+ {
+  "line": 91,
+  "flag": "goal_v2_inferences",
+  "env": "WMTM_GOAL_V2_INFERENCES",
+  "type": "int",
+  "default": "50_000_000",
+  "note": "v2 inference budget per request"
+ },
+ {
+  "line": 93,
+  "flag": "goal_prompt",
+  "env": "WMTM_GOAL_PROMPT",
+  "type": "bool",
+  "default": "False",
+  "note": ""
+ },
+ {
+  "line": 94,
+  "flag": "goal_prompt_max_age_s",
+  "env": "WMTM_GOAL_PROMPT_MAX_AGE_S",
+  "type": "float",
+  "default": "900.0",
+  "note": "only runs <= 15 min old"
+ },
+ {
+  "line": 95,
+  "flag": "goal_prompt_max_lines",
+  "env": "WMTM_GOAL_PROMPT_MAX_LINES",
+  "type": "int",
+  "default": "3",
+  "note": "hard cap 3 in wmtm/goal_prompt.py"
+ },
+ {
+  "line": 99,
+  "flag": "goal_requests_dir",
+  "env": "WMTM_GOAL_REQUESTS_DIR",
+  "type": "str",
+  "default": "\"\"",
+  "note": ""
+ },
+ {
+  "line": 100,
+  "flag": "goal_requests_days",
+  "env": "WMTM_GOAL_REQUESTS_DAYS",
+  "type": "float",
+  "default": "14.0",
+  "note": ""
+ },
+ {
+  "line": 101,
+  "flag": "goal_requests_max",
+  "env": "WMTM_GOAL_REQUESTS_MAX",
+  "type": "int",
+  "default": "500",
+  "note": ""
+ },
+ {
+  "line": 105,
+  "flag": "goal_history_max_days",
+  "env": "WMTM_GOAL_HISTORY_MAX_DAYS",
+  "type": "float",
+  "default": "45.0",
+  "note": ""
+ },
+ {
+  "line": 106,
+  "flag": "goal_close_unattributed",
+  "env": "WMTM_GOAL_CLOSE_UNATTRIBUTED",
+  "type": "bool",
+  "default": "True",
+  "note": "sender-less group replies may close"
+ },
+ {
+  "line": 107,
+  "flag": "goal_journal_closure",
+  "env": "WMTM_GOAL_JOURNAL_CLOSURE",
+  "type": "bool",
+  "default": "True",
+  "note": "later journal notes may close items"
+ },
+ {
+  "line": 108,
+  "flag": "goal_journal_path",
+  "env": "WMTM_GOAL_JOURNAL_PATH",
+  "type": "str",
+  "default": "\"\"",
+  "note": "\"\" = <state_dir>/_journal/journal.metta"
+ },
+ {
+  "line": 109,
+  "flag": "goal_max_item_age_days",
+  "env": "WMTM_GOAL_MAX_ITEM_AGE_DAYS",
+  "type": "float",
+  "default": "7.0",
+  "note": "no message about older items"
+ },
+ {
+  "line": 110,
+  "flag": "goal_topic_overlap",
+  "env": "WMTM_GOAL_TOPIC_OVERLAP",
+  "type": "float",
+  "default": "0.4",
+  "note": "topic-cluster term overlap threshold"
+ }
+]

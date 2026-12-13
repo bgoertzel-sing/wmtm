@@ -25,8 +25,10 @@ d = tempfile.mkdtemp(prefix="s2r_%s_" % ARM)
 os.makedirs(d + "/_journal")
 SE = "/srv/hive-evidence/t-2026-12-10-wmtm-m04-e07-seeded"
 SEED_SET = os.environ.get("SEED_SET", "all")
-shutil.copy("/tmp/m04s_j_%s.metta" % SEED_SET, d + "/_journal/journal.metta")
-TURNS = json.load(open("/tmp/m04s_j_%s.metta.turns.json" % SEED_SET))["turns"]
+# rev3 (review 2 #5): journal + turn list read from the evidence copy (sha-checked), not /tmp
+JIN = os.environ.get("JOURNAL_IN", "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/inputs")
+shutil.copy(JIN + "/m04s_j_%s.metta" % SEED_SET, d + "/_journal/journal.metta")
+TURNS = json.load(open(JIN + "/m04s_j_%s.metta.turns.json" % SEED_SET))["turns"]
 if os.environ.get("MAX_TURNS"): TURNS = TURNS[:int(os.environ["MAX_TURNS"])]   # pilot only
 shutil.copy(E + "/copy/wmtm_state.json", d + "/_wmtm_state.json")
 flags = {"reasoner": "pettachainer" if REASONER else "off"}
@@ -67,6 +69,14 @@ if GOAL_ARM not in ("off", "eng", "sug"): print("REFUSE: GOAL_ARM", GOAL_ARM); s
 if GOAL_ARM != "off":
     flags.update({"goalchainer": True, "goal_engine": GOAL_ENGINE, "goal_prompt": GOAL_ARM == "sug",
                   "goal_v2_python": "/home/openclaw/research-agent/projects/omegaclaw/runtimes/goalchainer-v2-pymetta-native.2/src/.venv/bin/python"})
+# rev3 (review 2 #1): existing flags only.  GOAL_PEOPLE=1 -> live speaker_map/speaker_self (without them every owner is
+# self and nothing is human-facing); GOAL_NOAGE=1 -> goal_max_item_age_days 0 (cap off: replayed items date from Sep-Dec 2
+# while the run's wall clock is Dec 13, so the 7 d cap suppresses every human-facing candidate, actions.py:137).
+if GOAL_ARM != "off" and os.environ.get("GOAL_PEOPLE", "0") == "1":
+    _lf = json.load(open("/home/openclaw/research-agent/projects/omegaclaw/protocosmo2/iter-port/repos/memory/_wmtm_flags.json"))
+    flags.update({"speaker_map": _lf.get("speaker_map") or {}, "speaker_self": _lf.get("speaker_self") or ""})
+    if not flags["speaker_map"] or not flags["speaker_self"]: print("REFUSE: live speaker map missing"); sys.exit(6)
+if GOAL_ARM != "off" and os.environ.get("GOAL_NOAGE", "0") == "1": flags["goal_max_item_age_days"] = 0.0
 if REASONER:   # seed parses (task cache) appended to the arm's private copy of the parse cache
     with open(flags["shadow_master_parsed"], "a", encoding="utf-8") as fo:
         for ln in open(SE + "/parse/sent1/parsed.jsonl", encoding="utf-8"):

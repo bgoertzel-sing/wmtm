@@ -1,0 +1,22 @@
+{
+ "r2_eng": {
+  "turns": 135,
+  "off_turns": 135,
+  "arm_turns": 135,
+  "jaccard_mean": 0.9987,
+  "jaccard_min": 0.8182,
+  "turns_j_lt1": 1,
+  "turns_with_block": 0,
+  "proposals": 0
+ },
+ "r2_sug": {
+  "turns": 135,
+  "off_turns": 135,
+  "arm_turns": 135,
+  "jaccard_mean": 0.9987,
+  "jaccard_min": 0.8182,
+  "turns_j_lt1": 1,
+  "turns_with_block": 0,
+  "proposals": 0
+ }
+}
