@@ -1,0 +1,44 @@
+{
+ "r1_eng.json": {
+  "turns": 135,
+  "engine_runs": 135,
+  "mean_s": 9.27,
+  "median_s": 9.21,
+  "max_s": 13.408
+ },
+ "r1_off.json": {
+  "turns": 135,
+  "engine_runs": 0,
+  "mean_s": null,
+  "median_s": null,
+  "max_s": null
+ },
+ "r1_sug.json": {
+  "turns": 135,
+  "engine_runs": 135,
+  "mean_s": 9.19,
+  "median_s": 9.07,
+  "max_s": 13.668
+ },
+ "r2_eng.json": {
+  "turns": 135,
+  "engine_runs": 135,
+  "mean_s": 9.37,
+  "median_s": 9.26,
+  "max_s": 14.328
+ },
+ "r2_off.json": {
+  "turns": 135,
+  "engine_runs": 0,
+  "mean_s": null,
+  "median_s": null,
+  "max_s": null
+ },
+ "r2_sug.json": {
+  "turns": 135,
+  "engine_runs": 135,
+  "mean_s": 9.37,
+  "median_s": 9.22,
+  "max_s": 13.683
+ }
+}
