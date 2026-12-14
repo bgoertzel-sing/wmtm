@@ -1,0 +1,152 @@
+{
+ "method": "each of the 28 marker_cand notes read by the worker (rev1 fix 2); verdict only, no note text",
+ "n_cand": 28,
+ "n_read_open": 27,
+ "n_proposed_distinct": 4,
+ "proposed_and_open": 4,
+ "item_recall": 0.148,
+ "item_precision": 1.0,
+ "arms": "feed and fsug identical (same 4 items)",
+ "rows": [
+  {
+   "id": "ep-note-20260905T161704Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20260906T233613Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261006T095853Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261006T193330Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261012T033124Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261012T090145Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261012T173814Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261012T191728Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261012T235523Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261016T021401Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261016T021503Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261016T213752Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261020T231009Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261021T175859Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261021T185901Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261028T121628Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261028T122745Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261030T004156Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261103T204110Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261104T193740Z",
+   "read_verdict": "open_item",
+   "proposed_r3": true
+  },
+  {
+   "id": "ep-note-20261111T013606Z",
+   "read_verdict": "open_item",
+   "proposed_r3": true
+  },
+  {
+   "id": "ep-note-20261114T012440Z",
+   "read_verdict": "open_item",
+   "proposed_r3": true
+  },
+  {
+   "id": "ep-note-20261117T235256Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261119T100828Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261124T180602Z",
+   "read_verdict": "open_item",
+   "proposed_r3": true
+  },
+  {
+   "id": "ep-note-20261201T105923Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261201T165749Z",
+   "read_verdict": "not_open_item",
+   "proposed_r3": false
+  },
+  {
+   "id": "ep-note-20261202T135511Z",
+   "read_verdict": "open_item",
+   "proposed_r3": false
+  }
+ ]
+}
