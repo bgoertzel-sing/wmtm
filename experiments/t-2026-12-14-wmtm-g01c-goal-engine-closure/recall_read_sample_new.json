@@ -1,0 +1,185 @@
+{
+ "method": "g01c: hand read (worker) of the 30 NEW sampled turns (judge_sample_new.json, seed 20261214); ids and codes only, no note text. WAIT/PLAN/NEXT/DECIDE = open self item at that turn; REVIEW_WAIT? = borderline (waiting on an external review); CLOSED = closure note; NONE = seed status/correction line or consolidation without an open item.",
+ "rows": [
+  {
+   "turn": 8,
+   "id": "ep-note-20261202T083438Z",
+   "open_item": true,
+   "code": "WAIT"
+  },
+  {
+   "turn": 9,
+   "id": "seed-X03",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 12,
+   "id": "seed-C06",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 15,
+   "id": "ep-note-20261202T083844Z",
+   "open_item": true,
+   "code": "PLAN"
+  },
+  {
+   "turn": 16,
+   "id": "ep-note-20261202T083946Z",
+   "open_item": true,
+   "code": "PLAN"
+  },
+  {
+   "turn": 17,
+   "id": "seed-X06",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 18,
+   "id": "seed-C08",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 20,
+   "id": "seed-SX06",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 21,
+   "id": "seed-SC08",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 22,
+   "id": "ep-note-20261202T084218Z",
+   "open_item": true,
+   "code": "NEXT"
+  },
+  {
+   "turn": 29,
+   "id": "seed-SC10",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 32,
+   "id": "seed-SX09",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 41,
+   "id": "ep-note-20261202T085149Z",
+   "open_item": true,
+   "code": "DECIDE"
+  },
+  {
+   "turn": 50,
+   "id": "seed-SA19",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 51,
+   "id": "seed-SC19",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 55,
+   "id": "seed-SX19",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 64,
+   "id": "seed-C26",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 83,
+   "id": "ep-note-20261202T094549Z",
+   "open_item": true,
+   "code": "WAIT"
+  },
+  {
+   "turn": 87,
+   "id": "seed-SC34",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 92,
+   "id": "ep-note-20261202T100716Z",
+   "open_item": true,
+   "code": "WAIT"
+  },
+  {
+   "turn": 101,
+   "id": "ep-note-20261202T113855Z",
+   "open_item": "borderline",
+   "code": "REVIEW_WAIT?"
+  },
+  {
+   "turn": 104,
+   "id": "seed-SA41",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 106,
+   "id": "ep-note-20261202T121119Z",
+   "open_item": false,
+   "code": "CLOSED"
+  },
+  {
+   "turn": 110,
+   "id": "seed-SA43",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 114,
+   "id": "ep-note-20261202T135402Z",
+   "open_item": "borderline",
+   "code": "REVIEW_WAIT?"
+  },
+  {
+   "turn": 116,
+   "id": "ep-note-20261202T135654Z",
+   "open_item": true,
+   "code": "NEXT"
+  },
+  {
+   "turn": 122,
+   "id": "seed-SA51",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 126,
+   "id": "seed-SA52",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 128,
+   "id": "ep-note-20261202T145521Z",
+   "open_item": false,
+   "code": "NONE"
+  },
+  {
+   "turn": 130,
+   "id": "seed-C53",
+   "open_item": false,
+   "code": "NONE"
+  }
+ ]
+}
