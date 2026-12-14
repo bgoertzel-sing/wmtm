@@ -1,0 +1,30 @@
+{
+ "r1": {
+  "ctx_diff_off_feed": 10,
+  "first_ctx_diff": 96,
+  "first_admission_or_reasoner_diff": 36,
+  "ctx_diffs_before_first_adm_diff": [],
+  "n_adm_diff": 21,
+  "feed_vs_fsug_ctx_diff": 0,
+  "mean_reasoner_age_s": {
+   "off": 15.0,
+   "feed": 19.9,
+   "fsug": 19.7
+  },
+  "goal_blocks_feed": 0
+ },
+ "r2": {
+  "ctx_diff_off_feed": 63,
+  "first_ctx_diff": 17,
+  "first_admission_or_reasoner_diff": 10,
+  "ctx_diffs_before_first_adm_diff": [],
+  "n_adm_diff": 53,
+  "feed_vs_fsug_ctx_diff": 0,
+  "mean_reasoner_age_s": {
+   "off": 16.2,
+   "feed": 19.6,
+   "fsug": 19.8
+  },
+  "goal_blocks_feed": 0
+ }
+}

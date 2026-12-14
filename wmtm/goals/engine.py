@@ -589,8 +589,44 @@ def _run(raw, rec, cfg, source, now, run, d, ppath, mx, rc):
                history=len(hist), suppressed=len(res.get("suppressed") or ()))
 
 
+def store_feed(cfg, have, now, n=None):
+    """g01b: open items from the bot's store (<state_dir>/_wmtm_state.json) that are not already in the raw top-K:
+    content with at least one explicit marker sentence (needs.marker), recalled or user items, newest first,
+    at most goal_feed_n, none older than goal_max_item_age_days.  Returned as raw_item dicts with
+    source_type "recalled" (needs.extract reads only those) and feed="store".  Swallows every error -> []."""
+    try:
+        n = int(cfg.get("goal_feed_n", 12) if n is None else n)
+        sd = cfg.get("state_dir")
+        if n <= 0 or not sd:
+            return []
+        with open(os.path.join(str(sd), "_wmtm_state.json")) as fh:
+            items = (json.load(fh).get("store") or {}).get("items") or {}
+        vals = items.values() if isinstance(items, dict) else items
+        from ..pc_shadow import raw_item_from_dict
+        cap = float(cfg.get("goal_max_item_age_days", 7.0)) * 86400.0
+        out = []
+        for d in vals:
+            if str(d.get("id")) in have or d.get("source_type", "recalled") not in ("recalled", "user"):
+                continue
+            c = d.get("content") or ""
+            if not c or not any(needs.marker(x) for x in needs.sentences(c)):
+                continue
+            r = raw_item_from_dict(d)
+            ts = needs.item_ts(r, now)
+            if cap > 0 and now - ts > cap:
+                continue
+            r["source_type"], r["feed"] = "recalled", "store"
+            out.append((ts, r))
+        out.sort(key=lambda x: -x[0])
+        return [r for _, r in out[:n]]
+    except Exception:
+        return []
+
+
 def _inputs(raw, rec, cfg, now):
     raw = [dict(r) for r in raw or []]
+    if cfg.get("goal_feed_store"):
+        raw = raw + store_feed(cfg, {str(r.get("id")) for r in raw}, now)
     q = cached_queries(cfg, {r.get("id") for r in raw})
     for r in raw:
         if r.get("id") in q:
