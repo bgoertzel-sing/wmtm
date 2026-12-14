@@ -91,6 +91,9 @@ if REASONER:   # seed parses (task cache) appended to the arm's private copy of 
 if os.environ.get("S2X_NO_SEMANTIC"): flags["recall_semantic"] = False
 # t-2026-12-10-wmtm-derived-crossnote: premise provenance on admitted/refused rows (flag default off)
 if os.environ.get("XN_DETAIL", "0") == "1": flags["admit_provenance_detail"] = True
+# r08 Do-2 on arm: same-turn admit of this turn's worker run, wall cap SAME_TURN_WAIT s (flag default off)
+if os.environ.get("SAME_TURN", "0") == "1":
+    flags["same_turn_reasoning"] = True; flags["same_turn_wait_s"] = float(os.environ.get("SAME_TURN_WAIT", "3.0"))
 json.dump(flags, open(d + "/_wmtm_flags.json", "w"))
 cfg = rc.resolve(d)
 cl = parse_journal(resolve_supersedes(open(d + "/_journal/journal.metta", encoding="utf-8").read().splitlines()))
