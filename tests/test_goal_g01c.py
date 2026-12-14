@@ -63,3 +63,15 @@ def test_later_plan_on_task_supersedes():
 def test_old_digest_rules_ignore_plan_only():
     d = needs.sentence_digest("Next: rerun the widget benchmark arm.")
     assert d and d["p"] and not d["r"] and not needs._evidence(d)
+
+
+def test_already_proposed_rule():
+    rep = {"id": "x", "legit": {"discounts": {"repeat": 0.5}}}
+    new = {"id": "y", "legit": {"discounts": {}}}
+    run = {}
+    assert engine.drop_already_proposed([rep, new], {"closure_taskid": True}, run) == [new]
+    assert run["already_proposed"] == 1
+    # flag off: unchanged, nothing recorded
+    run2 = {}
+    assert engine.drop_already_proposed([rep, new], {"closure_taskid": False}, run2) == [rep, new]
+    assert run2 == {}
