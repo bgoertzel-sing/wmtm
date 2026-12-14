@@ -444,29 +444,83 @@ class WMTMOrchestrator:
             result.pc_admitted = len(pc_items)
         return pc_items
 
-    def _same_turn_admit(self, cfg, result, pid) -> list:
-        """r08 same_turn_reasoning: wait up to same_turn_wait_s for the worker just launched (pid), then admit its
-        run.  Never raises.  result.reasoner_info["same_turn"] records launched / waited_s / finished / admitted."""
-        import time as _t
-        st = {"launched": bool(pid), "waited_s": 0.0, "finished": False, "admitted": 0}
+    def _same_turn_admit(self, cfg, result, pid=None) -> list:
+        """r08 same_turn_reasoning (rework 1): a SEPARATE short pass over only this turn's new items (the request item
+        plus items admitted since turn_t0), run in its own out dir / pidfile / process group under <shadow_dir>/same_turn,
+        hard-killed (killpg SIGKILL) at same_turn_wait_s.  Its admit.json is admitted here, inside cycle(), before
+        forget_phase(); every admitted conclusion is logged (ids/numbers only) to same_turn/admit_log.jsonl at admit
+        time.  The background worker (pid) is untouched.  Never raises.  result.reasoner_info["same_turn"] records it."""
+        import time as _t, signal as _sig, json as _json
+        st = {"launched": False, "waited_s": 0.0, "finished": False, "killed": False, "admitted": 0, "new_items": 0}
         try:
-            if pid:
-                from . import runtime_config as _rc
-                pf = os.path.join(cfg["shadow_dir"], "worker.pid")
-                cap = max(0.0, float(cfg.get("same_turn_wait_s") or 0.0)); t0 = _t.time()
-                while _rc.busy(pf) and _t.time() - t0 < cap:
-                    _t.sleep(0.05)
-                st["waited_s"] = round(_t.time() - t0, 3); st["finished"] = not _rc.busy(pf)
+            from . import runtime_config as _rc
+            from .pc_shadow import raw_item, launch, WORKER_MODULE
+            cap = max(0.0, float(cfg.get("same_turn_wait_s") or 0.0))
+            sdir = os.path.join(cfg["shadow_dir"], "same_turn")
+            os.makedirs(sdir, exist_ok=True)
+            t_turn = float(getattr(self, "turn_t0", 0.0) or 0.0)
+            act = self.store.get_active_set()
+            new = [it for it in act if getattr(it, "source_type", "") == "user"
+                   or (t_turn and float(getattr(it, "created_at", 0.0) or 0.0) >= t_turn
+                       and getattr(it, "source_type", "") != "derived")]
+            st["new_items"] = len(new)
+            if not new or cap <= 0:
+                st["skipped"] = "no_new_items" if not new else "cap_zero"
+            else:
+                try:
+                    os.unlink(os.path.join(sdir, "admit.json"))   # never admit a previous turn's same-turn run
+                except OSError:
+                    pass
+                scfg = dict(cfg, shadow_dir=sdir, shadow_budget_s=cap, shadow_timeout_s=min(cap, float(cfg.get("shadow_timeout_s") or cap)),
+                            shadow_kb_note_image=False, goalchainer=False)
+                spec = {"cycle": self._cycle, "ts": _t.time(), "k": len(new), "raw_items": [raw_item(it) for it in new],
+                        "atoms": [], "goals": [], "source": "same_turn", "live_ids": sorted(str(it.id) for it in act)}
+                t0 = _t.time()
+                spid = launch(spec, scfg, out_dir=sdir)
+                st["launched"] = bool(spid)
+                pf = os.path.join(sdir, "worker.pid")
+                if spid:
+                    while _rc.busy(pf) and _t.time() - t0 < cap:
+                        _t.sleep(0.02)
+                    if _rc.busy(pf):
+                        # the worker's inner PeTTa child (and a kbcache server) start their OWN sessions, so killpg on
+                        # the worker alone would orphan them: collect every descendant first, then kill each group.
+                        kids = _descendants(spid)
+                        for g in [spid] + kids:
+                            try:
+                                os.killpg(g, _sig.SIGKILL)
+                            except OSError:
+                                try:
+                                    os.kill(g, _sig.SIGKILL)
+                                except OSError:
+                                    pass
+                        st["killed"] = True; st["killed_desc"] = len(kids)
+                        try:
+                            os.waitpid(spid, 0)
+                        except OSError:
+                            pass
+                    else:
+                        st["finished"] = True
+                    st["waited_s"] = round(_t.time() - t0, 3)
                 if st["finished"]:
-                    items, info = self.admit_reasoner(cfg)
+                    saved = self.pc_admit_state      # the same-turn run must not mark the background run consumed
+                    items, info = self.admit_reasoner(scfg)
+                    self.pc_admit_state = saved
                     items = items or []
-                    st["admitted"] = len(items); st["info"] = {k: info.get(k) for k in ("run", "skipped", "admitted")}
+                    st["admitted"] = len(items)
+                    st["info"] = {k: (info or {}).get(k) for k in ("run", "skipped", "admitted", "status")}
+                    now = round(_t.time(), 3)
+                    for it in items:
+                        _rc.append_jsonl(os.path.join(sdir, "admit_log.jsonl"),
+                                         {"ts": now, "cycle": self._cycle, "id": it.id, "derived_from": list(it.derived_from or []),
+                                          "sti": round(float(it.attention.sti), 4), "waited_s": st["waited_s"]},
+                                         cfg.get("jsonl_max_bytes"))
                     if result is not None:
                         result.pc_admitted = (result.pc_admitted or 0) + len(items)
                         result.reasoner_info["same_turn"] = st
                     return items
         except Exception as e:
-            st["error"] = type(e).__name__
+            st["error"] = type(e).__name__ + ": " + str(e)[:120]
         if result is not None:
             result.reasoner_info["same_turn"] = st
         return []
@@ -744,3 +798,24 @@ class WMTMOrchestrator:
     def cycle_count(self) -> int:
         """Return the current cycle count."""
         return self._cycle
+
+
+def _descendants(pid):
+    """r08 rework 1: all live descendant pids of pid (from /proc ppid links), any session.  Never raises."""
+    kids = {}
+    try:
+        for d in os.listdir("/proc"):
+            if d.isdigit():
+                try:
+                    with open("/proc/%s/stat" % d) as fh:
+                        ppid = int(fh.read().rsplit(")", 1)[1].split()[1])
+                    kids.setdefault(ppid, []).append(int(d))
+                except (OSError, ValueError, IndexError):
+                    pass
+    except OSError:
+        return []
+    out, todo = [], [pid]
+    while todo:
+        for c in kids.get(todo.pop(), []):
+            out.append(c); todo.append(c)
+    return out

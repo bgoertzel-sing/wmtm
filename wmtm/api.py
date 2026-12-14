@@ -416,6 +416,7 @@ class WMTM:
                 if self.config.use_goalchainer:
                     orch.goalchainer_request = user_msg
                 journal = self.journal
+                orch.turn_t0 = t_turn   # r08 rework 1: same-turn pass scopes to items admitted this turn
                 res = orch.cycle(append_fn=lambda note: journal.append(note))
                 t = lap("cycle_s", t)
                 if res.reasoner == "pettachainer":
