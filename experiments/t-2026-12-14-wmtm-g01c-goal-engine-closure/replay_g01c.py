@@ -319,6 +319,12 @@ new = {"lines": len(lines), "DerivedBelief": sum("DerivedBelief" in l for l in l
        "derived_clusters": sum(l.startswith("(MemoryCluster wmtm-derived-") for l in lines),
        "WMTMLTI": sum(l.startswith("(WMTMLTI") for l in lines)}
 adm_turns = sum(1 for r in rows if (r["reasoner_info"] or {}).get("admitted", 0) > 0)
+# g01c: copy the goalchainer proposals / runs logs of this run (id-level audit; GOAL_COPY_DIR)
+if os.environ.get("GOAL_COPY_DIR"):
+    _gd = os.path.join(cfg.get("runtime_dir") or d, "goalchainer"); os.makedirs(os.environ["GOAL_COPY_DIR"], exist_ok=True)
+    for _f in ("proposals.jsonl", "runs.jsonl"):
+        if os.path.exists(os.path.join(_gd, _f)): shutil.copy(os.path.join(_gd, _f), os.path.join(os.environ["GOAL_COPY_DIR"], _f))
+        else: print("COPY_MISSING", _f, flush=True)
 json.dump({"arm": ARM, "flags": flags, "rows": rows, "evicted_records": ev_recs, "journal_new": new, "dir": d, "worker_runs": wruns,
            "turns_with_admits": adm_turns, "seed_arm": SEEDARM, "seed_set": SEED_SET, "probes": probes, "admit_archive": {h: {"first_seen": v["first_seen"], "n_results": len(v["results"])} for h, v in ADM_ARCH.items()}}, open(OUT, "w"), indent=1)
 print("journal_new", new, "worker_runs", wruns, "turns_with_admits", adm_turns)
