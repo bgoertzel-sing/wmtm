@@ -624,7 +624,20 @@ def store_feed(cfg, items, have, now, n=None):
 def _inputs(raw, rec, cfg, now):
     raw = [dict(r) for r in raw or []]
     if cfg.get("goal_feed_store"):
-        raw = raw + store_feed(cfg, cfg.get("goal_store_items"), {str(r.get("id")) for r in raw}, now)
+        # g01b rev1: feed source = the journal's need-marker notes (default), the store items, or both
+        src = str(cfg.get("goal_feed_source", "journal"))
+        have = {str(r.get("id")) for r in raw}
+        fed = []
+        if src in ("journal", "both"):
+            from . import notes as _nf
+            fed = _nf.marker_feed(cfg, now, have)
+        if src in ("store", "both"):
+            fed = fed + store_feed(cfg, cfg.get("goal_store_items"), have | {str(r["id"]) for r in fed}, now)
+        try:
+            n = int(cfg.get("goal_feed_n", 12))
+        except (TypeError, ValueError):
+            n = 12
+        raw = raw + fed[:max(n, 0)]
     q = cached_queries(cfg, {r.get("id") for r in raw})
     for r in raw:
         if r.get("id") in q:

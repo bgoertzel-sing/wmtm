@@ -48,10 +48,33 @@ def test_feed_errors_swallowed(tmp_path):
 
 def test_inputs_flag_gates_feed(tmp_path):
     cfg = _state(tmp_path, [_it("a", OPEN)])
-    cfg.update(goal_journal_closure=False)
+    cfg.update(goal_journal_closure=False, goal_feed_source="store")
     raw = [{"id": "r1", "content": "top-K item", "source_type": "recalled"}]
     off = engine._inputs(raw, {}, dict(cfg), NOW)[0]
     on = engine._inputs(raw, {}, dict(cfg, goal_feed_store=True), NOW)[0]
     assert [r["id"] for r in off] == ["r1"] and [r["id"] for r in on] == ["r1", "a"]
     dup = engine._inputs([{"id": "a", "content": OPEN}], {}, dict(cfg, goal_feed_store=True), NOW)[0]
     assert [r["id"] for r in dup] == ["a"]
+
+
+def _journal(tmp_path, notes):
+    p = tmp_path / "j.metta"
+    p.write_text("".join('(EventNote ev-ep-note-%s "%s")\n' % (i, c) for i, c in notes))
+    return str(p)
+
+
+def test_journal_marker_feed(tmp_path):
+    from wmtm.goals import notes
+    t = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(NOW - 3600))
+    old = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(NOW - 30 * 86400))
+    j = _journal(tmp_path, [(t, OPEN), (t.replace("Z", "Z-1"), "Plain status note, nothing open."), (old, OPEN)])
+    cfg = {"goal_journal_path": j, "goal_feed_n": 12, "goal_max_item_age_days": 7.0}
+    st = {}
+    r = notes.marker_feed(cfg, NOW, (), stats=st)
+    assert [x["id"] for x in r] == ["ep-note-" + t] and r[0]["feed"] == "journal" and st["candidates"] == 1
+    assert notes.marker_feed(cfg, NOW, {"ep-note-" + t}) == []
+    assert notes.marker_feed(dict(cfg, goal_journal_path=str(tmp_path / "none")), NOW) == []
+    on = engine._inputs([{"id": "r1", "content": "x"}], {}, dict(cfg, goal_feed_store=True, goal_journal_closure=False), NOW)[0]
+    assert [x["id"] for x in on] == ["r1", "ep-note-" + t]
+    # journal-only replay inputs carry no sender: the fed item has no user/chat fields
+    assert not any(k in r[0] for k in ("user_id", "chat_id", "who"))
