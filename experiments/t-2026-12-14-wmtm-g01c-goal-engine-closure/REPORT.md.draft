@@ -13,7 +13,7 @@ This report supersedes g01b (t-2026-12-13-wmtm-g01b-goal-engine-feed).
   - closed_by_task_result: a later note on the same task id reports a resolution.
   - superseded_by_task_plan: a later self plan on the same task id supersedes the older one.
 - Plan-only digests are ignored by the pre-g01c closure rules (_evidence) and by common_terms.
-- runtime_config, README rows, and tests/test_goal_g01c.py (7 tests, including flags-off identity). Full suite: <<n>>.
+- runtime_config, README rows, and tests/test_goal_g01c.py (7 tests, including flags-off identity). Full suite: 1889 passed, 85 skipped, 7 xfailed (rc=0, tests_full2.log).
 
 ## Coverage (marker level)
 - Old 15 (g01b recall_read_sample): old markers 0/15, plan markers 14/15 (missed: the RUN status item). Per item: miss_cues_15.json, turn_time_15.json.
