@@ -62,6 +62,9 @@ def settings(cfg=None):
             "names": sorted({str(v).lower() for v in (cfg.get("speaker_map") or {}).values() if v}),
             "close_unattributed": bool(cfg.get("goal_close_unattributed", True)),
             "notes": list(cfg.get("goal_notes") or ()),
+            # g01c (both default off): plan / wait / decision markers; task-id-aware closure
+            "plan_markers": bool(cfg.get("goal_plan_markers", False)),
+            "closure_taskid": bool(cfg.get("goal_closure_taskid", False)),
             "flags": live_flags(cfg)}
 
 
@@ -525,6 +528,19 @@ def log_display(d, run, source, now, shown, dedupe_s, mx, rc, thr=None):
     return n
 
 
+def drop_already_proposed(props, st, run=None):
+    """g01c rev1 (goal_closure_taskid): rule ALREADY_PROPOSED -- a proposal whose item was already logged to
+    proposals.jsonl inside goal_repeat_s (it carries the repeat discount; same id or same (person, topic cluster),
+    see mark_recent) is not proposed again: it is left out of latest.json as well as the log.  Count kept in
+    run["already_proposed"].  Flag off: props returned unchanged (latest.json keeps repeats, as before)."""
+    if not st.get("closure_taskid"):
+        return props
+    keep = [p for p in props if not (p.get("legit") or {}).get("discounts", {}).get("repeat")]
+    if run is not None:
+        run["already_proposed"] = len(props) - len(keep)
+    return keep
+
+
 def write_latest(d, run, proposals, thr=None, choices=None):
     """Track S: <d>/latest.json = this run's time, status, canary result and ALL its proposals (repeats included;
     proposals.jsonl holds new ones only).  A failed run writes an empty list, so an older run's suggestions never
@@ -564,6 +580,7 @@ def _run(raw, rec, cfg, source, now, run, d, ppath, mx, rc):
     res = propose(raw, cfg, ctx, now=now, kb=kb)
     logged = 0
     run["_latest"] = [p for p in res["proposals"] if p.get("status") == "proposed" and p["legit"].get("d", 0) > 0]
+    run["_latest"] = drop_already_proposed(run["_latest"], st, run)
     if ctx["autonomous"]:
         # Track T fix 1: an automated run vetoes message actions (never acted on, never logged).  For the optional
         # prompt block only, compute them again on the SAME items without the autonomous norm (every other norm
@@ -720,6 +737,7 @@ def _run_v2(raw, rec, cfg, source, now, run, d, ppath, mx, rc):
         dmix[x.get("disposition")] = dmix.get(x.get("disposition"), 0) + 1
     run["v2"].update(decisions=dmix, reviews=r["decisions"][-6:])
     run["_latest"] = [p for p in r["proposals"] if p.get("status") == "proposed" and p["legit"].get("d", 0) > 0]
+    run["_latest"] = drop_already_proposed(run["_latest"], st, run)
     if auto:
         dh = finish_v2(main, by.get("main"), "human")
         shown = [dict(p, display_only=True) for p in dh["proposals"] if p["action"] in actions.MESSAGE_ACTIONS

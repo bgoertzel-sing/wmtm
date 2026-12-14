@@ -1,0 +1,35 @@
+{
+ "plan0_tid0": {
+  "open": 13,
+  "self_open": 13,
+  "close_reasons": {
+   "closed_by_note": 11,
+   "superseded": 6,
+   "closed_answers_to_time_note": 1,
+   "closed_moot_note": 1
+  },
+  "s": 1.9
+ },
+ "plan1_tid0": {
+  "open": 55,
+  "self_open": 55,
+  "close_reasons": {
+   "superseded": 509,
+   "closed_by_note": 26,
+   "closed_moot_note": 3
+  },
+  "s": 3.4
+ },
+ "plan1_tid1": {
+  "open": 50,
+  "self_open": 50,
+  "close_reasons": {
+   "superseded": 509,
+   "closed_by_note": 23,
+   "closed_by_task_result_note": 5,
+   "closed_moot_note": 3,
+   "superseded_by_task_plan_note": 3
+  },
+  "s": 3.3
+ }
+}

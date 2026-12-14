@@ -26,7 +26,7 @@ from . import needs
 
 INDEX = "notes_index.json"
 JOURNAL_FILE = "journal" + ".metta"
-VERSION = 1
+VERSION = 2          # g01c: digests carry task ids ("t") and plan flag ("p")
 HEAD = 4096
 MAX_NEW_BYTES = 64 * 1024 * 1024
 _NOTE = re.compile(r'^\(EventNote ev-(ep-note-(\d{8}T\d{6})Z(?:-\d+)?) "((?:[^"\\]|\\.)*)"\)[ \t]*$', re.M)
@@ -66,7 +66,8 @@ def parse_text(text, people=(), aliases=None):
             ts = float(calendar.timegm(time.strptime(m.group(2), "%Y%m%dT%H%M%S")))
         except ValueError:
             continue
-        ds = _digests(m.group(3).replace('\\"', '"').replace("\\n", "\n").replace("\\\\", "\\"), people, aliases)
+        c = m.group(3).replace('\\"', '"').replace("\\n", "\n").replace("\\\\", "\\")
+        ds = needs.with_note_tids(_digests(c, people, aliases), c)      # g01c
         if ds:
             out.append([m.group(1), ts, ds])
     m = re.compile(r"^\(EventNote ", re.M).search(text, last)
@@ -159,6 +160,7 @@ def marker_feed(cfg, now=None, have=(), n=None, stats=None):
     try:
         n = int(cfg.get("goal_feed_n", 12) if n is None else n)
         path = journal_path(cfg)
+        plan = bool(cfg.get("goal_plan_markers", False))      # g01c
         if n <= 0 or not path or not os.path.isfile(path):
             stats["feed"] = "absent" if n > 0 else "off"
             return []
@@ -182,7 +184,7 @@ def marker_feed(cfg, now=None, have=(), n=None, stats=None):
             if ts > now or (cap > 0 and now - ts > cap):
                 continue
             c = m.group(3).replace('\\"', '"').replace("\\n", "\n").replace("\\\\", "\\")
-            if not any(needs.classify(x) for x in needs.sentences(c)):
+            if not any(needs.classify(x, plan) for x in needs.sentences(c)):
                 continue
             out.append({"id": nid, "content": c, "ts": ts, "source_type": "recalled", "feed": "journal"})
         out.sort(key=lambda r: -r["ts"])

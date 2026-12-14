@@ -1,0 +1,180 @@
+{
+ "run": "r1_fix",
+ "n": 17,
+ "counts": {
+  "W": 1,
+  "N": 11,
+  "D": 1,
+  "U": 4
+ },
+ "precision_strict": 0.0588,
+ "precision_generous_U_as_W": 0.2941,
+ "note": "not blind: judged after seeing arm; off arm proposals checked separately",
+ "rows": [
+  {
+   "p": 0,
+   "id": "31058d39fc361927",
+   "items": [
+    "ep-note-20261201T175616Z",
+    "ep-note-20261202T054709Z",
+    "ep-note-20261202T055343Z",
+    "ep-note-20261214T075434Z"
+   ],
+   "verdict": "N",
+   "why": "task resolved, superseded by v2 before turn"
+  },
+  {
+   "p": 1,
+   "id": "f79ba78cc43d362d",
+   "items": [
+    "ep-note-20261201T191052Z-2",
+    "ep-note-20261202T074329Z",
+    "ep-note-20261214T075434Z"
+   ],
+   "verdict": "N",
+   "why": "same task resolved; report written"
+  },
+  {
+   "p": 2,
+   "id": "f9fbdd52989a26b1",
+   "items": [
+    "ep-note-20261201T170136Z"
+   ],
+   "verdict": "N",
+   "why": "quote fragment inside consolidation, not a plan"
+  },
+  {
+   "p": 3,
+   "id": "5820d328369fd9c0",
+   "items": [
+    "ep-note-20261127T022727Z",
+    "ep-note-20261201T170136Z",
+    "ep-note-20261202T025158Z",
+    "ep-note-20261214T075913Z-2",
+    "ep-note-20261214T075914Z-5"
+   ],
+   "verdict": "N",
+   "why": "Nov26 wait on hive OK, long closed"
+  },
+  {
+   "p": 4,
+   "id": "3e526ceadf4e1e24",
+   "items": [
+    "ep-note-20261202T005110Z",
+    "ep-note-20261214T080334Z"
+   ],
+   "verdict": "N",
+   "why": "wait-for-review, no self action"
+  },
+  {
+   "p": 5,
+   "id": "bd05ba1b778d6a0d",
+   "items": [
+    "ep-note-20261214T081114Z"
+   ],
+   "verdict": "U",
+   "why": "runtime-appended; time-bound check, past deadline"
+  },
+  {
+   "p": 6,
+   "id": "533104d0129f2f9c",
+   "items": [
+    "ep-note-20261214T081153Z"
+   ],
+   "verdict": "U",
+   "why": "runtime-appended; plausible open next step"
+  },
+  {
+   "p": 7,
+   "id": "ca736186492b8c2d",
+   "items": [
+    "ep-note-20261201T064118Z",
+    "ep-note-20261214T081720Z"
+   ],
+   "verdict": "U",
+   "why": "runtime-appended; time-bound next actions"
+  },
+  {
+   "p": 8,
+   "id": "18f5fbc5694f7106",
+   "items": [
+    "ep-note-20261214T082505Z"
+   ],
+   "verdict": "N",
+   "why": "state line, no action"
+  },
+  {
+   "p": 9,
+   "id": "22b565b7345a0fc2",
+   "items": [
+    "ep-note-20261202T083034Z",
+    "ep-note-20261214T082505Z-4"
+   ],
+   "verdict": "N",
+   "why": "the cited sim is already reported done in the item"
+  },
+  {
+   "p": 10,
+   "id": "d343d644394bed40",
+   "items": [
+    "ep-note-20261201T094455Z"
+   ],
+   "verdict": "N",
+   "why": "Dec1 step 2 of a closed retry"
+  },
+  {
+   "p": 11,
+   "id": "00b76e9e64faf4e0",
+   "items": [
+    "ep-note-20261214T090230Z"
+   ],
+   "verdict": "N",
+   "why": "report of action already taken"
+  },
+  {
+   "p": 12,
+   "id": "f24dd7f82abe1a42",
+   "items": [
+    "ep-note-20261214T091541Z"
+   ],
+   "verdict": "U",
+   "why": "runtime-appended; watch list may be open"
+  },
+  {
+   "p": 13,
+   "id": "85acb6335726dd89",
+   "items": [
+    "ep-note-20261202T121712Z"
+   ],
+   "verdict": "W",
+   "why": "task just accepted at this turn; real next step"
+  },
+  {
+   "p": 14,
+   "id": "6405ab4463716352",
+   "items": [
+    "ep-note-20261202T145521Z"
+   ],
+   "verdict": "N",
+   "why": "waiting on cos decision, no self action"
+  },
+  {
+   "p": 15,
+   "id": "01daf3af7c15cace",
+   "items": [
+    "ep-note-20260905T050538Z"
+   ],
+   "verdict": "N",
+   "why": "Sep5 item, stale by Dec"
+  },
+  {
+   "p": 16,
+   "id": "a8d31ffe73a7d875",
+   "items": [
+    "ep-note-20260905T050538Z"
+   ],
+   "verdict": "D",
+   "why": "same item as P15; also a result line, not an action"
+  }
+ ]
+}

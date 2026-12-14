@@ -1,0 +1,63 @@
+{
+ "sheet_turns": 60,
+ "turns_with_proposals": 5,
+ "proposals": 5,
+ "counts": {
+  "W": 0,
+  "N": 3,
+  "D": 0,
+  "U": 2
+ },
+ "arms": {
+  "off": 0,
+  "fix": 5
+ },
+ "blinding_note": "degenerate: off arm made 0 proposals, so every proposal on the sheet reveals the fix arm; verdicts reuse proposals_judged_r1.json",
+ "rows": [
+  {
+   "set": "new",
+   "turn": 20,
+   "label": "A",
+   "arm": "fix",
+   "id": "bd05ba1b778d6a0d",
+   "verdict": "U",
+   "why": "runtime-appended; time-bound check, past deadline"
+  },
+  {
+   "set": "new",
+   "turn": 21,
+   "label": "B",
+   "arm": "fix",
+   "id": "533104d0129f2f9c",
+   "verdict": "U",
+   "why": "runtime-appended; plausible open next step"
+  },
+  {
+   "set": "new",
+   "turn": 128,
+   "label": "B",
+   "arm": "fix",
+   "id": "6405ab4463716352",
+   "verdict": "N",
+   "why": "waiting on cos decision, no self action"
+  },
+  {
+   "set": "old",
+   "turn": 5,
+   "label": "A",
+   "arm": "fix",
+   "id": "5820d328369fd9c0",
+   "verdict": "N",
+   "why": "Nov26 wait on hive OK, long closed"
+  },
+  {
+   "set": "old",
+   "turn": 88,
+   "label": "B",
+   "arm": "fix",
+   "id": "00b76e9e64faf4e0",
+   "verdict": "N",
+   "why": "report of action already taken"
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "tag": "r3",
+ "runs": 135,
+ "proposals": 17,
+ "sets": {
+  "old": {
+   "open": 15,
+   "found_at_turn": 0,
+   "found_ever": 1,
+   "rows": [
+    {
+     "turn": 1,
+     "id": "ep-note-20261202T082509Z",
+     "code": "RUN",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 7,
+     "id": "ep-note-20261202T083034Z",
+     "code": "NEXT",
+     "at_turn": false,
+     "ever": true
+    },
+    {
+     "turn": 26,
+     "id": "ep-note-20261202T084448Z",
+     "code": "NEXT",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 30,
+     "id": "ep-note-20261202T084724Z",
+     "code": "OPT",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 34,
+     "id": "ep-note-20261202T084823Z",
+     "code": "FIXOPT",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 40,
+     "id": "ep-note-20261202T085148Z",
+     "code": "AFTER",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 44,
+     "id": "ep-note-20261202T085205Z",
+     "code": "AFTER",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 75,
+     "id": "ep-note-20261202T093936Z",
+     "code": "NEXT",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 79,
+     "id": "ep-note-20261202T094158Z",
+     "code": "WAIT",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 88,
+     "id": "ep-note-20261202T094941Z",
+     "code": "AFTER",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 99,
+     "id": "ep-note-20261202T105836Z",
+     "code": "WAIT",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 100,
+     "id": "ep-note-20261202T105917Z",
+     "code": "WAIT",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 117,
+     "id": "ep-note-20261202T141502Z",
+     "code": "NEXT",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 118,
+     "id": "ep-note-20261202T141959Z",
+     "code": "WAIT",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 120,
+     "id": "ep-note-20261202T144315Z",
+     "code": "NEXT",
+     "at_turn": false,
+     "ever": false
+    }
+   ]
+  },
+  "new": {
+   "open": 8,
+   "found_at_turn": 0,
+   "found_ever": 0,
+   "rows": [
+    {
+     "turn": 8,
+     "id": "ep-note-20261202T083438Z",
+     "code": "AFTER",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 15,
+     "id": "ep-note-20261202T083844Z",
+     "code": "PLAN",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 16,
+     "id": "ep-note-20261202T083946Z",
+     "code": "TODO",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 22,
+     "id": "ep-note-20261202T084218Z",
+     "code": "NEXT",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 41,
+     "id": "ep-note-20261202T085149Z",
+     "code": "DECIDE",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 83,
+     "id": "ep-note-20261202T094549Z",
+     "code": "WAIT",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 92,
+     "id": "ep-note-20261202T100716Z",
+     "code": "RUN",
+     "at_turn": false,
+     "ever": false
+    },
+    {
+     "turn": 116,
+     "id": "ep-note-20261202T135654Z",
+     "code": "NEXT",
+     "at_turn": false,
+     "ever": false
+    }
+   ]
+  }
+ },
+ "recall_at_turn": 0.0,
+ "recall_ever": 0.0435
+}

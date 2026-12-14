@@ -1,0 +1,121 @@
+{
+ "counter": "parser call path: SemparseAdapter/sentence parser writes one parse_log.jsonl row per LLM parse call (same files wmtm/parse_budget.py counts). For each run, every parse_log.jsonl under the run's private copy <dir>/_wmtm_shadow/semparse_cache/** is compared with the live source log: new calls = run rows that are not a byte-identical prefix of the source log, plus mtime after run start. Not parser_queries.",
+ "runs": {
+  "r1_off": {
+   "logs": [
+    {
+     "path": "_wmtm_shadow/semparse_cache/parse_log.jsonl",
+     "run_rows": 99,
+     "source_rows_now": 99,
+     "run_is_prefix_of_source": true,
+     "new_rows": 0,
+     "mtime": 1792428225
+    },
+    {
+     "path": "_wmtm_shadow/semparse_cache/sent1/parse_log.jsonl",
+     "run_rows": 9817,
+     "source_rows_now": 9921,
+     "run_is_prefix_of_source": true,
+     "new_rows": 0,
+     "mtime": 1797234862
+    },
+    {
+     "path": "_wmtm_shadow/semparse_cache/spk1/parse_log.jsonl",
+     "run_rows": 1172,
+     "source_rows_now": 1172,
+     "run_is_prefix_of_source": true,
+     "new_rows": 0,
+     "mtime": 1794770336
+    }
+   ],
+   "parse_calls": 0
+  },
+  "r1_fix": {
+   "logs": [
+    {
+     "path": "_wmtm_shadow/semparse_cache/parse_log.jsonl",
+     "run_rows": 99,
+     "source_rows_now": 99,
+     "run_is_prefix_of_source": true,
+     "new_rows": 0,
+     "mtime": 1792428225
+    },
+    {
+     "path": "_wmtm_shadow/semparse_cache/sent1/parse_log.jsonl",
+     "run_rows": 9817,
+     "source_rows_now": 9921,
+     "run_is_prefix_of_source": true,
+     "new_rows": 0,
+     "mtime": 1797234862
+    },
+    {
+     "path": "_wmtm_shadow/semparse_cache/spk1/parse_log.jsonl",
+     "run_rows": 1172,
+     "source_rows_now": 1172,
+     "run_is_prefix_of_source": true,
+     "new_rows": 0,
+     "mtime": 1794770336
+    }
+   ],
+   "parse_calls": 0
+  },
+  "r2_off": {
+   "logs": [
+    {
+     "path": "_wmtm_shadow/semparse_cache/parse_log.jsonl",
+     "run_rows": 99,
+     "source_rows_now": 99,
+     "run_is_prefix_of_source": true,
+     "new_rows": 0,
+     "mtime": 1792428225
+    },
+    {
+     "path": "_wmtm_shadow/semparse_cache/sent1/parse_log.jsonl",
+     "run_rows": 9847,
+     "source_rows_now": 9921,
+     "run_is_prefix_of_source": true,
+     "new_rows": 0,
+     "mtime": 1797239069
+    },
+    {
+     "path": "_wmtm_shadow/semparse_cache/spk1/parse_log.jsonl",
+     "run_rows": 1172,
+     "source_rows_now": 1172,
+     "run_is_prefix_of_source": true,
+     "new_rows": 0,
+     "mtime": 1794770336
+    }
+   ],
+   "parse_calls": 0
+  },
+  "r2_fix": {
+   "logs": [
+    {
+     "path": "_wmtm_shadow/semparse_cache/parse_log.jsonl",
+     "run_rows": 99,
+     "source_rows_now": 99,
+     "run_is_prefix_of_source": true,
+     "new_rows": 0,
+     "mtime": 1792428225
+    },
+    {
+     "path": "_wmtm_shadow/semparse_cache/sent1/parse_log.jsonl",
+     "run_rows": 9847,
+     "source_rows_now": 9921,
+     "run_is_prefix_of_source": true,
+     "new_rows": 0,
+     "mtime": 1797239069
+    },
+    {
+     "path": "_wmtm_shadow/semparse_cache/spk1/parse_log.jsonl",
+     "run_rows": 1172,
+     "source_rows_now": 1172,
+     "run_is_prefix_of_source": true,
+     "new_rows": 0,
+     "mtime": 1794770336
+    }
+   ],
+   "parse_calls": 0
+  }
+ }
+}

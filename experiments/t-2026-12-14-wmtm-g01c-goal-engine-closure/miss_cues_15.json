@@ -1,0 +1,208 @@
+[
+ {
+  "id": "ep-note-20261202T082509Z",
+  "code": "RUN",
+  "n_sent": 4,
+  "why": {
+   "no_marker": 4
+  },
+  "cues": [
+   "after ",
+   "running"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T083034Z",
+  "code": "NEXT",
+  "n_sent": 3,
+  "why": {
+   "no_marker": 3
+  },
+  "cues": [
+   "next:"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T084448Z",
+  "code": "NEXT",
+  "n_sent": 8,
+  "why": {
+   "no_marker": 8
+  },
+  "cues": [
+   "next:",
+   "after ",
+   "eta"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T084724Z",
+  "code": "OPT",
+  "n_sent": 11,
+  "why": {
+   "no_marker": 11
+  },
+  "cues": [
+   "next step",
+   "then ",
+   "after ",
+   "when finished",
+   "running",
+   "waits ",
+   "eta"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T084823Z",
+  "code": "FIXOPT",
+  "n_sent": 5,
+  "why": {
+   "no_marker": 5
+  },
+  "cues": [
+   "then ",
+   "after ",
+   "waits ",
+   "fix options",
+   "options:"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T085148Z",
+  "code": "AFTER",
+  "n_sent": 5,
+  "why": {
+   "no_marker": 5
+  },
+  "cues": [
+   "then ",
+   "on resume",
+   "recommend"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T085205Z",
+  "code": "AFTER",
+  "n_sent": 5,
+  "why": {
+   "no_marker": 5
+  },
+  "cues": [
+   "then ",
+   "after ",
+   "waits ",
+   "eta",
+   "recommend"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T093936Z",
+  "code": "NEXT",
+  "n_sent": 9,
+  "why": {
+   "no_marker": 9
+  },
+  "cues": [
+   "next:",
+   "then ",
+   "after ",
+   "waiting for",
+   "eta"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T094158Z",
+  "code": "WAIT",
+  "n_sent": 5,
+  "why": {
+   "no_marker": 5
+  },
+  "cues": [
+   "running",
+   "eta"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T094941Z",
+  "code": "AFTER",
+  "n_sent": 9,
+  "why": {
+   "no_marker": 9
+  },
+  "cues": [
+   "then ",
+   "eta",
+   "will ",
+   "recommend"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T105836Z",
+  "code": "WAIT",
+  "n_sent": 7,
+  "why": {
+   "no_marker": 7
+  },
+  "cues": [
+   "next:",
+   "recommend"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T105917Z",
+  "code": "WAIT",
+  "n_sent": 3,
+  "why": {
+   "no_marker": 3
+  },
+  "cues": [
+   "waiting for"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T141502Z",
+  "code": "NEXT",
+  "n_sent": 6,
+  "why": {
+   "no_marker": 6
+  },
+  "cues": [
+   "next:"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T141959Z",
+  "code": "WAIT",
+  "n_sent": 7,
+  "why": {
+   "no_marker": 7
+  },
+  "cues": [
+   "waiting for"
+  ],
+  "n_tid": 1
+ },
+ {
+  "id": "ep-note-20261202T144315Z",
+  "code": "NEXT",
+  "n_sent": 6,
+  "why": {
+   "no_marker": 6
+  },
+  "cues": [],
+  "n_tid": 1
+ }
+]
