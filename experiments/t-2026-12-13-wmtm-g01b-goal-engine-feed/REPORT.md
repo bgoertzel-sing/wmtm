@@ -55,11 +55,20 @@ Recommendations: (1) make closure task-id-aware and drop generic anchors before 
 - F3, why the suggestion arm shows nothing: `goal_prompt.candidates` keeps only MESSAGE_ACTIONS (ClarifyQuestion, FlagUncertainty, SummarizeStatus, RemindPending) addressed to the current speaker, and SelfTask/LookUp are never shown, by design. All 4 r3 proposals are SelfTask/self. Also, every replay turn is a group envelope with no sender (SRC_HOW group 135/135), because the inputs are the bot's own journal notes with no user_id. So the block cannot render, and helps/neutral/noise cannot be judged on this replay. This is left as is. Showing SelfTask to a speaker would change the block's contract, which is outside this order.
 - Cost per turn (F5 correction): engine run time rows[].goal.last_s averages 8.96 s for feed (median 8.71, max 12.83) and 8.81 s for fsug (median 8.59, max 12.02), n=135 each. parser_queries is 0 on 135/135 runs per arm, so there are 0 parse calls. The rev1 caveat that engine_s was not recorded was wrong; the field is goal.last_s.
 - F6, proposals by id (proposals_r3_summary.json): per arm, 225 proposals on 134/135 turns come from 4 distinct proposal ids and 4 items, all SelfTask/who=self. That makes 221 duplicates (rate 0.982). The per-run decision histogram is in the file.
-- F4, reruns: r4_feed and r4_fsug are the second run per arm (see run-to-run below).
+- F4, reruns: r4_feed and r4_fsug are the second run per arm. r3 vs r4 is identical by proposal id on both arms (see Rev2 run-to-run).
 - F8: ablation/closure_taskid.py now writes topic_match and n_shared_norm itself (counts only) and runs from any cwd, with the notes index cache in a temp dir. The regenerated JSON is byte-identical across runs and is the committed file. The counts are unchanged and topic_match is still 6/12. Four n_shared_norm values and one null topic_match from the rev1 hand edit were corrected. The README `goal_feed_store` row now names `goal_feed_source`.
 
+## Rev2 run-to-run (r3 vs r4; run2run_r4.json, jaccard_r4.json, recall_r4.json)
+- r4 is a second full run per engine arm: r4_feed and r4_fsug, 135/135 turns each, rc=0, 0 tracebacks, 0 REFUSE (runs.log 23:35:41 and 23:35:55). The off baseline is r2_off (r4_off.json is a symlink), because rev1 and rev2 do not touch the off path.
+- Proposals by id, r3 vs r4 (run2run.py, id-only; the r3-vs-r3 canary is identical): on both arms there are 225 proposals on 134/135 turns, 0 blocks, the same 4 items, the same per-turn proposal count on all 135 turns, and dup rate 0.982 in both runs. The engine output is reproducible run to run.
+- Only latency moves. goal.last_s mean is 8.96 vs 8.93 s for feed (max 12.83 vs 11.83) and 8.81 vs 9.10 s for fsug (max 12.02 vs 12.19).
+- Recall context (jaccard_r4.json): for both arms, J mean is 0.9987 and min is 0.8182 on 1/135 turns (r3 had 0/135). This matches the off-vs-off noise floor of 1/135 (noise_r1off_r2off.json), so it is not a side-path effect.
+- recall_r4.json totals match recall_r3.json (57 marker-any, 28 candidates, proposed 46/46 turn-item pairs per arm).
+- So the rev2 conclusions hold on a second run: the engine proposes reliably but repeats the same 4 SelfTask items, and recall outside the marker set stays 0/15.
+- Evidence checksums: SHA256SUMS_evidence.txt (66 files, a copy of /srv/hive-evidence/.../SHA256SUMS).
+
 ## Files
-Scripts: replay_g01b.py, run.sh, chain.sh, finalize.sh, jaccard.py, recall_judge.py, blind_prep.py, marker_sampler.sh, noise_check.py. Results: jaccard_r1/r2/r3.json, recall_r1/r2/r3.json, recall_read_r3.json, finalize_r3.sh, noise_r1off_r2off.json, sidepath_r1r2.json, ablation/. They hold only ids and counts, no note text.
+Scripts: replay_g01b.py, run.sh, chain.sh, finalize.sh, jaccard.py, recall_judge.py, blind_prep.py, marker_sampler.sh, noise_check.py. Results: jaccard_r1/r2/r3.json, recall_r1/r2/r3.json, recall_read_r3.json, finalize_r3.sh, finalize_r4.sh, run2run.py, jaccard_r4.json, recall_r4.json, proposals_r3/r4_summary.json, run2run_r4.json, SHA256SUMS_evidence.txt, noise_r1off_r2off.json, sidepath_r1r2.json, ablation/. They hold only ids and counts, no note text.
 
 ## Leak check and branch
 - Seed-leak grep: 1753 added lines checked against 173 seed strings (pair_values*.json, length >= 12) found 3 hits. Two are note ids (ep-note-20261028T121628Z and ep-note-20261028T122745Z) in the id-only result files. The third is the word "contradiction", which appears as a flag or field name in replay code. None of them is note wording, so nothing was squashed.
