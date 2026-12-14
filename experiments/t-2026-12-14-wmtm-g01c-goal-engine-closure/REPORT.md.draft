@@ -25,7 +25,11 @@ This report supersedes g01b (t-2026-12-13-wmtm-g01b-goal-engine-feed).
 <<analysis_g01c.json: coverage 135, status, canary, proposals, distinct ids, dup rate (g01b: 0.982), runtime-appended items, parser_queries, r1 vs r2>>
 
 ## Blind judge (new 30 + old 30)
-<<judge_sheet/key, verdicts wanted / not open / dup; recall + precision>>
+r1 (r2 to be added):
+- Engine recall on the hand-read open items (recall_engine_r1.json): 0/23 proposed at the turn where they were open (old 0/15, new 0/8). 1/23 proposed at any turn.
+- The off arm made 0 proposals, so the blind A/B sheet (judge_sheet_r1.json, 60 turns) can't stay blind: any proposal on it shows it came from the fix arm. Only 5 of the 60 sheet turns have a proposal. Verdicts: 0 wanted, 3 not open, 2 unsure (judge_verdicts_r1.json).
+- All 17 r1 fix proposals judged (proposals_judged_r1.json, NOT blind): 1 wanted, 11 not open, 1 dup, 4 unsure. The unsure ones are runtime-appended Dec14 notes whose open state can't be checked from the journal. Precision is 0.059 strict, or 0.294 if unsure counts as wanted.
+- 17 proposals, 16 distinct item sets, 26 distinct ids, all self SelfTask. 11 of the 17 cite at least one runtime-appended Dec14 note.
 
 ## Stop rule
-<<recall vs 1/3, precision vs 0.5 -> keep / drop G-01>>
+r1: recall 0/23 at turn and 1/23 ever, both below 1/3. Precision 0.059 strict and 0.294 generous, both below 0.5. Held-out marker coverage is 2/8, also below 1/3. Both stop criteria fire -> DROP G-01 (r2 is a check only, pending).
