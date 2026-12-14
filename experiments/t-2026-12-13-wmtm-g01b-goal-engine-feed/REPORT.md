@@ -26,6 +26,7 @@ Recommendations: (1) make closure task-id-aware and drop generic anchors before 
 
 ## Root cause of the null result (ablation/closure_taskid.json)
 - There are 32 open-marker signals: 20 stay open and 12 are closed. Of the 12 closers, 5 name a different task id, 6 have no task id and 1 names the same task.
+- Only 6 of the 12 closures pass the topic-overlap check (topic_match). The other 6 close on shared generic words alone, which points to the closure rule rather than the feed. The committed ablation file holds ids, kinds and counts only; the shared words were dropped (rev1).
 - All closers are seed lines from before turn 0 ends, so nothing leaks from the future. The closure is temporally valid but on the wrong topic.
 
 ## Side path (noise_r1off_r2off.json, sidepath_r1r2.json)

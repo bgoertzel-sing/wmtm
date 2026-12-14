@@ -7,148 +7,103 @@
   "closed_diff_task": 5,
   "closed_same_task": 1
  },
+ "note": "ids and counts only; shared_norm words dropped",
  "rows": [
   {
    "item": "ep-note-20260906T233613Z",
    "closer": "ep-note-20261105T001152Z",
    "why": "closed_by_note",
    "kind": "no_task_id",
-   "shared_norm": [
-    "file",
-    "wmtm"
-   ],
-   "topic_match": false
+   "topic_match": false,
+   "n_shared_norm": 2
   },
   {
    "item": "ep-note-20261006T193330Z",
    "closer": "ep-note-20261119T005530Z",
    "why": "closed_by_note",
    "kind": "no_task_id",
-   "shared_norm": [
-    "bound",
-    "report",
-    "request",
-    "send"
-   ],
-   "topic_match": true
+   "topic_match": true,
+   "n_shared_norm": 4
   },
   {
    "item": "ep-note-20261012T173814Z",
    "closer": "ep-note-20261104T043959Z",
    "why": "closed_by_note",
    "kind": "no_task_id",
-   "shared_norm": [
-    "@pettachainer",
-    "pettachain",
-    "report"
-   ],
-   "topic_match": false
+   "topic_match": false,
+   "n_shared_norm": 3
   },
   {
    "item": "ep-note-20261012T191728Z",
    "closer": "ep-note-20261104T043959Z",
    "why": "closed_by_note",
    "kind": "no_task_id",
-   "shared_norm": [
-    "@pettachainer",
-    "commit",
-    "pettachain"
-   ],
-   "topic_match": true
+   "topic_match": true,
+   "n_shared_norm": 3
   },
   {
    "item": "ep-note-20261021T175859Z",
    "closer": "ep-note-20261103T015749Z",
    "why": "closed_by_note",
    "kind": "no_task_id",
-   "shared_norm": [
-    "block",
-    "promotion"
-   ],
-   "sig_index": 2,
-   "note": "3 signals in this note; the closed one is signal 2 (self-owned open item)"
+   "topic_match": null,
+   "n_shared_norm": 2
   },
   {
    "item": "ep-note-20261028T121628Z",
    "closer": "ep-note-20261103T015634Z",
    "why": "closed_by_note",
    "kind": "diff_task",
-   "shared_norm": [
-    "decision",
-    "human"
-   ],
-   "topic_match": true
+   "topic_match": true,
+   "n_shared_norm": 2
   },
   {
    "item": "ep-note-20261028T122745Z",
    "closer": "ep-note-20261109T000003Z",
    "why": "closed_by_note",
    "kind": "diff_task",
-   "shared_norm": [
-    "2026",
-    "clos",
-    "wmtm"
-   ],
-   "topic_match": false
+   "topic_match": false,
+   "n_shared_norm": 3
   },
   {
    "item": "ep-note-20261103T204110Z",
    "closer": "ep-note-20261109T150243Z",
    "why": "closed_by_note",
    "kind": "no_task_id",
-   "shared_norm": [
-    "clos",
-    "pcfit",
-    "remov",
-    "task"
-   ],
-   "topic_match": false
+   "topic_match": false,
+   "n_shared_norm": 4
   },
   {
    "item": "ep-note-20261119T100828Z",
    "closer": "ep-note-20261120T144230Z",
    "why": "closed_by_note",
    "kind": "same_task",
-   "shared_norm": [
-    "@e-",
-    "@p-/e-",
-    "andy"
-   ],
-   "topic_match": true
+   "topic_match": true,
+   "n_shared_norm": 3
   },
   {
    "item": "ep-note-20261124T180602Z",
    "closer": "ep-note-20261202T113855Z",
    "why": "closed_by_note",
    "kind": "diff_task",
-   "shared_norm": [
-    "evidenc",
-    "file",
-    "report"
-   ],
-   "topic_match": false
+   "topic_match": false,
+   "n_shared_norm": 3
   },
   {
    "item": "ep-note-20261201T105923Z",
    "closer": "ep-note-20261201T183843Z",
    "why": "closed_by_note",
    "kind": "diff_task",
-   "shared_norm": [
-    "2026",
-    "wmtm"
-   ],
-   "topic_match": true
+   "topic_match": true,
+   "n_shared_norm": 2
   },
   {
    "item": "ep-note-20261201T165749Z",
    "closer": "ep-note-20261202T011230Z",
    "why": "closed_by_note",
    "kind": "diff_task",
-   "shared_norm": [
-    "result",
-    "review"
-   ],
-   "topic_match": true
+   "topic_match": true,
+   "n_shared_norm": 2
   }
  ]
 }
