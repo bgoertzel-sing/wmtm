@@ -7,8 +7,8 @@ NOW = 1765600000.0
 
 
 def _state(tmp_path, items):
-    (tmp_path / "_wmtm_state.json").write_text(json.dumps({"store": {"items": {d["id"]: d for d in items}}}))
-    return {"state_dir": str(tmp_path), "goal_feed_n": 12, "goal_max_item_age_days": 7.0}
+    # the worker reads the store and passes the items in (goal_store_items); the engine never opens it
+    return {"goal_store_items": {d["id"]: d for d in items}, "goal_feed_n": 12, "goal_max_item_age_days": 7.0}
 
 
 def _it(i, content, age_s=60, st="recalled"):
@@ -24,7 +24,7 @@ def test_default_off():
 
 def test_feed_keeps_marker_items_only(tmp_path):
     cfg = _state(tmp_path, [_it("a", OPEN), _it("b", "Nothing to see here, just a plain long sentence.")])
-    out = engine.store_feed(cfg, set(), NOW)
+    out = engine.store_feed(cfg, cfg["goal_store_items"], set(), NOW)
     assert [r["id"] for r in out] == ["a"] and out[0]["source_type"] == "recalled" and out[0]["feed"] == "store"
 
 
@@ -32,18 +32,18 @@ def test_feed_dedup_cap_age_type(tmp_path):
     items = [_it("x%d" % k, OPEN, age_s=60 * (k + 1)) for k in range(5)]
     items += [_it("old", OPEN, age_s=8 * 86400), _it("der", OPEN, st="derived"), _it("u", OPEN, st="user")]
     cfg = _state(tmp_path, items)
-    out = engine.store_feed(cfg, {"x0"}, NOW, n=3)
+    out = engine.store_feed(cfg, cfg["goal_store_items"], {"x0"}, NOW, n=3)
     assert [r["id"] for r in out] == ["u", "x1", "x2"]          # newest first, x0 already in raw, cap 3
-    ids = {r["id"] for r in engine.store_feed(cfg, set(), NOW, n=50)}
+    ids = {r["id"] for r in engine.store_feed(cfg, cfg["goal_store_items"], set(), NOW, n=50)}
     assert "old" not in ids and "der" not in ids
 
 
 def test_feed_errors_swallowed(tmp_path):
-    assert engine.store_feed({"state_dir": str(tmp_path / "missing")}, set(), NOW) == []
-    (tmp_path / "_wmtm_state.json").write_text("{not json")
-    assert engine.store_feed({"state_dir": str(tmp_path)}, set(), NOW) == []
-    assert engine.store_feed({}, set(), NOW) == []
-    assert engine.store_feed({"state_dir": str(tmp_path), "goal_feed_n": 0}, set(), NOW) == []
+    assert engine.store_feed({}, None, set(), NOW) == []
+    assert engine.store_feed({}, {}, set(), NOW) == []
+    assert engine.store_feed({}, "not a store", set(), NOW) == []
+    assert engine.store_feed({}, [None, 3], set(), NOW) == []
+    assert engine.store_feed({"goal_feed_n": 0}, {"a": {"id": "a", "content": OPEN}}, set(), NOW) == []
 
 
 def test_inputs_flag_gates_feed(tmp_path):

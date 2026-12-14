@@ -589,18 +589,16 @@ def _run(raw, rec, cfg, source, now, run, d, ppath, mx, rc):
                history=len(hist), suppressed=len(res.get("suppressed") or ()))
 
 
-def store_feed(cfg, have, now, n=None):
-    """g01b: open items from the bot's store (<state_dir>/_wmtm_state.json) that are not already in the raw top-K:
+def store_feed(cfg, items, have, now, n=None):
+    """g01b: open items from the bot's store that are not already in the raw top-K.  The worker reads the store
+    and passes its items in (cfg key goal_store_items); this module never opens the store itself.  Keeps
     content with at least one explicit marker sentence (needs.marker), recalled or user items, newest first,
     at most goal_feed_n, none older than goal_max_item_age_days.  Returned as raw_item dicts with
     source_type "recalled" (needs.extract reads only those) and feed="store".  Swallows every error -> []."""
     try:
         n = int(cfg.get("goal_feed_n", 12) if n is None else n)
-        sd = cfg.get("state_dir")
-        if n <= 0 or not sd:
+        if n <= 0 or not items:
             return []
-        with open(os.path.join(str(sd), "_wmtm_state.json")) as fh:
-            items = (json.load(fh).get("store") or {}).get("items") or {}
         vals = items.values() if isinstance(items, dict) else items
         from ..pc_shadow import raw_item_from_dict
         cap = float(cfg.get("goal_max_item_age_days", 7.0)) * 86400.0
@@ -626,7 +624,7 @@ def store_feed(cfg, have, now, n=None):
 def _inputs(raw, rec, cfg, now):
     raw = [dict(r) for r in raw or []]
     if cfg.get("goal_feed_store"):
-        raw = raw + store_feed(cfg, {str(r.get("id")) for r in raw}, now)
+        raw = raw + store_feed(cfg, cfg.get("goal_store_items"), {str(r.get("id")) for r in raw}, now)
     q = cached_queries(cfg, {r.get("id") for r in raw})
     for r in raw:
         if r.get("id") in q:
