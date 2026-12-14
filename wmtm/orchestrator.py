@@ -13,6 +13,8 @@ The orchestrator is designed to be called once per agent step.
 """
 from __future__ import annotations
 
+import os
+
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
@@ -442,6 +444,33 @@ class WMTMOrchestrator:
             result.pc_admitted = len(pc_items)
         return pc_items
 
+    def _same_turn_admit(self, cfg, result, pid) -> list:
+        """r08 same_turn_reasoning: wait up to same_turn_wait_s for the worker just launched (pid), then admit its
+        run.  Never raises.  result.reasoner_info["same_turn"] records launched / waited_s / finished / admitted."""
+        import time as _t
+        st = {"launched": bool(pid), "waited_s": 0.0, "finished": False, "admitted": 0}
+        try:
+            if pid:
+                from . import runtime_config as _rc
+                pf = os.path.join(cfg["shadow_dir"], "worker.pid")
+                cap = max(0.0, float(cfg.get("same_turn_wait_s") or 0.0)); t0 = _t.time()
+                while _rc.busy(pf) and _t.time() - t0 < cap:
+                    _t.sleep(0.05)
+                st["waited_s"] = round(_t.time() - t0, 3); st["finished"] = not _rc.busy(pf)
+                if st["finished"]:
+                    items, info = self.admit_reasoner(cfg)
+                    items = items or []
+                    st["admitted"] = len(items); st["info"] = {k: info.get(k) for k in ("run", "skipped", "admitted")}
+                    if result is not None:
+                        result.pc_admitted = (result.pc_admitted or 0) + len(items)
+                        result.reasoner_info["same_turn"] = st
+                    return items
+        except Exception as e:
+            st["error"] = type(e).__name__
+        if result is not None:
+            result.reasoner_info["same_turn"] = st
+        return []
+
     def admit_reasoner(self, cfg=None, now=None):
         """Admit PeTTaChainer conclusions from admit.json (rc2: also called outside cycle()).  Cheap: no PLN.
 
@@ -596,9 +625,12 @@ class WMTMOrchestrator:
         if _cfg.get("pc_shadow") or _mode == "pettachainer":
             try:
                 from .pc_shadow import maybe_launch
-                maybe_launch(self.store, self._cycle, cfg=_cfg, **({"force": True} if _mode == "pettachainer" else {}))       # Track G: PeTTaChainer shadow
+                _pid = maybe_launch(self.store, self._cycle, cfg=_cfg, **({"force": True} if _mode == "pettachainer" else {}))       # Track G: PeTTaChainer shadow
             except Exception:
-                pass
+                _pid = None
+            if _cfg.get("same_turn_reasoning") and _mode == "pettachainer":   # r08: admit this turn's run in this turn
+                pln_admitted = pln_admitted + self._same_turn_admit(_cfg, result, _pid)
+                result.pln_admitted = result.admitted_derived = len(pln_admitted)
         if _cfg.get("semparse_feed"):
             try:
                 from .parse_cache import maybe_feed
