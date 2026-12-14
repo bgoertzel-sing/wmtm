@@ -2,7 +2,7 @@
 
 ## Summary
 The task asked for two fixes to the goal engine's journal feed. The first is a task-id-aware closure, so that items that are done, superseded or already proposed are not proposed again. The second is a general coverage fix for the 15 open items that g01b missed. After the fixes came a 2x rerun, a blind judge and the stop rule (recall < 1/3 or precision < 0.5 means drop G-01).
-Both fixes are in, behind two new flags that are off by default: `goal_plan_markers` and `goal_closure_taskid`. The new plan markers cover 14/15 of the old hand-found items, but only 2/8 on a held-out sample of 30 new turns that I read by hand before seeing any fix-arm output. That is below the 1/3 stop level, and it is measured before closure or proposal, which can only lower it. RECOMMENDATION: <<fill after r1/r2 + judge>>.
+Both fixes are in, behind two new flags that are off by default: `goal_plan_markers` and `goal_closure_taskid`. The new plan markers cover 14/15 of the old hand-found items, but only 2/8 on a held-out sample of 30 new turns that I read by hand before seeing any fix-arm output. That is below the 1/3 stop level, and it is measured before closure or proposal, which can only lower it. RECOMMENDATION: drop G-01. In r1 the engine proposed 0 of the 23 hand-read open items at the turn they were open (1/23 at any turn). Precision of its 17 proposals is 0.059, or 0.294 if the 4 unsure ones count as wanted. Both stop criteria fire. Keep both flags off; the code can stay as dead, tested code or be reverted, whichever the reviewer prefers. <<r2 check pending>>
 
 This report supersedes g01b (t-2026-12-13-wmtm-g01b-goal-engine-feed).
 
