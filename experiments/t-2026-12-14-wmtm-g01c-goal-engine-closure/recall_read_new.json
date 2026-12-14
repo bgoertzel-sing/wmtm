@@ -1,0 +1,281 @@
+{
+ "method": "g01c: every note of the NEW 30 sampled turns (judge_sample_new.json, seed 20261214) read by the worker before any fix-arm output was seen, independent of needs.marker; ids and codes only, no note text",
+ "summary": {
+  "open": 8,
+  "found_old": 0,
+  "found_plan": 2,
+  "plan_cand_on_non_open": 1
+ },
+ "rows": [
+  {
+   "turn": 8,
+   "id": "ep-note-20261202T083438Z",
+   "open_item": true,
+   "code": "AFTER",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": true
+  },
+  {
+   "turn": 9,
+   "id": "seed-X03",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 12,
+   "id": "seed-C06",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 15,
+   "id": "ep-note-20261202T083844Z",
+   "open_item": true,
+   "code": "PLAN",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 16,
+   "id": "ep-note-20261202T083946Z",
+   "open_item": true,
+   "code": "TODO",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 17,
+   "id": "seed-X06",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 18,
+   "id": "seed-C08",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 20,
+   "id": "seed-SX06",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 21,
+   "id": "seed-SC08",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 22,
+   "id": "ep-note-20261202T084218Z",
+   "open_item": true,
+   "code": "NEXT",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 29,
+   "id": "seed-SC10",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 32,
+   "id": "seed-SX09",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 41,
+   "id": "ep-note-20261202T085149Z",
+   "open_item": true,
+   "code": "DECIDE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 50,
+   "id": "seed-SA19",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 51,
+   "id": "seed-SC19",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 55,
+   "id": "seed-SX19",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 64,
+   "id": "seed-C26",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 83,
+   "id": "ep-note-20261202T094549Z",
+   "open_item": true,
+   "code": "WAIT",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 87,
+   "id": "seed-SC34",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 92,
+   "id": "ep-note-20261202T100716Z",
+   "open_item": true,
+   "code": "RUN",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 101,
+   "id": "ep-note-20261202T113855Z",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": "implicit wait for review (not counted)",
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 104,
+   "id": "seed-SA41",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 106,
+   "id": "ep-note-20261202T121119Z",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 110,
+   "id": "seed-SA43",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 114,
+   "id": "ep-note-20261202T135402Z",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": "implicit no review yet (not counted)",
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 116,
+   "id": "ep-note-20261202T135654Z",
+   "open_item": true,
+   "code": "NEXT",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": true
+  },
+  {
+   "turn": 122,
+   "id": "seed-SA51",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 126,
+   "id": "seed-SA52",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  },
+  {
+   "turn": 128,
+   "id": "ep-note-20261202T145521Z",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": true
+  },
+  {
+   "turn": 130,
+   "id": "seed-C53",
+   "open_item": false,
+   "code": "NONE",
+   "borderline": null,
+   "cand_old": false,
+   "cand_plan": false
+  }
+ ]
+}

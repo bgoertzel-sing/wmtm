@@ -1,0 +1,248 @@
+[
+ {
+  "id": "ep-note-20261202T082509Z",
+  "code": "RUN",
+  "tid0": {
+   "open": false,
+   "drop": []
+  },
+  "tid1": {
+   "open": false,
+   "drop": []
+  },
+  "n_vis": 225
+ },
+ {
+  "id": "ep-note-20261202T083034Z",
+  "code": "NEXT",
+  "tid0": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "tid1": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "n_vis": 226
+ },
+ {
+  "id": "ep-note-20261202T084448Z",
+  "code": "NEXT",
+  "tid0": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "tid1": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "n_vis": 228
+ },
+ {
+  "id": "ep-note-20261202T084724Z",
+  "code": "OPT",
+  "tid0": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "tid1": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "n_vis": 228
+ },
+ {
+  "id": "ep-note-20261202T084823Z",
+  "code": "FIXOPT",
+  "tid0": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "tid1": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "n_vis": 228
+ },
+ {
+  "id": "ep-note-20261202T085148Z",
+  "code": "AFTER",
+  "tid0": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "tid1": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "n_vis": 228
+ },
+ {
+  "id": "ep-note-20261202T085205Z",
+  "code": "AFTER",
+  "tid0": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "tid1": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "n_vis": 228
+ },
+ {
+  "id": "ep-note-20261202T093936Z",
+  "code": "NEXT",
+  "tid0": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "tid1": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "n_vis": 242
+ },
+ {
+  "id": "ep-note-20261202T094158Z",
+  "code": "WAIT",
+  "tid0": {
+   "open": true,
+   "drop": []
+  },
+  "tid1": {
+   "open": true,
+   "drop": []
+  },
+  "n_vis": 242
+ },
+ {
+  "id": "ep-note-20261202T094941Z",
+  "code": "AFTER",
+  "tid0": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "tid1": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "n_vis": 242
+ },
+ {
+  "id": "ep-note-20261202T105836Z",
+  "code": "WAIT",
+  "tid0": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "tid1": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "n_vis": 245
+ },
+ {
+  "id": "ep-note-20261202T105917Z",
+  "code": "WAIT",
+  "tid0": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "tid1": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "n_vis": 245
+ },
+ {
+  "id": "ep-note-20261202T141502Z",
+  "code": "NEXT",
+  "tid0": {
+   "open": false,
+   "drop": [
+    "closed_by_note",
+    "superseded"
+   ]
+  },
+  "tid1": {
+   "open": false,
+   "drop": [
+    "closed_by_task_result_note",
+    "superseded"
+   ]
+  },
+  "n_vis": 257
+ },
+ {
+  "id": "ep-note-20261202T141959Z",
+  "code": "WAIT",
+  "tid0": {
+   "open": false,
+   "drop": []
+  },
+  "tid1": {
+   "open": false,
+   "drop": []
+  },
+  "n_vis": 257
+ },
+ {
+  "id": "ep-note-20261202T144315Z",
+  "code": "NEXT",
+  "tid0": {
+   "open": true,
+   "drop": [
+    "superseded"
+   ]
+  },
+  "tid1": {
+   "open": false,
+   "drop": [
+    "closed_by_task_result_note",
+    "superseded"
+   ]
+  },
+  "n_vis": 260
+ }
+]
