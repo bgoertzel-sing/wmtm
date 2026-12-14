@@ -495,6 +495,12 @@ class WMTMOrchestrator:
                                 except OSError:
                                     pass
                         st["killed"] = True; st["killed_desc"] = len(kids)
+                        import glob as _glob
+                        for f in _glob.glob(os.path.join(sdir, "spec_c*.json*")):   # a killed pass never cleans up
+                            try:
+                                os.unlink(f)
+                            except OSError:
+                                pass
                         try:
                             os.waitpid(spid, 0)
                         except OSError:
@@ -515,15 +521,32 @@ class WMTMOrchestrator:
                                          {"ts": now, "cycle": self._cycle, "id": it.id, "derived_from": list(it.derived_from or []),
                                           "sti": round(float(it.attention.sti), 4), "waited_s": st["waited_s"]},
                                          cfg.get("jsonl_max_bytes"))
+                    self._same_turn_log(cfg, st)
                     if result is not None:
                         result.pc_admitted = (result.pc_admitted or 0) + len(items)
                         result.reasoner_info["same_turn"] = st
                     return items
         except Exception as e:
             st["error"] = type(e).__name__ + ": " + str(e)[:120]
+        self._same_turn_log(cfg, st)
         if result is not None:
             result.reasoner_info["same_turn"] = st
         return []
+
+    def _same_turn_log(self, cfg, st):
+        """r08 rework 1: one numbers-only row per same-turn attempt (on-time / killed / skipped) in
+        <shadow_dir>/same_turn/turns.jsonl.  Never raises."""
+        try:
+            import time as _t
+            from . import runtime_config as _rc
+            row = {"ts": round(_t.time(), 3), "cycle": self._cycle}
+            row.update({k: v for k, v in st.items() if k != "info"})
+            if isinstance(st.get("info"), dict):
+                row["info"] = {k: v for k, v in st["info"].items() if k != "run"}
+            d = os.path.join(cfg["shadow_dir"], "same_turn"); os.makedirs(d, exist_ok=True)
+            _rc.append_jsonl(os.path.join(d, "turns.jsonl"), row, cfg.get("jsonl_max_bytes"))
+        except Exception:
+            pass
 
     def admit_reasoner(self, cfg=None, now=None):
         """Admit PeTTaChainer conclusions from admit.json (rc2: also called outside cycle()).  Cheap: no PLN.
