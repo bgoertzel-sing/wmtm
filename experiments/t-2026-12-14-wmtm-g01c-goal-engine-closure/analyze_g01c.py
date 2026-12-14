@@ -8,8 +8,8 @@ N = 135
 def jl(p): return [json.loads(x) for x in open(p) if x.strip()] if os.path.exists(p) else []
 out = {"n_turns_expected": N, "runs": {}}
 per_turn = {}
-for tag in ("r1", "r2"):
-    for arm in ("off", "fix"):
+for tag in ("r1", "r2", "r3"):
+    for arm in (("fix",) if tag == "r3" else ("off", "fix")):
         f = "%s/%s_%s.json" % (E, tag, arm)
         if not os.path.exists(f): out["runs"]["%s_%s" % (tag, arm)] = {"missing": True}; continue
         rows = json.load(open(f))["rows"]
@@ -29,7 +29,12 @@ for tag in ("r1", "r2"):
             "distinct_items": len({i for p in P for i in p.get("items") or ()}),
             "runtime_appended_items": rt,
             "parser_queries_sum": sum(len(r.get("parser_queries") or []) if isinstance(r.get("parser_queries"), list) else int(r.get("parser_queries") or 0) for r in R),
+            "already_proposed_dropped": sum(int(r.get("already_proposed") or 0) for r in R),
+            "sum_n_prop": sum(((r.get("goal") or {}).get("n_prop") or 0) for r in rows),
             "proposal_ids": sorted(set(ids))}
+        _s = out["runs"]["%s_%s" % (tag, arm)]["sum_n_prop"]
+        # dup rate on g01b's basis: proposals shown in latest.json summed over turns vs distinct logged ids
+        out["runs"]["%s_%s" % (tag, arm)]["dup_rate_g01b_basis"] = round(1 - len(set(ids)) / _s, 4) if _s else None
         per_turn["%s_%s" % (tag, arm)] = {k: sorted(v) for k, v in byturn.items()}
 a, b = per_turn.get("r1_fix"), per_turn.get("r2_fix")
 if a and b:
