@@ -16,7 +16,8 @@ def _run(mod, notes):
 
 
 def test_flags_default_off():
-    for k in ("statement_corrections_v2", "value_supersession", "statement_corrections", "contradiction_resolution"):
+    # backport onto d24220e: contradiction_resolution (M-04 polarity, 8bda09e) is not on this branch, so not checked here
+    for k in ("statement_corrections_v2", "value_supersession", "statement_corrections", "statement_corrections_v3"):
         assert rc.SPEC[k][2] is False
 
 
