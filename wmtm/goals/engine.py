@@ -62,6 +62,9 @@ def settings(cfg=None):
             "names": sorted({str(v).lower() for v in (cfg.get("speaker_map") or {}).values() if v}),
             "close_unattributed": bool(cfg.get("goal_close_unattributed", True)),
             "notes": list(cfg.get("goal_notes") or ()),
+            # g01c (both default off): plan / wait / decision markers; task-id-aware closure
+            "plan_markers": bool(cfg.get("goal_plan_markers", False)),
+            "closure_taskid": bool(cfg.get("goal_closure_taskid", False)),
             "flags": live_flags(cfg)}
 
 

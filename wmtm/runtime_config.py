@@ -112,6 +112,10 @@ SPEC = {
     "goal_feed_store":     ("WMTM_GOAL_FEED_STORE", bool, False, None),
     "goal_feed_n":         ("WMTM_GOAL_FEED_N", int, 12, None),   # cap on fed items (most recent first)
     "goal_feed_source":    ("WMTM_GOAL_FEED_SOURCE", str, "journal", None),   # g01b rev1: journal | store | both
+    # g01c: the bot's own plan / wait / decision wording counts as an open self item (needs.PLAN_MARKERS)
+    "goal_plan_markers":   ("WMTM_GOAL_PLAN_MARKERS", bool, False, None),
+    # g01c: a later note on the same hive task id reporting a result closes the item; a later plan supersedes it
+    "goal_closure_taskid": ("WMTM_GOAL_CLOSURE_TASKID", bool, False, None),
     # v0.4: write PeTTaChainer-admitted conclusions back to the long-term journal (derived_promotion)?  Off = they
     # live in working memory only.  Python-PLN / tool-derived items are not affected.
     "reasoner_writeback":  ("WMTM_REASONER_WRITEBACK", bool, False, None),

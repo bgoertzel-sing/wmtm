@@ -32,6 +32,24 @@ MARKERS = (
     ("pending", re.compile(r"\b(?:still )?pending:\s*|\bstill open:\s*", re.I)),
     ("self", re.compile(r"\bNOT delivered\b")),
 )
+# g01c (goal_plan_markers, default off): the bot's own plan / wait / decision wording in its notes ("Next: ...",
+# "On resume: ...", "After X: ...", "Waiting for ...", "Still to watch: ...", "Fix options: ...", "decide between").
+# Kept apart from MARKERS so lifecycle.py and every caller without plan=True see exactly the old markers.
+PLAN_MARKERS = (
+    ("self", re.compile(r"^\W*(?:optional\s+)?next(?:\s+step)?(?:\s+\w+)?\s*:\s*", re.I)),
+    ("self", re.compile(r"\b(?:on resume|when the next turn starts|still to (?:watch|do))\s*:\s*", re.I)),
+    ("self", re.compile(r"^\W*after [^:;.]{2,40}:\s*", re.I)),
+    ("self", re.compile(r"\b(?:still )?waiting for (?=\S)", re.I)),
+    ("self", re.compile(r"\b(?:fix )?options\s*:\s*|\bdecide between\b", re.I)),
+)
+TASK_ID = re.compile(r"\bt-20\d\d-\d\d-\d\d-[0-9a-z][0-9a-z-]*[0-9a-z]")
+
+
+def task_ids(text):
+    """g01c: hive task ids named in a text."""
+    return set(TASK_ID.findall(text or ""))
+
+
 _FRAGMENT = re.compile(r"^\s*(that|it|this|these|those|they|he|she|LINK|SUPPORTS|CONTRADICTS)\b", re.I)
 _RES = re.compile(r"\b(DECISION|RESOLVED|DECIDED|ANSWERED|answered|answers? (?:to|from)|decided|closed|settled|moot|"
                   r"delivered|(?:is|was|now|already) done)\b", re.I)
@@ -145,19 +163,19 @@ def res_hit(s):
     return -1
 
 
-def marker(sentence):
-    """-> (kind, owner_token, match) for the first explicit marker, else None."""
+def marker(sentence, plan=False):
+    """-> (kind, owner_token, match) for the first explicit marker, else None.  plan (g01c): also PLAN_MARKERS."""
     best = None
-    for kind, pat in MARKERS:
+    for kind, pat in MARKERS + (PLAN_MARKERS if plan else ()):
         m = pat.search(sentence)
         if m and (best is None or m.start() < best[2].start()):
             best = (kind, (m.groupdict().get("o") or ""), m)
     return best
 
 
-def classify(sentence):
+def classify(sentence, plan=False):
     """-> 'question' | 'pending' | 'self' | None.  A resolution word before the marker = a report that it closed."""
-    mk = marker(sentence)
+    mk = marker(sentence, plan)
     if not mk:
         return None
     r = res_hit(sentence)
@@ -249,10 +267,10 @@ def _one(kind, tok, text, after, owner_body, people, self_name, requester):
     return {"kind": kind, "who": who, "text": text, "body": body}, None
 
 
-def candidates_of(sentence, people=(), self_name="", requester=None):
+def candidates_of(sentence, people=(), self_name="", requester=None, plan=False):
     """One sentence -> [(dict(kind, who, text, body) | None, drop_reason)].  v0.7.0rc2: a bundled item list after
     the marker becomes one candidate per item, each worded as "<marker> <item>." (whole sentence, never a fragment)."""
-    mk = marker(sentence)
+    mk = marker(sentence, plan)
     if not mk:
         return [(None, "no_marker")]
     kind, tok, m = mk
@@ -427,10 +445,26 @@ def sentence_digest(s, people=()):
     moot = set()
     for m in moot_hits(s or ""):
         moot |= strong(keys(s[max(0, m.start() - 40):m.end() + 40]))
-    if not (r or ans or moot):
+    pl = bool(marker(s, True)) and not mk          # g01c: a plan sentence (supersedes older plans of its task)
+    if not (r or ans or moot or pl):
         return None
     return {"k": sorted(keys(s)), "r": bool(r), "st": _STAMP_ANY.findall(s) if r else [], "ans": ans,
-            "moot": sorted(moot), "who": sorted({n for n, pat in people if pat.search(s or "")})}
+            "moot": sorted(moot), "who": sorted({n for n, pat in people if pat.search(s or "")}),
+            "t": sorted(task_ids(s)), "p": pl}
+
+
+def with_note_tids(ds, content):
+    """g01c: every plan digest of a note also carries the note's task ids ("nt"); used only for supersession."""
+    nt = sorted(task_ids(content))
+    for d in ds:
+        if d and d.get("p") and nt:
+            d["nt"] = nt
+    return ds
+
+
+def _evidence(d):
+    """A digest with closure evidence of the pre-g01c kinds (plan-only digests are ignored by the old rules)."""
+    return bool(d) and bool(d.get("r") or d.get("ans") or d.get("moot"))
 
 
 COMMON_DF = 0.03            # an anchor in more than 3% (and > 3) of the later closure sentences is too common to
@@ -441,7 +475,7 @@ def common_terms(later):
     df, n = {}, 0
     for _ts, ds in later:
         for d in ds:
-            if d:
+            if _evidence(d):
                 n += 1
                 for k in set(d.get("k") or ()):
                     df[k] = df.get(k, 0) + 1
@@ -449,7 +483,19 @@ def common_terms(later):
     return {k.lstrip("@") for k, c in df.items() if c > lim}
 
 
-def _note_closes(sig, d, thr, common=frozenset()):
+def _note_closes(sig, d, thr, common=frozenset(), tid=False):
+    # g01c (goal_closure_taskid): a later note on the same hive task id that reports a result / closure closes the
+    # item; a later plan of the bot's own on that task supersedes an older self item of it.
+    if tid and sig.get("tids") and set(d.get("t") or ()) & set(sig["tids"]):
+        if d.get("r"):
+            return "closed_by_task_result"
+        if d.get("p") and sig.get("who") == SELF:   # (sentence-level task id)
+            return "superseded_by_task_plan"
+    # a plan sentence whose note names the task elsewhere ("Dec1 <task id>. Waiting for ...") also supersedes
+    if tid and sig.get("tids") and d.get("p") and sig.get("who") == SELF and set(d.get("nt") or ()) & set(sig["tids"]):
+            return "superseded_by_task_plan"
+    if not _evidence(d):
+        return None
     for st in d.get("st") or ():                  # v0.7: "the cleanup from Mar03 14:05 is done" closes that note's items
         if st in (sig.get("stamps") or ()):
             return "closed_by_stamp_reference"
@@ -500,7 +546,7 @@ def flag_contradiction(text, flags):
     return None
 
 
-def _closed(sig, later, requests, now, thr=None, unattributed=True, common=frozenset()):
+def _closed(sig, later, requests, now, thr=None, unattributed=True, common=frozenset(), tid=False):
     """-> reason string if later evidence closes sig (status at `now`), else None.  later = [(ts, [sentence
     digest])] from the active set and (rc2) the journal index; requests = request digests (rc2: unattributed group
     requests too, who=None)."""
@@ -508,7 +554,7 @@ def _closed(sig, later, requests, now, thr=None, unattributed=True, common=froze
         if ts <= sig["ts_last"] or ts > now:
             continue
         for d in ds:
-            why = _note_closes(sig, d, thr, common) if d else None
+            why = _note_closes(sig, d, thr, common, tid) if d else None
             if why:
                 return why + ("_note" if not why.endswith("_note") else "")
     after = [(r, _req_view(r)) for r in requests or () if sig["ts_last"] < float(r["ts"]) <= now]
@@ -560,14 +606,16 @@ def extract(raw_items, now=None, people=(), requests=(), self_name="", trace=Non
     items.sort(key=lambda r: item_ts(r, now))
     smax = max([float(r.get("sti") or 0.0) for r in items] + [1e-9])
     per, sigs = [], []
+    plan = bool(st.get("plan_markers"))            # g01c
+    tid = bool(st.get("closure_taskid"))           # g01c
     for r in items:
         ts = item_ts(r, now); sal = max(0.0, min(1.0, float(r.get("sti") or 0.0) / smax))
         ss = [canon_text(x, aliases) for x in sentences(r["content"])]
-        per.append((ts, [sentence_digest(x, people) for x in ss]))
+        per.append((ts, with_note_tids([sentence_digest(x, people) for x in ss], r["content"])))
         req = requester_at(reqs, ts)
         cands = []
         for s in ss:
-            for c, why in candidates_of(s, people, self_name, req):
+            for c, why in candidates_of(s, people, self_name, req, plan):
                 if c:
                     cands.append((c, "text"))
                 elif trace is not None and why != "no_marker":
@@ -589,7 +637,8 @@ def extract(raw_items, now=None, people=(), requests=(), self_name="", trace=Non
                 sigs.append({"kind": c["kind"], "need": need, "text": c["text"], "body": c["body"], "keys": k,
                              "ckeys": set(k), "ts": ts, "ts_last": ts, "sal": sal, "items": [r.get("id")],
                              "who": c["who"], "origin": origin, "req": req,
-                             "stamps": [x for x in (stamp(r["content"]),) if x]})
+                             "stamps": [x for x in (stamp(r["content"]),) if x],
+                             "tids": sorted(task_ids(r["content"])) if tid else []})
             else:                                  # newest note on the topic supersedes the older wording
                 if trace is not None:
                     trace.append((r.get("id"), cur["text"], "superseded"))
@@ -601,13 +650,15 @@ def extract(raw_items, now=None, people=(), requests=(), self_name="", trace=Non
                     cur["stamps"].append(stamp(r["content"]))
                 if r.get("id") not in cur["items"]:
                     cur["items"].append(r.get("id"))
+                if tid:
+                    cur["tids"] = sorted(set(cur.get("tids") or ()) | task_ids(r["content"]))
     seen = {r.get("id") for r in items}
     later = per + [(float(t), ds) for i, t, ds in st.get("notes") or () if i not in seen and float(t) <= now]
     flags = st.get("flags") or {}
     common = common_terms(later)
     out = []
     for g in sigs:
-        why = _closed(g, later, reqs, now, thr, st.get("close_unattributed", True), common)
+        why = _closed(g, later, reqs, now, thr, st.get("close_unattributed", True), common, tid)
         if not why and flags:
             f = flag_contradiction(g["text"], flags)
             why = "closed_flag_already_set_%s" % f if f else None
