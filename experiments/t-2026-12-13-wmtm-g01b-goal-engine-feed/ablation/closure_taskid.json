@@ -7,7 +7,7 @@
   "closed_diff_task": 5,
   "closed_same_task": 1
  },
- "note": "ids and counts only; shared_norm words dropped",
+ "note": "ids and counts only; shared words not written",
  "rows": [
   {
    "item": "ep-note-20260906T233613Z",
@@ -31,7 +31,7 @@
    "why": "closed_by_note",
    "kind": "no_task_id",
    "topic_match": false,
-   "n_shared_norm": 3
+   "n_shared_norm": 2
   },
   {
    "item": "ep-note-20261012T191728Z",
@@ -39,14 +39,14 @@
    "why": "closed_by_note",
    "kind": "no_task_id",
    "topic_match": true,
-   "n_shared_norm": 3
+   "n_shared_norm": 2
   },
   {
    "item": "ep-note-20261021T175859Z",
    "closer": "ep-note-20261103T015749Z",
    "why": "closed_by_note",
    "kind": "no_task_id",
-   "topic_match": null,
+   "topic_match": false,
    "n_shared_norm": 2
   },
   {
@@ -79,7 +79,7 @@
    "why": "closed_by_note",
    "kind": "same_task",
    "topic_match": true,
-   "n_shared_norm": 3
+   "n_shared_norm": 1
   },
   {
    "item": "ep-note-20261124T180602Z",

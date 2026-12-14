@@ -1,0 +1,151 @@
+{
+ "method": "rev2 F3/F5/F6: id-only summaries from the r3 goalchainer temp dirs and r3 row summaries; no note text",
+ "arms": {
+  "feed": {
+   "n_runs": 135,
+   "n_prop_total": 225,
+   "turns_with_prop": 134,
+   "blocks": 0,
+   "distinct_proposals": [
+    {
+     "proposal_id": "24fef29314242097",
+     "items": [
+      "ep-note-20261114T012440Z"
+     ],
+     "action": "SelfTask",
+     "who": "self",
+     "decision": "propose"
+    },
+    {
+     "proposal_id": "3a464e38f9ad03af",
+     "items": [
+      "ep-note-20261124T180602Z"
+     ],
+     "action": "SelfTask",
+     "who": "self",
+     "decision": "propose"
+    },
+    {
+     "proposal_id": "909afe4be4d546dd",
+     "items": [
+      "ep-note-20261111T013606Z"
+     ],
+     "action": "SelfTask",
+     "who": "self",
+     "decision": "propose"
+    },
+    {
+     "proposal_id": "bd54cf692c07e802",
+     "items": [
+      "ep-note-20261104T193740Z"
+     ],
+     "action": "SelfTask",
+     "who": "self",
+     "decision": "propose"
+    }
+   ],
+   "n_distinct_items": 4,
+   "duplicate_proposals": 221,
+   "duplicate_rate": 0.982,
+   "actions": {
+    "SelfTask": 4
+   },
+   "decisions_per_run": {
+    "{\"propose\": 2}": 88,
+    "{\"escalate\": 1, \"propose\": 1}": 26,
+    "{\"propose\": 1}": 18,
+    "{\"propose\": 3}": 1,
+    "{\"escalate\": 1, \"propose\": 2}": 1,
+    "{\"no-candidates\": 1}": 1
+   },
+   "last_s": {
+    "field": "rows[].goal.last_s (engine run seconds)",
+    "n": 135,
+    "mean": 8.96,
+    "median": 8.71,
+    "max": 12.83
+   },
+   "goal_row_keys": {
+    "arm": 135,
+    "block": 135,
+    "runs": 135,
+    "status": 135,
+    "last_s": 135,
+    "n_prop": 135
+   }
+  },
+  "fsug": {
+   "n_runs": 135,
+   "n_prop_total": 225,
+   "turns_with_prop": 134,
+   "blocks": 0,
+   "distinct_proposals": [
+    {
+     "proposal_id": "24fef29314242097",
+     "items": [
+      "ep-note-20261114T012440Z"
+     ],
+     "action": "SelfTask",
+     "who": "self",
+     "decision": "propose"
+    },
+    {
+     "proposal_id": "3a464e38f9ad03af",
+     "items": [
+      "ep-note-20261124T180602Z"
+     ],
+     "action": "SelfTask",
+     "who": "self",
+     "decision": "propose"
+    },
+    {
+     "proposal_id": "909afe4be4d546dd",
+     "items": [
+      "ep-note-20261111T013606Z"
+     ],
+     "action": "SelfTask",
+     "who": "self",
+     "decision": "propose"
+    },
+    {
+     "proposal_id": "bd54cf692c07e802",
+     "items": [
+      "ep-note-20261104T193740Z"
+     ],
+     "action": "SelfTask",
+     "who": "self",
+     "decision": "propose"
+    }
+   ],
+   "n_distinct_items": 4,
+   "duplicate_proposals": 221,
+   "duplicate_rate": 0.982,
+   "actions": {
+    "SelfTask": 4
+   },
+   "decisions_per_run": {
+    "{\"propose\": 2}": 88,
+    "{\"escalate\": 1, \"propose\": 1}": 26,
+    "{\"propose\": 1}": 18,
+    "{\"propose\": 3}": 1,
+    "{\"escalate\": 1, \"propose\": 2}": 1,
+    "{\"no-candidates\": 1}": 1
+   },
+   "last_s": {
+    "field": "rows[].goal.last_s (engine run seconds)",
+    "n": 135,
+    "mean": 8.81,
+    "median": 8.59,
+    "max": 12.02
+   },
+   "goal_row_keys": {
+    "arm": 135,
+    "block": 135,
+    "runs": 135,
+    "status": 135,
+    "last_s": 135,
+    "n_prop": 135
+   }
+  }
+ }
+}
