@@ -108,6 +108,10 @@ SPEC = {
     "goal_journal_path":   ("WMTM_GOAL_JOURNAL_PATH", str, "", _D),        # "" = <state_dir>/_journal/journal.metta
     "goal_max_item_age_days": ("WMTM_GOAL_MAX_ITEM_AGE_DAYS", float, 7.0, None),  # no message about older items
     "goal_topic_overlap":  ("WMTM_GOAL_TOPIC_OVERLAP", float, 0.4, None),  # topic-cluster term overlap threshold
+    # g01b: also feed the engine open store items (explicit marker sentence) besides the recalled top-K.
+    "goal_feed_store":     ("WMTM_GOAL_FEED_STORE", bool, False, None),
+    "goal_feed_n":         ("WMTM_GOAL_FEED_N", int, 12, None),   # cap on fed items (most recent first)
+    "goal_feed_source":    ("WMTM_GOAL_FEED_SOURCE", str, "journal", None),   # g01b rev1: journal | store | both
     # v0.4: write PeTTaChainer-admitted conclusions back to the long-term journal (derived_promotion)?  Off = they
     # live in working memory only.  Python-PLN / tool-derived items are not affected.
     "reasoner_writeback":  ("WMTM_REASONER_WRITEBACK", bool, False, None),

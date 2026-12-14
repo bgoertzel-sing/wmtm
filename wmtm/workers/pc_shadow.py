@@ -230,7 +230,14 @@ except Exception:
 try:  # Track R: GoalChainer phase 1, log only (flags key goalchainer, off by default); gated by the canary above
     if CFG.get("goalchainer"):
         from wmtm.goals import run_shadow
-        run_shadow(RAW, rec, CFG, source=spec.get("source"))   # catches, times and logs its own errors
+        GCFG = CFG
+        if CFG.get("goal_feed_store") and CFG.get("state_dir"):   # g01b: the worker reads the store, the engine never does
+            try:
+                with open(os.path.join(str(CFG["state_dir"]), "_wmtm_state.json")) as _fh:
+                    GCFG = dict(CFG, goal_store_items=(json.load(_fh).get("store") or {}).get("items") or {})
+            except Exception:
+                GCFG = CFG
+        run_shadow(RAW, rec, GCFG, source=spec.get("source"))   # catches, times and logs its own errors
 except Exception as e:   # import / setup failure: log it, never disturb the worker
     try:
         os.makedirs(os.path.join(CFG.get("runtime_dir") or ".", "goalchainer"), exist_ok=True)

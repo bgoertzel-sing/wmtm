@@ -1,0 +1,1 @@
+{"n_marker_any": 57, "n_marker_cand": 28, "totals": {"open_any": 843, "open_cand": 408, "in_ctx_any": 1, "in_ctx_cand": 1, "proposed": {"feed": 0, "fsug": 0}}, "recall": {"feed": 0.0, "fsug": 0.0}, "precision": {"feed": "undefined (0/0)", "fsug": "undefined (0/0)"}}

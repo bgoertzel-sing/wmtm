@@ -1,0 +1,28 @@
+{
+ "r4_feed": {
+  "turns": 135,
+  "off_turns": 135,
+  "arm_turns": 135,
+  "jaccard_mean": 0.9987,
+  "jaccard_min": 0.8182,
+  "turns_j_lt1": 1,
+  "turns_with_block": 0,
+  "proposals": 225,
+  "turns_with_proposals": 134,
+  "engine_s_mean": 8.93,
+  "engine_s_max": 11.833
+ },
+ "r4_fsug": {
+  "turns": 135,
+  "off_turns": 135,
+  "arm_turns": 135,
+  "jaccard_mean": 0.9987,
+  "jaccard_min": 0.8182,
+  "turns_j_lt1": 1,
+  "turns_with_block": 0,
+  "proposals": 225,
+  "turns_with_proposals": 134,
+  "engine_s_mean": 9.096,
+  "engine_s_max": 12.187
+ }
+}

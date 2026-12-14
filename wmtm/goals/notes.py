@@ -148,3 +148,46 @@ def load(cfg, now=None, stats=None):
     notes.sort(key=lambda n: float(n[1]))
     stats.update(journal="ok", notes=len(notes), added=added, s=round(time.time() - t0, 3))
     return [(n[0], float(n[1]), n[2]) for n in notes]
+
+
+def marker_feed(cfg, now=None, have=(), n=None, stats=None):
+    """g01b rev1: the need-marker notes as a goal-engine feed source.  Reads the journal (read-only, same path as
+    load) and returns raw_item dicts for notes holding at least one open explicit marker sentence
+    (needs.classify), not already in `have`, newest first, at most goal_feed_n, none older than
+    goal_max_item_age_days.  Nothing is written to disk; the text lives only in the returned items.  Never raises."""
+    stats = {} if stats is None else stats
+    try:
+        n = int(cfg.get("goal_feed_n", 12) if n is None else n)
+        path = journal_path(cfg)
+        if n <= 0 or not path or not os.path.isfile(path):
+            stats["feed"] = "absent" if n > 0 else "off"
+            return []
+        now = time.time() if now is None else now
+        cap = float(cfg.get("goal_max_item_age_days", 7.0)) * 86400.0
+        size = os.path.getsize(path)
+        with open(path, "rb") as fh:
+            if size > MAX_NEW_BYTES:
+                fh.seek(size - MAX_NEW_BYTES); fh.readline()
+            txt = fh.read().decode("utf-8", "replace")
+        have = {str(h) for h in have or ()}
+        out = []
+        for m in _NOTE.finditer(txt):
+            nid = m.group(1)
+            if nid in have or ("ev-" + nid) in have:
+                continue
+            try:
+                ts = float(calendar.timegm(time.strptime(m.group(2), "%Y%m%dT%H%M%S")))
+            except ValueError:
+                continue
+            if ts > now or (cap > 0 and now - ts > cap):
+                continue
+            c = m.group(3).replace('\\"', '"').replace("\\n", "\n").replace("\\\\", "\\")
+            if not any(needs.classify(x) for x in needs.sentences(c)):
+                continue
+            out.append({"id": nid, "content": c, "ts": ts, "source_type": "recalled", "feed": "journal"})
+        out.sort(key=lambda r: -r["ts"])
+        stats.update(feed="ok", candidates=len(out))
+        return out[:n]
+    except Exception as e:
+        stats["error"] = "%s: marker feed" % type(e).__name__
+        return []

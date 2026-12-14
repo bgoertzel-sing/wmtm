@@ -589,8 +589,55 @@ def _run(raw, rec, cfg, source, now, run, d, ppath, mx, rc):
                history=len(hist), suppressed=len(res.get("suppressed") or ()))
 
 
+def store_feed(cfg, items, have, now, n=None):
+    """g01b: open items from the bot's store that are not already in the raw top-K.  The worker reads the store
+    and passes its items in (cfg key goal_store_items); this module never opens the store itself.  Keeps
+    content with at least one explicit marker sentence (needs.marker), recalled or user items, newest first,
+    at most goal_feed_n, none older than goal_max_item_age_days.  Returned as raw_item dicts with
+    source_type "recalled" (needs.extract reads only those) and feed="store".  Swallows every error -> []."""
+    try:
+        n = int(cfg.get("goal_feed_n", 12) if n is None else n)
+        if n <= 0 or not items:
+            return []
+        vals = items.values() if isinstance(items, dict) else items
+        from ..pc_shadow import raw_item_from_dict
+        cap = float(cfg.get("goal_max_item_age_days", 7.0)) * 86400.0
+        out = []
+        for d in vals:
+            if str(d.get("id")) in have or d.get("source_type", "recalled") not in ("recalled", "user"):
+                continue
+            c = d.get("content") or ""
+            if not c or not any(needs.marker(x) for x in needs.sentences(c)):
+                continue
+            r = raw_item_from_dict(d)
+            ts = needs.item_ts(r, now)
+            if cap > 0 and now - ts > cap:
+                continue
+            r["source_type"], r["feed"] = "recalled", "store"
+            out.append((ts, r))
+        out.sort(key=lambda x: -x[0])
+        return [r for _, r in out[:n]]
+    except Exception:
+        return []
+
+
 def _inputs(raw, rec, cfg, now):
     raw = [dict(r) for r in raw or []]
+    if cfg.get("goal_feed_store"):
+        # g01b rev1: feed source = the journal's need-marker notes (default), the store items, or both
+        src = str(cfg.get("goal_feed_source", "journal"))
+        have = {str(r.get("id")) for r in raw}
+        fed = []
+        if src in ("journal", "both"):
+            from . import notes as _nf
+            fed = _nf.marker_feed(cfg, now, have)
+        if src in ("store", "both"):
+            fed = fed + store_feed(cfg, cfg.get("goal_store_items"), have | {str(r["id"]) for r in fed}, now)
+        try:
+            n = int(cfg.get("goal_feed_n", 12))
+        except (TypeError, ValueError):
+            n = 12
+        raw = raw + fed[:max(n, 0)]
     q = cached_queries(cfg, {r.get("id") for r in raw})
     for r in raw:
         if r.get("id") in q:
