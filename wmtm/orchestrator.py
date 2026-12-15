@@ -460,9 +460,10 @@ class WMTMOrchestrator:
             os.makedirs(sdir, exist_ok=True)
             t_turn = float(getattr(self, "turn_t0", 0.0) or 0.0)
             act = self.store.get_active_set()
-            new = [it for it in act if getattr(it, "source_type", "") == "user"
-                   or (t_turn and float(getattr(it, "created_at", 0.0) or 0.0) >= t_turn
-                       and getattr(it, "source_type", "") != "derived")]
+            # rework 2: only items created this turn (user items included); stale user items are excluded
+            new = [it for it in act if t_turn
+                   and float(getattr(it, "created_at", 0.0) or 0.0) >= t_turn
+                   and getattr(it, "source_type", "") != "derived"]
             st["new_items"] = len(new)
             if not new or cap <= 0:
                 st["skipped"] = "no_new_items" if not new else "cap_zero"

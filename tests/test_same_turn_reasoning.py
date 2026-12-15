@@ -142,3 +142,27 @@ def test_cap_kills_own_session_descendants(tmp_path, monkeypatch):
     time.sleep(0.1)
     assert real_launch.p.poll() is not None
     assert _descendants(real_launch.p.pid) == []
+
+
+def test_stale_user_item_excluded(tmp_path, monkeypatch):
+    """review 2 finding 3: an hour-old user item must not reach the same-turn worker."""
+    import wmtm.pc_shadow as ps
+    o = _orch(); r = CycleResult(cycle=1)
+    o.store.admit("old-user", "an hour-old user request", source_type="user")
+    o.store.get("old-user").created_at = time.time() - 3600
+    _seed(o)
+    seen = {}
+    def fake_launch(spec, cfg=None, out_dir=None, module=None):
+        seen.update(spec=spec); return None
+    monkeypatch.setattr(ps, "launch", fake_launch)
+    o._same_turn_admit(_cfg(tmp_path), r, 999)
+    assert [x["id"] for x in seen["spec"]["raw_items"]] == ["req-1"]
+    assert r.reasoner_info["same_turn"]["new_items"] == 1
+
+
+def test_no_turn_t0_launches_nothing(tmp_path, monkeypatch):
+    import wmtm.pc_shadow as ps
+    o = _orch(); r = CycleResult(cycle=1)
+    o.store.admit("u", "a user note", source_type="user"); o.turn_t0 = 0.0
+    monkeypatch.setattr(ps, "launch", lambda *a, **k: (_ for _ in ()).throw(AssertionError("must not launch")))
+    assert o._same_turn_admit(_cfg(tmp_path), r, None) == []
