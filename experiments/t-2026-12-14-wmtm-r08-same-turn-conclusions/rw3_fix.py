@@ -2,7 +2,7 @@
 (3) replicate-A 40th sampled item completed. Writes text-free outputs under results/rw3/."""
 import json, os, random
 E='/srv/hive-evidence/t-2026-12-14-wmtm-r08-same-turn-conclusions/'
-S='/tmp/r08rw/stats/'
+S='/srv/hive-evidence/t-2026-12-14-wmtm-r08-same-turn-conclusions/stats/'
 R='results/rw3/'
 MISS='derived-pc_deduction-22717-577f2348'
 ARMS={'off_a':'rw1_off_a','on_a':'rw1_on_a','off_b':'rw1_off_b','on_b':'rw1_on_b','rw2_on_a':'rw2_on_a','rw2_on_b':'rw2_on_b'}

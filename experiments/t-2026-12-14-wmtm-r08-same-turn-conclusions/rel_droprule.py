@@ -1,7 +1,7 @@
 import json
 from collections import defaultdict
 E='/srv/hive-evidence/t-2026-12-14-wmtm-r08-same-turn-conclusions'
-S='/tmp/r08rw/stats/'
+S='/srv/hive-evidence/t-2026-12-14-wmtm-r08-same-turn-conclusions/stats/'
 L=json.load(open(S+'rel_labels.json')); key=json.load(open(S+'rel_key_PRIVATE.json'))
 grp={}
 for rid,items in key.items():

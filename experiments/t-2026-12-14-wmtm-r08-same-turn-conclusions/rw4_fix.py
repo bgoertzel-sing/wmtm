@@ -5,7 +5,7 @@ import json
 from collections import defaultdict
 E='/srv/hive-evidence/t-2026-12-14-wmtm-r08-same-turn-conclusions/'
 R='results/rw4/'
-L=json.load(open(R+'rel4_labels.json')); key=json.load(open('/tmp/r08rw/rw4/rel4_key_PRIVATE.json'))
+L=json.load(open(R+'rel4_labels.json')); key=json.load(open('/srv/hive-evidence/t-2026-12-14-wmtm-r08-same-turn-conclusions/blind/rel4_key_PRIVATE.json'))
 grp={}
 for rid,items in key.items():
     g='R' if rid in L['R'] else ('B' if rid in L['B'] else 'NR')

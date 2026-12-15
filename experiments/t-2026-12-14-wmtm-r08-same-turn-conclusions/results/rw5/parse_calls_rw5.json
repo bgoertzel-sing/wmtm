@@ -1,0 +1,77 @@
+{
+ "rule": "r08 rework 5 (review 5) #1: parse-call windows from the runs' own per-turn start stamps (turn_t0, written by\napi.py at each turn start) instead of directory ctime. Window = [turn_t0[0], max(turn_t0[-1]+last t_s, state mtime)].\nEvery parse_log row whose ts falls in the window counts as a call. Also records the gap between the log's last row\nand the first turn start. Text-free output.",
+ "arms": {
+  "rw1_off_a": {
+   "n_turns": 135,
+   "window_start_turn_t0_0": 1797281897.607,
+   "window_end": 1797286840.056,
+   "parse_log_rows_total": 10177,
+   "parse_log_last_row_ts": 1797281749.959,
+   "last_row_before_first_turn_s": 147.6,
+   "rows_after_first_turn": 0,
+   "parse_calls_in_window": 0,
+   "tokens_in_window": 0,
+   "semparse_feed_flag": false
+  },
+  "rw1_on_a": {
+   "n_turns": 135,
+   "window_start_turn_t0_0": 1797281897.416,
+   "window_end": 1797286838.003,
+   "parse_log_rows_total": 10177,
+   "parse_log_last_row_ts": 1797281749.959,
+   "last_row_before_first_turn_s": 147.5,
+   "rows_after_first_turn": 0,
+   "parse_calls_in_window": 0,
+   "tokens_in_window": 0,
+   "semparse_feed_flag": false
+  },
+  "rw1_off_b": {
+   "n_turns": 135,
+   "window_start_turn_t0_0": 1797287021.836,
+   "window_end": 1797292043.101,
+   "parse_log_rows_total": 10207,
+   "parse_log_last_row_ts": 1797286081.868,
+   "last_row_before_first_turn_s": 940.0,
+   "rows_after_first_turn": 0,
+   "parse_calls_in_window": 0,
+   "tokens_in_window": 0,
+   "semparse_feed_flag": false
+  },
+  "rw1_on_b": {
+   "n_turns": 135,
+   "window_start_turn_t0_0": 1797287021.808,
+   "window_end": 1797292056.649,
+   "parse_log_rows_total": 10207,
+   "parse_log_last_row_ts": 1797286081.868,
+   "last_row_before_first_turn_s": 939.9,
+   "rows_after_first_turn": 0,
+   "parse_calls_in_window": 0,
+   "tokens_in_window": 0,
+   "semparse_feed_flag": false
+  },
+  "rw2_on_a": {
+   "n_turns": 135,
+   "window_start_turn_t0_0": 1797296280.291,
+   "window_end": 1797301364.311,
+   "parse_log_rows_total": 10267,
+   "parse_log_last_row_ts": 1797294284.14,
+   "last_row_before_first_turn_s": 1996.2,
+   "rows_after_first_turn": 0,
+   "parse_calls_in_window": 0,
+   "tokens_in_window": 0,
+   "semparse_feed_flag": false
+  },
+  "rw2_on_b": {
+   "n_turns": 135,
+   "window_start_turn_t0_0": 1797296328.508,
+   "window_end": 1797301432.807,
+   "parse_log_rows_total": 10267,
+   "parse_log_last_row_ts": 1797294284.14,
+   "last_row_before_first_turn_s": 2044.4,
+   "rows_after_first_turn": 0,
+   "parse_calls_in_window": 0,
+   "tokens_in_window": 0,
+   "semparse_feed_flag": false
+  }
+ }
+}
