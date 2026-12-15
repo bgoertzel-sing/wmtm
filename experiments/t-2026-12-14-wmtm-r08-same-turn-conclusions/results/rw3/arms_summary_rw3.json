@@ -1,0 +1,50 @@
+{
+ "off_a": {
+  "turns": 135,
+  "t_p50": 3.021,
+  "t_p95": 5.878,
+  "t_max": 7.235,
+  "n_derived": 292,
+  "on_time": 0,
+  "late": 292,
+  "never_admitted": 0,
+  "shown_top15": 1,
+  "parse_calls": 0
+ },
+ "on_a": {
+  "turns": 135,
+  "t_p50": 5.907,
+  "t_p95": 8.747,
+  "t_max": 9.444,
+  "n_derived": 292,
+  "on_time": 0,
+  "late": 292,
+  "never_admitted": 0,
+  "shown_top15": 1,
+  "parse_calls": 0
+ },
+ "off_b": {
+  "turns": 135,
+  "t_p50": 2.861,
+  "t_p95": 5.77,
+  "t_max": 6.096,
+  "n_derived": 291,
+  "on_time": 0,
+  "late": 291,
+  "never_admitted": 0,
+  "shown_top15": 1,
+  "parse_calls": 0
+ },
+ "on_b": {
+  "turns": 135,
+  "t_p50": 5.853,
+  "t_p95": 8.71,
+  "t_max": 9.466,
+  "n_derived": 291,
+  "on_time": 0,
+  "late": 291,
+  "never_admitted": 0,
+  "shown_top15": 1,
+  "parse_calls": 0
+ }
+}
