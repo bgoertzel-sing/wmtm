@@ -1,0 +1,46 @@
+{
+ "fix": {
+  "item_id": "derived-pc_deduction-22717-577f2348",
+  "arms": [
+   "off_a",
+   "on_a"
+  ],
+  "text_recovery": "re-rendered from pc_shadow shadow.jsonl.1 cycle 22717 query goals; md5(text)[:8]==577f2348 (the id suffix) for exactly one goal",
+  "cuw_label": "C",
+  "cuw_label_source": "identical conclusion text was already labelled blind (4 rows, ids ['derived-pc_deduction-22608-577f2348'])",
+  "rel_label": "NR",
+  "rel_label_source": "new (conclusion, turn) pair R063, labelled by the same R/B/NR rule; it is identical in off_a and on_a, so knowing the arm cannot bias the label (not shuffled with the other 63)"
+ },
+ "sample_ids_match_seed": {
+  "off_a": true,
+  "on_a": true,
+  "off_b": true,
+  "on_b": true
+ },
+ "cuw_seeded40": {
+  "off_a": {
+   "C": 4,
+   "U": 30,
+   "W": 6,
+   "n": 40
+  },
+  "on_a": {
+   "C": 4,
+   "U": 30,
+   "W": 6,
+   "n": 40
+  },
+  "off_b": {
+   "C": 3,
+   "U": 32,
+   "W": 5,
+   "n": 40
+  },
+  "on_b": {
+   "C": 3,
+   "U": 32,
+   "W": 5,
+   "n": 40
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "full1": {
+  "turns": 135,
+  "n_derived": 295,
+  "same_turn_admit": 0,
+  "frac_same_turn": 0.0,
+  "n_ever_shown_top15": 1,
+  "frac_ever_shown": 0.0034,
+  "turns_with_derived_line": 1,
+  "t_s_median": 4.16,
+  "t_s_p95": 7.87,
+  "t_s_total_min": 10.8
+ },
+ "full_on60": {
+  "turns": 135,
+  "n_derived": 318,
+  "same_turn_admit": 295,
+  "frac_same_turn": 0.9277,
+  "n_ever_shown_top15": 1,
+  "frac_ever_shown": 0.0031,
+  "turns_with_derived_line": 1,
+  "t_s_median": 47.55,
+  "t_s_p95": 58.51,
+  "t_s_total_min": 107.1
+ },
+ "pilot_on3w60": {
+  "turns": 3,
+  "n_derived": 15,
+  "same_turn_admit": 15,
+  "frac_same_turn": 1.0,
+  "n_ever_shown_top15": 0,
+  "frac_ever_shown": 0.0,
+  "turns_with_derived_line": 0,
+  "t_s_median": 51.49,
+  "t_s_p95": 51.49,
+  "t_s_total_min": 2.6
+ }
+}

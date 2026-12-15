@@ -1,0 +1,3 @@
+{"rule":"R = the conclusion concerns the same entity/event that the turn text is about; B = borderline (shares only a loosely related entity); NR = otherwise. Judged with arm hidden, one judgment per unique (conclusion, turn) pair.",
+"R":["R010","R024","R025","R033","R056"],
+"B":["R009","R012","R044","R049","R054","R055","R061"]}

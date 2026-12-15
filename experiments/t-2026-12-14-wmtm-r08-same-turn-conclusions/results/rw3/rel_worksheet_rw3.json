@@ -1,0 +1,1380 @@
+{
+ "rule": "R = the conclusion concerns the same entity/event that the turn text is about; B = borderline (shares only a loosely related entity); NR = otherwise. Judged with arm hidden, one judgment per unique (conclusion, turn) pair.",
+ "per_arm": {
+  "off_a": {
+   "ALL": {
+    "n": 40,
+    "admit_on_time": 0,
+    "shown_on_time": 0,
+    "admit_late": 40,
+    "admit_never": 0
+   },
+   "R": {
+    "n": 3,
+    "admit_on_time": 0,
+    "shown_on_time": 0,
+    "admit_late": 3,
+    "admit_never": 0
+   },
+   "RB": {
+    "n": 6,
+    "admit_on_time": 0,
+    "shown_on_time": 0,
+    "admit_late": 6,
+    "admit_never": 0
+   }
+  },
+  "off_b": {
+   "ALL": {
+    "n": 40,
+    "admit_on_time": 0,
+    "shown_on_time": 0,
+    "admit_late": 40,
+    "admit_never": 0
+   },
+   "R": {
+    "n": 3,
+    "admit_on_time": 0,
+    "shown_on_time": 0,
+    "admit_late": 3,
+    "admit_never": 0
+   },
+   "RB": {
+    "n": 7,
+    "admit_on_time": 0,
+    "shown_on_time": 0,
+    "admit_late": 7,
+    "admit_never": 0
+   }
+  },
+  "on_a": {
+   "ALL": {
+    "n": 40,
+    "admit_on_time": 0,
+    "shown_on_time": 0,
+    "admit_late": 40,
+    "admit_never": 0
+   },
+   "R": {
+    "n": 3,
+    "admit_on_time": 0,
+    "shown_on_time": 0,
+    "admit_late": 3,
+    "admit_never": 0
+   },
+   "RB": {
+    "n": 6,
+    "admit_on_time": 0,
+    "shown_on_time": 0,
+    "admit_late": 6,
+    "admit_never": 0
+   }
+  },
+  "on_b": {
+   "ALL": {
+    "n": 40,
+    "admit_on_time": 0,
+    "shown_on_time": 0,
+    "admit_late": 40,
+    "admit_never": 0
+   },
+   "R": {
+    "n": 3,
+    "admit_on_time": 0,
+    "shown_on_time": 0,
+    "admit_late": 3,
+    "admit_never": 0
+   },
+   "RB": {
+    "n": 7,
+    "admit_on_time": 0,
+    "shown_on_time": 0,
+    "admit_late": 7,
+    "admit_never": 0
+   }
+  }
+ },
+ "items": [
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22602-4f3538c2",
+   "rid": "R062",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22603-54799422",
+   "rid": "R000",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22604-389d675c",
+   "rid": "R001",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22606-2692577a",
+   "rid": "R028",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22606-8f1cce26",
+   "rid": "R031",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22607-06490cbd",
+   "rid": "R047",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": 1
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22607-e6a8e05e",
+   "rid": "R011",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22608-e9b39359",
+   "rid": "R017",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22608-577f2348",
+   "rid": "R016",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22609-5de1eebe",
+   "rid": "R038",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22611-c2ef941c",
+   "rid": "R006",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22618-75595c54",
+   "rid": "R057",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22619-404a059c",
+   "rid": "R023",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22620-514d6808",
+   "rid": "R050",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22621-7b3777e9",
+   "rid": "R021",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22622-494eb0c5",
+   "rid": "R014",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22623-b150eae6",
+   "rid": "R046",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22623-45421234",
+   "rid": "R008",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22625-8e36466f",
+   "rid": "R059",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22627-9147657f",
+   "rid": "R035",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22637-23e5220a",
+   "rid": "R024",
+   "rel": "R",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22638-d770adb8",
+   "rid": "R010",
+   "rel": "R",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22638-6f2860a1",
+   "rid": "R056",
+   "rel": "R",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22640-2095f74f",
+   "rid": "R039",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22640-896f5c93",
+   "rid": "R051",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22648-a199b302",
+   "rid": "R012",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22657-210071b8",
+   "rid": "R034",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22670-749f9ca7",
+   "rid": "R055",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22677-600b1be3",
+   "rid": "R061",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22678-4d572c0b",
+   "rid": "R027",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22686-83a48937",
+   "rid": "R002",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22701-11ebeaac",
+   "rid": "R060",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22707-e203d6c5",
+   "rid": "R015",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22713-8ebfaadc",
+   "rid": "R026",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22720-92e98ae5",
+   "rid": "R019",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22721-e9234e76",
+   "rid": "R040",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22721-68750e99",
+   "rid": "R013",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22727-480b748a",
+   "rid": "R004",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22728-7511f028",
+   "rid": "R042",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22603-54799422",
+   "rid": "R000",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22603-36f7f798",
+   "rid": "R007",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22604-389d675c",
+   "rid": "R001",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22606-2692577a",
+   "rid": "R028",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22606-8f1cce26",
+   "rid": "R031",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22607-06490cbd",
+   "rid": "R047",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": 1
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22607-e6a8e05e",
+   "rid": "R011",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22608-e9b39359",
+   "rid": "R017",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22608-577f2348",
+   "rid": "R016",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22609-5de1eebe",
+   "rid": "R038",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22611-c2ef941c",
+   "rid": "R006",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22615-b62d36fe",
+   "rid": "R005",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22617-5d3b62b6",
+   "rid": "R018",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22618-75595c54",
+   "rid": "R057",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22624-6bc38013",
+   "rid": "R030",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22625-8af8c50d",
+   "rid": "R058",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22631-fdc8f5c7",
+   "rid": "R036",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22638-6f2860a1",
+   "rid": "R056",
+   "rel": "R",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22639-11e42370",
+   "rid": "R052",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22640-70ecdfd5",
+   "rid": "R044",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22648-5b62b9fc",
+   "rid": "R037",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22657-cc159f0c",
+   "rid": "R041",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22657-210071b8",
+   "rid": "R034",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22665-a1fa582a",
+   "rid": "R025",
+   "rel": "R",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22667-bdb3d18f",
+   "rid": "R045",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22669-ce705df2",
+   "rid": "R033",
+   "rel": "R",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22671-4bbcec5e",
+   "rid": "R003",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22678-f8715ef6",
+   "rid": "R049",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22679-f25df9e3",
+   "rid": "R043",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22679-b4d36c57",
+   "rid": "R054",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22688-5792b0a2",
+   "rid": "R029",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22706-69be622a",
+   "rid": "R032",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22711-8ebfaadc",
+   "rid": "R020",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22716-967dd5a8",
+   "rid": "R022",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22716-a255aa6a",
+   "rid": "R009",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22717-cfb857ee",
+   "rid": "R048",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22721-e9234e76",
+   "rid": "R040",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22726-83a48937",
+   "rid": "R053",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22727-480b748a",
+   "rid": "R004",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_b",
+   "item_id": "derived-pc_deduction-22728-7511f028",
+   "rid": "R042",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22602-4f3538c2",
+   "rid": "R062",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22603-54799422",
+   "rid": "R000",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22604-389d675c",
+   "rid": "R001",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22606-2692577a",
+   "rid": "R028",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22606-8f1cce26",
+   "rid": "R031",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22607-06490cbd",
+   "rid": "R047",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": 1
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22607-e6a8e05e",
+   "rid": "R011",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22608-e9b39359",
+   "rid": "R017",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22608-577f2348",
+   "rid": "R016",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22609-5de1eebe",
+   "rid": "R038",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22611-c2ef941c",
+   "rid": "R006",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22618-75595c54",
+   "rid": "R057",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22619-404a059c",
+   "rid": "R023",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22620-514d6808",
+   "rid": "R050",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22621-7b3777e9",
+   "rid": "R021",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22622-494eb0c5",
+   "rid": "R014",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22623-b150eae6",
+   "rid": "R046",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22623-45421234",
+   "rid": "R008",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22625-8e36466f",
+   "rid": "R059",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22627-9147657f",
+   "rid": "R035",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22637-23e5220a",
+   "rid": "R024",
+   "rel": "R",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22638-d770adb8",
+   "rid": "R010",
+   "rel": "R",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22638-6f2860a1",
+   "rid": "R056",
+   "rel": "R",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22640-2095f74f",
+   "rid": "R039",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22640-896f5c93",
+   "rid": "R051",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22648-a199b302",
+   "rid": "R012",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22657-210071b8",
+   "rid": "R034",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22670-749f9ca7",
+   "rid": "R055",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22677-600b1be3",
+   "rid": "R061",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22678-4d572c0b",
+   "rid": "R027",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22686-83a48937",
+   "rid": "R002",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22701-11ebeaac",
+   "rid": "R060",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22707-e203d6c5",
+   "rid": "R015",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22713-8ebfaadc",
+   "rid": "R026",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22720-92e98ae5",
+   "rid": "R019",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22721-e9234e76",
+   "rid": "R040",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22721-68750e99",
+   "rid": "R013",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22727-480b748a",
+   "rid": "R004",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22728-7511f028",
+   "rid": "R042",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22603-54799422",
+   "rid": "R000",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22603-36f7f798",
+   "rid": "R007",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22604-389d675c",
+   "rid": "R001",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22606-2692577a",
+   "rid": "R028",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22606-8f1cce26",
+   "rid": "R031",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22607-06490cbd",
+   "rid": "R047",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": 1
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22607-e6a8e05e",
+   "rid": "R011",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22608-e9b39359",
+   "rid": "R017",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22608-577f2348",
+   "rid": "R016",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22609-5de1eebe",
+   "rid": "R038",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22611-c2ef941c",
+   "rid": "R006",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22615-b62d36fe",
+   "rid": "R005",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22617-5d3b62b6",
+   "rid": "R018",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22618-75595c54",
+   "rid": "R057",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22624-6bc38013",
+   "rid": "R030",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22625-8af8c50d",
+   "rid": "R058",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22631-fdc8f5c7",
+   "rid": "R036",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22638-6f2860a1",
+   "rid": "R056",
+   "rel": "R",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22639-11e42370",
+   "rid": "R052",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22640-70ecdfd5",
+   "rid": "R044",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22648-5b62b9fc",
+   "rid": "R037",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22657-cc159f0c",
+   "rid": "R041",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22657-210071b8",
+   "rid": "R034",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22665-a1fa582a",
+   "rid": "R025",
+   "rel": "R",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22667-bdb3d18f",
+   "rid": "R045",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22669-ce705df2",
+   "rid": "R033",
+   "rel": "R",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22671-4bbcec5e",
+   "rid": "R003",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22678-f8715ef6",
+   "rid": "R049",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22679-f25df9e3",
+   "rid": "R043",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22679-b4d36c57",
+   "rid": "R054",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22688-5792b0a2",
+   "rid": "R029",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22706-69be622a",
+   "rid": "R032",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22711-8ebfaadc",
+   "rid": "R020",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22716-967dd5a8",
+   "rid": "R022",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22716-a255aa6a",
+   "rid": "R009",
+   "rel": "B",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22717-cfb857ee",
+   "rid": "R048",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22721-e9234e76",
+   "rid": "R040",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22726-83a48937",
+   "rid": "R053",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22727-480b748a",
+   "rid": "R004",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_b",
+   "item_id": "derived-pc_deduction-22728-7511f028",
+   "rid": "R042",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "off_a",
+   "item_id": "derived-pc_deduction-22717-577f2348",
+   "rid": "R063",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  },
+  {
+   "arm": "on_a",
+   "item_id": "derived-pc_deduction-22717-577f2348",
+   "rid": "R063",
+   "rel": "NR",
+   "lag_admit": 1,
+   "lag_shown": null
+  }
+ ],
+ "note_rw3": "R063 added for the recovered 40th replicate-A item; see sample40_complete.json"
+}

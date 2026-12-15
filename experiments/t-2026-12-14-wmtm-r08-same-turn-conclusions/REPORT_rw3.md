@@ -1,0 +1,15 @@
+## Summary
+Rework 3 of r08 (same-turn conclusions) fixes the three points from review 3. No new runs were made and the decision does not change: DROP, and same_turn_reasoning stays default off. (1) C/U/W is now measured over the conclusions that were actually shown, as Do 3 asks. In every arm (off_a, on_a, off_b, on_b, rw2_on_a, rw2_on_b) exactly one derived conclusion was shown, it is the same one in all six arms, and it was labelled U in the blind pass. So C/U/W of the shown conclusions is 0/1/0 in every arm, off and on alike. (2) Parse calls now have committed evidence. In every arm's run window there are 0 parse_log rows and 0 tokens, and no parse log was written during any run. arms_summary now records parse_calls = 0 in place of null. (3) Replicate A's seeded sample now has all 40 items. The missing 40th item (derived-pc_deduction-22717-577f2348, off_a and on_a) was rebuilt from the reasoner's own record for cycle 22717: exactly one rendered goal has the md5 that matches the id suffix.
+
+Nothing is waiting on a decision. Limits: the C/U/W label for the 40th item comes from an identical conclusion text that had already been labelled blind (C). Its relevance label (NR, pair R063) was given by the same single judge and was not shuffled with the other 63 pairs. The item is identical in off_a and on_a, so knowing the arm cannot favour either one.
+
+## Review 3 points
+1. **Population for C/U/W.** results/rw3/cuw_shown.json lists the shown items per arm (first_shown_turn not null) and their blind label. n_shown = 1 in every arm, and C/U/W of shown = 0/1/0 in every arm. The seeded-40 C/U/W (all derived items, not only shown ones) is kept as secondary context in results/rw3/sample40_complete.json: a 4/30/6 (off and on), b 3/32/5 (off and on).
+2. **Parse calls.** results/rw3/parse_calls.json, per arm: run window = [run dir creation, final state write], parse_log rows in that window, tokens, the parse_log mtime compared with the window start, and the semparse_feed flag. Every arm: 0 calls, 0 tokens, log untouched during the run (last write before the run started), semparse_feed false. Note: the 'cached' field in parse_log is a token count, not a flag, so the count uses rows inside the window. results/rw3/arms_summary_rw3.json is arms_summary.json with parse_calls filled in (0 everywhere).
+3. **40/40 sample.** results/rw3/sample40_complete.json: the seeded ids match the committed blind_sample_ids for all four rw1 arms. The text of the 40th item was recovered as described above. results/rw3/rel_worksheet_rw3.json brings the relevance worksheet to n=40 in every arm. With R063 = NR, the R and R+B subsets are unchanged: on-time admission is 0/3 (R) and 0/6 (R+B) for a, and 0/3 and 0/7 for b.
+
+## Unchanged numbers (from REPORT_rw2.md)
+rw2_on vs off: on-time admission 0/291 in both, p95 +3.27 s (a) and +3.59 s (b), 270/270 same-turn attempts killed at the 3 s cap. Decision rule: DROP.
+
+## Files
+rw3_fix.py (reads the evidence dir and the private key, writes text-free outputs), results/rw3/*.json. No conclusion text or private keys are committed.

@@ -202,6 +202,8 @@ SPEC = {
     # saw 62 s at the old 60 s limit.  120 s = ~2x the loaded worst case.
     "shadow_warm_timeout_s": ("WMTM_PC_SHADOW_WARM_TIMEOUT", float, 120.0, None),
     "shadow_min_interval_s": ("WMTM_PC_SHADOW_MIN_INTERVAL", float, 300.0, None),
+    "same_turn_reasoning": ("WMTM_SAME_TURN_REASONING", bool, False, None),   # t-2026-12-14-wmtm-r08-same-turn-conclusions: cycle() waits up to same_turn_wait_s for the worker it just launched, then admits its conclusions in the same turn (off = 1-turn lag)
+    "same_turn_wait_s":    ("WMTM_SAME_TURN_WAIT", float, 3.0, None),        # t-2026-12-14-wmtm-r08-same-turn-conclusions: wall cap on that wait (s)
     # Track P: recall/context plumbing (wmtm/context.py).  Each switch off = the rc2 behaviour.
     "forget_one_rule":     ("WMTM_FORGET_ONE_RULE", bool, True, None),   # F1 §9: every path records evictions in the forgetting log
     # M-12 (S2; design s7.1a/s10 sti_boost_on_use): relevance stimulus is a fixed amount, not (top STI + 1); off by default
