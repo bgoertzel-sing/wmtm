@@ -460,10 +460,11 @@ class WMTMOrchestrator:
             os.makedirs(sdir, exist_ok=True)
             t_turn = float(getattr(self, "turn_t0", 0.0) or 0.0)
             act = self.store.get_active_set()
-            # rework 2: only items created this turn (user items included); stale user items are excluded
+            # rework 2 (review 2 #3): only the new note's own items -- the request item and the agent's asserted
+            # claims -- created this turn.  Stale user items and re-admitted recalled items are excluded.
             new = [it for it in act if t_turn
                    and float(getattr(it, "created_at", 0.0) or 0.0) >= t_turn
-                   and getattr(it, "source_type", "") != "derived"]
+                   and getattr(it, "source_type", "") in ("user", "asserted")]
             st["new_items"] = len(new)
             if not new or cap <= 0:
                 st["skipped"] = "no_new_items" if not new else "cap_zero"

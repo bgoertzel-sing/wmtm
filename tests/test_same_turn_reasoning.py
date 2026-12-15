@@ -166,3 +166,15 @@ def test_no_turn_t0_launches_nothing(tmp_path, monkeypatch):
     o.store.admit("u", "a user note", source_type="user"); o.turn_t0 = 0.0
     monkeypatch.setattr(ps, "launch", lambda *a, **k: (_ for _ in ()).throw(AssertionError("must not launch")))
     assert o._same_turn_admit(_cfg(tmp_path), r, None) == []
+
+
+def test_recalled_this_turn_excluded(tmp_path, monkeypatch):
+    """review 2 finding 3: items recalled (re-admitted) this turn are not the new note's items."""
+    import wmtm.pc_shadow as ps
+    o = _orch(); r = CycleResult(cycle=1)
+    _seed(o)
+    o.store.admit("rec-1", "a recalled journal cluster", source_type="recalled")
+    seen = {}
+    monkeypatch.setattr(ps, "launch", lambda spec, cfg=None, out_dir=None, module=None: seen.update(spec=spec))
+    o._same_turn_admit(_cfg(tmp_path), r, 999)
+    assert "rec-1" not in [x["id"] for x in seen["spec"]["raw_items"]]
