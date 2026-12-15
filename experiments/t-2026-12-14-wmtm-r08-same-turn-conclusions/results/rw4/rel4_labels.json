@@ -1,0 +1,21 @@
+{
+ "rule": "R = the conclusion concerns the same entity/event that the turn text is about; B = borderline (shares only a loosely related entity); NR = otherwise. Judged with arm hidden over all 64 unique (conclusion, turn) pairs in one shuffle (seed 4040, fresh Q-ids); one judgment per pair; all others NR.",
+ "seed": 4040,
+ "n_pairs": 64,
+ "R": [
+  "Q008",
+  "Q018",
+  "Q038",
+  "Q042"
+ ],
+ "B": [
+  "Q005",
+  "Q007",
+  "Q017",
+  "Q027",
+  "Q032",
+  "Q036",
+  "Q040",
+  "Q055"
+ ]
+}

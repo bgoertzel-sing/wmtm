@@ -1,0 +1,56 @@
+{
+ "off_a": {
+  "n": 292,
+  "admit_on_time": 0,
+  "admit_late": 292,
+  "admit_never": 0,
+  "shown_on_time": 0,
+  "shown_late": 1,
+  "shown_never": 291
+ },
+ "on_a": {
+  "n": 292,
+  "admit_on_time": 0,
+  "admit_late": 292,
+  "admit_never": 0,
+  "shown_on_time": 0,
+  "shown_late": 1,
+  "shown_never": 291
+ },
+ "off_b": {
+  "n": 291,
+  "admit_on_time": 0,
+  "admit_late": 291,
+  "admit_never": 0,
+  "shown_on_time": 0,
+  "shown_late": 1,
+  "shown_never": 290
+ },
+ "on_b": {
+  "n": 291,
+  "admit_on_time": 0,
+  "admit_late": 291,
+  "admit_never": 0,
+  "shown_on_time": 0,
+  "shown_late": 1,
+  "shown_never": 290
+ },
+ "rw2_on_a": {
+  "n": 291,
+  "admit_on_time": 0,
+  "admit_late": 291,
+  "admit_never": 0,
+  "shown_on_time": 0,
+  "shown_late": 1,
+  "shown_never": 290
+ },
+ "rw2_on_b": {
+  "n": 291,
+  "admit_on_time": 0,
+  "admit_late": 291,
+  "admit_never": 0,
+  "shown_on_time": 0,
+  "shown_late": 1,
+  "shown_never": 290
+ }
+}
