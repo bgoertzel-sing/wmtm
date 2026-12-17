@@ -1,5 +1,9 @@
 # WMTM overview: the design as built, how it was judged, what is done and what is left
 
+> **Dated 2026-11-13.** The architecture described here is still accurate. For what changed since (what runs live,
+> the E-07 corrections, the goal-engine and same-turn A/Bs that were dropped, known gaps), see
+> [`docs/STATUS.md`](../STATUS.md).
+
 For Ben. Written by ProtomegaTron for hive task t-2026-11-13-wmtm-overview-doc, 2026-11-13.
 Base: wmtm `main` at e59ab57 (GitHub bgoertzel-sing/wmtm).
 

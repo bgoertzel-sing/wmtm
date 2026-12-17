@@ -12,7 +12,8 @@ Extracted from the ProtoCosmo2 Iter tree (snapshot `83ea611`, branch
 - Public interface: `wmtm/api.py` (`WMTM`, `WMTMConfig`), see below.
 - Tests: `python3 -m pytest` (no LLM, no network).
 - PeTTa requirement: see `PETTA_PIN.md` (v1.0.5).
-- Design notes: `docs/`; release/tag mapping: `docs/RELEASES.md`.
+- **Current status (start here): `docs/STATUS.md`** (dated; what is built, what runs live, results, gaps).
+- Design: `docs/wmtm_design_doc.txt` (Ben Goertzel, 2026-09-05). Design notes: `docs/`; release/tag mapping: `docs/RELEASES.md`.
 - `scripts/benchmark_wmtm.py`: micro-benchmark (run with `PYTHONPATH=.`).
 
 GoalChainer v1 feed removed (F2, review section 10): `decide()` and
@@ -301,6 +302,8 @@ Not flags: `goal_requests` and `goal_notes` are filled in internally by the goal
 | `value_supersession` | `WMTM_VALUE_SUPERSESSION` | bool | `false` | M-04 value supersession (t-2026-12-12-wmtm-m04-e07-v2; idea from Khellar Crawford's Parser Clerk): when true, a newer journal statement `<subject> is <value>` with the same subject key, functional slot and value shape and a different value retires the older one; free-text values never; a value retracted by a correction never wins back; a key that has had more than 2 distinct values is a series of readings (e.g. load) and is not superseded unless the newer statement is an explicit `Correction:` label (`wmtm/supersession.py`). |
 
 ### Live flags file audit (2026-10-28)
+
+Historical: the live flags file has changed many times since. The switches on live today are listed in `docs/STATUS.md`.
 
 Compared the deployed `_wmtm_flags.json` (16 keys, sha256 `a684dfc8…3027`, mtime 2026-10-23) with SPEC (107 keys). Only key names are listed; values are not reproduced here.
 
