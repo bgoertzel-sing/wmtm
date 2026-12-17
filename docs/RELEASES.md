@@ -41,6 +41,13 @@ The pre-rewrite refs exist only in the original local clone
 (`old-main-with-fixtures`, `old-v0.1.0`, `old-v0.2.0-rc1`) and must never be
 pushed.
 
+## Untagged: `main` since v0.7.0-rc2 (status 2026-12-17)
+No tag since `v0.7.0-rc2`. `main` (`3df79f4`, 2026-12-14) adds, behind flags that are off by default: E-07 statement
+corrections v1-v3, M-04 contradiction resolution and value supersession, M-05 composite eviction, M-06 LTI recall,
+M-12 bounded stimulus, improvise-mode shadow, G-01b/G-01c goal-engine feed and closure, R-08 same-turn reasoning;
+and Man Hin's parser pin `ea005032` with the per-note snapshot guard. The live agent runs `aad4b88`
+(`0.7.0rc2+e07v3`): `main` as of 2026-11-24 plus backports, with `statement_corrections_v3` on. See `docs/STATUS.md`.
+
 ## v0.2.0-rc3 (2026-10-16)
 - Stopgap: quantifier/negation pronouns (nothing, something, anything, everything, none, nobody, someone, anyone,
   everyone, noone) are now stopwords for the regex triple extractor. Before, "nothing has room" became the
