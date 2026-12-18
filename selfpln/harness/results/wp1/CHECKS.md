@@ -21,6 +21,7 @@
 | 0k | determinism s-20261103 (gap 177 turns / 994.6 s), 2 unchanged copies | identical every turn | identical per-turn state hashes on all 120 turns, differing_turns [], shown identical (results/wp1/determinism/s-20261103.json) | 2026-12-18 12:30 |
 | 2b | wp1_collect_real.check() on E0 s-20261117 | DONE line, no assertion | DONE 16733 s; base 120, asked 30, pairs 20, running 14, labels 108, empty_turns 0; check() re-run on the reloaded json.gz passes after int-key restore (note C) | 2026-12-18 06:04 |
 | 2c | wp1_collect_real.check() on E0 s-20261122 | DONE line, no assertion | DONE 21564 s; base 120, asked 30, pairs 20, running 14, labels 78, empty_turns 0; check() on the reloaded json.gz passes after int-key restore (note C) | 2026-12-18 09:30 |
+| 2d | wp1_collect_real.check() on E0 s-20261124 | DONE line, no assertion | DONE 22878 s; base 120, asked 30, pairs 20, running 14, labels 138, empty_turns 0; check() on the reloaded json.gz passes after int-key restore (note C) | 2026-12-18 12:42 |
 
 
 Note on running the library: run.sh calls `swipl` from PATH; on this host it must be
