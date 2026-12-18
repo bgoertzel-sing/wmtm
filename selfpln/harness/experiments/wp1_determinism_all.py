@@ -27,17 +27,17 @@ def state_hash(folder):
 
 
 def main(repo, freeze, name, out, start):
-    real.setup(repo); c = real.conversation_real(os.path.join(freeze, name)); t0 = time.time()
-    a = real.RealAgent(c); a.replay_gap(); tg = time.time() - t0
+    real.setup(repo); c = real.conversation_real(os.path.join(freeze, name)); t0 = time.perf_counter()
+    a = real.RealAgent(c); a.replay_gap(); tg = time.perf_counter() - t0
     a.mem.save(); dst = os.path.join(start, name)
     if os.path.exists(dst): shutil.rmtree(dst)
     shutil.copytree(a.folder, dst); h0 = state_hash(a.folder)
     runs = []
     for rep in range(2):
-        b = a.copy(); hs, shown = [], []; t = time.time()
+        b = a.copy(); hs, shown = [], []; t = time.perf_counter()
         for i in range(len(c['turns'])):
             s = b.turn(i); shown.append(hashlib.sha256(json.dumps(s).encode()).hexdigest()); hs.append(state_hash(b.folder))
-        runs.append(dict(state=hs, shown=shown, s_per_turn=round((time.time() - t) / len(c['turns']), 2))); b.close()
+        runs.append(dict(state=hs, shown=shown, s_per_turn=round((time.perf_counter() - t) / len(c['turns']), 2))); b.close()
     a.close()
     diff = [i for i in range(len(c['turns'])) if runs[0]['state'][i] != runs[1]['state'][i] or runs[0]['shown'][i] != runs[1]['shown'][i]]
     r = dict(stretch=name, gap_turns=len(c['gap']), gap_seconds=round(tg, 1), start_hash=h0, turns=len(c['turns']),

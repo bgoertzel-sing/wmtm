@@ -40,7 +40,7 @@ def main(repo, freeze, name, start, out):
     pairs = []
     for p in sorted(P, key=lambda p: p['pid']):
         if (p['turn'], p['note_id']) not in pairs: pairs.append((p['turn'], p['note_id']))
-    pairs = pairs[:ASKED]; t0 = time.time()
+    pairs = pairs[:ASKED]; t0 = time.perf_counter()
     a = real.RealAgent(c, None); a.close()                         # only to set up CLOCK; replaced by the saved start
     folder = __import__('tempfile').mkdtemp(prefix='wmtmr_', dir=ag.RAM); shutil.copytree(os.path.join(start, name), folder, dirs_exist_ok=True)
     a = real.RealAgent(c, folder); a.base_flags = json.load(open(folder + '/_wmtm_flags.json')); a.set_flags({})   # parse_budget_dir -> this copy
@@ -55,12 +55,12 @@ def main(repo, freeze, name, start, out):
                 b = a.copy(); R['asked'][i].append(n in b.turn(i, c['turns'][t]['q'])); b.close()
             st = set(a.store()); R['store_has'][i] = [n in st for _, n in pairs]
         R['base'].append(a.turn(i))
-        print(name, 'base', i, round(time.time() - t0), flush=True) if i % 10 == 0 else None
+        print(name, 'base', i, round(time.perf_counter() - t0), flush=True) if i % 10 == 0 else None
     a.close()
     for w, flags in ag.CHANGES.items():
         b = origin.copy(flags); R['running'][w] = {i: b.turn(i) for i in range(START, TURNS)}; b.close()
-        print(name, 'change', w, round(time.time() - t0), flush=True)
-    origin.close(); R['seconds'] = round(time.time() - t0)
+        print(name, 'change', w, round(time.perf_counter() - t0), flush=True)
+    origin.close(); R['seconds'] = round(time.perf_counter() - t0)
     check(R)
     with gzip.open(os.path.join(out, name + '.json.gz'), 'wt') as f: json.dump(R, f)
     print(name, 'DONE', R['seconds'], 's', flush=True)
