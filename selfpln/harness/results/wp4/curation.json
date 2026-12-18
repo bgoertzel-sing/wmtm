@@ -146,6 +146,10 @@
   "e07-history": {
    "applies_from_step": 6,
    "why": "pass line first written after the v3 result (switch plan), so it binds the deployed version only"
+  },
+  "g01-open23": {
+   "applies_from_step": 9,
+   "why": "stop rule first written for g01c (its order and report), so it binds the g01c versions only (PREREG section 6); found after round 1, see REPORT"
   }
  }
 }

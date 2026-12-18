@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Experiment 3 on WMTM's own past replays (WP4, task t-2026-12-18-selfpln-wp4-history).
 
-    python3 experiments/wp4/e3_replays.py results/wp4 PETTA_ROOT LIBRARY LEDGER > results/wp4/e3_replays.txt
+    python3 experiments/wp4/e3_replays.py results/wp4 PETTA_ROOT LIBRARY LEDGER [strict] > results/wp4/e3_replays.txt
+
+strict (round 2, REPORT.md): the results of the version a step was made from count as on record only if they were
+committed strictly before the step's code commit; otherwise the step is taken with no results of earlier versions.
+Without it (round 1, as pre-registered) they count if they came from an earlier or the same replay.
 
 Reads results/wp4/replays.csv (one line per version and case) and results/wp4/histories.json (versions, what each was
 made from, dates, what each declared, contracts; built by build_table.py).  The steps of all histories are gone through
@@ -63,8 +67,8 @@ GID = {}
 def gid(g): return GID.setdefault(g, len(GID) + 1)
 
 
-def main(folder, petta, library, ledger_path):
-    H, cases = load(folder)
+def main(folder, petta, library, ledger_path, strict=''):
+    H, cases = load(folder); strict = strict == 'strict'
     steps = []
     H = [h for h in H if h['in_experiment3']]
     for hi, h in enumerate(H):
@@ -72,6 +76,8 @@ def main(folder, petta, library, ledger_path):
         groups = sorted({g for (hh, vv, g) in cases if hh == h['history'] and vv in byname} - set(h['exclude_groups']))
         if not groups or len(vs) < 2: continue            # totals only, or one version: not taken through (PREREG 2)
         common = {g: set.intersection(*[set(cases[h['history'], v['version'], g]) for v in vs]) for g in groups}
+        h['_no_shared'] = [g for g in groups if not common[g]]; groups = [g for g in groups if common[g]]   # no case in every version
+        if not groups: continue
         v0 = vs[0]; base = {g: float(np.mean([cases[h['history'], v0['version'], g][c][0] for c in common[g]])) for g in groups}
         c = h.get('contract') or {}
         lines = ((c.get('per_group') or [c]) + (c.get('also') or [])) if c else []
@@ -106,6 +112,8 @@ def main(folder, petta, library, ledger_path):
         h, w, v = s['h'], s['w'], s['v']; t_code = code_time(w)
         rec = [int(r) for (t, r, _) in decl.values() if t and t_code and t < t_code]
         r_t, n_t = sum(rec), len(rec); s['record'] = (r_t, n_t)
+        t_v = v.get('result_date_iso') or ''
+        s['parent_on_record'] = on = (not strict) or bool(t_v and t_code and t_v < t_code)
         named = {g for g in s['groups'] for c in (w['declared'].get('named_cases') or []) if c in s['common'][g]}
         for g in s['groups']:
             old = cases[h['history'], v['version'], g]; C = sorted(s['common'][g])
@@ -117,14 +125,14 @@ def main(folder, petta, library, ledger_path):
                               f"(Sentence ((Implication (Being {sv(s, w)}) (Reports (As {sv(s, v)} {S}))) (stv 1.0 1.0)) (said-{j}))"] if (un and n_t) else []
             # (a) is the pass line still known to be met?  The pass line is over these cases, all of them run: confidence 1
             th = round(float(s['theta'][g]), 6)
-            kb = [f'(Contract {K} {th})', f"(Sentence ((Implication (Being {sv(s, v)}) (Passes {K})) (stv {k_old / n!r} 1.0)) (replay-{j}))"] + said(f'(Passes {K})')
+            kb = [f'(Contract {K} {th})'] + ([f"(Sentence ((Implication (Being {sv(s, v)}) (Passes {K})) (stv {k_old / n!r} 1.0)) (replay-{j}))"] if on else []) + said(f'(Passes {K})')
             todo.append((kb, f"(Implication (Being {sv(s, w)}) (Knows {K}))")); meta.append(('knows', j, g))
             # (b) the pass rate of the new version: every case counted, and counted by conversation
             for mode in (('plain', 'by-conversation') if len(convs) > 1 else ('plain',)):
                 if mode == 'plain': ke, ne = k_old, n
                 else: ke, ne = by_conversation([np.array([old[c][0] for c in C if old[c][1] == x], float) for x in convs])
-                kb = [sentence(being(sv(s, v), P), ke, ne, f'record-{j}')] + said(P)
-                todo.append((kb, being(sv(s, w), P))); meta.append(('rate', j, g, mode, ke, ne))
+                kb = ([sentence(being(sv(s, v), P), ke, ne, f'record-{j}')] if on else []) + said(P)
+                todo.append((kb or [f"(Sentence ((Implication (Being {sv(s, v)}) nothing-{j}) (stv 0.5 0.0)) (empty-{j}))"], being(sv(s, w), P))); meta.append(('rate', j, g, mode, ke, ne, on))
 
     L, book = Library(petta, library), Ledger(ledger_path)
     answers = L.ask(todo, depth=100)
@@ -136,10 +144,10 @@ def main(folder, petta, library, ledger_path):
         if kind == 'knows':
             ids.append(book.commit('e3-wp4', 'library-contract', sv(s, w), f"knows {g}", a and a.truth, a.evidence if a else [], 0,
                                    declarations_on_record=s['record'][1], right_on_record=s['record'][0], declared_untouched=s['untouched'][g],
-                                   pass_line=round(float(s['theta'][g]), 6), pass_line_written=s['written'], **common))
+                                   pass_line=round(float(s['theta'][g]), 6), pass_line_written=s['written'], parent_on_record=s['parent_on_record'], **common))
         else:
-            mode, ke, ne = rest
-            for method, T in ((f'library/{mode}', a and a.truth), (f'one-record/{mode}', tv.count(ke, ne)), (f'new-record/{mode}', (.5, 0.))):
+            mode, ke, ne, on = rest
+            for method, T in ((f'library/{mode}', a and a.truth), (f'one-record/{mode}', tv.count(ke, ne) if on else None), (f'new-record/{mode}', (.5, 0.))):
                 ids.append(book.commit('e3-wp4', method, sv(s, w), f"rate {g}", T and [float(x) for x in T], (a.evidence if a else []) if method.startswith('library') else [], 0, **common))
     # ... then outcomes
     it = iter(ids)
@@ -159,7 +167,8 @@ def main(folder, petta, library, ledger_path):
 def report(steps, decl, book, L):
     rows = book.settled(); F = {(r['history'], r['version'], r['group']): r for r in rows if r['method'] == 'library-contract'}
     hs = sorted({s['h']['history'] for s in steps})
-    print(f"{len(steps)} steps in {len(hs)} histories with per-case outcomes; {sum(len(s['groups']) for s in steps)} pass-line questions\n")
+    print(f"{len(steps)} steps in {len(hs)} histories with per-case outcomes; {sum(len(s['groups']) for s in steps)} pass-line questions; "
+          f"results of the version made from on record at {sum(s['parent_on_record'] for s in steps)} steps\n")
     print('Step by step (line: the pass line as a rate; margin: the version made from, less the line; on record: declarations right of those on record)')
     print(f"   {'history':30s} {'version':22s} {'declared':14s} {'on record':>10s} {'group':16s} {'before':>11s} {'after':>11s} {'line':>5s} {'margin':>6s}  {'library':8s} replay")
     margin_h = {s['h']['history'] for s in steps for g in s['groups'] if s['ch'][g][3] / s['ch'][g][5] - s['theta'][g] > 1e-9}
@@ -210,4 +219,4 @@ def report(steps, decl, book, L):
 
 if __name__ == '__main__':
     if len(sys.argv) < 5: sys.exit(__doc__)
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])

@@ -14,7 +14,11 @@ its sha256.
 | `curation.json` | which histories, versions and groups enter Experiment 3, what each version is compared with, six declaration recodes; reasons as codes |
 | `histories.json` | the inventory with the curation applied (written by `build_table.py`) |
 | `PREREG.md` | the pre-registration of Experiment 3, committed before the first library run |
-| `e3_replays.txt`, `e3_ledger.jsonl`, `REPORT.md` | the run and its report (added after the pre-registration) |
+| `REPORT.md` | the report of Experiment 3 |
+| `e3_replays_strict.txt`, `e3_ledger_strict.jsonl` | Experiment 3, primary reading of "on record" (strict; REPORT section 6) |
+| `e3_replays.txt`, `e3_ledger.jsonl` | Experiment 3 as pre-registered |
+| `superseded/` | the two ledgers and outputs from before the g01-open23 curation fix, kept unchanged (REPORT section 6) |
+| `SHA256SUMS` | hashes of every file in this folder |
 
 Scripts: `experiments/wp4/extract/extract_<family>.py` (one per family, stdlib only, read-only; they read the
 repository, other branches through `git show`, and /srv/hive-evidence), `experiments/wp4/rerun_identity.py`,
