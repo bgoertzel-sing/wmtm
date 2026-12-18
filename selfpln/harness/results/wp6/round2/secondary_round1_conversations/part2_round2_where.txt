@@ -1,0 +1,30 @@
+Rule 10, discounted: 54 of 124 credences in [0.7, 0.9) true
+   by turns seen: 3: 1 of 1, 5: 8 of 18, 10: 12 of 31, 20: 5 of 12, 40: 12 of 37, 90: 16 of 25
+   wrong ones (70), setting in force -> candidate given 0.7-0.9, most frequent: max-items-8 -> spread-fallback-50: 11, relevance-floor-0 -> spread-fallback-50: 8, spread-add-25 -> spread-fallback-50: 6, spread-fallback-25 -> spread-add-25: 6, spread-fallback-25 -> spread-fallback-50: 5, relevance-floor-0 -> spread-seeds-all: 4, spread-fallback-50 -> spread-seeds-all: 3, unchanged -> spread-add-25: 3
+   wrong ones by setting in force: spread-fallback-25: 13, relevance-floor-0: 12, max-items-8: 11, spread-add-25: 8, recall-budget-5: 6, unchanged: 4, bounded-stimulus-on: 4, request-item-off: 4, spread-fallback-50: 3, usefulness-signal-on: 2, spread-add-0: 2, recall-budget-20: 1
+
+Rule 10, round 1 mode: 46 of 144 credences in [0.7, 0.9) true
+   by turns seen: 3: 3 of 4, 5: 12 of 33, 10: 2 of 15, 20: 8 of 26, 40: 11 of 49, 90: 10 of 17
+   wrong ones (98), setting in force -> candidate given 0.7-0.9, most frequent: spread-fallback-25 -> spread-add-25: 10, max-items-8 -> spread-fallback-50: 9, relevance-floor-0 -> spread-fallback-50: 8, spread-add-25 -> spread-fallback-50: 6, relevance-floor-0 -> spread-seeds-all: 6, unchanged -> spread-add-25: 4, spread-add-25 -> relevance-floor-0: 4, request-item-off -> spread-add-25: 4
+   wrong ones by setting in force: relevance-floor-0: 17, spread-fallback-25: 14, spread-add-25: 11, max-items-8: 9, recall-budget-5: 9, usefulness-signal-on: 8, unchanged: 7, bounded-stimulus-on: 7, request-item-off: 7, recall-budget-20: 5, spread-fallback-50: 3, spread-add-0: 1
+
+full likelihood: 61 of 127 credences in [0.7, 0.9) true
+   by turns seen: 1: 1 of 1, 3: 5 of 5, 5: 15 of 26, 10: 12 of 17, 20: 12 of 31, 40: 10 of 28, 90: 6 of 19
+   wrong ones (66), setting in force -> candidate given 0.7-0.9, most frequent: spread-fallback-25 -> spread-add-25: 7, recall-budget-5 -> spread-add-25: 6, relevance-floor-0 -> spread-fallback-50: 5, recall-budget-20 -> bounded-stimulus-on: 4, relevance-floor-0 -> spread-seeds-all: 4, relevance-floor-0 -> spread-add-25: 4, request-item-off -> recall-budget-20: 3, spread-fallback-25 -> spread-fallback-50: 3
+   wrong ones by setting in force: relevance-floor-0: 13, spread-fallback-25: 12, recall-budget-5: 9, recall-budget-20: 8, bounded-stimulus-on: 8, request-item-off: 6, unchanged: 4, spread-add-25: 3, usefulness-signal-on: 2, spread-fallback-50: 1
+
+full likelihood, turns discounted: 64 of 122 credences in [0.7, 0.9) true
+   by turns seen: 1: 1 of 1, 3: 5 of 5, 5: 14 of 25, 10: 11 of 16, 20: 12 of 27, 40: 10 of 27, 90: 11 of 21
+   wrong ones (58), setting in force -> candidate given 0.7-0.9, most frequent: spread-fallback-25 -> spread-add-25: 8, spread-fallback-25 -> spread-fallback-50: 5, relevance-floor-0 -> spread-fallback-50: 5, relevance-floor-0 -> spread-seeds-all: 4, recall-budget-5 -> spread-add-25: 4, relevance-floor-0 -> spread-add-25: 4, recall-budget-20 -> spread-add-0: 2, recall-budget-20 -> bounded-stimulus-on: 2
+   wrong ones by setting in force: spread-fallback-25: 15, relevance-floor-0: 13, recall-budget-5: 7, recall-budget-20: 6, request-item-off: 5, bounded-stimulus-on: 4, spread-add-25: 3, unchanged: 3, spread-fallback-50: 1, usefulness-signal-on: 1
+
+Bayes, turns discounted only: 41 of 129 credences in [0.7, 0.9) true
+   by turns seen: 5: 11 of 32, 10: 2 of 20, 20: 5 of 19, 40: 14 of 43, 90: 9 of 15
+   wrong ones (88), setting in force -> candidate given 0.7-0.9, most frequent: max-items-8 -> spread-fallback-50: 11, relevance-floor-0 -> spread-fallback-50: 10, spread-fallback-25 -> spread-add-25: 8, spread-add-25 -> spread-fallback-50: 6, relevance-floor-0 -> spread-seeds-all: 5, unchanged -> spread-add-25: 4, usefulness-signal-on -> spread-add-25: 4, request-item-off -> spread-add-25: 4
+   wrong ones by setting in force: relevance-floor-0: 15, spread-fallback-25: 13, max-items-8: 11, spread-add-25: 9, request-item-off: 8, usefulness-signal-on: 7, unchanged: 6, recall-budget-5: 6, bounded-stimulus-on: 6, spread-fallback-50: 4, recall-budget-20: 2, spread-add-0: 1
+
+Bayes, features discounted only: 37 of 126 credences in [0.7, 0.9) true
+   by turns seen: 3: 1 of 1, 5: 8 of 18, 10: 5 of 23, 20: 2 of 16, 40: 8 of 46, 90: 13 of 22
+   wrong ones (89), setting in force -> candidate given 0.7-0.9, most frequent: max-items-8 -> spread-fallback-50: 11, spread-fallback-25 -> spread-add-25: 9, spread-add-25 -> spread-fallback-50: 7, relevance-floor-0 -> spread-fallback-50: 6, spread-fallback-25 -> spread-fallback-50: 5, spread-add-25 -> relevance-floor-0: 5, relevance-floor-0 -> spread-seeds-all: 4, unchanged -> spread-add-25: 4
+   wrong ones by setting in force: spread-fallback-25: 16, spread-add-25: 13, relevance-floor-0: 11, max-items-8: 11, request-item-off: 8, recall-budget-5: 6, unchanged: 5, bounded-stimulus-on: 4, spread-fallback-50: 4, recall-budget-20: 4, usefulness-signal-on: 4, spread-add-0: 2, min-request-items-2: 1
+
