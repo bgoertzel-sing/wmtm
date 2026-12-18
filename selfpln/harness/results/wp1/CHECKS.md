@@ -1,0 +1,17 @@
+# WP1 ledger of checks (SANITY_GATE.md item 5): expected vs observed
+
+| # | check | expected | observed | when |
+|---|---|---|---|---|
+| 1a | tests/test_by_unit.py (A.8 known answers) | 4 passed | 4 passed (281f0c3) | 2026-12-17 19:25 |
+| 2 | wp1_collect_real.check() on pilot s-20261028 | DONE line, no assertion | DONE 8577 s; base 120, asked 30, pairs 20, running 14x90, labels 27, empty_turns 0 | 2026-12-17 22:56 |
+| 3 | failure mode "all 14 changes identical to base" | not all 14 | 8 of 14 differ on 25..90 of 90 turns; 6 identical (see note A) | 2026-12-17 23:30 |
+| 4 | pilot wall time reviewed before the other 11 | recorded | 8577 s (~3528 s base+asked, 14 copies ~340 s each) | 2026-12-17 23:24 |
+| 1b | E1 canary: wp1_e1_real.py, PeTTa 76ae601, ../library/lib_selfpln.metta, canary collect dir = pilot with every running[w] := base, under 2 stretch names, rule AB, 2 draws | Retest held >= 0.85; side-by-side 200 of 200; no None truth | Retest held 1.000 for all 14 changes in both modes (script, by_stretch); 112 forecasts per ledger, 0 None, confidence 0.952..0.995; side link built from new==old, all True by construction (200/200); passes True, width ratio 0.350 | 2026-12-18 01:11 |
+
+Note on running the library: run.sh calls `swipl` from PATH; on this host it must be
+PATH=/home/openclaw/research-agent/projects/omegaclaw/local/swipl-9.3.36/bin:$PATH (without it: "swipl: not found", refused by the gate, no answers).
+
+Note A (pilot, 6 changes shown-identical to base on turns 30..119), reachability probes from the saved start:
+- spread-add-0 / spread-add-25 / spread-fallback-25 / spread-fallback-50: flag written to _wmtm_flags.json and read by api.py; candidates and scores byte-identical for add_pct 0/10/25 and fallback 0/25 (turns 0..5, top_k=10000). The top-STI residents that add_pct would add are already in the keyword seeds (turns 0..3: 5/5, 7/7, 9/9, 12/12); 0 of turns 30..119 have an empty keyword seed set, so fallback never fires. Structural null, not a harness no-op.
+- relevance-floor-0: reachable, admits 53..575 extra low-score candidates per turn, none reaches the top 10 shown.
+- request-item-off: reachable, turns 0..9 from the start: shown differs on 1 turn, store on 10.
