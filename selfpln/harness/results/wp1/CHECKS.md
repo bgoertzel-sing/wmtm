@@ -15,6 +15,7 @@
 | 0e | determinism s-20261110 (gap 1344 turns / 9064.3 s), 2 unchanged copies | identical every turn | identical per-turn state hashes on all 120 turns, differing_turns [], shown identical 120/120 (results/wp1/determinism/s-20261110.json) | 2026-12-18 07:57 |
 | 0f | determinism s-20261109 (gap 1126 turns / 7560.4 s), 2 unchanged copies | identical every turn | identical per-turn state hashes on all 120 turns, differing_turns [], shown identical (results/wp1/determinism/s-20261109.json) | 2026-12-18 08:34 |
 | 0g | determinism s-20261106 (gap 829 turns / 4156.3 s), 2 unchanged copies | identical every turn | identical per-turn state hashes on all 120 turns, differing_turns [], shown identical (results/wp1/determinism/s-20261106.json) | 2026-12-18 10:24 |
+| 0h | determinism s-20261119 (gap 852 turns / 6243.3 s), 2 unchanged copies | identical every turn | identical per-turn state hashes on all 120 turns, differing_turns [], shown identical (results/wp1/determinism/s-20261119.json) | 2026-12-18 10:32 |
 | 2b | wp1_collect_real.check() on E0 s-20261117 | DONE line, no assertion | DONE 16733 s; base 120, asked 30, pairs 20, running 14, labels 108, empty_turns 0; check() re-run on the reloaded json.gz passes after int-key restore (note C) | 2026-12-18 06:04 |
 | 2c | wp1_collect_real.check() on E0 s-20261122 | DONE line, no assertion | DONE 21564 s; base 120, asked 30, pairs 20, running 14, labels 78, empty_turns 0; check() on the reloaded json.gz passes after int-key restore (note C) | 2026-12-18 09:30 |
 
