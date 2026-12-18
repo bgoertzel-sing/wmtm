@@ -18,6 +18,6 @@ Note A (pilot, 6 changes shown-identical to base on turns 30..119), reachability
 - relevance-floor-0: reachable, admits 53..575 extra low-score candidates per turn, none reaches the top 10 shown.
 - request-item-off: reachable, turns 0..9 from the start: shown differs on 1 turn (turn 6), store on 10; turns 0..4 only the user-* request item differs (by design), non-user store diffs from turn 5. Pilot turns 30..119: true null for shown.
 
-| 1c | by_unit.by_unit (WP1, 281f0c3) vs counting.by_conversation (WP2 round 2, wmtm selfpln_wmtm/counting.py, f854493) on 200 random grouped cases (seed 7, 2..12 groups of 2..29 cases) | identical (k_eff, n_eff) | 200 of 200 identical, 0 mismatches (checks/cmp_counting.py, checks/cmp_counting.out) | 2026-12-18 02:51 |
+| 1c | by_unit.by_unit (WP1, 281f0c3) vs counting.by_conversation (WP2 round 2, wmtm selfpln_wmtm/counting.py at 98a7ad1, branch head f854493) on 200 random grouped cases (seed 7, 2..12 groups of 2..29 cases) | identical (k_eff, n_eff) | 200 of 200 identical, 0 mismatches (checks/cmp_counting.py, checks/cmp_counting.out) | 2026-12-18 02:51 |
 
 Note B (CoS 2026-12-18 02:46, by-conversation counting primary): already the pre-registered primary in b8170d9 (by stretch, A.8); pre-registration left unchanged; row 1c shows the WP1 module gives the same counts as the WP2 module.
