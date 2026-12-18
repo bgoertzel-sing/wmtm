@@ -74,7 +74,10 @@ def main():
         for m, (_, q) in M.items():
             x = next(A); T = x and x.truth
             i = L.commit('wp1-e1', m, w, q, T, x.evidence if x else (), 0, change=w); L.settle(i, round(k, 3), round(n, 3), 'outcome stretches')
-            if T is None: continue
+            if T is None:
+                if m == 'Retest': sys.exit(f'sanity gate 2: library gave no answer for Retest ({mode}, {w}, draw {d}); unit refused')
+                continue
+            assert 0 < T[1] < 1, ('sanity gate 2: confidence out of range', mode, w, m, T)
             lo, hi = tv.interval(T); r = res.setdefault(mode, {}).setdefault(w, {}).setdefault(m, [])
             kk, nn = (int(k), int(n)) if mode == 'script' else (round(k), round(n))      # as e1 / e2_time.py settle
             r.append((bool(within(T, kk, nn)) if nn else None, hi - lo))

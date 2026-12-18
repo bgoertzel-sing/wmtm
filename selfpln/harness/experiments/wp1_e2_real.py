@@ -49,7 +49,9 @@ def main():
                 todo.append((lag, yes, a, b, (kb, nb), [([sentence(law, int(a.sum()), a.size, f'asked-{s}')], law), ([sentence(law, ka, na, f'asked-{s}')], law)]))
     ans = iter(Library(o.petta, o.library).ask([q for *_, Q in todo for q in Q])); R = {}
     for lag, yes, a, b, (kb, nb), _ in todo:
-        raw, eff = next(ans).truth, next(ans).truth
+        x1, x2 = next(ans), next(ans)
+        if x1 is None or x2 is None or x1.truth is None or x2.truth is None: sys.exit(f'sanity gate 2: no library answer for law {lag}/{yes}')
+        raw, eff = x1.truth, x2.truth
         R.setdefault(f'{lag}-{"yes" if yes else "no"}', []).append((float(b.mean()) if b.size else None,
             bool(within(raw, int(b.sum()), b.size)) if b.size else None, bool(within(eff, round(kb), round(nb))) if round(nb) else None))
     laws = {k: dict(later_rate=float(np.mean([x[0] for x in v if x[0] is not None])),
