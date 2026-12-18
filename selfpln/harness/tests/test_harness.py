@@ -173,7 +173,48 @@ def profiles(L):
     assert not set(e5_profiles.LEARN) & set(e5_profiles.TEST) and all(not set(e5_back.LEARN[f]) & set(e5_back.TEST[f]) for f in e5_back.LEARN)
 
 
+def discount(L):
+    """WP6 round 2: the discount of correlated evidence.  A.8's tau^2 with G = 1 for turns, 1 / sum r^2 for features; with
+    nothing to discount it is round 1's likelihood; learned from the learning turns alone; Rule 10 on discounted strengths
+    is still Bayes; round 2's seeds are new and its halves share no conversation."""
+    import numpy as np
+    from selfpln_wmtm import profiles as pf
+    g = np.repeat(np.arange(12), 10)
+    assert pf.a8_rho([(np.tile([1, 0, 0, 0, 1], 24) == 1, g)]) == 0.0                     # the same rate in every conversation
+    lump = np.repeat(np.arange(12) < 6, 10); tau2 = np.var([1.] * 6 + [0.] * 6, ddof=1) - .25 / 10
+    assert abs(pf.a8_rho([(lump, g)]) - tau2 / .25) < 1e-12 and pf.a8_rho([(lump, np.ones(120))]) == 0.0
+    rho = .05; assert pf.n_eff(1, 0.) == 1 and pf.n_eff(90, 0.) == 90 and abs(pf.n_eff(90, rho) - 90 / 5.5) < 1e-12 and pf.n_eff(10 ** 9, rho) < 1 / rho
+    # the A.8 formula itself with G = 1: p(1-p) / (p(1-p)/n + tau^2) = n / (1 + n rho) for rho = tau^2 / p(1-p)
+    p, t2 = .3, .01; assert abs(p * (1 - p) / (p * (1 - p) / 20 + t2) - pf.n_eff(20, t2 / (p * (1 - p)))) < 1e-12
+    R = np.random.default_rng(7); T = {}
+    for v, shift in (('a', 0), ('b', 1)):
+        T[v] = []
+        for c in range(12):
+            for _ in range(40):
+                x = int(min(2, R.integers(0, 3) + shift * (R.random() < .5))); T[v].append((c, (x, x, int(R.integers(0, 3)), int(R.integers(0, 3)))))
+    D = pf.Discount(T)
+    assert abs(D.weight['shown'] - .5) < .02 and abs(D.weight['kept'] - .5) < .02 and D.weight['age'] > .95 and D.weight['words'] > .95, D.weight
+    assert abs(D.corr[0, 1] - 1) < 1e-12 and np.allclose(D.corr, D.corr.T)
+    assert all(r < .05 for r in D.rho.values()), D.rho                                     # no conversation effect was put in
+    T2 = {v: [(c, x) for c, x in X] for v, X in T.items()}
+    T2['a'] = [(c, (x[0], x[1], (c % 2) * 2, x[3])) for c, x in T['a']]                   # 'age' now set by the conversation
+    assert pf.Discount(T2).rho['age'] > 10 * D.rho['words']
+    P = pf.Profiles(T, by_conversation=True); seen = [x for _, x in T['b'][:20]]
+    D0 = pf.Discount(T); D0.rho = {f: 0. for f in pf.FEATURES}; D0.weight = {f: 1. for f in pf.FEATURES}; D0.rho_joint = 0.
+    for v in ('a', 'b'):                                                                   # nothing to discount: round 1's likelihood
+        assert abs(pf.log_likelihood_discounted(P, D0, v, seen) - P.log_likelihood(v, seen)) < 1e-9
+        assert abs(pf.log_likelihood_full_discounted(P, D0, v, seen) - P.log_likelihood_full(v, seen)) < 1e-9
+        want = sum(D.factor(f, 20) * sum(np.log(pf.tv.mean(P.truth(v, f, c[k]))) for c in seen) for k, f in enumerate(pf.FEATURES))
+        assert abs(pf.log_likelihood_discounted(P, D, v, seen) - want) < 1e-9
+    assert abs(D.factor('age', 20, features=False) - pf.n_eff(20, D.rho['age']) / 20) < 1e-12 and D.factor('age', 20, turns=False) == D.weight['age']
+    logs = {v: pf.log_likelihood_discounted(P, D, v, seen) for v in ('a', 'b')}; st = pf.strengths(logs); py = pf.normalise(logs)
+    A = L.ask([(pf.rule10_kb(st, {v: .9 for v in st}, 'seen-1'), pf.rule10_question(v, 'seen-1')) for v in ('a', 'b')])
+    assert all(abs(a.truth[0] - py[v]) < 1e-6 for a, v in zip(A, ('a', 'b'))), (A, py)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'experiments', 'wp6')); import e5_profiles as e5
+    new = set(range(e5.FIRST2, e5.FIRST2 + 24)); assert not new & (set(e5.LEARN) | set(e5.TEST)) and e5.BOOT_SEED2 != e5.BOOT_SEED
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 4: sys.exit(__doc__)
     repo, petta, library = map(os.path.abspath, sys.argv[1:4]); L = Library(petta, library)
-    for f, a in ((ledger, ()), (functions, (L,)), (questions, (L,)), (copies, (repo,)), (skills, ()), (probes, (repo,)), (by_conversation, (L,)), (merging, (repo,)), (profiles, (L,))): f(*a); print('passed:', f.__name__, flush=True)
+    for f, a in ((ledger, ()), (functions, (L,)), (questions, (L,)), (copies, (repo,)), (skills, ()), (probes, (repo,)), (by_conversation, (L,)), (merging, (repo,)), (profiles, (L,)), (discount, (L,))): f(*a); print('passed:', f.__name__, flush=True)

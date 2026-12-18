@@ -22,6 +22,24 @@ on a turn, counted plainly per setting with a Dirichlet prior of 1/2 per cell, a
 
 Nothing here reads a flags file, a copy's output, or the name of the setting in force; the functions take the agent's own
 blocks, the messages and the journal only.
+
+Round 2 (t-2026-12-18-selfpln-wp6-round2): evidence that hangs together is discounted (class Discount).  Round 1's mode is
+the default everywhere (Profiles.log_likelihood and log_likelihood_full without a discount are unchanged); the discount is
+applied only when a Discount is passed.  Both parts of the discount are learned on the learning half and fixed before any
+test conversation is looked at:
+
+    turns     The t turns seen come from one conversation.  A.8: n cases from G conversations are worth
+              n_eff = p(1-p) / (p(1-p)/n + tau^2/G); here G = 1, so with rho = tau^2 / (p(1-p)), n_eff = t / (1 + t rho).
+              tau^2 of the indicator "feature f fell into cell j" is estimated on the learning conversations of each
+              setting exactly as A.8 says (variance of the conversations' rates minus the mean of p(1-p)/n_j, 0 if negative),
+              and rho_f = sum over settings and cells of tau^2 / sum of p(1-p).  One rho per feature, the same for every
+              candidate setting, so that the candidates are compared under the same discount.  The log likelihood of
+              feature f over the t turns is multiplied by n_eff_f(t) / t.  For the joint cell of the rival, rho is computed
+              the same way over the joint cells.
+    features  Features that move together.  r_fg: the correlation of the cell indices of features f and g over the
+              learning turns, within setting (each setting's mean removed, then pooled).  Feature f gets the weight
+              w_f = 1 / sum_g r_fg^2 (r_ff = 1): a feature uncorrelated with the others keeps weight 1; k features that are
+              copies of each other share weight 1 between them.
 """
 import re
 from math import exp, log
@@ -102,6 +120,68 @@ class Profiles:
         """Rival: the joint cell of all features on a turn, plain counts, Dirichlet prior 'prior' per cell."""
         n, J = self.joint[v]; total = n + prior * CELLS ** len(FEATURES)
         return sum(log((J.get(c, 0) + prior) / total) for c in seen)
+
+
+def a8_rho(indicators):
+    """rho = sum tau^2 / sum p(1-p) over a list of (values, conversations) pairs of 0/1 indicators (A.8's tau^2 per pair;
+    pairs with p(1-p) = 0 or fewer than two conversations add nothing)."""
+    num = den = 0.0
+    for x, g in indicators:
+        x, g = np.asarray(x, float), np.asarray(g); labels = np.unique(g)
+        if len(x) == 0 or len(labels) < 2: continue
+        p = x.mean(); q = p * (1 - p)
+        if q <= 0: continue
+        sizes = np.array([(g == c).sum() for c in labels]); rates = np.array([x[g == c].mean() for c in labels])
+        num += max(0., rates.var(ddof=1) - np.mean(q / sizes)); den += q
+    return num / den if den else 0.0
+
+
+def n_eff(t, rho):
+    """A.8 with G = 1: t turns of one conversation are worth t / (1 + t rho) independent ones."""
+    return t / (1 + t * rho)
+
+
+class Discount:
+    """Learned on the learning half only (the same input as Profiles).  rho[f] per feature, rho_joint for the joint cell,
+    weight[f] for features that move together, corr the within-setting correlation matrix of the cell indices."""
+    def __init__(self, turns):
+        self.rho = {}
+        for k, f in enumerate(FEATURES):
+            ind = []
+            for v, T in sorted(turns.items()):
+                g = [c for c, _ in T]
+                for j in range(CELLS): ind.append(([x[k] == j for _, x in T], g))
+            self.rho[f] = a8_rho(ind)
+        ind = []
+        for v, T in sorted(turns.items()):
+            g = [c for c, _ in T]
+            for cell_ in sorted({x for _, x in T}): ind.append(([x == cell_ for _, x in T], g))
+        self.rho_joint = a8_rho(ind)
+        X = []
+        for v, T in sorted(turns.items()):
+            A = np.array([x for _, x in T], float); X.append(A - A.mean(0))
+        X = np.concatenate(X); sd = X.std(0)
+        R = np.eye(len(FEATURES))
+        for a in range(len(FEATURES)):
+            for b in range(len(FEATURES)):
+                if a != b and sd[a] > 0 and sd[b] > 0: R[a, b] = float((X[:, a] * X[:, b]).mean() / (sd[a] * sd[b]))
+        self.corr = R
+        self.weight = {f: 1.0 / float((R[k] ** 2).sum()) for k, f in enumerate(FEATURES)}
+
+    def factor(self, f, t, turns=True, features=True):
+        """The multiplier of feature f's log likelihood over t turns."""
+        return (n_eff(t, self.rho[f]) / t if turns and t else 1.0) * (self.weight[f] if features else 1.0)
+
+
+def log_likelihood_discounted(P, D, v, seen, turns=True, features=True):
+    """Round 2: PLN profile, the log credence of each feature's cell summed over turns, times D.factor (Discount)."""
+    t = len(seen)
+    return sum(D.factor(f, t, turns, features) * sum(log(tv.mean(P.truth(v, f, c[k]))) for c in seen) for k, f in enumerate(FEATURES))
+
+
+def log_likelihood_full_discounted(P, D, v, seen, prior=0.5):
+    """Round 2 rival: the joint cell (features need no discount), turns discounted by rho_joint."""
+    t = len(seen); return (n_eff(t, D.rho_joint) / t if t else 1.0) * P.log_likelihood_full(v, seen, prior)
 
 
 def normalise(logs):
