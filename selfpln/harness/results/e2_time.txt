@@ -1,0 +1,20 @@
+24 conversations, 61320 questions put to copies. A needed note comes up in 0.20 of them:
+in 0.25 if the note is in the store at the time, and in 0.19 if it is not.
+
+A note that comes up now, or does not: how often it comes up later, and how often 90% intervals hold for other conversations
+   turns later   now    later   3-turn link multiplied   holds: every case counted   holds: counted by conversation   (worth, cases)
+          3      yes   0.92    0.92                     0.42                         0.95                          (5922 and 1053)
+          3      no    0.02                             0.64                         0.93                          (23571 and 5133)
+         15      yes   0.87    0.66                     0.36                         0.95                          (5117 and 562)
+         15      no    0.03                             0.44                         0.93                          (20309 and 2061)
+         30      yes   0.85    0.43                     0.43                         0.96                          (4108 and 468)
+         30      no    0.03                             0.42                         0.95                          (16232 and 1518)
+         60      yes   0.84    0.19                     0.44                         0.91                          (2080 and 268)
+         60      no    0.03                             0.69                         0.93                          (8090 and 1891)
+
+Forecasts for single notes, 60 turns ahead: mean log probability given to what happened (nats; nearer 0 is better)
+   the rate at which notes come up, and nothing else    -0.503
+   whether the note is in the store now                 -0.494
+   whether it comes up now, and the law for 60 turns    -0.206
+   whether it comes up now, 3-turn link multiplied up   -0.415
+took 9 seconds
