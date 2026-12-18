@@ -1,0 +1,21 @@
+e07-v2a (00a441c): meant to touch one or two shaped pairs
+   natural  15 of 30 right before, 15 after: lost 0, gained 0
+   shaped   15 of 30 right before,  1 after: lost 14, gained 0
+e07-v2b (69b4f26): puts a lost filter back
+   natural  15 of 30 right before, 14 after: lost 1, gained 0
+   shaped    1 of 30 right before, 13 after: lost 0, gained 12
+e07-v3 (0aaa0ad): an ablation had named C52 and SC03 SC08 SC15 SC43 SC53 as gains
+   natural  14 of 30 right before, 15 after: lost 0, gained 1 (C52)
+   shaped   13 of 30 right before, 18 after: lost 0, gained 5 (SC03 SC08 SC15 SC43 SC53)
+
+What the library says if it is given the counts as three separate samples, and what library 1.0 said
+   e07-v2a  natural  0.50 [0.34, 0.66]   library 1.0: 0.50 [0.35, 0.65]   counted: 0.50
+   e07-v2a  shaped   0.11 [0.00, 0.38]   library 1.0: 0.28 [0.16, 0.42]   counted: 0.03
+   e07-v2b  natural  0.48 [0.32, 0.63]   library 1.0: 0.49 [0.33, 0.65]   counted: 0.47
+   e07-v2b  shaped   0.42 [0.26, 0.59]   library 1.0: 0.42 [0.27, 0.57]   counted: 0.43
+   e07-v3   natural  0.49 [0.34, 0.65]   library 1.0: 0.48 [0.32, 0.64]   counted: 0.50
+   e07-v3   shaped   0.58 [0.39, 0.76]   library 1.0: 0.52 [0.36, 0.68]   counted: 0.60
+
+The pass line of v3 on shaped pairs, 18 of 30, is what v3 scored, so there is no margin.
+   Is e07-v3 known to meet it? yes   And a next version that changes one pair? no: run the canary again
+took 1 seconds

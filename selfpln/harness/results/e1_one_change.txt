@@ -1,0 +1,11 @@
+7000 questions to the library
+   method                              asked   said  holds  worst  width  error judged
+   old record kept                      1400   1400   0.66   0.03   0.09  0.039      0   (worst: context-rank-off)
+   new record                           1400   1400   0.89   0.79   0.26  0.064     20   (worst: context-rank-off)
+   Crossing                             1400   1400   0.92   0.62   0.18  0.040      0   (worst: spread-seeds-all)
+   Retest                               1400   1400   0.89   0.83   0.12  0.031     17   (worst: min-request-items-2)
+   Retest and new record                1400   1400   0.88   0.81   0.11  0.029     37   (worst: min-request-items-2)
+   Retest of library 1.0                1400   1400   0.67   0.03   0.12  0.048     17   (worst: context-rank-off)
+
+   the old version had the note in view in 0.18 of all cases, and in 0.29 to 0.78 of those on which a change made a difference
+took 60 seconds

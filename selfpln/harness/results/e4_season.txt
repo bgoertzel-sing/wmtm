@@ -1,0 +1,46 @@
+24 conversations, 30 versions; the rate at which needed notes are in view:
+   v0   0.183   the defaults
+   v1   0.071   changed on 0.186 of cases   context_rank = False
+   v2   0.071   changed on 0.000 of cases   context_max_items = 8
+   v3   0.070   changed on 0.018 of cases   recall_spread_fallback_pct = 25
+   v4   0.070   changed on 0.000 of cases   context_max_items = 15
+   v5   0.071   changed on 0.001 of cases   bounded_stimulus = True
+   v6   0.072   changed on 0.035 of cases   recall_spread_seeds = all
+   v7   0.069   changed on 0.005 of cases   bounded_stimulus = False
+   v8   0.070   changed on 0.033 of cases   recall_spread_seeds = turn
+   v9   0.072   changed on 0.011 of cases   recall_budget = 5
+   v10  0.072   changed on 0.000 of cases   context_max_items = 8
+   v11  0.159   changed on 0.189 of cases   context_rank = True
+   v12  0.179   changed on 0.098 of cases   usefulness_signal = True
+   v13  0.192   changed on 0.095 of cases   recall_budget = 10
+   v14  0.162   changed on 0.030 of cases   context_min_request_items = 2
+   v15  0.164   changed on 0.037 of cases   recall_budget = 20
+   v16  0.199   changed on 0.035 of cases   context_max_items = 15
+   v17  0.160   changed on 0.123 of cases   usefulness_signal = False
+   v18  0.099   changed on 0.131 of cases   recall_spread_seeds = all
+   v19  0.105   changed on 0.076 of cases   context_min_request_items = 5
+   v20  0.105   changed on 0.000 of cases   recall_spread_fallback_pct = 50
+   v21  0.088   changed on 0.075 of cases   context_max_items = 8
+   v22  0.089   changed on 0.065 of cases   bounded_stimulus = True
+   v23  0.088   changed on 0.056 of cases   request_item = False
+   v24  0.153   changed on 0.124 of cases   recall_spread_seeds = turn
+   v25  0.157   changed on 0.082 of cases   recall_spread_add_pct = 25
+   v26  0.157   changed on 0.078 of cases   request_item = True
+   v27  0.162   changed on 0.083 of cases   recall_spread_add_pct = 0
+   v28  0.124   changed on 0.090 of cases   context_min_request_items = 2
+   v29  0.123   changed on 0.088 of cases   recall_budget = 5
+
+How often 90% intervals hold for the newest version, over 20 draws of the evidence (worst: of the 29 versions)
+   method                              asked   said  holds  worst  width  error judged
+   library, 25 verdicts per change       580    580   0.93   0.80   0.17  0.038     19   (worst: 4)
+   library, links only                   580    580   0.83   0.30   0.59  0.153      0   (worst: 1)
+   new record of 25 each time            580    580   0.89   0.60   0.20  0.050     25   (worst: 26)
+   one record, versions ignored          580    580   0.39   0.05   0.07  0.056      5   (worst: 1)
+   the library took 30.0 steps on average, at most 58
+
+Changes that cost 0.03 or more (4: v14, v17, v18, v28): how often the credence falls by 0.015 or more; and how often it does at the 23 changes that cost less than 0.01
+   library, 25 verdicts per change    0.70   0.22
+   library, links only                0.00   0.00
+   new record of 25 each time         0.59   0.36
+   one record, versions ignored       0.00   0.00
+took 194 seconds

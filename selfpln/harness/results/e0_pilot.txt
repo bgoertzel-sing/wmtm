@@ -1,0 +1,23 @@
+24 conversations, 7.8 notes shown per turn
+Copies that were not changed: 4320 turns, 0 of them different
+
+Share of turns on which the changed agent shows other notes than the unchanged one, and (in brackets) share of needed
+notes that are in view for one and not for the other.  back: from 20 turns after the change was taken back.
+   spread-add-0           at once 0.23 (0.047)   40 turns on 0.73 (0.089)   back 0.54 (0.055)   first seen after 3 turns
+   spread-add-25          at once 0.80 (0.111)   40 turns on 0.85 (0.135)   back 0.61 (0.059)   first seen after 0 turns
+   spread-fallback-25     at once 0.46 (0.092)   40 turns on 0.75 (0.129)   back 0.58 (0.064)   first seen after 1 turns
+   spread-fallback-50     at once 0.54 (0.136)   40 turns on 0.82 (0.156)   back 0.70 (0.079)   first seen after 1 turns
+   spread-seeds-all       at once 0.99 (0.168)   40 turns on 1.00 (0.145)   back 0.61 (0.052)   first seen after 0 turns
+   recall-budget-5        at once 0.02 (0.002)   40 turns on 0.69 (0.097)   back 0.47 (0.047)   first seen after 4.5 turns
+   recall-budget-20       at once 0.00 (0.000)   40 turns on 0.54 (0.061)   back 0.40 (0.039)   first seen after 8 turns
+   relevance-floor-0      at once 0.66 (0.142)   40 turns on 0.81 (0.136)   back 0.59 (0.060)   first seen after 0 turns
+   max-items-8            at once 0.38 (0.032)   40 turns on 0.70 (0.074)   back 0.56 (0.052)   first seen after 1 turns
+   min-request-items-2    at once 0.27 (0.035)   40 turns on 0.73 (0.085)   back 0.52 (0.057)   first seen after 1 turns
+   context-rank-off       at once 1.00 (0.170)   40 turns on 1.00 (0.185)   back 0.56 (0.059)   first seen after 0 turns
+   bounded-stimulus-on    at once 0.00 (0.000)   40 turns on 0.66 (0.073)   back 0.50 (0.052)   first seen after 8 turns
+   usefulness-signal-on   at once 0.00 (0.000)   40 turns on 0.76 (0.136)   back 0.63 (0.074)   first seen after 6 turns
+   request-item-off       at once 0.00 (0.000)   40 turns on 0.19 (0.018)   back 0.04 (0.001)   first seen after 60 turns
+   mean                   at once 0.38 (0.067)   40 turns on 0.73 (0.108)   back 0.52 (0.054)
+   usefulness-signal-on for turns 30-34 only: 0.02 while on, 0.57 from turn 60
+   one extra message, no flag changed: 0.27 from 40 turns on
+took 0 seconds

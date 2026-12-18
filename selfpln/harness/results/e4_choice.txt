@@ -1,0 +1,18 @@
+24 conversations, 30 versions, 200 draws.  How often 90% intervals for the newest version hold (worst: of the 29 versions)
+   judged  which proof           holds  worst    bias  width
+        3  always Retest          0.89   0.83  +0.018   0.20
+        3  the more confident     0.80   0.40  +0.050   0.21
+        3  the narrower           0.86   0.73  +0.019   0.20
+        3  always Crossing        0.88   0.40  +0.032   0.23
+       10  always Retest          0.89   0.82  +0.013   0.17
+       10  the more confident     0.85   0.66  +0.037   0.18
+       10  the narrower           0.89   0.81  +0.013   0.17
+       10  always Crossing        0.87   0.40  +0.034   0.23
+       20  always Retest          0.89   0.83  +0.009   0.15
+       20  the more confident     0.88   0.80  +0.025   0.16
+       20  the narrower           0.89   0.83  +0.009   0.15
+       20  always Crossing        0.88   0.40  +0.029   0.23
+
+real	0m56.686s
+user	0m55.922s
+sys	0m0.135s
