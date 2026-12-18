@@ -1,0 +1,2 @@
+round 1 ledger lines: reproduction 113400 committed 113400 ; lines that differ apart from time and the hash chain: 0
+part2.txt: diff empty; part2_calibration.csv: diff empty
