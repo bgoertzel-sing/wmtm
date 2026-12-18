@@ -8,7 +8,10 @@
 | 4 | pilot wall time reviewed before the other 11 | recorded | 8577 s (~3528 s base+asked, 14 copies ~340 s each) | 2026-12-17 23:24 |
 | 1b | E1 canary: wp1_e1_real.py, PeTTa 76ae601, ../library/lib_selfpln.metta, canary collect dir = pilot with every running[w] := base, under 2 stretch names, rule AB, 2 draws | Retest held >= 0.85; side-by-side 200 of 200; no None truth | Retest held 1.000 for all 14 changes in both modes (script, by_stretch); 112 forecasts per ledger, 0 None, confidence 0.952..0.995; side link built from new==old, all True by construction (200/200); passes True, width ratio 0.350 | 2026-12-18 01:11 |
 | 0 | determinism s-20261028 (gap 0), 2 unchanged copies | identical every turn | identical on all 120 turns (state hash + notes shown) | 2026-12-17 20:32 |
-| 1b' | E1 canary rerun, same setup, 10 draws | as 1b | 1120 questions, 0 None; running!=base entries 0; Retest held 1.000 both modes, worst 1.000, width ratio 0.353, passes True; 280 side-link forecasts per ledger | 2026-12-18 01:15 || 0b | determinism s-20261122 (gap 2290 turns / 17885.8 s), 2 unchanged copies | identical every turn | identical per-turn state hashes on all 120 turns, differing_turns [] (results/wp1/determinism/s-20261122.json, fedd3b8) | 2026-12-18 04:15 |
+| 1b' | E1 canary rerun, same setup, 10 draws | as 1b | 1120 questions, 0 None; running!=base entries 0; Retest held 1.000 both modes, worst 1.000, width ratio 0.353, passes True; 280 side-link forecasts per ledger | 2026-12-18 01:15 |
+| 0b | determinism s-20261122 (gap 2290 turns / 17885.8 s), 2 unchanged copies | identical every turn | identical per-turn state hashes on all 120 turns, differing_turns [] (results/wp1/determinism/s-20261122.json, fedd3b8) | 2026-12-18 04:15 |
+| 0c | determinism s-20261124 (gap 3097 turns / 27656.9 s), 2 unchanged copies | identical every turn | identical per-turn state hashes on all 120 turns, differing_turns [] (results/wp1/determinism/s-20261124.json, 016f803) | 2026-12-18 05:45 |
+| 2b | wp1_collect_real.check() on E0 s-20261117 | DONE line, no assertion | DONE 16733 s; base 120, asked 30, pairs 20, running 14, labels 108, empty_turns 0; check() re-run on the reloaded json.gz passes after int-key restore (note C) | 2026-12-18 06:04 |
 
 
 Note on running the library: run.sh calls `swipl` from PATH; on this host it must be
@@ -22,3 +25,5 @@ Note A (pilot, 6 changes shown-identical to base on turns 30..119), reachability
 | 1c | by_unit.by_unit (WP1, 281f0c3) vs counting.by_conversation (WP2 round 2, wmtm selfpln_wmtm/counting.py at 98a7ad1, branch head f854493) on 200 random grouped cases (seed 7, 2..12 groups of 2..29 cases) | identical (k_eff, n_eff) | 200 of 200 identical, 0 mismatches (checks/cmp_counting.py, checks/cmp_counting.out) | 2026-12-18 02:51 |
 
 Note B (CoS 2026-12-18 02:46, by-conversation counting primary): already the pre-registered primary in b8170d9 (by stretch, A.8); pre-registration left unchanged; row 1c shows the WP1 module gives the same counts as the WP2 module.
+
+Note C (06:04): the saved json.gz files hold JSON string keys for running/asked/store_has (json.dump turns int keys into str). check() inside the run passes (int keys); on a reloaded file it fails at 'running' until keys are restored with int(k). Analysis code that reads collect/*.json.gz must restore int keys. Re-checked: s-20261028 and s-20261117 both pass after restore.
