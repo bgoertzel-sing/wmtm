@@ -4,6 +4,7 @@
     python3 tests/test_harness.py /path/to/wmtm-main PETTA_ROOT LIBRARY
 """
 import hashlib, os, random, re, sys, tempfile
+from math import log
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from selfpln_wmtm import truth as tv
 from selfpln_wmtm.ledger import Ledger, holds
@@ -147,7 +148,32 @@ def merging(repo):
     assert fingerprint(repo) == before
 
 
+def profiles(L):
+    """WP6: the features of a turn, the cells, the profiles and Rule 10 on cases with known answers; the halves of
+    Experiment 5 share no conversation; the features are computed from the agent's own blocks, messages and notes only."""
+    import inspect
+    from selfpln_wmtm import profiles as pf
+    notes = {'n1': {'alpha', 'beta'}, 'n2': {'gamma'}, 'n3': {'beta'}}
+    blocks, msgs = [['n1', 'n2'], ['n2', 'n3'], [], ['n1']], ['Alpha?', 'beta and delta', 'x', 'gamma']
+    assert pf.turn_features(blocks, msgs, notes) == [(2, 0, 0.0, 1), (2, 1, 0.5, 1), (0, 0, 0.0, 0), (1, 0, 3.0, 0)]
+    assert pf.turn_features(blocks, msgs, notes, 2) == [(0, 0, 0.0, 0), (1, 0, 3.0, 0)]
+    assert list(inspect.signature(pf.turn_features).parameters) == ['blocks', 'messages', 'notes', 'first']
+    assert pf.note_words('(EventNote ev-syn-01 "Red fox, 2027")\n(EventNote ev-syn-02 "dog")\n') == {'syn-01': {'red', 'fox', '2027'}, 'syn-02': {'dog'}}
+    assert all(abs(x - y) < 1e-12 for x, y in zip(pf.cut_points(list(range(1, 10))), (11 / 3, 19 / 3))) and [pf.cell(x, [3., 6.]) for x in (1, 3, 4, 6, 7)] == [0, 0, 1, 1, 2]
+    T = {'a': [(g, (0, 0, 0, 0)) for g in (1, 2) for _ in range(9)] + [(1, (2, 0, 0, 0))] * 2, 'b': [(g, (2, 0, 0, 0)) for g in (1, 2) for _ in range(10)]}
+    P = pf.Profiles(T, by_conversation=False)
+    assert P.counts['a', 'shown', 0] == (18, 20) and P.counts['b', 'shown', 0] == (0, 20) and P.joint['a'][1][(0, 0, 0, 0)] == 18
+    want = log((18 + .5) / 21) + 3 * log((20 + .5) / 21); assert abs(P.log_likelihood('a', [(0, 0, 0, 0)]) - want) < 1e-12
+    assert abs(P.log_likelihood_full('b', [(2, 0, 0, 0)]) - log(20.5 / 60.5)) < 1e-12
+    cred = pf.normalise({'a': log(.4), 'b': log(.1)}); assert abs(cred['a'] - .8) < 1e-12
+    st = pf.strengths({'a': log(.4), 'b': log(.1), 'c': -100.}); assert st['a'] == 1.0 and abs(st['b'] - .25) < 1e-12 and st['c'] == 0.0
+    kb = pf.rule10_kb(st, {v: .95 for v in st}, 'seen-1'); A = L.ask([(kb, pf.rule10_question(v, 'seen-1')) for v in ('a', 'b', 'c')])
+    assert [round(a.truth[0], 9) for a in A] == [.8, .2, 0.] and all(abs(a.truth[1] - .95) < 1e-9 for a in A), A
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'experiments', 'wp6')); import e5_profiles, e5_back
+    assert not set(e5_profiles.LEARN) & set(e5_profiles.TEST) and all(not set(e5_back.LEARN[f]) & set(e5_back.TEST[f]) for f in e5_back.LEARN)
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 4: sys.exit(__doc__)
     repo, petta, library = map(os.path.abspath, sys.argv[1:4]); L = Library(petta, library)
-    for f, a in ((ledger, ()), (functions, (L,)), (questions, (L,)), (copies, (repo,)), (skills, ()), (probes, (repo,)), (by_conversation, (L,)), (merging, (repo,))): f(*a); print('passed:', f.__name__, flush=True)
+    for f, a in ((ledger, ()), (functions, (L,)), (questions, (L,)), (copies, (repo,)), (skills, ()), (probes, (repo,)), (by_conversation, (L,)), (merging, (repo,)), (profiles, (L,))): f(*a); print('passed:', f.__name__, flush=True)
