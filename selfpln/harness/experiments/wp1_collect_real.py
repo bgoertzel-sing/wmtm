@@ -23,6 +23,18 @@ def labels(freeze, name):
     return P, sorted(empty)
 
 
+def check(R):
+    """Sanity gate 2: refuse to write a unit that is not well-formed (process check, not outcome inspection)."""
+    asked_turns = list(range(START, TURNS, STEP))
+    assert len(R['base']) == TURNS and all(isinstance(x, list) for x in R['base']), 'base: 120 lists'
+    assert sum(len(x) for x in R['base']) > 0, 'base: no note shown on any turn (copy did not recall)'
+    assert set(R['running']) == set(ag.CHANGES), 'running: one entry per change'
+    for w, v in R['running'].items(): assert sorted(v) == list(range(START, TURNS)), w
+    assert sorted(R['asked']) == asked_turns and sorted(R['store_has']) == asked_turns, 'asked turns'
+    for i in asked_turns: assert len(R['asked'][i]) == len(R['pairs']) == len(R['store_has'][i]), i
+    assert all(l['turn'] not in R['empty_turns'] for l in R['labels']), 'empty-reply turns excluded'
+
+
 def main(repo, freeze, name, start, out):
     real.setup(repo); c = real.conversation_real(os.path.join(freeze, name)); P, empty = labels(freeze, name)
     pairs = []
@@ -49,6 +61,7 @@ def main(repo, freeze, name, start, out):
         b = origin.copy(flags); R['running'][w] = {i: b.turn(i) for i in range(START, TURNS)}; b.close()
         print(name, 'change', w, round(time.time() - t0), flush=True)
     origin.close(); R['seconds'] = round(time.time() - t0)
+    check(R)
     with gzip.open(os.path.join(out, name + '.json.gz'), 'wt') as f: json.dump(R, f)
     print(name, 'DONE', R['seconds'], 's', flush=True)
 
