@@ -1,0 +1,912 @@
+[
+ {
+  "history": "m02-flagoff-identity",
+  "feature": "M-02",
+  "task_ids": [
+   "t-2026-11-30-wmtm-m02-usefulness"
+  ],
+  "outcome_measure": "flagoff_diff: run output JSON (all fields) of the version with usefulness_signal off equal to base f0 output on the same frozen state (1=identical)",
+  "case_set": {
+   "code": "m02-frozen-states-R1R2R3-40x3-seed7",
+   "n_cases": 3,
+   "n_conversations": 3
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "base-6505b58-f0",
+    "commit": "6505b58",
+    "commit_date_iso": "2026-11-30T12:11:54-08:00",
+    "result_date_iso": "2026-11-30T13:51:34-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 1,
+    "version": "m02-rev1-f0",
+    "commit": "3f4beae",
+    "commit_date_iso": "2026-11-30T13:27:58-07:00",
+    "result_date_iso": "2026-11-30T13:51:34-07:00",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "frozen_states"
+     ],
+     "named_cases": [],
+     "source": "commit 3f4beae (flag default off)"
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 2,
+    "version": "m02-rev2-f0",
+    "commit": "b5b2e3b",
+    "commit_date_iso": "2026-11-30T14:05:56-07:00",
+    "result_date_iso": "2026-11-30T14:55:33-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [
+      "frozen_states"
+     ],
+     "named_cases": [],
+     "source": "commit b5b2e3b (fix described for flag-on path only)"
+    },
+    "granularity": "per_case"
+   }
+  ],
+  "contract": {
+   "group": "frozen_states",
+   "pass_line_k": 3,
+   "of_n": 3,
+   "source": "order requirement (flag off identical to main), as restated in reports/t-2026-11-30-wmtm-m02-usefulness/REPORT.md (order text not located)"
+  },
+  "rerun": null,
+  "notes_code": [
+   "outcome_relative_to_step0",
+   "step0_rows_trivially_1",
+   "flag_on_arms_exist_no_pass_fail(R*.m02.f1*: continuous utility/eviction stats)",
+   "rev2_base_f0_replicate_of_rev1_base_f0",
+   "synthetic_turn_script_on_real_frozen_states",
+   "rev2_result_date=report_rev2_commit_d4ff999"
+  ]
+ },
+ {
+  "history": "m02-fresh-instance-tests",
+  "feature": "M-02",
+  "task_ids": [
+   "t-2026-11-30-wmtm-m02-usefulness"
+  ],
+  "outcome_measure": "pytest pass (1) / fail (0) of the review-1 fresh-instance api tests, as reported in REPORT.md section Red/green (no per-test output file kept)",
+  "case_set": {
+   "code": "m02-fresh-instance-api-tests",
+   "n_cases": 3,
+   "n_conversations": 0
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "api-at-5d6b484",
+    "commit": "5d6b484",
+    "commit_date_iso": "2026-11-30T13:51:34-07:00",
+    "result_date_iso": "2026-11-30T14:55:33-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 1,
+    "version": "m02-rev2",
+    "commit": "b5b2e3b",
+    "commit_date_iso": "2026-11-30T14:05:56-07:00",
+    "result_date_iso": "2026-11-30T14:55:33-07:00",
+    "flags": "",
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "api_tests"
+     ],
+     "named_cases": [],
+     "source": "commit b5b2e3b"
+    },
+    "granularity": "per_case"
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": [
+   "values_transcribed_from_report_prose",
+   "third_test_flag_off_outcome_at_5d6b484_inferred",
+   "tests_added_in_same_commit_as_fix",
+   "flags_column_marks_tests_set_flag_themselves"
+  ]
+ },
+ {
+  "history": "m03-flagoff-identity-9ae53b4",
+  "feature": "M-03",
+  "task_ids": [
+   "t-2026-11-30-wmtm-m03-promotion",
+   "t-2026-12-01-wmtm-m03-scrub"
+  ],
+  "outcome_measure": "flagoff_diff.py KEYS (writes, eviction_order, final, pc_runs, final_state_sha256, ...) of branch with eviction_writeback off equal to base (1=identical); whole JSON compared here",
+  "case_set": {
+   "code": "m03-frozen-states-R1R2R3-40x3+R3pc-60x3-seed7",
+   "n_cases": 4,
+   "n_conversations": 3
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "base-9ae53b4-off",
+    "commit": "9ae53b4",
+    "commit_date_iso": "2026-11-30T14:10:48-08:00",
+    "result_date_iso": "2026-11-30T16:38:28-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 1,
+    "version": "m03-off",
+    "commit": "4a3cee6",
+    "commit_date_iso": "2026-11-30T15:28:31-07:00",
+    "result_date_iso": "2026-11-30T16:38:28-07:00",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "frozen_states"
+     ],
+     "named_cases": [],
+     "source": "commit 4eb1e2a (switch default off)"
+    },
+    "granularity": "per_case"
+   }
+  ],
+  "contract": {
+   "group": "frozen_states",
+   "pass_line_k": 4,
+   "of_n": 4,
+   "source": "order requirement (switch off identical to main), as restated in reports/t-2026-11-30-wmtm-m03-promotion/REPORT.md (order text not located)"
+  },
+  "rerun": null,
+  "notes_code": [
+   "outcome_relative_to_step0",
+   "step0_rows_trivially_1",
+   "code_commit_4eb1e2a_driver_4a3cee6",
+   "R3pc=R3_with_S1_pc_runs_injected"
+  ]
+ },
+ {
+  "history": "m03-rebase-flagoff-identity-7c53db1",
+  "feature": "M-03",
+  "task_ids": [
+   "t-2026-12-01-wmtm-rebase-m03-scrub"
+  ],
+  "outcome_measure": "compare.out whole output equal: rebased tree with eviction_writeback off vs main 7c53db1 on the same frozen state (1=identical)",
+  "case_set": {
+   "code": "m03-frozen-states-R1R2R3-40x3-seed7-on-7c53db1",
+   "n_cases": 3,
+   "n_conversations": 3
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "main-7c53db1-off",
+    "commit": "7c53db1",
+    "commit_date_iso": "2026-12-01T08:01:57-08:00",
+    "result_date_iso": "2026-12-01T10:27:00-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 1,
+    "version": "rebase-a23f51a-off",
+    "commit": "a23f51a",
+    "commit_date_iso": "2026-12-01T09:07:36-07:00",
+    "result_date_iso": "2026-12-01T10:27:00-07:00",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "frozen_states"
+     ],
+     "named_cases": [],
+     "source": "commit a23f51a (cherry-pick of be2a272, switch default off)"
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 2,
+    "version": "rebase-62b806b-off",
+    "commit": "62b806b",
+    "commit_date_iso": "2026-12-01T09:44:02-07:00",
+    "result_date_iso": "2026-12-01T10:27:00-07:00",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "frozen_states"
+     ],
+     "named_cases": [],
+     "source": "commit 62b806b (fix scoped to eviction_writeback on)"
+    },
+    "granularity": "per_case"
+   }
+  ],
+  "contract": {
+   "group": "frozen_states",
+   "pass_line_k": 3,
+   "of_n": 3,
+   "source": "order requirement (switch-off path = main), as restated in reports/t-2026-12-01-wmtm-rebase-m03-scrub/REPORT.md (order text not located)"
+  },
+  "rerun": null,
+  "notes_code": [
+   "outcome_relative_to_step0",
+   "step0_rows_trivially_1",
+   "rev1_main_off_replicate_of_main_off",
+   "evidence_also_committed_in_repo_fc5525e"
+  ]
+ },
+ {
+  "history": "m03-write-once",
+  "feature": "M-03",
+  "task_ids": [
+   "t-2026-11-30-wmtm-m03-promotion",
+   "t-2026-12-01-wmtm-m03-scrub",
+   "t-2026-12-01-wmtm-rebase-m03-scrub"
+  ],
+  "outcome_measure": "per would-be write id: written exactly once in the run (writes list count==1 -> 1, else 0); compare.out field 'ids written more than once'",
+  "case_set": {
+   "code": "m03-switch-on-R1R2R3-60x3-seed7-S1-injected; case = write id per state (R1 writes none)",
+   "n_cases": 156,
+   "n_conversations": 2
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "m03-3c6b715-on",
+    "commit": "3c6b715",
+    "commit_date_iso": "2026-11-30T16:07:05-07:00",
+    "result_date_iso": "2026-11-30T16:38:28-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 1,
+    "version": "m03-scrub-be2a272-on",
+    "commit": "be2a272",
+    "commit_date_iso": "2026-11-30T17:00:47-07:00",
+    "result_date_iso": "2026-12-01T10:27:00-07:00",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "write_ids"
+     ],
+     "named_cases": [],
+     "source": "commit be2a272 (scrub: report text only)"
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 2,
+    "version": "rebase-a23f51a-on",
+    "commit": "a23f51a",
+    "commit_date_iso": "2026-12-01T09:07:36-07:00",
+    "result_date_iso": "2026-12-01T10:27:00-07:00",
+    "flags": "",
+    "declared": {
+     "code": "restores",
+     "scope_groups": [
+      "write_ids"
+     ],
+     "named_cases": [],
+     "source": "rebase order (keep PR 69 switch-on behaviour), as restated in reports/t-2026-12-01-wmtm-rebase-m03-scrub/REPORT.md; commit a23f51a"
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 3,
+    "version": "rebase-62b806b-on",
+    "commit": "62b806b",
+    "commit_date_iso": "2026-12-01T09:44:02-07:00",
+    "result_date_iso": "2026-12-01T10:27:00-07:00",
+    "flags": "",
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "write_ids"
+     ],
+     "named_cases": [],
+     "source": "commit 62b806b"
+    },
+    "granularity": "per_case"
+   }
+  ],
+  "contract": {
+   "group": "write_ids",
+   "pass_line_k": 156,
+   "of_n": 156,
+   "source": "M-03 order (written back or promoted exactly once), as restated in reports/t-2026-11-30-wmtm-m03-promotion/REPORT.md Question (order text not located); pass line = all ids"
+  },
+  "rerun": null,
+  "notes_code": [
+   "all_arms_eviction_writeback=true",
+   "be2a272_run_twice(rev1/out,out)=replicate_one_version",
+   "step0_shadow_settings_arms(off,m05,m02,rerun)_excluded_different_case_sets",
+   "62b806b_written_after_rev1_failure_seen",
+   "R1_no_writes_in_any_version"
+  ]
+ },
+ {
+  "history": "m05-flagoff-identity",
+  "feature": "M-05",
+  "task_ids": [
+   "t-2026-11-26-wmtm-m05-eviction",
+   "t-2026-11-27-wmtm-m05-frozen-replay"
+  ],
+  "outcome_measure": "flagoff_diff: every replay_ff field equal base vs branch with composite_eviction off (ignoring wrapper metadata forget_phase_takes_cfg); tool runs: byte-identical jsonl",
+  "case_set": {
+   "code": "m05-frozen-snapshots(live-copy-20261127,backup-20261114) x cap{native,45,30,15} x cycles{1,3} (+ tool x cap{native,30,15})",
+   "n_cases": 22,
+   "n_conversations": 2
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "base-915bc8c-f0",
+    "commit": "915bc8c",
+    "commit_date_iso": "2026-11-26T12:33:21-08:00",
+    "result_date_iso": "",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 1,
+    "version": "m05-f0",
+    "commit": "7de2756",
+    "commit_date_iso": "2026-11-27T01:07:01+00:00",
+    "result_date_iso": "",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "replay_ff",
+      "tool"
+     ],
+     "named_cases": [],
+     "source": "commit c88abb2 (flag default off)"
+    },
+    "granularity": "per_case"
+   }
+  ],
+  "contract": {
+   "group": "all",
+   "pass_line_k": 22,
+   "of_n": 22,
+   "source": "order of t-2026-11-27-wmtm-m05-frozen-replay (flag off byte-identical to base 915bc8c), as restated in its /srv REPORT.md summary (order text not located)"
+  },
+  "rerun": null,
+  "notes_code": [
+   "outcome_relative_to_step0",
+   "step0_rows_trivially_1",
+   "result_files_not_in_git",
+   "base_driver_one_line_adapted(m05_replay_base.diff)",
+   "flag_on_arms_exist_no_pass_fail(derived_evicted_counts, jaccard)",
+   "conversation=snapshot_sha12"
+  ]
+ },
+ {
+  "history": "m05-flagoff-synthetic-200",
+  "feature": "M-05",
+  "task_ids": [
+   "t-2026-11-26-wmtm-m05-eviction"
+  ],
+  "outcome_measure": "flagoff_replay.py: eviction traces + forget logs of 200 seeded admit/forget sequences byte-identical base vs branch (only the whole-output sha256 was kept)",
+  "case_set": {
+   "code": "m05-synthetic-seeded-200",
+   "n_cases": 200,
+   "n_conversations": 0
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "base-915bc8c",
+    "commit": "915bc8c",
+    "commit_date_iso": "2026-11-26T12:33:21-08:00",
+    "result_date_iso": "2026-11-26T22:38:57+00:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "totals_only"
+   },
+   {
+    "step": 1,
+    "version": "m05-c88abb2-f0",
+    "commit": "c88abb2",
+    "commit_date_iso": "2026-11-26T22:31:54+00:00",
+    "result_date_iso": "2026-11-26T22:38:57+00:00",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "synthetic"
+     ],
+     "named_cases": [],
+     "source": "commit c88abb2 (flag default off)"
+    },
+    "granularity": "totals_only"
+   }
+  ],
+  "contract": {
+   "group": "all",
+   "pass_line_k": 200,
+   "of_n": 200,
+   "source": "order requirement (flag-off behaviour exactly as today), as restated in reports/t-2026-11-26-wmtm-m05-eviction/REPORT.md"
+  },
+  "rerun": {
+   "possible": true,
+   "why": "outputs not kept; generator is seeded and synthetic; whole-output sha equality already implies every sequence identical, a rerun would only label per-seed rows",
+   "frozen_inputs_path": "reports/t-2026-11-26-wmtm-m05-eviction/tools/flagoff_replay.py (no data input)",
+   "needs_parse_or_llm": false
+  },
+  "notes_code": [
+   "whole_output_sha_equal_implies_all_cases_equal",
+   "seed_ids_not_recorded",
+   "frozen_pop-os_replay_done_later_in_m05-flagoff-identity"
+  ]
+ },
+ {
+  "history": "m06-weight0-identity",
+  "feature": "M-06",
+  "task_ids": [
+   "t-2026-12-02-wmtm-m06-lti-recall"
+  ],
+  "outcome_measure": "flagoff_replay.txt: synthetic replay fixtures, 17 steps per mode, diffs [] and sha equal main vs head with recall_lti_weight 0 / writeback_lti off (1=identical)",
+  "case_set": {
+   "code": "synthetic-replay-fixtures-fresh-single-17steps",
+   "n_cases": 2,
+   "n_conversations": 0
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "main-12d6b99",
+    "commit": "12d6b99",
+    "commit_date_iso": "2026-12-01T16:43:54-08:00",
+    "result_date_iso": "2026-12-02T07:19:25-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 1,
+    "version": "m06-3e92695-w0",
+    "commit": "3e92695",
+    "commit_date_iso": "2026-12-02T07:16:41-07:00",
+    "result_date_iso": "2026-12-02T07:19:25-07:00",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "synthetic_fixture"
+     ],
+     "named_cases": [],
+     "source": "commit e2410f8 (weight 0, writeback_lti off)"
+    },
+    "granularity": "per_case"
+   }
+  ],
+  "contract": {
+   "group": "synthetic_fixture",
+   "pass_line_k": 2,
+   "of_n": 2,
+   "source": "order (weight 0 by default, flag-off identical), as restated in reports/t-2026-12-02-wmtm-m06-lti-recall/REPORT.md (order text not located)"
+  },
+  "rerun": null,
+  "notes_code": [
+   "case=mode(17 steps each)",
+   "same_fixture_and_main_sha_as_m12-flagoff-identity",
+   "outcome_relative_to_step0",
+   "not_on_real_frozen_state"
+  ]
+ },
+ {
+  "history": "m06-spotcheck",
+  "feature": "M-06",
+  "task_ids": [
+   "t-2026-12-02-wmtm-m06-lti-recall"
+  ],
+  "outcome_measure": "spotcheck.tsv verdict (better/same/worse for the LTI arm) on each top-10 swap; an arm scores 1 unless the other arm was judged better (same -> both 1)",
+  "case_set": {
+   "code": "m06-shadow-swaps-w0.1-cap8 (10 of 11 swaps; case = query id|moved-up cluster id)",
+   "n_cases": 10,
+   "n_conversations": 7
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "w0",
+    "commit": "3e92695",
+    "commit_date_iso": "2026-12-02T07:16:41-07:00",
+    "result_date_iso": "2026-12-02T07:19:25-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 1,
+    "version": "w0.1-cap8",
+    "commit": "3e92695",
+    "commit_date_iso": "2026-12-02T07:16:41-07:00",
+    "result_date_iso": "2026-12-02T07:19:25-07:00",
+    "flags": "recall_lti_weight=0.1;recall_lti_cap=8",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": [
+   "pairwise_verdict_encoding",
+   "one_reader_judgment",
+   "reason_column_not_read",
+   "queries_are_recent_notes_not_turns",
+   "other_arms(cap30,w1,w5)_no_spotcheck",
+   "frozen_copies_in_evidence(copy/)"
+  ]
+ },
+ {
+  "history": "m07-forgotten-derivs",
+  "feature": "M-07",
+  "task_ids": [
+   "t-2026-11-26-wmtm-m07-forgetting-log"
+  ],
+  "outcome_measure": "replay.out B_forgotten_derivs of B_total_derivs: derivations still treated as forgotten after a sequential replay with cap 100 on the frozen live state",
+  "case_set": {
+   "code": "m07-frozen-live-state-cycle20584-cap100-derivations",
+   "n_cases": 79,
+   "n_conversations": 0
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "main-915bc8c",
+    "commit": "915bc8c",
+    "commit_date_iso": "2026-11-26T12:33:21-08:00",
+    "result_date_iso": "2026-11-26T15:04:26-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "totals_only"
+   },
+   {
+    "step": 1,
+    "version": "m07-f966a9e",
+    "commit": "f966a9e",
+    "commit_date_iso": "2026-11-26T15:04:26-07:00",
+    "result_date_iso": "2026-11-26T15:04:26-07:00",
+    "flags": "",
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "derivations"
+     ],
+     "named_cases": [],
+     "source": "order as restated in REPORT; commit f966a9e"
+    },
+    "granularity": "totals_only"
+   }
+  ],
+  "contract": {
+   "group": "derivations",
+   "pass_line_k": 79,
+   "of_n": 79,
+   "source": "order (forgotten conclusion re-admitted only via STI test however long ago), as restated in reports/t-2026-11-26-wmtm-m07-forgetting-log/REPORT.md; n taken from replay.out"
+  },
+  "rerun": {
+   "possible": true,
+   "why": "replay.out keeps counts only; per-derivation keys (hashes) would need m07_replay.py extended to print them, run on 915bc8c and f966a9e (WMTM code run, not done here)",
+   "frozen_inputs_path": "/srv/hive-evidence/t-2026-11-26-wmtm-m07-forgetting-log/frozen_state_input.json.private (contains note text)",
+   "needs_parse_or_llm": false
+  },
+  "notes_code": [
+   "A_load_as_is_83_of_83_both_versions_not_used",
+   "change_superset_of_main_presumed_not_verified",
+   "window_ids_hash_equal_both",
+   "single_commit_holds_code_and_result"
+  ]
+ },
+ {
+  "history": "m07-new-tests",
+  "feature": "M-07",
+  "task_ids": [
+   "t-2026-11-26-wmtm-m07-forgetting-log"
+  ],
+  "outcome_measure": "pytest pass (1) / fail (0) of the 10 new tests in tests/test_m07_forgetting_log_cap.py",
+  "case_set": {
+   "code": "m07-new-tests-10",
+   "n_cases": 10,
+   "n_conversations": 0
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "main-915bc8c",
+    "commit": "915bc8c",
+    "commit_date_iso": "2026-11-26T12:33:21-08:00",
+    "result_date_iso": "2026-11-26T15:04:26-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 1,
+    "version": "m07-f966a9e",
+    "commit": "f966a9e",
+    "commit_date_iso": "2026-11-26T15:04:26-07:00",
+    "result_date_iso": "2026-11-26T15:04:26-07:00",
+    "flags": "",
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "tests"
+     ],
+     "named_cases": [],
+     "source": "commit f966a9e"
+    },
+    "granularity": "per_case"
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": [
+   "tests_written_with_change",
+   "change_run_quiet_mode_names_from_main_run"
+  ]
+ },
+ {
+  "history": "m09-flagoff-recall-identity",
+  "feature": "M-09",
+  "task_ids": [
+   "t-2026-11-27-wmtm-m09-semantic-recall"
+  ],
+  "outcome_measure": "flagoff_recall_replay.py: ids and scores of 600 recalls (300 seeded queries x 2 arg sets) branch == base, one whole-output sha256",
+  "case_set": {
+   "code": "m09-synthetic-journal-36-clusters-300q-x2",
+   "n_cases": 600,
+   "n_conversations": 0
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "base-915bc8c",
+    "commit": "915bc8c",
+    "commit_date_iso": "2026-11-26T12:33:21-08:00",
+    "result_date_iso": "2026-11-27T02:00:15+00:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "totals_only"
+   },
+   {
+    "step": 1,
+    "version": "m09-8c8d656-off",
+    "commit": "8c8d656",
+    "commit_date_iso": "2026-11-27T01:54:33+00:00",
+    "result_date_iso": "2026-11-27T02:00:15+00:00",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "synthetic"
+     ],
+     "named_cases": [],
+     "source": "commit 8c8d656 (recall_semantic default off)"
+    },
+    "granularity": "totals_only"
+   }
+  ],
+  "contract": {
+   "group": "all",
+   "pass_line_k": 600,
+   "of_n": 600,
+   "source": "order (flag off: recall exactly as on main), as restated in the branch REPORT.md"
+  },
+  "rerun": {
+   "possible": true,
+   "why": "only the whole-output sha256 is recorded; per-recall rows need the tool rerun on both commits (seeded, frozen clock); flag off loads no embedding model",
+   "frozen_inputs_path": "tests/fixtures/synthetic (journal) + git:origin/hive/t-2026-11-27-wmtm-m09-semantic-recall:reports/t-2026-11-27-wmtm-m09-semantic-recall/tools/flagoff_recall_replay.py",
+   "needs_parse_or_llm": false
+  },
+  "notes_code": [
+   "no_evidence_dir",
+   "branch_only_report",
+   "whole_output_sha_equal_implies_all_cases_equal",
+   "flag_on_shadow_not_run(model_absent)"
+  ]
+ },
+ {
+  "history": "m12-flagoff-identity",
+  "feature": "M-12",
+  "task_ids": [
+   "t-2026-12-02-wmtm-m12-attention-growth"
+  ],
+  "outcome_measure": "flagoff_replay.txt: synthetic replay fixtures, 17 steps per mode, diffs [] and sha equal main vs head with bounded_stimulus off (1=identical)",
+  "case_set": {
+   "code": "synthetic-replay-fixtures-fresh-single-17steps",
+   "n_cases": 2,
+   "n_conversations": 0
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "main-12d6b99",
+    "commit": "12d6b99",
+    "commit_date_iso": "2026-12-01T16:43:54-08:00",
+    "result_date_iso": "2026-12-02T07:51:54-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 1,
+    "version": "m12-e7b9404-off",
+    "commit": "e7b9404",
+    "commit_date_iso": "2026-12-02T07:47:14-07:00",
+    "result_date_iso": "2026-12-02T07:51:54-07:00",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "synthetic_fixture"
+     ],
+     "named_cases": [],
+     "source": "commit 6d03731 (bounded_stimulus off)"
+    },
+    "granularity": "per_case"
+   }
+  ],
+  "contract": {
+   "group": "synthetic_fixture",
+   "pass_line_k": 2,
+   "of_n": 2,
+   "source": "order (bounded fix behind a flag off by default), as restated in reports/t-2026-12-02-wmtm-m12-attention-growth/REPORT.md (order text not located)"
+  },
+  "rerun": null,
+  "notes_code": [
+   "case=mode(17 steps each)",
+   "same_fixture_and_main_sha_as_m06-weight0-identity",
+   "outcome_relative_to_step0",
+   "not_on_real_frozen_state"
+  ]
+ },
+ {
+  "history": "m12-spotcheck",
+  "feature": "M-12",
+  "task_ids": [
+   "t-2026-12-02-wmtm-m12-attention-growth"
+  ],
+  "outcome_measure": "spotcheck.tsv verdict (better/same/worse for the bounded arm) on each context top-10 swap; an arm scores 1 unless the other arm was judged better (same -> both 1)",
+  "case_set": {
+   "code": "m12-shadow-context-swaps (10 of 83; case = cycle|query id|entered id)",
+   "n_cases": 10,
+   "n_conversations": 10
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off",
+    "commit": "e7b9404",
+    "commit_date_iso": "2026-12-02T07:47:14-07:00",
+    "result_date_iso": "2026-12-02T07:51:54-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 1,
+    "version": "bounded-on",
+    "commit": "e7b9404",
+    "commit_date_iso": "2026-12-02T07:47:14-07:00",
+    "result_date_iso": "2026-12-02T07:51:54-07:00",
+    "flags": "bounded_stimulus=true",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": [
+   "pairwise_verdict_encoding",
+   "one_reader_judgment",
+   "reason_column_not_read",
+   "queries_are_recent_notes_not_turns",
+   "recall_top10_unchanged_0_of_25",
+   "frozen_copies_in_evidence(copy/)"
+  ]
+ }
+]

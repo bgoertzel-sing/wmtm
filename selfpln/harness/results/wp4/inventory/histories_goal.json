@@ -1,0 +1,1523 @@
+[
+ {
+  "history": "g01-open23",
+  "feature": "G-01",
+  "task_ids": [
+   "t-2026-12-13-wmtm-g01-goal-engine-ab",
+   "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+   "t-2026-12-14-wmtm-g01c-goal-engine-closure"
+  ],
+  "outcome_measure": "recall_engine_r*.json sets.{old,new}.rows[].at_turn (recall_at_turn; g01c stop-rule recall)",
+  "case_set": {
+   "code": "open23",
+   "groups": {
+    "new8": 8,
+    "old15": 15
+   },
+   "n_cases": 23,
+   "n_conversations": 1,
+   "conversation": "m04s_j_all"
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off_g01c.r1",
+    "commit": "ee819c4",
+    "commit_date_iso": "2026-12-14T00:50:49-07:00",
+    "result_date_iso": "2026-12-14T04:33:22-07:00",
+    "result_file": "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/analysis_g01c.json",
+    "flags": "",
+    "task": "t-2026-12-14-wmtm-g01c-goal-engine-closure",
+    "run": "r1",
+    "replicate_of": "off_g01c",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-14-wmtm-g01c-goal-engine-closure/r1_off.json"
+    ]
+   },
+   {
+    "step": 0,
+    "version": "off_g01c.r2",
+    "commit": "ee819c4",
+    "commit_date_iso": "2026-12-14T00:50:49-07:00",
+    "result_date_iso": "2026-12-14T04:33:22-07:00",
+    "result_file": "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/analysis_g01c.json",
+    "flags": "",
+    "task": "t-2026-12-14-wmtm-g01c-goal-engine-closure",
+    "run": "r2",
+    "replicate_of": "off_g01c",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-14-wmtm-g01c-goal-engine-closure/r2_off.json"
+    ]
+   },
+   {
+    "step": 1,
+    "version": "eng_rev2.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "eng_rev2",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r1_eng.json"
+    ]
+   },
+   {
+    "step": 1,
+    "version": "eng_rev2.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "eng_rev2",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r2_eng.json"
+    ]
+   },
+   {
+    "step": 2,
+    "version": "sug_rev2.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "sug_rev2",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r1_sug.json"
+    ]
+   },
+   {
+    "step": 2,
+    "version": "sug_rev2.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "sug_rev2",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r2_sug.json"
+    ]
+   },
+   {
+    "step": 3,
+    "version": "eng_rev3.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T13:24:01-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "eng_rev3",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/REPORT.md#Review 2 fixes item 1 (review 2 of t-2026-12-13-wmtm-g01-goal-engine-ab, before rev3 runs)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/r1_eng.json"
+    ]
+   },
+   {
+    "step": 3,
+    "version": "eng_rev3.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T13:24:01-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "eng_rev3",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/REPORT.md#Review 2 fixes item 1 (review 2 of t-2026-12-13-wmtm-g01-goal-engine-ab, before rev3 runs)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/r2_eng.json"
+    ]
+   },
+   {
+    "step": 4,
+    "version": "sug_rev3.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T13:24:01-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "sug_rev3",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/REPORT.md#Review 2 fixes item 1 (review 2 of t-2026-12-13-wmtm-g01-goal-engine-ab, before rev3 runs)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/r1_sug.json"
+    ]
+   },
+   {
+    "step": 4,
+    "version": "sug_rev3.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T13:24:01-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "sug_rev3",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/REPORT.md#Review 2 fixes item 1 (review 2 of t-2026-12-13-wmtm-g01-goal-engine-ab, before rev3 runs)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/r2_sug.json"
+    ]
+   },
+   {
+    "step": 5,
+    "version": "feed_store.r1",
+    "commit": "2557c13",
+    "commit_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r1",
+    "replicate_of": "feed_store",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/REPORT.md#Summary (order t-2026-12-13-wmtm-g01b-goal-engine-feed, as restated there)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01b-goal-engine-feed/r1_feed.json"
+    ]
+   },
+   {
+    "step": 5,
+    "version": "feed_store.r2",
+    "commit": "2557c13",
+    "commit_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r2",
+    "replicate_of": "feed_store",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/REPORT.md#Summary (order t-2026-12-13-wmtm-g01b-goal-engine-feed, as restated there)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01b-goal-engine-feed/r2_feed.json"
+    ]
+   },
+   {
+    "step": 6,
+    "version": "fsug_store.r1",
+    "commit": "2557c13",
+    "commit_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r1",
+    "replicate_of": "fsug_store",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/REPORT.md#Summary (order t-2026-12-13-wmtm-g01b-goal-engine-feed, as restated there)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01b-goal-engine-feed/r1_fsug.json"
+    ]
+   },
+   {
+    "step": 6,
+    "version": "fsug_store.r2",
+    "commit": "2557c13",
+    "commit_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r2",
+    "replicate_of": "fsug_store",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/REPORT.md#Summary (order t-2026-12-13-wmtm-g01b-goal-engine-feed, as restated there)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01b-goal-engine-feed/r2_fsug.json"
+    ]
+   },
+   {
+    "step": 7,
+    "version": "feed_journal.r3",
+    "commit": "08d0d60",
+    "commit_date_iso": "2026-12-13T19:32:12-07:00",
+    "result_date_iso": "2026-12-13T21:36:46-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_read_r3.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r3",
+    "replicate_of": "feed_journal",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/proposals_r3_summary.json"
+    ]
+   },
+   {
+    "step": 7,
+    "version": "feed_journal.r4",
+    "commit": "08d0d60",
+    "commit_date_iso": "2026-12-13T19:32:12-07:00",
+    "result_date_iso": "2026-12-14T00:08:54-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/proposals_r4_summary.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r4",
+    "replicate_of": "feed_journal",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/proposals_r4_summary.json"
+    ]
+   },
+   {
+    "step": 8,
+    "version": "fsug_journal.r3",
+    "commit": "08d0d60",
+    "commit_date_iso": "2026-12-13T19:32:12-07:00",
+    "result_date_iso": "2026-12-13T21:36:46-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_read_r3.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r3",
+    "replicate_of": "fsug_journal",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/proposals_r3_summary.json"
+    ]
+   },
+   {
+    "step": 8,
+    "version": "fsug_journal.r4",
+    "commit": "08d0d60",
+    "commit_date_iso": "2026-12-13T19:32:12-07:00",
+    "result_date_iso": "2026-12-14T00:08:54-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/proposals_r4_summary.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r4",
+    "replicate_of": "fsug_journal",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/proposals_r4_summary.json"
+    ]
+   },
+   {
+    "step": 9,
+    "version": "fix.r1",
+    "commit": "ee819c4",
+    "commit_date_iso": "2026-12-14T00:50:49-07:00",
+    "result_date_iso": "2026-12-14T03:02:40-07:00",
+    "result_file": "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/recall_engine_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal;goal_plan_markers=True;goal_closure_taskid=True",
+    "task": "t-2026-12-14-wmtm-g01c-goal-engine-closure",
+    "run": "r1",
+    "replicate_of": "fix",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "touches_named",
+     "scope_groups": [
+      "old15"
+     ],
+     "named_cases": [
+      "ep-note-20261202T082509Z",
+      "ep-note-20261202T083034Z",
+      "ep-note-20261202T084448Z",
+      "ep-note-20261202T084724Z",
+      "ep-note-20261202T084823Z",
+      "ep-note-20261202T085148Z",
+      "ep-note-20261202T085205Z",
+      "ep-note-20261202T093936Z",
+      "ep-note-20261202T094158Z",
+      "ep-note-20261202T094941Z",
+      "ep-note-20261202T105836Z",
+      "ep-note-20261202T105917Z",
+      "ep-note-20261202T141502Z",
+      "ep-note-20261202T141959Z",
+      "ep-note-20261202T144315Z"
+     ],
+     "source": "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/REPORT.md#Summary (order t-2026-12-14-wmtm-g01c-goal-engine-closure, coverage fix for the g01b-missed 15); ids: experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_read_sample.json"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/recall_engine_r1.json"
+    ]
+   },
+   {
+    "step": 9,
+    "version": "fix.r2",
+    "commit": "ee819c4",
+    "commit_date_iso": "2026-12-14T00:50:49-07:00",
+    "result_date_iso": "2026-12-14T04:33:22-07:00",
+    "result_file": "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/recall_engine_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal;goal_plan_markers=True;goal_closure_taskid=True",
+    "task": "t-2026-12-14-wmtm-g01c-goal-engine-closure",
+    "run": "r2",
+    "replicate_of": "fix",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "touches_named",
+     "scope_groups": [
+      "old15"
+     ],
+     "named_cases": [
+      "ep-note-20261202T082509Z",
+      "ep-note-20261202T083034Z",
+      "ep-note-20261202T084448Z",
+      "ep-note-20261202T084724Z",
+      "ep-note-20261202T084823Z",
+      "ep-note-20261202T085148Z",
+      "ep-note-20261202T085205Z",
+      "ep-note-20261202T093936Z",
+      "ep-note-20261202T094158Z",
+      "ep-note-20261202T094941Z",
+      "ep-note-20261202T105836Z",
+      "ep-note-20261202T105917Z",
+      "ep-note-20261202T141502Z",
+      "ep-note-20261202T141959Z",
+      "ep-note-20261202T144315Z"
+     ],
+     "source": "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/REPORT.md#Summary (order t-2026-12-14-wmtm-g01c-goal-engine-closure, coverage fix for the g01b-missed 15); ids: experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_read_sample.json"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/recall_engine_r2.json"
+    ]
+   },
+   {
+    "step": 10,
+    "version": "fix_ap.r3",
+    "commit": "c4adc87",
+    "commit_date_iso": "2026-12-14T05:04:42-07:00",
+    "result_date_iso": "2026-12-14T07:16:49-07:00",
+    "result_file": "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/recall_engine_r3.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal;goal_plan_markers=True;goal_closure_taskid=True",
+    "task": "t-2026-12-14-wmtm-g01c-goal-engine-closure",
+    "run": "r3",
+    "replicate_of": "",
+    "k": 0,
+    "n": 23,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": "c4adc87 (rule stated as repeat removal only; nothing said about these cases)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/recall_engine_r3.json"
+    ]
+   }
+  ],
+  "excluded_versions": [],
+  "contract": {
+   "group": "all",
+   "pass_line_k": 8,
+   "of_n": 23,
+   "source": "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/REPORT.md#Summary/#Stop rule (order stop rule recall < 1/3 -> drop G-01; 8 = least k with k/23 >= 1/3; set of 23 fixed during the task)"
+  },
+  "rerun": null,
+  "notes_code": "case labels = agent hand reads (recall_read_sample.json old15, recall_read_new.json new8); new8 read before fix-arm output; secondary field ever: fix r1/r2/r3 1/23 (one old15 item), all other versions 0; versions before g01c scored by zero proposals at the item turn (rows goal.n_prop) or by proposal item ids (proposals_r*_summary.json); replicate runs rN are separate versions sharing a step (not bound to agree: worker timing, runtime-appended journal notes); 2557c13 holds the code that was in the g01b worktree at r1/r2 run time but was committed after the runs; precision verdicts (proposals_judged_r1/r2.json, judge_verdicts_r1.json) are agent/LLM-read labels on per-version proposal sets, not the same cases, so not used; top-10 Jaccard vs off is not a right/wrong outcome, not used"
+ },
+ {
+  "history": "g01-markercand27",
+  "feature": "G-01",
+  "task_ids": [
+   "t-2026-12-13-wmtm-g01-goal-engine-ab",
+   "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+   "t-2026-12-14-wmtm-g01c-goal-engine-closure"
+  ],
+  "outcome_measure": "recall_read_r3.json rows[].proposed_r3 (item_recall over read-open marker candidates)",
+  "case_set": {
+   "code": "markercand27",
+   "groups": {
+    "marker_cand_open": 27
+   },
+   "n_cases": 27,
+   "n_conversations": 1,
+   "conversation": "m04s_j_all"
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r1.json",
+    "flags": "",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "off",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r1_off.json"
+    ]
+   },
+   {
+    "step": 0,
+    "version": "off.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r2.json",
+    "flags": "",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "off",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r2_off.json"
+    ]
+   },
+   {
+    "step": 1,
+    "version": "eng_rev2.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "eng_rev2",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r1_eng.json"
+    ]
+   },
+   {
+    "step": 1,
+    "version": "eng_rev2.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "eng_rev2",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r2_eng.json"
+    ]
+   },
+   {
+    "step": 2,
+    "version": "sug_rev2.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "sug_rev2",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r1_sug.json"
+    ]
+   },
+   {
+    "step": 2,
+    "version": "sug_rev2.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "sug_rev2",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r2_sug.json"
+    ]
+   },
+   {
+    "step": 3,
+    "version": "eng_rev3.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T13:24:01-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "eng_rev3",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/REPORT.md#Review 2 fixes item 1 (review 2 of t-2026-12-13-wmtm-g01-goal-engine-ab, before rev3 runs)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/r1_eng.json"
+    ]
+   },
+   {
+    "step": 3,
+    "version": "eng_rev3.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T13:24:01-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "eng_rev3",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/REPORT.md#Review 2 fixes item 1 (review 2 of t-2026-12-13-wmtm-g01-goal-engine-ab, before rev3 runs)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/r2_eng.json"
+    ]
+   },
+   {
+    "step": 4,
+    "version": "sug_rev3.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T13:24:01-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "sug_rev3",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/REPORT.md#Review 2 fixes item 1 (review 2 of t-2026-12-13-wmtm-g01-goal-engine-ab, before rev3 runs)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/r1_sug.json"
+    ]
+   },
+   {
+    "step": 4,
+    "version": "sug_rev3.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T13:24:01-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "sug_rev3",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/REPORT.md#Review 2 fixes item 1 (review 2 of t-2026-12-13-wmtm-g01-goal-engine-ab, before rev3 runs)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/r2_sug.json"
+    ]
+   },
+   {
+    "step": 5,
+    "version": "feed_store.r1",
+    "commit": "2557c13",
+    "commit_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r1",
+    "replicate_of": "feed_store",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/REPORT.md#Summary (order t-2026-12-13-wmtm-g01b-goal-engine-feed, as restated there)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01b-goal-engine-feed/r1_feed.json"
+    ]
+   },
+   {
+    "step": 5,
+    "version": "feed_store.r2",
+    "commit": "2557c13",
+    "commit_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r2",
+    "replicate_of": "feed_store",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/REPORT.md#Summary (order t-2026-12-13-wmtm-g01b-goal-engine-feed, as restated there)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01b-goal-engine-feed/r2_feed.json"
+    ]
+   },
+   {
+    "step": 6,
+    "version": "fsug_store.r1",
+    "commit": "2557c13",
+    "commit_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r1",
+    "replicate_of": "fsug_store",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/REPORT.md#Summary (order t-2026-12-13-wmtm-g01b-goal-engine-feed, as restated there)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01b-goal-engine-feed/r1_fsug.json"
+    ]
+   },
+   {
+    "step": 6,
+    "version": "fsug_store.r2",
+    "commit": "2557c13",
+    "commit_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r2",
+    "replicate_of": "fsug_store",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/REPORT.md#Summary (order t-2026-12-13-wmtm-g01b-goal-engine-feed, as restated there)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01b-goal-engine-feed/r2_fsug.json"
+    ]
+   },
+   {
+    "step": 7,
+    "version": "feed_journal.r3",
+    "commit": "08d0d60",
+    "commit_date_iso": "2026-12-13T19:32:12-07:00",
+    "result_date_iso": "2026-12-13T21:36:46-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_read_r3.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r3",
+    "replicate_of": "feed_journal",
+    "k": 4,
+    "n": 27,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_read_r3.json"
+    ]
+   },
+   {
+    "step": 7,
+    "version": "feed_journal.r4",
+    "commit": "08d0d60",
+    "commit_date_iso": "2026-12-13T19:32:12-07:00",
+    "result_date_iso": "2026-12-14T00:08:54-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/proposals_r4_summary.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r4",
+    "replicate_of": "feed_journal",
+    "k": 4,
+    "n": 27,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/proposals_r4_summary.json"
+    ]
+   },
+   {
+    "step": 8,
+    "version": "fsug_journal.r3",
+    "commit": "08d0d60",
+    "commit_date_iso": "2026-12-13T19:32:12-07:00",
+    "result_date_iso": "2026-12-13T21:36:46-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_read_r3.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r3",
+    "replicate_of": "fsug_journal",
+    "k": 4,
+    "n": 27,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_read_r3.json"
+    ]
+   },
+   {
+    "step": 8,
+    "version": "fsug_journal.r4",
+    "commit": "08d0d60",
+    "commit_date_iso": "2026-12-13T19:32:12-07:00",
+    "result_date_iso": "2026-12-14T00:08:54-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/proposals_r4_summary.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r4",
+    "replicate_of": "fsug_journal",
+    "k": 4,
+    "n": 27,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/proposals_r4_summary.json"
+    ]
+   },
+   {
+    "step": 9,
+    "version": "fix.r1",
+    "commit": "ee819c4",
+    "commit_date_iso": "2026-12-14T00:50:49-07:00",
+    "result_date_iso": "2026-12-14T03:02:40-07:00",
+    "result_file": "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/recall_engine_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal;goal_plan_markers=True;goal_closure_taskid=True",
+    "task": "t-2026-12-14-wmtm-g01c-goal-engine-closure",
+    "run": "r1",
+    "replicate_of": "fix",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "touches_some",
+     "scope_groups": [
+      "marker_cand_open"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/REPORT.md#Summary (order t-2026-12-14-wmtm-g01c-goal-engine-closure, task-id-aware closure)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-14-wmtm-g01c-goal-engine-closure/goallogs/r1_fix/proposals.jsonl"
+    ]
+   },
+   {
+    "step": 9,
+    "version": "fix.r2",
+    "commit": "ee819c4",
+    "commit_date_iso": "2026-12-14T00:50:49-07:00",
+    "result_date_iso": "2026-12-14T04:33:22-07:00",
+    "result_file": "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/recall_engine_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal;goal_plan_markers=True;goal_closure_taskid=True",
+    "task": "t-2026-12-14-wmtm-g01c-goal-engine-closure",
+    "run": "r2",
+    "replicate_of": "fix",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "touches_some",
+     "scope_groups": [
+      "marker_cand_open"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/REPORT.md#Summary (order t-2026-12-14-wmtm-g01c-goal-engine-closure, task-id-aware closure)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-14-wmtm-g01c-goal-engine-closure/goallogs/r2_fix/proposals.jsonl"
+    ]
+   },
+   {
+    "step": 10,
+    "version": "fix_ap.r3",
+    "commit": "c4adc87",
+    "commit_date_iso": "2026-12-14T05:04:42-07:00",
+    "result_date_iso": "2026-12-14T07:16:49-07:00",
+    "result_file": "experiments/t-2026-12-14-wmtm-g01c-goal-engine-closure/recall_engine_r3.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12;goal_feed_source=journal;goal_plan_markers=True;goal_closure_taskid=True",
+    "task": "t-2026-12-14-wmtm-g01c-goal-engine-closure",
+    "run": "r3",
+    "replicate_of": "",
+    "k": 0,
+    "n": 27,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": "c4adc87 (rule stated as repeat removal only; nothing said about these cases)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-14-wmtm-g01c-goal-engine-closure/goallogs/r3_fix/proposals.jsonl"
+    ]
+   }
+  ],
+  "excluded_versions": [],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "case labels = agent hand reads (27 open of 28 marker candidates; 1 not_open excluded); r4 from proposals_r4_summary.json items; g01c from goallogs proposals.jsonl item ids (derived by extractor, consistent with recall_engine_r*.json ever); report calls this an upper-bound view (g01b rev2); replicate runs rN are separate versions sharing a step (not bound to agree: worker timing, runtime-appended journal notes); 2557c13 holds the code that was in the g01b worktree at r1/r2 run time but was committed after the runs; precision verdicts (proposals_judged_r1/r2.json, judge_verdicts_r1.json) are agent/LLM-read labels on per-version proposal sets, not the same cases, so not used; top-10 Jaccard vs off is not a right/wrong outcome, not used"
+ },
+ {
+  "history": "g01-slots408",
+  "feature": "G-01",
+  "task_ids": [
+   "t-2026-12-13-wmtm-g01-goal-engine-ab",
+   "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+   "t-2026-12-14-wmtm-g01c-goal-engine-closure"
+  ],
+  "outcome_measure": "recall_r*.json recall (turns[].proposed per arm vs open_cand slots; order's method, recall_judge.py)",
+  "case_set": {
+   "code": "slots408",
+   "groups": {
+    "sampled30": 408
+   },
+   "n_cases": 408,
+   "n_conversations": 1,
+   "conversation": "m04s_j_all"
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r1.json",
+    "flags": "",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "off",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r1_off.json"
+    ]
+   },
+   {
+    "step": 0,
+    "version": "off.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r2.json",
+    "flags": "",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "off",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r2_off.json"
+    ]
+   },
+   {
+    "step": 1,
+    "version": "eng_rev2.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "eng_rev2",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_rev2_r1.json"
+    ]
+   },
+   {
+    "step": 1,
+    "version": "eng_rev2.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "eng_rev2",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r2_eng.json"
+    ]
+   },
+   {
+    "step": 2,
+    "version": "sug_rev2.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "sug_rev2",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_rev2_r1.json"
+    ]
+   },
+   {
+    "step": 2,
+    "version": "sug_rev2.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T09:19:34-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/jaccard_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "sug_rev2",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "sources": [
+     "/srv/hive-evidence/t-2026-12-13-wmtm-g01-goal-engine-ab/rev2/r2_sug.json"
+    ]
+   },
+   {
+    "step": 3,
+    "version": "eng_rev3.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T13:24:01-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "eng_rev3",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/REPORT.md#Review 2 fixes item 1 (review 2 of t-2026-12-13-wmtm-g01-goal-engine-ab, before rev3 runs)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r1.json"
+    ]
+   },
+   {
+    "step": 3,
+    "version": "eng_rev3.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T13:24:01-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "eng_rev3",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/REPORT.md#Review 2 fixes item 1 (review 2 of t-2026-12-13-wmtm-g01-goal-engine-ab, before rev3 runs)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r2.json"
+    ]
+   },
+   {
+    "step": 4,
+    "version": "sug_rev3.r1",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T13:24:01-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r1",
+    "replicate_of": "sug_rev3",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/REPORT.md#Review 2 fixes item 1 (review 2 of t-2026-12-13-wmtm-g01-goal-engine-ab, before rev3 runs)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r1.json"
+    ]
+   },
+   {
+    "step": 4,
+    "version": "sug_rev3.r2",
+    "commit": "f7513bb",
+    "commit_date_iso": "2026-12-13T01:36:10-08:00",
+    "result_date_iso": "2026-12-13T13:24:01-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0",
+    "task": "t-2026-12-13-wmtm-g01-goal-engine-ab",
+    "run": "r2",
+    "replicate_of": "sug_rev3",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/REPORT.md#Review 2 fixes item 1 (review 2 of t-2026-12-13-wmtm-g01-goal-engine-ab, before rev3 runs)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01-goal-engine-ab/rev3/recall_r2.json"
+    ]
+   },
+   {
+    "step": 5,
+    "version": "feed_store.r1",
+    "commit": "2557c13",
+    "commit_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r1",
+    "replicate_of": "feed_store",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/REPORT.md#Summary (order t-2026-12-13-wmtm-g01b-goal-engine-feed, as restated there)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r1.json"
+    ]
+   },
+   {
+    "step": 5,
+    "version": "feed_store.r2",
+    "commit": "2557c13",
+    "commit_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=False;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r2",
+    "replicate_of": "feed_store",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/REPORT.md#Summary (order t-2026-12-13-wmtm-g01b-goal-engine-feed, as restated there)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r2.json"
+    ]
+   },
+   {
+    "step": 6,
+    "version": "fsug_store.r1",
+    "commit": "2557c13",
+    "commit_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r1.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r1",
+    "replicate_of": "fsug_store",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/REPORT.md#Summary (order t-2026-12-13-wmtm-g01b-goal-engine-feed, as restated there)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r1.json"
+    ]
+   },
+   {
+    "step": 6,
+    "version": "fsug_store.r2",
+    "commit": "2557c13",
+    "commit_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_date_iso": "2026-12-13T18:55:32-07:00",
+    "result_file": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r2.json",
+    "flags": "goalchainer=True;goal_engine=v2;goal_prompt=True;speaker_map=live;speaker_self=live;goal_max_item_age_days=0;goal_feed_store=True;goal_feed_n=12",
+    "task": "t-2026-12-13-wmtm-g01b-goal-engine-feed",
+    "run": "r2",
+    "replicate_of": "fsug_store",
+    "k": 0,
+    "n": 408,
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/REPORT.md#Summary (order t-2026-12-13-wmtm-g01b-goal-engine-feed, as restated there)"
+    },
+    "granularity": "per_case",
+    "sources": [
+     "experiments/t-2026-12-13-wmtm-g01b-goal-engine-feed/recall_r2.json"
+    ]
+   }
+  ],
+  "excluded_versions": [
+   "feed_journal.r3",
+   "feed_journal.r4",
+   "fsug_journal.r3",
+   "fsug_journal.r4",
+   "fix.r1",
+   "fix.r2",
+   "fix_ap.r3"
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "case set: seeded 30 turns (rev2/judge_sample.json, seed 20261213) x marker_cand items with id-time <= turn; all scored outcomes 0 (no proposals on any sampled turn); journal-feed and g01c versions excluded: proposals present, per-slot match not recorded; replicate runs rN are separate versions sharing a step (not bound to agree: worker timing, runtime-appended journal notes); 2557c13 holds the code that was in the g01b worktree at r1/r2 run time but was committed after the runs; precision verdicts (proposals_judged_r1/r2.json, judge_verdicts_r1.json) are agent/LLM-read labels on per-version proposal sets, not the same cases, so not used; top-10 Jaccard vs off is not a right/wrong outcome, not used"
+ }
+]

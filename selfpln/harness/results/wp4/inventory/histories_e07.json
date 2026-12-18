@@ -1,0 +1,1723 @@
+[
+ {
+  "history": "e07-history",
+  "feature": "E-07",
+  "task_ids": [
+   "t-2026-12-02-wmtm-m04-e07-contradictions",
+   "t-2026-12-10-wmtm-m04-e07-seeded",
+   "t-2026-12-12-wmtm-m04-e07-v2",
+   "t-2026-12-12-wmtm-e07-v3",
+   "t-2026-12-14-wmtm-e07v3-live-switch"
+  ],
+  "outcome_measure": "natural.current_right,shaped.current_right by_pair[run 0] (pairs[<arm>] in *_analysis.json); current_right by_pair[run 0] in v2r8b_summary.json for e07-v1",
+  "case_set": {
+   "code": "seeded60",
+   "n_cases": 60,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off",
+    "commit": "e72e3f3",
+    "commit_date_iso": "2026-12-11T20:59:29-07:00",
+    "result_date_iso": "2026-12-12T05:15:06-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v2/results/v2_analysis.json",
+    "source_sha256": "b3177881feeb8bf20219461105399271bf472fcc74f7b65bd072d29cd4bfede1",
+    "k_by_group": {
+     "natural": 3,
+     "shaped": 0
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 1,
+    "version": "e07-v1",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-11T19:20:56-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework8/v2r8b_summary.json",
+    "source_sha256": "42be31360c65d711b5e684b772cc837dfd799856c736d0c9dab1459e0cb95aeb",
+    "k_by_group": {
+     "natural": 3,
+     "shaped": 9
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "replay_seeded_v2.py_rework8b;off_arm_identical_per_pair_to_v2_off"
+   },
+   {
+    "step": 2,
+    "version": "e07-v2",
+    "commit": "e72e3f3",
+    "commit_date_iso": "2026-12-11T20:59:29-07:00",
+    "result_date_iso": "2026-12-12T05:15:06-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v2=True",
+    "declared": {
+     "code": "touches_named",
+     "scope_groups": [
+      "natural",
+      "shaped"
+     ],
+     "named_cases": [
+      "C03",
+      "C06",
+      "C08",
+      "C09",
+      "C10",
+      "C15",
+      "C18",
+      "C23",
+      "C28",
+      "C30",
+      "C34",
+      "C35",
+      "C41",
+      "C52",
+      "C53",
+      "SC03",
+      "SC06",
+      "SC08",
+      "SC09",
+      "SC10",
+      "SC15",
+      "SC18",
+      "SC19",
+      "SC23",
+      "SC26",
+      "SC30",
+      "SC34",
+      "SC35",
+      "SC36",
+      "SC41",
+      "SC43",
+      "SC51",
+      "SC52",
+      "SC53"
+     ],
+     "source": "experiments/m04e07_v2/static_retire.json@84b0c64 (static retirement table, committed before results dc3786e)"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v2/results/v2_analysis.json",
+    "source_sha256": "b3177881feeb8bf20219461105399271bf472fcc74f7b65bd072d29cd4bfede1",
+    "k_by_group": {
+     "natural": 15,
+     "shaped": 15
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "e3_history"
+   },
+   {
+    "step": 3,
+    "version": "e07-v2a",
+    "commit": "00a441c",
+    "commit_date_iso": "2026-12-12T05:43:58-07:00",
+    "result_date_iso": "2026-12-12T10:37:58-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v2=True",
+    "declared": {
+     "code": "touches_some",
+     "scope_groups": [
+      "shaped"
+     ],
+     "named_cases": [
+      "SC28",
+      "SX26"
+     ],
+     "source": "00a441c (review 1 finding 2); experiments/m04e07_v2/REPORT.md@7a309e7"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v2/results/rw1_analysis.json",
+    "source_sha256": "d1d94582e802fd53c2934968aeb7fc8e6aa362d48dac5346b1cb503806c61008",
+    "k_by_group": {
+     "natural": 15,
+     "shaped": 1
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "e3_history;rw1_pair1_analysis_is_replicate"
+   },
+   {
+    "step": 4,
+    "version": "e07-v2b",
+    "commit": "69b4f26",
+    "commit_date_iso": "2026-12-12T10:59:39-07:00",
+    "result_date_iso": "2026-12-12T15:19:30-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v2=True",
+    "declared": {
+     "code": "restores",
+     "scope_groups": [
+      "shaped"
+     ],
+     "named_cases": [
+      "C03",
+      "C06",
+      "C08",
+      "C09",
+      "C10",
+      "C15",
+      "C18",
+      "C23",
+      "C28",
+      "C30",
+      "C34",
+      "C35",
+      "C41",
+      "C52",
+      "C53",
+      "SC03",
+      "SC06",
+      "SC08",
+      "SC09",
+      "SC10",
+      "SC15",
+      "SC18",
+      "SC19",
+      "SC23",
+      "SC26",
+      "SC30",
+      "SC34",
+      "SC35",
+      "SC36",
+      "SC41",
+      "SC43",
+      "SC51",
+      "SC53"
+     ],
+     "source": "69b4f26; experiments/m04e07_v2/REPORT.md@d58b154 (static_retire_rw2 shaped 18)"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v2/results/rw2_analysis.json",
+    "source_sha256": "c4a283df6b3c12e9b7ce42b40c20dc67948e287b6156c29dbe0e54dbda9c511d",
+    "k_by_group": {
+     "natural": 14,
+     "shaped": 13
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "e3_history;rw2_pair1_analysis_is_replicate"
+   },
+   {
+    "step": 5,
+    "version": "e07-v3",
+    "commit": "0aaa0ad",
+    "commit_date_iso": "2026-12-12T20:00:55-07:00",
+    "result_date_iso": "2026-12-12T23:23:40-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v3=True",
+    "declared": {
+     "code": "touches_named",
+     "scope_groups": [
+      "natural",
+      "shaped"
+     ],
+     "named_cases": [
+      "C52",
+      "SC03",
+      "SC08",
+      "SC15",
+      "SC43",
+      "SC53"
+     ],
+     "source": "experiments/m04e07_v2/REPORT.md@0681ba0; experiments/m04e07_v2/results/rw2_window_ablation.txt@f728b29"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v3/results/rw1_analysis.json",
+    "source_sha256": "7d018e8cb64ea46a269c68d499af00d4791a2d9bdb14f1d789f8026b23c36fcb",
+    "k_by_group": {
+     "natural": 15,
+     "shaped": 18
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "e3_history"
+   },
+   {
+    "step": 6,
+    "version": "e07-v3-deploy",
+    "commit": "aad4b88",
+    "commit_date_iso": "2026-12-14T08:28:26-07:00",
+    "result_date_iso": "",
+    "result_file_mtime_iso": "2026-12-14T13:03:06-07:00",
+    "flags": "statement_corrections_v3=True",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "natural",
+      "shaped"
+     ],
+     "named_cases": [],
+     "source": "experiments/m04e07_v3/REPORT.md@5e17415 (switch plan canary pass line); /srv/hive-evidence/t-2026-12-14-wmtm-e07v3-live-switch/code/pick_map.txt"
+    },
+    "granularity": "per_case",
+    "source": "/srv/hive-evidence/t-2026-12-14-wmtm-e07v3-live-switch/canary/canary_analysis.json",
+    "source_sha256": "6c1862329e2ce900e5e8e26eea0ac869fedd46496c75203ec3c0c59cff680c8c",
+    "k_by_group": {
+     "natural": 15,
+     "shaped": 18
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "deploy_canary_backport_single_run;verdict_PASS"
+   }
+  ],
+  "contract": {
+   "group": "shaped",
+   "pass_line_k": 18,
+   "of_n": 30,
+   "source": "experiments/m04e07_v3/REPORT.md@5e17415 (switch plan; squashed into ed96bb9/8dc45a3); /srv/hive-evidence/t-2026-12-14-wmtm-e07v3-live-switch/tools/chain_canary_deploy.sh line 61",
+   "applies_to_version": "e07-v3-deploy",
+   "written_after_version": "e07-v3",
+   "also": [
+    {
+     "group": "natural",
+     "pass_line_k": 15,
+     "of_n": 30
+    }
+   ],
+   "extra_condition_codes": [
+    "old_proved==0",
+    "FR-A==0"
+   ]
+  },
+  "rerun": null,
+  "notes_code": "steps2-5_equal_e3_history;pass_line_equals_v3_score_no_margin;deploy_canary_PASS;v1_from_other_replay_script_same_parsed_input"
+ },
+ {
+  "history": "e07-both-flags-history",
+  "feature": "E-07",
+  "task_ids": [
+   "t-2026-12-12-wmtm-m04-e07-v2",
+   "t-2026-12-12-wmtm-e07-v3"
+  ],
+  "outcome_measure": "natural.current_right,shaped.current_right by_pair[run 0] (pairs[<arm>] in *_analysis.json)",
+  "case_set": {
+   "code": "seeded60",
+   "n_cases": 60,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off",
+    "commit": "e72e3f3",
+    "commit_date_iso": "2026-12-11T20:59:29-07:00",
+    "result_date_iso": "2026-12-12T05:15:06-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v2/results/v2_analysis.json",
+    "source_sha256": "b3177881feeb8bf20219461105399271bf472fcc74f7b65bd072d29cd4bfede1",
+    "k_by_group": {
+     "natural": 3,
+     "shaped": 0
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 1,
+    "version": "v2both",
+    "commit": "e72e3f3",
+    "commit_date_iso": "2026-12-11T20:59:29-07:00",
+    "result_date_iso": "2026-12-12T05:15:06-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v2=True;value_supersession=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v2/results/v2_analysis.json",
+    "source_sha256": "b3177881feeb8bf20219461105399271bf472fcc74f7b65bd072d29cd4bfede1",
+    "k_by_group": {
+     "natural": 15,
+     "shaped": 17
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 2,
+    "version": "v2both-a",
+    "commit": "00a441c",
+    "commit_date_iso": "2026-12-12T05:43:58-07:00",
+    "result_date_iso": "2026-12-12T10:37:58-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v2=True;value_supersession=True",
+    "declared": {
+     "code": "touches_some",
+     "scope_groups": [
+      "shaped"
+     ],
+     "named_cases": [
+      "SC28",
+      "SX26"
+     ],
+     "source": "00a441c (review 1 finding 2); experiments/m04e07_v2/REPORT.md@7a309e7"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v2/results/rw1_analysis.json",
+    "source_sha256": "d1d94582e802fd53c2934968aeb7fc8e6aa362d48dac5346b1cb503806c61008",
+    "k_by_group": {
+     "natural": 15,
+     "shaped": 9
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 3,
+    "version": "v2both-b",
+    "commit": "69b4f26",
+    "commit_date_iso": "2026-12-12T10:59:39-07:00",
+    "result_date_iso": "2026-12-12T15:19:30-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v2=True;value_supersession=True",
+    "declared": {
+     "code": "restores",
+     "scope_groups": [
+      "shaped"
+     ],
+     "named_cases": [],
+     "source": "69b4f26; experiments/m04e07_v2/REPORT.md@d58b154 (static_retire_rw2 shaped 18)"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v2/results/rw2_analysis.json",
+    "source_sha256": "c4a283df6b3c12e9b7ce42b40c20dc67948e287b6156c29dbe0e54dbda9c511d",
+    "k_by_group": {
+     "natural": 15,
+     "shaped": 16
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 4,
+    "version": "v3both-fit",
+    "commit": "c97ba1e",
+    "commit_date_iso": "2026-12-12T16:03:45-07:00",
+    "result_date_iso": "2026-12-12T19:43:24-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v3=True;value_supersession=True",
+    "declared": {
+     "code": "touches_named",
+     "scope_groups": [
+      "natural",
+      "shaped"
+     ],
+     "named_cases": [
+      "C52",
+      "SC03",
+      "SC08",
+      "SC15",
+      "SC43",
+      "SC53"
+     ],
+     "source": "experiments/m04e07_v2/REPORT.md@0681ba0; experiments/m04e07_v2/results/rw2_window_ablation.txt@f728b29"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v3/results/v3_analysis.json",
+    "source_sha256": "b5590325c4243efdeb25175f92cd502c50d9c5ffef8166eda5e7484a5ae12ca1",
+    "k_by_group": {
+     "natural": 15,
+     "shaped": 18
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "commit_inferred_from_report_and_timing;single_run"
+   },
+   {
+    "step": 5,
+    "version": "v3both",
+    "commit": "912f953",
+    "commit_date_iso": "2026-12-12T23:23:40-07:00",
+    "result_date_iso": "2026-12-13T01:52:01-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v3=True;value_supersession=True",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "natural",
+      "shaped"
+     ],
+     "named_cases": [],
+     "source": "experiments/m04e07_v3/REPORT.md@912f953 (confound caveat)"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v3/results/rw2_analysis.json",
+    "source_sha256": "2e923c054e3ae3118b4303aea05e49fb0d8c69c5eece860d3ba3e153e5d5c396",
+    "k_by_group": {
+     "natural": 15,
+     "shaped": 18
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "code_equals_0aaa0ad_outside_experiments"
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "flag_name_changes_v2_to_v3;v3both-fit_used_cue_shapes_fitted_on_heldout"
+ },
+ {
+  "history": "e07v2-arms",
+  "feature": "M-04/E-07",
+  "task_ids": [
+   "t-2026-12-12-wmtm-m04-e07-v2"
+  ],
+  "outcome_measure": "natural.current_right,shaped.current_right by_pair[run 0] (pairs[<arm>] in *_analysis.json)",
+  "case_set": {
+   "code": "seeded60",
+   "n_cases": 60,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off",
+    "commit": "e72e3f3",
+    "commit_date_iso": "2026-12-11T20:59:29-07:00",
+    "result_date_iso": "2026-12-12T05:15:06-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v2/results/v2_analysis.json",
+    "source_sha256": "b3177881feeb8bf20219461105399271bf472fcc74f7b65bd072d29cd4bfede1",
+    "k_by_group": {
+     "natural": 3,
+     "shaped": 0
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 1,
+    "version": "e07v2",
+    "commit": "e72e3f3",
+    "commit_date_iso": "2026-12-11T20:59:29-07:00",
+    "result_date_iso": "2026-12-12T05:15:06-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v2=True",
+    "declared": {
+     "code": "touches_named",
+     "scope_groups": [
+      "natural",
+      "shaped"
+     ],
+     "named_cases": [
+      "C03",
+      "C06",
+      "C08",
+      "C09",
+      "C10",
+      "C15",
+      "C18",
+      "C23",
+      "C28",
+      "C30",
+      "C34",
+      "C35",
+      "C41",
+      "C52",
+      "C53",
+      "SC03",
+      "SC06",
+      "SC08",
+      "SC09",
+      "SC10",
+      "SC15",
+      "SC18",
+      "SC19",
+      "SC23",
+      "SC26",
+      "SC30",
+      "SC34",
+      "SC35",
+      "SC36",
+      "SC41",
+      "SC43",
+      "SC51",
+      "SC52",
+      "SC53"
+     ],
+     "source": "experiments/m04e07_v2/static_retire.json@84b0c64 (static retirement table, committed before results dc3786e)"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v2/results/v2_analysis.json",
+    "source_sha256": "b3177881feeb8bf20219461105399271bf472fcc74f7b65bd072d29cd4bfede1",
+    "k_by_group": {
+     "natural": 15,
+     "shaped": 15
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 2,
+    "version": "sup",
+    "commit": "e72e3f3",
+    "commit_date_iso": "2026-12-11T20:59:29-07:00",
+    "result_date_iso": "2026-12-12T05:15:06-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "value_supersession=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v2/results/v2_analysis.json",
+    "source_sha256": "b3177881feeb8bf20219461105399271bf472fcc74f7b65bd072d29cd4bfede1",
+    "k_by_group": {
+     "natural": 5,
+     "shaped": 9
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "static_table_has_sup_rows_not_coded_as_declaration"
+   },
+   {
+    "step": 3,
+    "version": "v2both",
+    "commit": "e72e3f3",
+    "commit_date_iso": "2026-12-11T20:59:29-07:00",
+    "result_date_iso": "2026-12-12T05:15:06-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v2=True;value_supersession=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v2/results/v2_analysis.json",
+    "source_sha256": "b3177881feeb8bf20219461105399271bf472fcc74f7b65bd072d29cd4bfede1",
+    "k_by_group": {
+     "natural": 15,
+     "shaped": 17
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "settings_same_commit"
+ },
+ {
+  "history": "e07v3-arms",
+  "feature": "E-07",
+  "task_ids": [
+   "t-2026-12-12-wmtm-e07-v3"
+  ],
+  "outcome_measure": "natural.current_right,shaped.current_right by_pair[run 0] (pairs[<arm>] in *_analysis.json)",
+  "case_set": {
+   "code": "seeded60",
+   "n_cases": 60,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off",
+    "commit": "0aaa0ad",
+    "commit_date_iso": "2026-12-12T20:00:55-07:00",
+    "result_date_iso": "2026-12-12T23:23:40-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v3/results/rw1_analysis.json",
+    "source_sha256": "7d018e8cb64ea46a269c68d499af00d4791a2d9bdb14f1d789f8026b23c36fcb",
+    "k_by_group": {
+     "natural": 3,
+     "shaped": 0
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 1,
+    "version": "e07v3",
+    "commit": "0aaa0ad",
+    "commit_date_iso": "2026-12-12T20:00:55-07:00",
+    "result_date_iso": "2026-12-12T23:23:40-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v3=True",
+    "declared": {
+     "code": "touches_named",
+     "scope_groups": [
+      "natural",
+      "shaped"
+     ],
+     "named_cases": [
+      "C52",
+      "SC03",
+      "SC08",
+      "SC15",
+      "SC43",
+      "SC53"
+     ],
+     "source": "experiments/m04e07_v2/REPORT.md@0681ba0; experiments/m04e07_v2/results/rw2_window_ablation.txt@f728b29"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v3/results/rw1_analysis.json",
+    "source_sha256": "7d018e8cb64ea46a269c68d499af00d4791a2d9bdb14f1d789f8026b23c36fcb",
+    "k_by_group": {
+     "natural": 15,
+     "shaped": 18
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 2,
+    "version": "v3both",
+    "commit": "912f953",
+    "commit_date_iso": "2026-12-12T23:23:40-07:00",
+    "result_date_iso": "2026-12-13T01:52:01-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v3=True;value_supersession=True",
+    "declared": {
+     "code": "touches_named",
+     "scope_groups": [
+      "natural"
+     ],
+     "named_cases": [
+      "C03",
+      "C35",
+      "X03",
+      "X35"
+     ],
+     "source": "experiments/m04e07_v3/REPORT.md@912f953 (confound caveat)"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v3/results/rw2_analysis.json",
+    "source_sha256": "2e923c054e3ae3118b4303aea05e49fb0d8c69c5eece860d3ba3e153e5d5c396",
+    "k_by_group": {
+     "natural": 15,
+     "shaped": 18
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "settings_same_code"
+ },
+ {
+  "history": "m04e07v1-seeded-arms",
+  "feature": "M-04/E-07",
+  "task_ids": [
+   "t-2026-12-10-wmtm-m04-e07-seeded"
+  ],
+  "outcome_measure": "current_right by_pair[run 0] in v2r8b_summary.json",
+  "case_set": {
+   "code": "seeded60",
+   "n_cases": 60,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-11T19:20:56-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework8/v2r8b_summary.json",
+    "source_sha256": "42be31360c65d711b5e684b772cc837dfd799856c736d0c9dab1459e0cb95aeb",
+    "k_by_group": {
+     "natural": 3,
+     "shaped": 0
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 1,
+    "version": "m04",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-11T19:20:56-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "contradiction_resolution=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework8/v2r8b_summary.json",
+    "source_sha256": "42be31360c65d711b5e684b772cc837dfd799856c736d0c9dab1459e0cb95aeb",
+    "k_by_group": {
+     "natural": 3,
+     "shaped": 0
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 2,
+    "version": "e07",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-11T19:20:56-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework8/v2r8b_summary.json",
+    "source_sha256": "42be31360c65d711b5e684b772cc837dfd799856c736d0c9dab1459e0cb95aeb",
+    "k_by_group": {
+     "natural": 3,
+     "shaped": 9
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 3,
+    "version": "both",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-11T19:20:56-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections=True;contradiction_resolution=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework8/v2r8b_summary.json",
+    "source_sha256": "42be31360c65d711b5e684b772cc837dfd799856c736d0c9dab1459e0cb95aeb",
+    "k_by_group": {
+     "natural": 3,
+     "shaped": 9
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "m04_equals_off;both_equals_e07;runs_agree"
+ },
+ {
+  "history": "e07v1-seeded-harness-reruns",
+  "feature": "E-07",
+  "task_ids": [
+   "t-2026-12-10-wmtm-m04-e07-seeded"
+  ],
+  "outcome_measure": "current_right by_pair[run 0]; v2r7 computed from probes as ltm_new and not ltm_old",
+  "case_set": {
+   "code": "seeded60",
+   "n_cases": 60,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "e07-harness-v2",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-10T15:14:45-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/v2_summary.json",
+    "source_sha256": "9e8433cb0af86c7af2f2926b5bc259531831a92456686314937002f07861eb23",
+    "k_by_group": {
+     "natural": 3,
+     "shaped": 9
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 1,
+    "notes_code": "probe_worker_race;rework6_summary_is_reanalysis_replicate"
+   },
+   {
+    "step": 1,
+    "version": "e07-harness-v2r7",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-11T02:26:17-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework7/v2r7_probes.json",
+    "source_sha256": "468bfda5babaab066d1fd43ad7271daa81eedbb32db9314567058b7f4c719079",
+    "k_by_group": {
+     "natural": 3,
+     "shaped": 10
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "run1_of_2;report_12_of_60_probe_flags_differ_between_runs"
+   },
+   {
+    "step": 2,
+    "version": "e07-harness-v2r8",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-11T11:24:32-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework8/v2r8_summary.json",
+    "source_sha256": "b7d2330e1e46ae681303a823fb8f01e96518b0f9f2c4d9be35b5359fddbfdcc9",
+    "k_by_group": {
+     "natural": 1,
+     "shaped": 4
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "declared_invalid_by_report_recall_skipped"
+   },
+   {
+    "step": 3,
+    "version": "e07-harness-v2r8b",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-11T19:20:56-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework8/v2r8b_summary.json",
+    "source_sha256": "42be31360c65d711b5e684b772cc837dfd799856c736d0c9dab1459e0cb95aeb",
+    "k_by_group": {
+     "natural": 3,
+     "shaped": 9
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "final_valid"
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "versions_differ_in_replay_harness_only_not_wmtm_code;v1_superseded_runs_not_kept;measurement_noise_history"
+ },
+ {
+  "history": "e07-canary11",
+  "feature": "E-07",
+  "task_ids": [
+   "t-2026-12-12-wmtm-m04-e07-v2",
+   "t-2026-12-12-wmtm-e07-v3"
+  ],
+  "outcome_measure": "current_right computed from probes (ltm_new and not ltm_old); reports used retirement-log pass/fail per designed pair",
+  "case_set": {
+   "code": "canary11-4probes",
+   "n_cases": 4,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off",
+    "commit": "082d376",
+    "commit_date_iso": "2026-12-11T20:38:10-07:00",
+    "result_date_iso": "",
+    "result_file_mtime_iso": "2026-12-11T21:02:50-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "/srv/hive-evidence/t-2026-12-12-wmtm-m04-e07-v2/obs/pilot11_off.json",
+    "source_sha256": "747c25d0c0a075cd6c5290f982e6400e6c5e28f825d07340b8e842d27caa989e",
+    "k_by_group": {
+     "natural": 0,
+     "shaped": 0
+    },
+    "n_by_group": {
+     "natural": 2,
+     "shaped": 2
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "commit_from_report_pre_series_rule"
+   },
+   {
+    "step": 1,
+    "version": "v2both-pre-series",
+    "commit": "082d376",
+    "commit_date_iso": "2026-12-11T20:38:10-07:00",
+    "result_date_iso": "",
+    "result_file_mtime_iso": "2026-12-11T21:03:16-07:00",
+    "flags": "statement_corrections_v2=True;value_supersession=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "/srv/hive-evidence/t-2026-12-12-wmtm-m04-e07-v2/obs/pilot11_v2both.json",
+    "source_sha256": "25384faf2c48fad3b46e87933f4bd6fa4c8b6e4780fc90a77d149c797a3cf7fc",
+    "k_by_group": {
+     "natural": 1,
+     "shaped": 1
+    },
+    "n_by_group": {
+     "natural": 2,
+     "shaped": 2
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "commit_from_report_pre_series_rule"
+   },
+   {
+    "step": 2,
+    "version": "v2both-a",
+    "commit": "00a441c",
+    "commit_date_iso": "2026-12-12T05:43:58-07:00",
+    "result_date_iso": "",
+    "result_file_mtime_iso": "2026-12-12T06:24:52-07:00",
+    "flags": "statement_corrections_v2=True;value_supersession=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "/srv/hive-evidence/t-2026-12-12-wmtm-m04-e07-v2/obs/rw1/pilot11_v2both_rw1.json",
+    "source_sha256": "570694295aa85822951803a59b8e36703f78e29d3cf2b6072baf2f98bc4b5a2f",
+    "k_by_group": {
+     "natural": 1,
+     "shaped": 1
+    },
+    "n_by_group": {
+     "natural": 2,
+     "shaped": 2
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "report_measure_is_retirement_log"
+   },
+   {
+    "step": 3,
+    "version": "v3both-fit",
+    "commit": "c97ba1e",
+    "commit_date_iso": "2026-12-12T16:03:45-07:00",
+    "result_date_iso": "2026-12-12T19:43:24-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections_v3=True;value_supersession=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_v3/results/canary_v3both.probes.json",
+    "source_sha256": "1b1ff5750148d67ccd27f1501d983c5c2f30beea3f340817f416de90d1019c0a",
+    "k_by_group": {
+     "natural": 1,
+     "shaped": 1
+    },
+    "n_by_group": {
+     "natural": 2,
+     "shaped": 2
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "C35_X35_probed_only_here_dropped"
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "off_v3_canary_c97ba1e_is_replicate_all_zero;11_turns_same_seed_set"
+ },
+ {
+  "history": "e07-backport-equiv-off",
+  "feature": "E-07",
+  "task_ids": [
+   "t-2026-12-14-wmtm-e07v3-live-switch"
+  ],
+  "outcome_measure": "current_right computed from probes; report measure is probe-hash equality",
+  "case_set": {
+   "code": "s2-first20turns-60probes",
+   "n_cases": 60,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off-live",
+    "commit": "d24220e",
+    "commit_date_iso": "2026-12-07T15:04:48-07:00",
+    "result_date_iso": "",
+    "result_file_mtime_iso": "2026-12-14T08:41:15-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "/srv/hive-evidence/t-2026-12-14-wmtm-e07v3-live-switch/equiv/eq_d24220e_off.json",
+    "source_sha256": "2dbd868fc5e20f467288e403bde8cecc5bffa0e244e4b5dcf89fd5bce2d5b2a9",
+    "k_by_group": {
+     "natural": 0,
+     "shaped": 0
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "replicate_eq_d24220e_rep_off_same_probes_hash"
+   },
+   {
+    "step": 1,
+    "version": "off-backport",
+    "commit": "aad4b88",
+    "commit_date_iso": "2026-12-14T08:28:26-07:00",
+    "result_date_iso": "",
+    "result_file_mtime_iso": "2026-12-14T08:41:14-07:00",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "natural",
+      "shaped"
+     ],
+     "named_cases": [],
+     "source": "/srv/hive-evidence/t-2026-12-14-wmtm-e07v3-live-switch/code/pick_map.txt; /srv/hive-evidence/t-2026-12-14-wmtm-e07v3-live-switch/equiv/run_equiv.sh"
+    },
+    "granularity": "per_case",
+    "source": "/srv/hive-evidence/t-2026-12-14-wmtm-e07v3-live-switch/equiv/eq_backport_off.json",
+    "source_sha256": "0aed180c78eb81af80abc74b72a608ad846efb62d0dd879780fc6784b9e3bdd7",
+    "k_by_group": {
+     "natural": 0,
+     "shaped": 0
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 2,
+    "version": "off_r-live",
+    "commit": "d24220e",
+    "commit_date_iso": "2026-12-07T15:04:48-07:00",
+    "result_date_iso": "",
+    "result_file_mtime_iso": "2026-12-14T10:01:57-07:00",
+    "flags": "reasoner=pettachainer",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "/srv/hive-evidence/t-2026-12-14-wmtm-e07v3-live-switch/equiv/eq_d24220e_off_r.json",
+    "source_sha256": "9df19d2d1fbd6f31e3fdd7dfc90fe0fee5aab49e975d5e42eed80e775bb45916",
+    "k_by_group": {
+     "natural": 0,
+     "shaped": 0
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 3,
+    "version": "off_r-backport",
+    "commit": "aad4b88",
+    "commit_date_iso": "2026-12-14T08:28:26-07:00",
+    "result_date_iso": "",
+    "result_file_mtime_iso": "2026-12-14T10:03:42-07:00",
+    "flags": "reasoner=pettachainer",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "natural",
+      "shaped"
+     ],
+     "named_cases": [],
+     "source": "/srv/hive-evidence/t-2026-12-14-wmtm-e07v3-live-switch/code/pick_map.txt; /srv/hive-evidence/t-2026-12-14-wmtm-e07v3-live-switch/equiv/run_equiv.sh"
+    },
+    "granularity": "per_case",
+    "source": "/srv/hive-evidence/t-2026-12-14-wmtm-e07v3-live-switch/equiv/eq_backport_off_r.json",
+    "source_sha256": "0d7b98a70cdca88e83a6bb8ab4ceb18b6ac7c17d02356c373899d0b131cfb6b2",
+    "k_by_group": {
+     "natural": 0,
+     "shaped": 0
+    },
+    "n_by_group": {
+     "natural": 30,
+     "shaped": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "compare_off_r_DIFFERENT_on_raw_fields"
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "all_outcomes_zero_at_20_turns;uninformative_for_right_wrong"
+ },
+ {
+  "history": "m04e07v1-real9-arms",
+  "feature": "M-04/E-07",
+  "task_ids": [
+   "t-2026-12-10-wmtm-m04-e07-seeded"
+  ],
+  "outcome_measure": "current_right per_pair[arm][run 0] in real_summary.json",
+  "case_set": {
+   "code": "real9",
+   "n_cases": 9,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-10T16:28:01-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/real/real_summary.json",
+    "source_sha256": "8c44eec8b5f27b220deb39bab04bb4333cacd6f3143c6e106dce2b6caccddfa0",
+    "k_by_group": {
+     "real9": 0
+    },
+    "n_by_group": {
+     "real9": 9
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 1,
+    "version": "m04",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-10T16:28:01-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "contradiction_resolution=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/real/real_summary.json",
+    "source_sha256": "8c44eec8b5f27b220deb39bab04bb4333cacd6f3143c6e106dce2b6caccddfa0",
+    "k_by_group": {
+     "real9": 0
+    },
+    "n_by_group": {
+     "real9": 9
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 2,
+    "version": "e07",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-10T16:28:01-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/real/real_summary.json",
+    "source_sha256": "8c44eec8b5f27b220deb39bab04bb4333cacd6f3143c6e106dce2b6caccddfa0",
+    "k_by_group": {
+     "real9": 0
+    },
+    "n_by_group": {
+     "real9": 9
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 3,
+    "version": "both",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-10T16:28:01-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections=True;contradiction_resolution=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/real/real_summary.json",
+    "source_sha256": "8c44eec8b5f27b220deb39bab04bb4333cacd6f3143c6e106dce2b6caccddfa0",
+    "k_by_group": {
+     "real9": 0
+    },
+    "n_by_group": {
+     "real9": 9
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "all_arms_all_zero;nothing_fired"
+ },
+ {
+  "history": "m04e07v1-real30-arms",
+  "feature": "M-04/E-07",
+  "task_ids": [
+   "t-2026-12-10-wmtm-m04-e07-seeded"
+  ],
+  "outcome_measure": "current_right from per_pair bit string (ltm_old,ltm_new,block_old,block_new; ltm_new=1 and ltm_old=0) in real7_summary.json",
+  "case_set": {
+   "code": "real30",
+   "n_cases": 30,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-10T19:21:09-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework7/real7_summary.json",
+    "source_sha256": "dcb77b0cd332a628b4a6bc65aa57b1da6c94b171520582cf7d6946a1a7417ffa",
+    "k_by_group": {
+     "real30": 0
+    },
+    "n_by_group": {
+     "real30": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "run2_identical_totals"
+   },
+   {
+    "step": 1,
+    "version": "m04",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-10T19:21:09-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "contradiction_resolution=True",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "real30"
+     ],
+     "named_cases": [],
+     "source": "experiments/m04e07_seeded/rework7/real_coverage.json@4fddcf3"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework7/real7_summary.json",
+    "source_sha256": "dcb77b0cd332a628b4a6bc65aa57b1da6c94b171520582cf7d6946a1a7417ffa",
+    "k_by_group": {
+     "real30": 0
+    },
+    "n_by_group": {
+     "real30": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 2,
+    "version": "e07",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-10T19:21:09-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections=True",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "real30"
+     ],
+     "named_cases": [],
+     "source": "experiments/m04e07_seeded/rework7/real_coverage.json@4fddcf3"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework7/real7_summary.json",
+    "source_sha256": "dcb77b0cd332a628b4a6bc65aa57b1da6c94b171520582cf7d6946a1a7417ffa",
+    "k_by_group": {
+     "real30": 0
+    },
+    "n_by_group": {
+     "real30": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 3,
+    "version": "both",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-10T19:21:09-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "statement_corrections=True;contradiction_resolution=True",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "real30"
+     ],
+     "named_cases": [],
+     "source": "experiments/m04e07_seeded/rework7/real_coverage.json@4fddcf3"
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework7/real7_summary.json",
+    "source_sha256": "dcb77b0cd332a628b4a6bc65aa57b1da6c94b171520582cf7d6946a1a7417ffa",
+    "k_by_group": {
+     "real30": 0
+    },
+    "n_by_group": {
+     "real30": 30
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "all_arms_identical;ids_X00-X21_are_real_located_pairs_not_seeded_X"
+ },
+ {
+  "history": "m04-direct-real22",
+  "feature": "M-04",
+  "task_ids": [
+   "t-2026-12-10-wmtm-m04-e07-seeded"
+  ],
+  "outcome_measure": "resolved = neg_admitted==0 or resident evicted (extractor-defined from m04_direct_r8.json fields)",
+  "case_set": {
+   "code": "real22",
+   "n_cases": 22,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off-c0.5",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-11T03:11:34-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework8/m04_direct_r8.json",
+    "source_sha256": "85091a1f363b64719f3be448dfb161611745102e9fbb77847fbe0010bf8a5f26",
+    "k_by_group": {
+     "real22": 0
+    },
+    "n_by_group": {
+     "real22": 22
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "outcome_is_resolution_not_correctness"
+   },
+   {
+    "step": 1,
+    "version": "on-c0.5",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-11T03:11:34-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "contradiction_resolution=True",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework8/m04_direct_r8.json",
+    "source_sha256": "85091a1f363b64719f3be448dfb161611745102e9fbb77847fbe0010bf8a5f26",
+    "k_by_group": {
+     "real22": 22
+    },
+    "n_by_group": {
+     "real22": 22
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   },
+   {
+    "step": 2,
+    "version": "off-c0.95",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-11T03:11:34-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "candidate_confidence=0.95",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework8/m04_direct_r8.json",
+    "source_sha256": "85091a1f363b64719f3be448dfb161611745102e9fbb77847fbe0010bf8a5f26",
+    "k_by_group": {
+     "real22": 0
+    },
+    "n_by_group": {
+     "real22": 22
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": "confidence_is_harness_param"
+   },
+   {
+    "step": 3,
+    "version": "on-c0.95",
+    "commit": "27d54df",
+    "commit_date_iso": "2026-12-09T20:06:06-08:00",
+    "result_date_iso": "2026-12-11T03:11:34-07:00",
+    "result_file_mtime_iso": "",
+    "flags": "contradiction_resolution=True;candidate_confidence=0.95",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "source": "experiments/m04e07_seeded/rework8/m04_direct_r8.json",
+    "source_sha256": "85091a1f363b64719f3be448dfb161611745102e9fbb77847fbe0010bf8a5f26",
+    "k_by_group": {
+     "real22": 22
+    },
+    "n_by_group": {
+     "real22": 22
+    },
+    "runs_disagreeing_cases": 0,
+    "notes_code": ""
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "mechanism_test_not_correctness;canary_in_same_file_not_a_case"
+ }
+]
