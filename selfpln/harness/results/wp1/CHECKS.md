@@ -8,7 +8,8 @@
 | 4 | pilot wall time reviewed before the other 11 | recorded | 8577 s (~3528 s base+asked, 14 copies ~340 s each) | 2026-12-17 23:24 |
 | 1b | E1 canary: wp1_e1_real.py, PeTTa 76ae601, ../library/lib_selfpln.metta, canary collect dir = pilot with every running[w] := base, under 2 stretch names, rule AB, 2 draws | Retest held >= 0.85; side-by-side 200 of 200; no None truth | Retest held 1.000 for all 14 changes in both modes (script, by_stretch); 112 forecasts per ledger, 0 None, confidence 0.952..0.995; side link built from new==old, all True by construction (200/200); passes True, width ratio 0.350 | 2026-12-18 01:11 |
 | 0 | determinism s-20261028 (gap 0), 2 unchanged copies | identical every turn | identical on all 120 turns (state hash + notes shown) | 2026-12-17 20:32 |
-| 1b' | E1 canary rerun, same setup, 10 draws | as 1b | 1120 questions, 0 None; running!=base entries 0; Retest held 1.000 both modes, worst 1.000, width ratio 0.353, passes True; 280 side-link forecasts per ledger | 2026-12-18 01:15 |
+| 1b' | E1 canary rerun, same setup, 10 draws | as 1b | 1120 questions, 0 None; running!=base entries 0; Retest held 1.000 both modes, worst 1.000, width ratio 0.353, passes True; 280 side-link forecasts per ledger | 2026-12-18 01:15 || 0b | determinism s-20261122 (gap 2290 turns / 17885.8 s), 2 unchanged copies | identical every turn | identical per-turn state hashes on all 120 turns, differing_turns [] (results/wp1/determinism/s-20261122.json, fedd3b8) | 2026-12-18 04:15 |
+
 
 Note on running the library: run.sh calls `swipl` from PATH; on this host it must be
 PATH=/home/openclaw/research-agent/projects/omegaclaw/local/swipl-9.3.36/bin:$PATH (without it: "swipl: not found", refused by the gate, no answers).
