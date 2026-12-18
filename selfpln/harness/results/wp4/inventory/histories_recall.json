@@ -1,0 +1,736 @@
+[
+ {
+  "history": "gap12-tests-1110",
+  "feature": "GAP-1+GAP-2",
+  "task_ids": [
+   "t-2026-11-10-wmtm-graph-recall",
+   "t-2026-11-10-wmtm-design-gap-check"
+  ],
+  "outcome_measure": "pytest pass per test id (base: FAILED lines of failing_on_base.log; b9c9d51: full_suite.log EXIT=0 with no failures; GAP tests: strict xfail on 265062e = fail)",
+  "case_set": {
+   "code": "tests/test_graph_recall.py@b9c9d51 (12 named incl. 2 params + 300 property seeds) + 2 GAP tests of tests/test_design_s12_gapcheck.py",
+   "n_cases": 314,
+   "n_conversations": 0
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "base-265062e",
+    "commit": "265062e",
+    "commit_date_iso": "2026-11-10T03:14:09+00:00",
+    "result_date_iso": "2026-11-10T20:51:59+00:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case"
+   },
+   {
+    "step": 1,
+    "version": "graph-recall-b9c9d51",
+    "commit": "b9c9d51",
+    "commit_date_iso": "2026-11-10T20:51:59+00:00",
+    "result_date_iso": "2026-11-10T20:51:59+00:00",
+    "flags": "code:graph_recall=1;code:promotes_from_depth1=1",
+    "declared": {
+     "code": "touches_named",
+     "scope_groups": [
+      "gap_xfail"
+     ],
+     "named_cases": [
+      "test_s3_3_spreading_activation_recalls_linked_cluster_without_keywords",
+      "test_s8_1_spreading_activation_follows_promotes_from"
+     ],
+     "source": "265062e:tests/test_design_s12_gapcheck.py (strict xfail markers GAP-1/GAP-2, written by the gap check before the change)"
+    },
+    "granularity": "per_case"
+   }
+  ],
+  "contract": {
+   "group": "gap_xfail",
+   "pass_line_k": 2,
+   "of_n": 2,
+   "source": "reports/t-2026-11-10-wmtm-graph-recall/REPORT.md acceptance row 1 (order criterion as restated in the report; the order file itself was not found)"
+  },
+  "rerun": null,
+  "notes_code": "new_tests/property outcomes on b9c9d51 inferred from full_suite.log EXIT=0 (log lists failures only); new tests were written together with the change, so only the 2 GAP tests count as pre-declared; base GAP outcome from the strict-xfail marker, consistent with xfailed 8 (base) -> 6 (after); parametrized EvidenceFor ids hashed (sha256[:12]) because the parameter is not a plain token",
+  "checks": [
+   {
+    "history": "gap12-tests-1110",
+    "check": "failing_on_base counts match collected test ids",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "history": "floor-replay-1110",
+  "feature": "s8.2-floor+pf-weight",
+  "task_ids": [
+   "t-2026-11-10-wmtm-graph-recall-floor-replay"
+  ],
+  "outcome_measure": "per arm config: W1+W2+W3 == 0 in the version's judge.out dict (the report's 'count rule HOLDS' / Mesto s11 W1-W3 = 0); totals rows: CORRECT of goals judged (UNCLEAR/UNJUDGED counted not correct)",
+  "case_set": {
+   "code": "20 frozen-parse notes, 6 arm configs (full|noseed x cache p3|533|f44)",
+   "n_cases": 6,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "A-265062e",
+    "commit": "265062e",
+    "commit_date_iso": "2026-11-10T03:14:09+00:00",
+    "result_date_iso": "2026-11-10T18:26:35-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case+totals_only"
+   },
+   {
+    "step": 1,
+    "version": "B-26e7769",
+    "commit": "26e7769",
+    "commit_date_iso": "2026-11-10T16:02:26-07:00",
+    "result_date_iso": "2026-11-10T18:26:35-07:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5",
+    "declared": {
+     "code": "touches_some",
+     "scope_groups": [
+      "graph-only candidates (depth-2 dropped, direct PF kept)"
+     ],
+     "named_cases": [],
+     "source": "reports/t-2026-11-10-wmtm-graph-recall/REPORT.md (floor trade-off stated before this replay)"
+    },
+    "granularity": "per_case+totals_only"
+   }
+  ],
+  "contract": null,
+  "rerun": {
+   "possible": "partial",
+   "why": "noseed arms need only the frozen caches + 20-note input; full arms also need the seed journal snapshot (77c7f485..., not in the repo)",
+   "frozen_inputs_path": "/home/openclaw/research-agent/projects/omegaclaw/frozen_parses/inputs/raw_spec_20notes.json (+ semparse caches nov5_1f1a7a6f, ppv_r1_533c2274, nov9_f44d7b74)",
+   "needs_parse_or_llm": false
+  },
+  "notes_code": "A == B on every per-turn row and every judge dict (12 arms); graph-only path never reached, so this replay cannot separate A and B; goal ids not stored per goal, so goal verdicts are totals only; arms with 0 goals (533, f44) give no totals row; B also carries b9c9d51 graph recall",
+  "checks": [
+   {
+    "history": "floor-replay-1110",
+    "check": "A and B judge dicts equal in every arm",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "history": "recall-probe-s20261111",
+  "feature": "GAP-1-recall-spread",
+  "task_ids": [
+   "t-2026-11-11-wmtm-graph-only-probe",
+   "t-2026-11-11-wmtm-recall-budget-10",
+   "t-2026-11-11-wmtm-spread-seeds-probe",
+   "t-2026-11-13-wmtm-spread-seed-sweep",
+   "t-2026-11-13-wmtm-spread-seed-default"
+  ],
+  "outcome_measure": "per (turn, planted-useful cluster of the turn's topic): cluster id in turns.jsonl 'shown' (sum = summary.json whole_run[arm].shown_useful, 'useful shown (on-topic)')",
+  "case_set": {
+   "code": "synthetic probe journal s20261111: 40 turns (kinds Q1,Q2,Q3,R2,R3) x planted-useful clusters of the turn's topic (labels: reports/t-2026-11-11-wmtm-graph-only-probe/data/labels.json)",
+   "n_cases": 304,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "A-kw-only",
+    "commit": "265062e",
+    "commit_date_iso": "2026-11-10T03:14:09+00:00",
+    "result_date_iso": "2026-11-11T02:12:58+00:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "outcome_total": 50,
+    "replicates": [
+     {
+      "source": "reports/t-2026-11-11-wmtm-recall-budget-10/results/A/turns.jsonl",
+      "source_sha256": "45854c99310960c8456c728bc253b06d3ee63b5a284598e44c850a335b2833d0",
+      "same_per_case": true
+     },
+     {
+      "source": "reports/t-2026-11-11-wmtm-spread-seeds-probe/results/A/turns.jsonl",
+      "source_sha256": "f5fac88fc8f76df4a52df259309e6774eb390546da299d0bcc63a149fbca7dc3",
+      "same_per_case": true
+     },
+     {
+      "source": "reports/t-2026-11-13-wmtm-spread-seed-sweep/results/A/turns.jsonl",
+      "source_sha256": "e2aeb450bb2ec262ecfdc488903f5d84e4b39be83428ba7bd95aa3e3e830f00d",
+      "same_per_case": true
+     },
+     {
+      "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/A/turns.jsonl",
+      "source_sha256": "05ce70cb7faea5800970637aa709fbce86f0b1336fa4428075d4a974ed3c7e4e",
+      "same_per_case": true
+     }
+    ]
+   },
+   {
+    "step": 1,
+    "version": "B-graph-top15",
+    "commit": "26e7769",
+    "commit_date_iso": "2026-11-10T16:02:26-07:00",
+    "result_date_iso": "2026-11-11T02:12:58+00:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5",
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "linked keyword-free clusters"
+     ],
+     "named_cases": [],
+     "source": "b9c9d51 / reports/t-2026-11-10-wmtm-graph-recall/REPORT.md (GAP-1)"
+    },
+    "granularity": "per_case",
+    "outcome_total": 60,
+    "replicates": [
+     {
+      "source": "reports/t-2026-11-11-wmtm-recall-budget-10/results/B/turns.jsonl",
+      "source_sha256": "6ded275d22396fcbd3513e58b81194b2dd95aa3396a9a6153fc2b987ec406661",
+      "same_per_case": true
+     }
+    ]
+   },
+   {
+    "step": 2,
+    "version": "C-budget10",
+    "commit": "207c382",
+    "commit_date_iso": "2026-11-11T05:23:41+00:00",
+    "result_date_iso": "2026-11-11T05:23:41+00:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5;recall_budget=10",
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "admissions (flooding)"
+     ],
+     "named_cases": [],
+     "source": "reports/t-2026-11-11-wmtm-recall-budget-10/REPORT.md Summary (order cites design s8.3 purpose of recall_budget)"
+    },
+    "granularity": "per_case",
+    "outcome_total": 50,
+    "replicates": [
+     {
+      "source": "reports/t-2026-11-11-wmtm-spread-seeds-probe/results/C/turns.jsonl",
+      "source_sha256": "ac1ff6fa543c4a474e9c6a8242bccc11b5930780fd61d825e108c8f438436a36",
+      "same_per_case": true
+     }
+    ]
+   },
+   {
+    "step": 3,
+    "version": "D-seeds-focus",
+    "commit": "af934da",
+    "commit_date_iso": "2026-11-11T06:00:52+00:00",
+    "result_date_iso": "2026-11-11T06:00:52+00:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5;recall_budget=10;recall_spread_seeds=focus",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "outcome_total": 67,
+    "replicates": []
+   },
+   {
+    "step": 4,
+    "version": "E-seeds-turn",
+    "commit": "af934da",
+    "commit_date_iso": "2026-11-11T06:00:52+00:00",
+    "result_date_iso": "2026-11-11T06:00:52+00:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5;recall_budget=10;recall_spread_seeds=turn",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "outcome_total": 73,
+    "replicates": [
+     {
+      "source": "reports/t-2026-11-13-wmtm-spread-seed-sweep/results/E/turns.jsonl",
+      "source_sha256": "3fd1723b7c72faae14ca1578c139a58cb91401e92bfd78b18dcecb682ae78e84",
+      "same_per_case": true
+     },
+     {
+      "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/E/turns.jsonl",
+      "source_sha256": "e6d8e90e0921f8c595d36613b2c593be2d8c1c667c87d5809fb8391a57bcaa36",
+      "same_per_case": true
+     }
+    ]
+   },
+   {
+    "step": 5,
+    "version": "F50",
+    "commit": "572982e",
+    "commit_date_iso": "2026-11-13T17:59:51+00:00",
+    "result_date_iso": "2026-11-13T17:59:51+00:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5;recall_budget=10;recall_spread_seeds=turn;recall_spread_fallback_pct=50",
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "no-match turns (Q3,R3,one Q2)"
+     ],
+     "named_cases": [],
+     "source": "reports/t-2026-11-13-wmtm-spread-seed-sweep/REPORT.md Summary ('agreed plan', fixed before the sweep)"
+    },
+    "granularity": "per_case",
+    "outcome_total": 63,
+    "replicates": [
+     {
+      "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/F50/turns.jsonl",
+      "source_sha256": "b04b68e78f9a32ceec8725d0b555678732519881b3dce3be17fd152d59b01671",
+      "same_per_case": true
+     }
+    ]
+   },
+   {
+    "step": 6,
+    "version": "F25",
+    "commit": "572982e",
+    "commit_date_iso": "2026-11-13T17:59:51+00:00",
+    "result_date_iso": "2026-11-13T17:59:51+00:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5;recall_budget=10;recall_spread_seeds=turn;recall_spread_fallback_pct=25",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "outcome_total": 74,
+    "replicates": [
+     {
+      "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/F25/turns.jsonl",
+      "source_sha256": "256a149c03631dcd6a556f10f65bbc3db816b4519feec9d00a8f266298c578c1",
+      "same_per_case": true
+     }
+    ]
+   },
+   {
+    "step": 7,
+    "version": "P10",
+    "commit": "572982e",
+    "commit_date_iso": "2026-11-13T17:59:51+00:00",
+    "result_date_iso": "2026-11-13T17:59:51+00:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5;recall_budget=10;recall_spread_seeds=turn;recall_spread_add_pct=10",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "outcome_total": 77,
+    "replicates": [
+     {
+      "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/P10/turns.jsonl",
+      "source_sha256": "cd447b5dc37b506b5c533422de74e260c5dbfe931c2a1c168a5312dd5142d561",
+      "same_per_case": true
+     },
+     {
+      "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/D/turns.jsonl",
+      "source_sha256": "efc371fb44362aef2cfd54885217a8a1d4c95cc0a6eac0d8c26763c49f2762cc",
+      "same_per_case": true
+     }
+    ]
+   },
+   {
+    "step": 8,
+    "version": "P25",
+    "commit": "572982e",
+    "commit_date_iso": "2026-11-13T17:59:51+00:00",
+    "result_date_iso": "2026-11-13T17:59:51+00:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5;recall_budget=10;recall_spread_seeds=turn;recall_spread_add_pct=25",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "outcome_total": 67,
+    "replicates": [
+     {
+      "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/P25/turns.jsonl",
+      "source_sha256": "7399c3d2cb8adac16672a270c487dc76fb7f2d810bad87895a92110bad0e4c3a",
+      "same_per_case": true
+     }
+    ]
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "journal generator seed 20261111 (sha256 5e93b344..71bd0, gitignored, regenerable); reasoner/PLN off; fixed clock; each version read from the report that first ran it, later reruns listed as replicates (spread-seeds C = flag unset; 2d071ad arms set flags explicitly; 2d071ad default arm D = replicate of P10, default flip declared no_change); B also carries b9c9d51 graph recall; C's declared aim is on admissions, not on this hit measure; flags column = effective settings relative to A (code:* = code change without a runtime flag)",
+  "checks": [
+   {
+    "history": "recall-probe-s20261111",
+    "version": "A-kw-only",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 50,
+    "summary": 50,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "A-kw-only",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-11-wmtm-recall-budget-10/results/A/turns.jsonl",
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "A-kw-only",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-11-wmtm-spread-seeds-probe/results/A/turns.jsonl",
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "A-kw-only",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-13-wmtm-spread-seed-sweep/results/A/turns.jsonl",
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "A-kw-only",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/A/turns.jsonl",
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "B-graph-top15",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 60,
+    "summary": 60,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "B-graph-top15",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-11-wmtm-recall-budget-10/results/B/turns.jsonl",
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "C-budget10",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 50,
+    "summary": 50,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "C-budget10",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-11-wmtm-spread-seeds-probe/results/C/turns.jsonl",
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "D-seeds-focus",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 67,
+    "summary": 67,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "E-seeds-turn",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 73,
+    "summary": 73,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "E-seeds-turn",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-13-wmtm-spread-seed-sweep/results/E/turns.jsonl",
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "E-seeds-turn",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/E/turns.jsonl",
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "F50",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 63,
+    "summary": 63,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "F50",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/F50/turns.jsonl",
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "F25",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 74,
+    "summary": 74,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "F25",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/F25/turns.jsonl",
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "P10",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 77,
+    "summary": 77,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "P10",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/P10/turns.jsonl",
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "P10",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/D/turns.jsonl",
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "P25",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 67,
+    "summary": 67,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261111",
+    "version": "P25",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261111/P25/turns.jsonl",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "history": "recall-probe-s20261113",
+  "feature": "GAP-1-recall-spread",
+  "task_ids": [
+   "t-2026-11-13-wmtm-spread-seed-default"
+  ],
+  "outcome_measure": "per (turn, planted-useful cluster of the turn's topic): cluster id in turns.jsonl 'shown' (sum = summary.json whole_run[arm].shown_useful, 'useful shown (on-topic)')",
+  "case_set": {
+   "code": "synthetic probe journal s20261113: 40 turns (kinds Q1,Q2,Q3,R2,R3) x planted-useful clusters of the turn's topic (labels: reports/t-2026-11-13-wmtm-spread-seed-default/data-s20261113/labels.json)",
+   "n_cases": 318,
+   "n_conversations": 1
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "A-kw-only",
+    "commit": "265062e",
+    "commit_date_iso": "2026-11-10T03:14:09+00:00",
+    "result_date_iso": "2026-11-13T18:28:13+00:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "outcome_total": 58,
+    "replicates": []
+   },
+   {
+    "step": 1,
+    "version": "E-seeds-turn",
+    "commit": "2d071ad",
+    "commit_date_iso": "2026-11-13T18:28:13+00:00",
+    "result_date_iso": "2026-11-13T18:28:13+00:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5;recall_budget=10;recall_spread_seeds=turn",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "outcome_total": 87,
+    "replicates": []
+   },
+   {
+    "step": 2,
+    "version": "F50",
+    "commit": "2d071ad",
+    "commit_date_iso": "2026-11-13T18:28:13+00:00",
+    "result_date_iso": "2026-11-13T18:28:13+00:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5;recall_budget=10;recall_spread_seeds=turn;recall_spread_fallback_pct=50",
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "no-match turns"
+     ],
+     "named_cases": [],
+     "source": "reports/t-2026-11-13-wmtm-spread-seed-sweep/REPORT.md ('agreed plan')"
+    },
+    "granularity": "per_case",
+    "outcome_total": 76,
+    "replicates": []
+   },
+   {
+    "step": 3,
+    "version": "F25",
+    "commit": "2d071ad",
+    "commit_date_iso": "2026-11-13T18:28:13+00:00",
+    "result_date_iso": "2026-11-13T18:28:13+00:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5;recall_budget=10;recall_spread_seeds=turn;recall_spread_fallback_pct=25",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "outcome_total": 76,
+    "replicates": []
+   },
+   {
+    "step": 4,
+    "version": "P10",
+    "commit": "2d071ad",
+    "commit_date_iso": "2026-11-13T18:28:13+00:00",
+    "result_date_iso": "2026-11-13T18:28:13+00:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5;recall_budget=10;recall_spread_seeds=turn;recall_spread_add_pct=10",
+    "declared": {
+     "code": "improves",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "reports/t-2026-11-13-wmtm-spread-seed-default/REPORT.md (order: P10 made default after leading on s20261111; asks if it still leads)"
+    },
+    "granularity": "per_case",
+    "outcome_total": 82,
+    "replicates": [
+     {
+      "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261113/D/turns.jsonl",
+      "source_sha256": "57f7467bd713cf9bd539a5ccfdb35558f8bfb919eb031ce1279cb9552c20e65f",
+      "same_per_case": true
+     }
+    ]
+   },
+   {
+    "step": 5,
+    "version": "P25",
+    "commit": "2d071ad",
+    "commit_date_iso": "2026-11-13T18:28:13+00:00",
+    "result_date_iso": "2026-11-13T18:28:13+00:00",
+    "flags": "code:graph_recall=1;recall_relevance_floor=0.1;code:pf_direct_weight=0.5;recall_budget=10;recall_spread_seeds=turn;recall_spread_add_pct=25",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "outcome_total": 80,
+    "replicates": []
+   }
+  ],
+  "contract": null,
+  "rerun": null,
+  "notes_code": "second synthetic journal (generator seed 20261113, sha256 0fb3fded..cfa7c, gitignored, regenerable); E..P25 ran on 2d071ad with explicit flags (their logic was built in af934da / 572982e); D (new default, no flags) = replicate of P10 (report: check_rerun_wb true); flags column = effective settings relative to A",
+  "checks": [
+   {
+    "history": "recall-probe-s20261113",
+    "version": "A-kw-only",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 58,
+    "summary": 58,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261113",
+    "version": "E-seeds-turn",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 87,
+    "summary": 87,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261113",
+    "version": "F50",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 76,
+    "summary": 76,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261113",
+    "version": "F25",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 76,
+    "summary": 76,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261113",
+    "version": "P10",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 82,
+    "summary": 82,
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261113",
+    "version": "P10",
+    "check": "replicate same per case",
+    "source": "reports/t-2026-11-13-wmtm-spread-seed-default/results-s20261113/D/turns.jsonl",
+    "ok": true
+   },
+   {
+    "history": "recall-probe-s20261113",
+    "version": "P25",
+    "check": "sum of outcomes == summary shown_useful",
+    "sum": 80,
+    "summary": 80,
+    "ok": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,151 @@
+{
+ "_about": "WP4 curation, written before any library run (see PREREG.md section 3). Structural only: which histories and versions enter Experiment 3, what each version is compared with, and declaration codes where the inventory's code does not say something checkable about these cases. Reasons are codes, no note text.",
+ "exclude_histories": {
+  "e07v1-seeded-harness-reruns": "versions differ in the replay harness only, not in the agent",
+  "e07v3-arms": "every version already enters under e07-history or e07-both-flags-history (A.2 rule 7)",
+  "m02-fresh-instance-tests": "cases (tests) written in the same commit as the version; they did not exist at step 0",
+  "m07-new-tests": "cases (tests) written in the same commit as the version; they did not exist at step 0"
+ },
+ "exclude_versions": {
+  "e07v2-arms": {
+   "e07v2": "same replay as e07-history e07-v2 (rule 7)",
+   "v2both": "same replay as e07-both-flags-history v2both (rule 7)"
+  },
+  "m04e07v1-seeded-arms": {
+   "e07": "same replay as e07-history e07-v1 (rule 7)"
+  }
+ },
+ "exclude_groups": {
+  "gap12-tests-1110": {
+   "new_tests": "tests written with the change",
+   "property": "tests written with the change"
+  }
+ },
+ "parents": {
+  "recall-probe-s20261111": {
+   "B-graph-top15": "A-kw-only",
+   "C-budget10": "B-graph-top15",
+   "D-seeds-focus": "C-budget10",
+   "E-seeds-turn": "C-budget10",
+   "F50": "E-seeds-turn",
+   "F25": "E-seeds-turn",
+   "P10": "E-seeds-turn",
+   "P25": "E-seeds-turn"
+  },
+  "recall-probe-s20261113": {
+   "E-seeds-turn": "A-kw-only",
+   "F50": "E-seeds-turn",
+   "F25": "E-seeds-turn",
+   "P10": "E-seeds-turn",
+   "P25": "E-seeds-turn"
+  },
+  "pq-stable-order": {
+   "B_stable_order": "A_off",
+   "D_stable_order_images": "B_stable_order"
+  },
+  "e07-backport-equiv-off": {
+   "off-backport": "off-live",
+   "off_r-live": "off-live",
+   "off_r-backport": "off_r-live"
+  },
+  "m04-direct-real22": {
+   "on-c0.5": "off-c0.5",
+   "off-c0.95": "off-c0.5",
+   "on-c0.95": "off-c0.95"
+  },
+  "r08-same-turn": {
+   "rw1on": "off",
+   "rw2on": "rw1on"
+  },
+  "_settings": [
+   "r02-reader",
+   "r02-countrule",
+   "p05-reader",
+   "p05-countrule",
+   "r10-reader-admitted",
+   "s1-bundle-reader75",
+   "improvise-filter-p02",
+   "m04e07v1-seeded-arms",
+   "m04e07v1-real9-arms",
+   "m04e07v1-real30-arms",
+   "e07v2-arms"
+  ],
+  "_goal": {
+   "eng_rev2": "off",
+   "sug_rev2": "eng_rev2",
+   "eng_rev3": "eng_rev2",
+   "sug_rev3": "eng_rev3",
+   "feed_store": "eng_rev3",
+   "fsug_store": "feed_store",
+   "feed_journal": "feed_store",
+   "fsug_journal": "feed_journal",
+   "fix": "feed_journal",
+   "fix_ap": "fix",
+   "off_g01c": "off"
+  },
+  "g01-open23": {
+   "eng_rev2.r1": "off_g01c.r1"
+  }
+ },
+ "declared": {
+  "recall-probe-s20261111": {
+   "C-budget10": {
+    "code": "none",
+    "why": "the declared aim was on admissions, not on this measure"
+   },
+   "B-graph-top15": {
+    "code": "improves",
+    "scope_groups": [],
+    "why": "scope given as a kind of cluster, not a case group: all groups"
+   },
+   "F50": {
+    "code": "improves",
+    "scope_groups": [
+     "Q3",
+     "R3"
+    ],
+    "why": "no-match turns are kinds Q3 and R3"
+   }
+  },
+  "recall-probe-s20261113": {
+   "F50": {
+    "code": "improves",
+    "scope_groups": [
+     "Q3",
+     "R3"
+    ],
+    "why": "no-match turns are kinds Q3 and R3"
+   }
+  },
+  "floor-replay-1110": {
+   "B-26e7769": {
+    "code": "none",
+    "why": "the stated trade-off is about graph-only candidates, not about this measure"
+   }
+  },
+  "e07-history": {
+   "e07-v2": {
+    "code": "improves",
+    "scope_groups": [
+     "natural",
+     "shaped"
+    ],
+    "why": "the named list is a static table of pairs to be retired (a prediction of gains), not a list of the only pairs to change"
+   },
+   "e07-v2b": {
+    "code": "restores",
+    "scope_groups": [
+     "shaped"
+    ],
+    "named_cases": [],
+    "why": "named list is the static table, see e07-v2"
+   }
+  }
+ },
+ "contract": {
+  "e07-history": {
+   "applies_from_step": 6,
+   "why": "pass line first written after the v3 result (switch plan), so it binds the deployed version only"
+  }
+ }
+}

@@ -1,0 +1,1007 @@
+[
+ {
+  "history": "r02-reader",
+  "feature": "R-02",
+  "task_ids": [
+   "t-2026-11-24-wmtm-r02-chaining",
+   "t-2026-11-26-wmtm-rebase-r02"
+  ],
+  "outcome_measure": "reader.json runs[run][arm].rows (strict reader pass of 75 among proved goals; report column 'reader strict /75', the order's gain measure)",
+  "case_set": {
+   "code": "reader75x5runs",
+   "n_cases": 375,
+   "n_conversations": 20,
+   "universe_source": "/srv/hive-evidence/t-2026-11-18-wmtm-clerk-ab/review3/refs/reader_expect.tsv",
+   "universe_sha256": "b3eb323ed612fe8e68f8cb0a1c3aa4c6f464d2ce716f989357427d6476691d97",
+   "n_gap_rows_per_run": 34,
+   "case_id_code": "note_timestamp_id:reader_rule_code (ids from reader table, not text)"
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "s1",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/reader.json"
+   },
+   {
+    "step": 1,
+    "version": "s1cl",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "class_links=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/reader.json"
+   },
+   {
+    "step": 2,
+    "version": "k2",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "shadow_chain_k=2",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/reader.json"
+   },
+   {
+    "step": 3,
+    "version": "k3",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "shadow_chain_k=3",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/reader.json"
+   },
+   {
+    "step": 4,
+    "version": "k2cl",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "shadow_chain_k=2;class_links=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/reader.json"
+   },
+   {
+    "step": 5,
+    "version": "k3cl",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "shadow_chain_k=3;class_links=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/reader.json"
+   },
+   {
+    "step": 6,
+    "version": "k2g",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "shadow_chain_k=2;shadow_chain_no_coref=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/reader.json"
+   },
+   {
+    "step": 7,
+    "version": "k3g",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "shadow_chain_k=3;shadow_chain_no_coref=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/reader.json"
+   },
+   {
+    "step": 8,
+    "version": "rebase-s1",
+    "commit": "6583b88",
+    "commit_date_iso": "2026-11-26T13:49:29-07:00",
+    "result_date_iso": "2026-11-26T14:04:25-07:00",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "order t-2026-11-26-wmtm-rebase-r02 (as restated in reports/t-2026-11-26-wmtm-rebase-r02/REPORT.md)"
+    },
+    "granularity": "none",
+    "result_source": "reports/t-2026-11-26-wmtm-rebase-r02/REPORT.md",
+    "unscored": true,
+    "spec_sha_equal_to_step0_runs": 5
+   },
+   {
+    "step": 9,
+    "version": "rebase-s1cl",
+    "commit": "6583b88",
+    "commit_date_iso": "2026-11-26T13:49:29-07:00",
+    "result_date_iso": "2026-11-26T14:04:25-07:00",
+    "flags": "class_links=1",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "order t-2026-11-26-wmtm-rebase-r02 (as restated in reports/t-2026-11-26-wmtm-rebase-r02/REPORT.md)"
+    },
+    "granularity": "none",
+    "result_source": "reports/t-2026-11-26-wmtm-rebase-r02/REPORT.md",
+    "unscored": true,
+    "spec_sha_equal_to_r02_s1cl_runs": 0,
+    "spec_sha_equal_to_r02_s1_runs": 5
+   }
+  ],
+  "contract": null,
+  "rerun": {
+   "possible": true,
+   "why": "steps 8-9 unscored: rebased spec.json exist, shadow (PeTTaChainer) not run on them",
+   "frozen_inputs_path": "/srv/hive-evidence/t-2026-11-26-wmtm-rebase-r02/runs/<run>/<arm>/spec.json",
+   "needs_parse_or_llm": false
+  },
+  "notes_code": [
+   "s1_spec_eq_p05_s1_spec(p05 basecheck)",
+   "s1cl_needs_S1_loader_hook_6dddd8e_absent_on_main",
+   "superseded_v1_cross_note_check_unscored",
+   "GAP_rows_cannot_pass_by_construction",
+   "base fd48815 + S1 branch 7fa69af",
+   "A0:rebase_s1_spec_eq_r02_s1=True;rebase_s1cl_spec_eq_r02_s1cl=False;rebase_s1cl_spec_eq_r02_s1=True",
+   "A1:rebase_s1_spec_eq_r02_s1=True;rebase_s1cl_spec_eq_r02_s1cl=False;rebase_s1cl_spec_eq_r02_s1=True",
+   "r1:rebase_s1_spec_eq_r02_s1=True;rebase_s1cl_spec_eq_r02_s1cl=False;rebase_s1cl_spec_eq_r02_s1=True",
+   "r2:rebase_s1_spec_eq_r02_s1=True;rebase_s1cl_spec_eq_r02_s1cl=False;rebase_s1cl_spec_eq_r02_s1=True",
+   "r3:rebase_s1_spec_eq_r02_s1=True;rebase_s1cl_spec_eq_r02_s1cl=False;rebase_s1cl_spec_eq_r02_s1=True"
+  ]
+ },
+ {
+  "history": "r02-countrule",
+  "feature": "R-02",
+  "task_ids": [
+   "t-2026-11-24-wmtm-r02-chaining",
+   "t-2026-11-26-wmtm-rebase-r02"
+  ],
+  "outcome_measure": "score.json runs[run][arm]['new_CWU?'] W field == 0 (count rule: no new wrong conclusion vs s1; the report's headline acceptance measure)",
+  "case_set": {
+   "code": "frozen_runs_A0_A1_r1_r2_r3",
+   "n_cases": 5,
+   "n_conversations": 5
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "s1",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/score.json"
+   },
+   {
+    "step": 1,
+    "version": "s1cl",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "class_links=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/score.json"
+   },
+   {
+    "step": 2,
+    "version": "k2",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "shadow_chain_k=2",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/score.json"
+   },
+   {
+    "step": 3,
+    "version": "k3",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "shadow_chain_k=3",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/score.json"
+   },
+   {
+    "step": 4,
+    "version": "k2cl",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "shadow_chain_k=2;class_links=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/score.json"
+   },
+   {
+    "step": 5,
+    "version": "k3cl",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "shadow_chain_k=3;class_links=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/score.json"
+   },
+   {
+    "step": 6,
+    "version": "k2g",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "shadow_chain_k=2;shadow_chain_no_coref=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/score.json"
+   },
+   {
+    "step": 7,
+    "version": "k3g",
+    "commit": "9dd612f",
+    "commit_date_iso": "2026-11-24T10:52:07-07:00",
+    "result_date_iso": "2026-11-24T10:52:07-07:00",
+    "flags": "shadow_chain_k=3;shadow_chain_no_coref=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-r02-chaining/score.json"
+   },
+   {
+    "step": 8,
+    "version": "rebase-s1",
+    "commit": "6583b88",
+    "commit_date_iso": "2026-11-26T13:49:29-07:00",
+    "result_date_iso": "2026-11-26T14:04:25-07:00",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "order t-2026-11-26-wmtm-rebase-r02 (as restated in reports/t-2026-11-26-wmtm-rebase-r02/REPORT.md)"
+    },
+    "granularity": "none",
+    "result_source": "reports/t-2026-11-26-wmtm-rebase-r02/REPORT.md",
+    "unscored": true,
+    "spec_sha_equal_to_step0_runs": 5
+   },
+   {
+    "step": 9,
+    "version": "rebase-s1cl",
+    "commit": "6583b88",
+    "commit_date_iso": "2026-11-26T13:49:29-07:00",
+    "result_date_iso": "2026-11-26T14:04:25-07:00",
+    "flags": "class_links=1",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "order t-2026-11-26-wmtm-rebase-r02 (as restated in reports/t-2026-11-26-wmtm-rebase-r02/REPORT.md)"
+    },
+    "granularity": "none",
+    "result_source": "reports/t-2026-11-26-wmtm-rebase-r02/REPORT.md",
+    "unscored": true,
+    "spec_sha_equal_to_r02_s1cl_runs": 0,
+    "spec_sha_equal_to_r02_s1_runs": 5
+   }
+  ],
+  "contract": {
+   "group": "runs",
+   "pass_line_k": 5,
+   "of_n": 5,
+   "source": "order t-2026-11-24-wmtm-r02-chaining count rule (no new W), as restated in reports/t-2026-11-24-wmtm-r02-chaining/REPORT.md; order file not found locally"
+  },
+  "rerun": {
+   "possible": true,
+   "why": "steps 8-9 unscored (spec only)",
+   "frozen_inputs_path": "/srv/hive-evidence/t-2026-11-26-wmtm-rebase-r02/runs",
+   "needs_parse_or_llm": false
+  },
+  "notes_code": [
+   "per-conclusion verdict file in evidence holds goal atoms: not read",
+   "failing_WU.tsv lists failing conclusion ids by arm (ids only)"
+  ]
+ },
+ {
+  "history": "p05-reader",
+  "feature": "P-05",
+  "task_ids": [
+   "t-2026-11-24-wmtm-p05-questions-goals",
+   "t-2026-11-27-wmtm-rebase-p05"
+  ],
+  "outcome_measure": "reader.json runs[run][arm].rows (reader pass of 75 among proved goals; report column 'reader proved /75')",
+  "case_set": {
+   "code": "reader75x5runs",
+   "n_cases": 375,
+   "n_conversations": 20,
+   "universe_source": "/srv/hive-evidence/t-2026-11-18-wmtm-clerk-ab/review3/refs/reader_expect.tsv",
+   "universe_sha256": "b3eb323ed612fe8e68f8cb0a1c3aa4c6f464d2ce716f989357427d6476691d97",
+   "n_gap_rows_per_run": 34,
+   "case_id_code": "note_timestamp_id:reader_rule_code (ids from reader table, not text)"
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "s1",
+    "commit": "1c42c1b",
+    "commit_date_iso": "2026-11-24T11:45:52-07:00",
+    "result_date_iso": "2026-11-24T11:45:52-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-p05-questions-goals/reader.json"
+   },
+   {
+    "step": 1,
+    "version": "q",
+    "commit": "1c42c1b",
+    "commit_date_iso": "2026-11-24T11:45:52-07:00",
+    "result_date_iso": "2026-11-24T11:45:52-07:00",
+    "flags": "shadow_question_goals=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-p05-questions-goals/reader.json"
+   },
+   {
+    "step": 2,
+    "version": "rebase-q",
+    "commit": "1ab2661",
+    "commit_date_iso": "2026-11-26T19:16:10-07:00",
+    "result_date_iso": "2026-11-26T19:26:37-07:00",
+    "flags": "shadow_question_goals=1",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "order t-2026-11-27-wmtm-rebase-p05 (as restated in reports/t-2026-11-27-wmtm-rebase-p05/REPORT.md)"
+    },
+    "granularity": "none",
+    "result_source": "reports/t-2026-11-27-wmtm-rebase-p05/REPORT.md",
+    "unscored": true,
+    "spec_sha_equal_to_p05_q_runs": 5,
+    "rebased_s1_spec_equal_runs": 5
+   }
+  ],
+  "contract": null,
+  "rerun": {
+   "possible": true,
+   "why": "rebase-q unscored: spec.json only",
+   "frozen_inputs_path": "/srv/hive-evidence/t-2026-11-27-wmtm-rebase-p05/R_runs",
+   "needs_parse_or_llm": false
+  },
+  "notes_code": [
+   "0_parsed_questions_in_frozen_runs",
+   "q_goals_eq_s1_goals",
+   "s1_spec_eq_r02_s1(basecheck)",
+   "A0/s1:rebased_spec_eq_p05_s1=True",
+   "A0/q:rebased_spec_eq_p05_q=True",
+   "A1/s1:rebased_spec_eq_p05_s1=True",
+   "A1/q:rebased_spec_eq_p05_q=True",
+   "r1/s1:rebased_spec_eq_p05_s1=True",
+   "r1/q:rebased_spec_eq_p05_q=True",
+   "r2/s1:rebased_spec_eq_p05_s1=True",
+   "r2/q:rebased_spec_eq_p05_q=True",
+   "r3/s1:rebased_spec_eq_p05_s1=True",
+   "r3/q:rebased_spec_eq_p05_q=True"
+  ]
+ },
+ {
+  "history": "p05-countrule",
+  "feature": "P-05",
+  "task_ids": [
+   "t-2026-11-24-wmtm-p05-questions-goals",
+   "t-2026-11-27-wmtm-rebase-p05"
+  ],
+  "outcome_measure": "score.json runs[run][arm]['new_CWU?'] W field == 0 (count rule)",
+  "case_set": {
+   "code": "frozen_runs_A0_A1_r1_r2_r3",
+   "n_cases": 5,
+   "n_conversations": 5
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "s1",
+    "commit": "1c42c1b",
+    "commit_date_iso": "2026-11-24T11:45:52-07:00",
+    "result_date_iso": "2026-11-24T11:45:52-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-p05-questions-goals/score.json"
+   },
+   {
+    "step": 1,
+    "version": "q",
+    "commit": "1c42c1b",
+    "commit_date_iso": "2026-11-24T11:45:52-07:00",
+    "result_date_iso": "2026-11-24T11:45:52-07:00",
+    "flags": "shadow_question_goals=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-p05-questions-goals/score.json"
+   },
+   {
+    "step": 2,
+    "version": "rebase-q",
+    "commit": "1ab2661",
+    "commit_date_iso": "2026-11-26T19:16:10-07:00",
+    "result_date_iso": "2026-11-26T19:26:37-07:00",
+    "flags": "shadow_question_goals=1",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "order t-2026-11-27-wmtm-rebase-p05 (as restated in reports/t-2026-11-27-wmtm-rebase-p05/REPORT.md)"
+    },
+    "granularity": "none",
+    "result_source": "reports/t-2026-11-27-wmtm-rebase-p05/REPORT.md",
+    "unscored": true,
+    "spec_sha_equal_to_p05_q_runs": 5,
+    "rebased_s1_spec_equal_runs": 5
+   }
+  ],
+  "contract": {
+   "group": "runs",
+   "pass_line_k": 5,
+   "of_n": 5,
+   "source": "order t-2026-11-24-wmtm-p05-questions-goals count rule, as restated in reports/t-2026-11-24-wmtm-p05-questions-goals/REPORT.md; order file not found locally"
+  },
+  "rerun": {
+   "possible": true,
+   "why": "rebase-q unscored",
+   "frozen_inputs_path": "/srv/hive-evidence/t-2026-11-27-wmtm-rebase-p05/R_runs",
+   "needs_parse_or_llm": false
+  },
+  "notes_code": [
+   "count_rule_trivial:0_new_goals"
+  ]
+ },
+ {
+  "history": "r10-reader-admitted",
+  "feature": "R-10",
+  "task_ids": [
+   "t-2026-11-24-wmtm-p05-questions-goals",
+   "t-2026-11-27-wmtm-rebase-p05"
+  ],
+  "outcome_measure": "reader.json runs[run][arm].rows_admitted (reader rows among ADMITTED goals; report column 'reader admitted /75'). The report's own trade-off measure is score.json base_admitted_dropped_CWU? / admitted_CWU? (counts only; per-conclusion verdicts not committed)",
+  "case_set": {
+   "code": "reader75x5runs",
+   "n_cases": 375,
+   "n_conversations": 20,
+   "universe_source": "/srv/hive-evidence/t-2026-11-18-wmtm-clerk-ab/review3/refs/reader_expect.tsv",
+   "universe_sha256": "b3eb323ed612fe8e68f8cb0a1c3aa4c6f464d2ce716f989357427d6476691d97",
+   "n_gap_rows_per_run": 34,
+   "case_id_code": "note_timestamp_id:reader_rule_code (ids from reader table, not text)"
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "s1",
+    "commit": "1c42c1b",
+    "commit_date_iso": "2026-11-24T11:45:52-07:00",
+    "result_date_iso": "2026-11-24T11:45:52-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-p05-questions-goals/reader.json"
+   },
+   {
+    "step": 1,
+    "version": "f075",
+    "commit": "1c42c1b",
+    "commit_date_iso": "2026-11-24T11:45:52-07:00",
+    "result_date_iso": "2026-11-24T11:45:52-07:00",
+    "flags": "reasoner_conf_floor=0.75",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-p05-questions-goals/reader.json"
+   },
+   {
+    "step": 2,
+    "version": "f089",
+    "commit": "1c42c1b",
+    "commit_date_iso": "2026-11-24T11:45:52-07:00",
+    "result_date_iso": "2026-11-24T11:45:52-07:00",
+    "flags": "reasoner_conf_floor=0.89",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-p05-questions-goals/reader.json"
+   },
+   {
+    "step": 3,
+    "version": "f095",
+    "commit": "1c42c1b",
+    "commit_date_iso": "2026-11-24T11:45:52-07:00",
+    "result_date_iso": "2026-11-24T11:45:52-07:00",
+    "flags": "reasoner_conf_floor=0.95",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-p05-questions-goals/reader.json"
+   },
+   {
+    "step": 4,
+    "version": "qf075",
+    "commit": "1c42c1b",
+    "commit_date_iso": "2026-11-24T11:45:52-07:00",
+    "result_date_iso": "2026-11-24T11:45:52-07:00",
+    "flags": "shadow_question_goals=1;reasoner_conf_floor=0.75",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-p05-questions-goals/reader.json"
+   },
+   {
+    "step": 5,
+    "version": "qf089",
+    "commit": "1c42c1b",
+    "commit_date_iso": "2026-11-24T11:45:52-07:00",
+    "result_date_iso": "2026-11-24T11:45:52-07:00",
+    "flags": "shadow_question_goals=1;reasoner_conf_floor=0.89",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-p05-questions-goals/reader.json"
+   },
+   {
+    "step": 6,
+    "version": "qf095",
+    "commit": "1c42c1b",
+    "commit_date_iso": "2026-11-24T11:45:52-07:00",
+    "result_date_iso": "2026-11-24T11:45:52-07:00",
+    "flags": "shadow_question_goals=1;reasoner_conf_floor=0.95",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "reports/t-2026-11-24-wmtm-p05-questions-goals/reader.json"
+   },
+   {
+    "step": 7,
+    "version": "rebase-floor",
+    "commit": "1ab2661",
+    "commit_date_iso": "2026-11-26T19:16:10-07:00",
+    "result_date_iso": "2026-11-26T19:26:37-07:00",
+    "flags": "",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "order t-2026-11-27-wmtm-rebase-p05 (as restated in reports/t-2026-11-27-wmtm-rebase-p05/REPORT.md)"
+    },
+    "granularity": "none",
+    "result_source": "reports/t-2026-11-27-wmtm-rebase-p05/REPORT.md",
+    "unscored": true,
+    "note_code": "floor hunk patch-identical; floor=0 path unchanged"
+   }
+  ],
+  "contract": null,
+  "rerun": {
+   "possible": true,
+   "why": "floor is admission-side: admit.json per run in evidence; rerun = pc_admit.load_candidates (wmtm code), no parse",
+   "frozen_inputs_path": "/srv/hive-evidence/t-2026-11-24-wmtm-p05-questions-goals/runs/<run>/s1/admit.json",
+   "needs_parse_or_llm": false
+  },
+  "notes_code": [
+   "qf arms read the q run dir; q adds 0 goals so qfNNN == fNNN expected",
+   "floor values chosen from observed confidence tiers (same report as results)"
+  ]
+ },
+ {
+  "history": "p01-classlinks",
+  "feature": "P-01",
+  "task_ids": [
+   "t-2026-11-24-wmtm-p01-class-links",
+   "t-2026-11-26-wmtm-p01a-individual-class-links",
+   "t-2026-11-30-wmtm-rebase-p01a"
+  ],
+  "outcome_measure": "report table column 'reader /75' per run (Clerk A/B goals_arm path; flag on = off because goal sets are equal). Reports' acceptance = count rule + gain; 0 new goals in every arm",
+  "case_set": {
+   "code": "reader75x5runs_totals",
+   "n_cases": 375,
+   "n_conversations": 20
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off",
+    "commit": "b14f9ef",
+    "commit_date_iso": "2026-11-24T07:23:35-07:00",
+    "result_date_iso": "2026-11-24T07:23:35-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "totals_only",
+    "result_source": "reports/t-2026-11-24-wmtm-p01-class-links/REPORT.md",
+    "goals_on_eq_off_runs": 5
+   },
+   {
+    "step": 1,
+    "version": "cl",
+    "commit": "b14f9ef",
+    "commit_date_iso": "2026-11-24T07:23:35-07:00",
+    "result_date_iso": "2026-11-24T07:23:35-07:00",
+    "flags": "class_links=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "totals_only",
+    "result_source": "reports/t-2026-11-24-wmtm-p01-class-links/REPORT.md",
+    "goals_on_eq_off_runs": 5
+   },
+   {
+    "step": 2,
+    "version": "cl+id",
+    "commit": "a22e483",
+    "commit_date_iso": "2026-11-26T22:50:26-07:00",
+    "result_date_iso": "",
+    "flags": "class_links=1;class_links_identity=1",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "totals_only",
+    "result_source": "/srv/hive-evidence/t-2026-11-26-wmtm-p01a-individual-class-links/REPORT.md",
+    "result_file_mtime_iso": "2026-11-26T22:50:26-07:00",
+    "goals_on_eq_off_runs": 5
+   },
+   {
+    "step": 3,
+    "version": "cl+id-rebased",
+    "commit": "881d93e",
+    "commit_date_iso": "2026-11-30T12:51:46-07:00",
+    "result_date_iso": "2026-11-30T12:58:17-07:00",
+    "flags": "class_links=1;class_links_identity=1",
+    "declared": {
+     "code": "no_change",
+     "scope_groups": [
+      "all"
+     ],
+     "named_cases": [],
+     "source": "order t-2026-11-30-wmtm-rebase-p01a (as restated in reports/t-2026-11-30-wmtm-rebase-p01a/REPORT.md)"
+    },
+    "granularity": "none",
+    "result_source": "reports/t-2026-11-30-wmtm-rebase-p01a/REPORT.md",
+    "unscored": true,
+    "note_code": "canary goals byte-equal cl, 0 new goals (basecheck)"
+   }
+  ],
+  "contract": null,
+  "rerun": {
+   "possible": true,
+   "why": "per-case reader rows can be recomputed from the frozen goal files (off/on) with the Clerk A/B reader method (needs doc-order from frozen parsed files, read only); rows for r1-r3 off already in clerk-ab a1varload/reader.json",
+   "frozen_inputs_path": "/srv/hive-evidence/t-2026-11-24-wmtm-p01-class-links/goals/goals-<run>.<off|on>.jsonl",
+   "needs_parse_or_llm": false
+  },
+  "notes_code": [
+   "step0/step1 totals are archived Clerk A/B scores carried over (goal sets equal)",
+   "p01a rev1 8de2dd9 == rev2 a22e483 on recompute (byte-identical): one version",
+   "p01a gated k2 arm: 0 goals off and on (not an outcome measure)",
+   "per-case class_links off/on under shadow proving exists as r02-reader steps 0/1 (s1/s1cl)",
+   "P-01 code also exists as 45fa6a8 (rebased under S1/R-02/P-05 branches)",
+   "p01_on_eq_off_runs=5/5",
+   "p01a_on_eq_off_runs=5/5"
+  ]
+ },
+ {
+  "history": "r08-same-turn",
+  "feature": "R-08",
+  "task_ids": [
+   "t-2026-12-14-wmtm-r08-same-turn-conclusions"
+  ],
+  "outcome_measure": "evidence <arm>.json r08_derived[id].lag_admit == 0 (admitted on the turn derived; report 'admit on-time', rw4 do1_timing_table.admit_on_time)",
+  "case_set": {
+   "code": "derived_ids_per_idset",
+   "n_cases": 583,
+   "n_conversations": 1,
+   "idsets": {
+    "idsetA": 292,
+    "idsetB": 291
+   },
+   "arm_to_idset": {
+    "rw1_off_a": "idsetA",
+    "rw1_off_b": "idsetB",
+    "rw1_on_a": "idsetA",
+    "rw1_on_b": "idsetB",
+    "rw2_on_b": "idsetB",
+    "rw2_on_a": "idsetB"
+   },
+   "conversation_code": "one S2 interaction replay (t-2026-12-02-wmtm-s2-interactions); conversation column = deriving turn index"
+  },
+  "versions": [
+   {
+    "step": 0,
+    "version": "off",
+    "commit": "83a1654",
+    "commit_date_iso": "2026-12-14T13:54:40-07:00",
+    "result_date_iso": "2026-12-14T17:18:33-07:00",
+    "flags": "",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "experiments/t-2026-12-14-wmtm-r08-same-turn-conclusions/results/rw1/lag_off_a.json",
+    "arms": [
+     "rw1_off_a",
+     "rw1_off_b"
+    ]
+   },
+   {
+    "step": 1,
+    "version": "rw1on",
+    "commit": "83a1654",
+    "commit_date_iso": "2026-12-14T13:54:40-07:00",
+    "result_date_iso": "2026-12-14T17:18:33-07:00",
+    "flags": "same_turn_reasoning=1;same_turn_wait_s=3.0",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "experiments/t-2026-12-14-wmtm-r08-same-turn-conclusions/results/rw1/lag_on_a.json",
+    "arms": [
+     "rw1_on_a",
+     "rw1_on_b"
+    ],
+    "code_commits": [
+     "bdf0e3c",
+     "83a1654"
+    ]
+   },
+   {
+    "step": 2,
+    "version": "rw2on",
+    "commit": "b9e2206",
+    "commit_date_iso": "2026-12-14T17:54:06-07:00",
+    "result_date_iso": "2026-12-14T19:44:51-07:00",
+    "flags": "same_turn_reasoning=1;same_turn_wait_s=3.0",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "experiments/t-2026-12-14-wmtm-r08-same-turn-conclusions/results/rw2/lag_rw2_on_b.json",
+    "arms": [
+     "rw2_on_b"
+    ],
+    "code_commits": [
+     "7f92db6",
+     "b9e2206"
+    ]
+   },
+   {
+    "step": 2,
+    "version": "rw2on.rep",
+    "commit": "b9e2206",
+    "commit_date_iso": "2026-12-14T17:54:06-07:00",
+    "result_date_iso": "2026-12-14T19:44:51-07:00",
+    "flags": "same_turn_reasoning=1;same_turn_wait_s=3.0",
+    "declared": {
+     "code": "none",
+     "scope_groups": [],
+     "named_cases": [],
+     "source": ""
+    },
+    "granularity": "per_case",
+    "result_source": "experiments/t-2026-12-14-wmtm-r08-same-turn-conclusions/results/rw2/lag_rw2_on_a.json",
+    "arms": [
+     "rw2_on_a"
+    ],
+    "replicate_of": "rw2on"
+   }
+  ],
+  "contract": {
+   "group": "idsetA",
+   "pass_line_k": 30,
+   "of_n": 292,
+   "per_group": [
+    {
+     "group": "idsetA",
+     "pass_line_k": 30,
+     "of_n": 292
+    },
+    {
+     "group": "idsetB",
+     "pass_line_k": 30,
+     "of_n": 291
+    }
+   ],
+   "rule_code": "on_time_admission_must_rise_ge_10pct_vs_off(off=0) AND p95_turn_time_rise_le_3s",
+   "source": "order drop rule 'as written', restated in experiments/t-2026-12-14-wmtm-r08-same-turn-conclusions/REPORT_rw1.md; order file not found locally"
+  },
+  "rerun": null,
+  "notes_code": [
+   "all outcomes 0 in every arm (270/270 same-turn passes killed at the 3 s cap)",
+   "off_a/off_b and rw2_on_a/rw2_on_b are replicate runs; derived-id sets differ between some replicates",
+   "early arms full1(off) vs full_on60(wait 60 s, Do-2 patch) not on the same cases: ids 295/318, shared 33; excluded",
+   "pilot runs (3 turns) excluded",
+   "p95 latency is the second contract criterion (not per case)",
+   "evidence arm files also hold turn text fields: only r08_derived read",
+   "rw1_off_a:idsetA:n=292=do1;on_time=0=do1",
+   "rw1_off_b:idsetB:n=291=do1;on_time=0=do1",
+   "rw1_on_a:idsetA:n=292=do1;on_time=0=do1",
+   "rw1_on_b:idsetB:n=291=do1;on_time=0=do1",
+   "rw2_on_b:idsetB:n=291=do1;on_time=0=do1",
+   "rw2_on_a:idsetB:n=291=do1;on_time=0=do1"
+  ]
+ }
+]

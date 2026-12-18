@@ -1,0 +1,677 @@
+{
+ "histories": [
+  {
+   "history": "s1-bundle-reader75",
+   "feature": "S1 (R-01/R-11, R-12, P-03, P-01)",
+   "task_ids": [
+    "t-2026-11-24-wmtm-s1-shadow-bundle"
+   ],
+   "outcome_measure": "reader_of_75 (strict Clerk A/B reader pass: non-GAP (note, rule) pair present among proved goals); per-case rows = 75 reader_expect rows x 5 frozen parse runs",
+   "case_set": {
+    "code": "clerk-ab-reader75 x parse runs A0,A1,r1,r2,r3",
+    "n_cases": 375,
+    "n_conversations": 5
+   },
+   "versions": [
+    {
+     "step": 0,
+     "version": "off",
+     "commit": "6dddd8e",
+     "commit_date_iso": "2026-11-24T08:35:43-07:00",
+     "result_date_iso": "2026-11-24T08:35:43-07:00",
+     "flags": "",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 1,
+     "version": "xr",
+     "commit": "6dddd8e",
+     "commit_date_iso": "2026-11-24T08:35:43-07:00",
+     "result_date_iso": "2026-11-24T08:35:43-07:00",
+     "flags": "shadow_extra_rules=True",
+     "declared": {
+      "code": "improves",
+      "scope_groups": [
+       "reader75"
+      ],
+      "named_cases": [],
+      "source": "reports/t-2026-11-17-wmtm-extra-rules-v2/REPORT.md"
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 2,
+     "version": "ni",
+     "commit": "6dddd8e",
+     "commit_date_iso": "2026-11-24T08:35:43-07:00",
+     "result_date_iso": "2026-11-24T08:35:43-07:00",
+     "flags": "shadow_note_impl_goals=True",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 3,
+     "version": "lr",
+     "commit": "6dddd8e",
+     "commit_date_iso": "2026-11-24T08:35:43-07:00",
+     "result_date_iso": "2026-11-24T08:35:43-07:00",
+     "flags": "shadow_label_replace=True",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 4,
+     "version": "cl",
+     "commit": "6dddd8e",
+     "commit_date_iso": "2026-11-24T08:35:43-07:00",
+     "result_date_iso": "2026-11-24T08:35:43-07:00",
+     "flags": "class_links=True",
+     "declared": {
+      "code": "no_change",
+      "scope_groups": [
+       "reader75"
+      ],
+      "named_cases": [],
+      "source": "reports/t-2026-11-24-wmtm-p01-class-links/REPORT.md"
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 5,
+     "version": "all",
+     "commit": "6dddd8e",
+     "commit_date_iso": "2026-11-24T08:35:43-07:00",
+     "result_date_iso": "2026-11-24T08:35:43-07:00",
+     "flags": "class_links=True;shadow_extra_rules=True;shadow_label_replace=True;shadow_note_impl_goals=True",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    }
+   ],
+   "contract": null,
+   "rerun": null,
+   "notes_code": "all arms one commit 6dddd8e (flags differ); off spec byte-identical to base fd48815 (basecheck); xr prior claim used the sentence upper-bound method, not strict; count rule (new W=0) is the other acceptance, not per-case; reader_expect.tsv read for id columns only; per-row sum vs reader_of_75: ok"
+  },
+  {
+   "history": "s12-s2all",
+   "feature": "S2 (M-02,M-03/M-11,M-04/E-07,M-05,M-06,M-07,M-09,M-12)",
+   "task_ids": [
+    "t-2026-12-02-wmtm-s2-exit-check"
+   ],
+   "outcome_measure": "pytest status of tests/test_design_s12_gapcheck.py (PASSED/XPASS=1, FAILED/XFAIL=0, SKIPPED dropped)",
+   "case_set": {
+    "code": "design-s12-gapcheck tests",
+    "n_cases": 25,
+    "n_conversations": 0
+   },
+   "versions": [
+    {
+     "step": 0,
+     "version": "defaults",
+     "commit": "7ca6109",
+     "commit_date_iso": "2026-12-02T08:26:12-07:00",
+     "result_date_iso": "2026-12-02T08:55:16-07:00",
+     "flags": "",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 1,
+     "version": "s2_all",
+     "commit": "7ca6109",
+     "commit_date_iso": "2026-12-02T08:26:12-07:00",
+     "result_date_iso": "2026-12-02T08:55:16-07:00",
+     "flags": "attention_rescale_limit=1000.0;bounded_stimulus=True;composite_eviction=True;contradiction_penalty=0.5;contradiction_recalled_confidence=0.8;contradiction_resolution=True;derived_eviction_penalty=1.5;eviction_min_utility=2.0;eviction_weights=0.4,0.4,0.2;eviction_writeback=True;forget_one_rule=True;forgetting_log_max=500;promotion_min_age=20;promotion_min_utility=5.0;recall_lti_cap=8.0;recall_lti_weight=0.1;recall_semantic=True;recall_semantic_min_sim=0.6;statement_corrections=True;stimulus_max=10.0;usefulness_signal=True;utility_age_penalty=0.02;utility_display_weight=0.0;utility_half_life=20.0;writeback_lti=True;writeback_min_age=10;writeback_min_utility=3.0",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    }
+   ],
+   "contract": null,
+   "rerun": null,
+   "notes_code": "both arms at branch 7ca6109 (main 6564c90 + local merges m06/m12); s2_all flags from configs/s2_all.json; single/pair-flag bisect arms on the 4 failing tests (obs/bisect_*.txt) not included; s2-interactions fix (e879acd) reported only as totals on a changed test file, not added as a step"
+  },
+  {
+   "history": "pqc-kbcache-answers",
+   "feature": "S1-prequery (shadow_kb_cache)",
+   "task_ids": [
+    "t-2026-12-01-wmtm-prequery-cache",
+    "t-2026-12-02-wmtm-prequery-cache-v2"
+   ],
+   "outcome_measure": "answers identical to the same run's cache-off arm (qsha, status ok); the report's headline target prequery_s<=12 is a latency goal, met by 0 runs in every arm",
+   "case_set": {
+    "code": "captured live specs c22128-c22133",
+    "n_cases": 5,
+    "n_conversations": 0
+   },
+   "versions": [
+    {
+     "step": 0,
+     "version": "off",
+     "commit": "b672e97",
+     "commit_date_iso": "2026-12-01T12:30:18-07:00",
+     "result_date_iso": "2026-12-01T12:32:36-07:00",
+     "flags": "",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 1,
+     "version": "kbcache_v1",
+     "commit": "3b712ee",
+     "commit_date_iso": "2026-12-01T11:47:28-07:00",
+     "result_date_iso": "2026-12-01T12:13:08-07:00",
+     "flags": "shadow_kb_cache=True",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 2,
+     "version": "kbcache_gcfix",
+     "commit": "b672e97",
+     "commit_date_iso": "2026-12-01T12:30:18-07:00",
+     "result_date_iso": "2026-12-01T12:32:36-07:00",
+     "flags": "shadow_kb_cache=True",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    }
+   ],
+   "contract": null,
+   "rerun": null,
+   "notes_code": "step0 rows are the reference arm (outcome = status ok); step1 ran 4 specs, step2 5 specs; ab_live2 ran before commit b672e97 was recorded (working tree); v2 task added no run"
+  },
+  {
+   "history": "pq-note-image",
+   "feature": "S1-prequery (shadow_kb_note_image)",
+   "task_ids": [
+    "t-2026-12-02-wmtm-prequery-note-diff-v2"
+   ],
+   "outcome_measure": "identical_strict: qsha_strict (proof strings and STV) equal to the off arm, status ok",
+   "case_set": {
+    "code": "24 captured live cycles x S1 off/on",
+    "n_cases": 48,
+    "n_conversations": 0
+   },
+   "versions": [
+    {
+     "step": 0,
+     "version": "off",
+     "commit": "2aa5498",
+     "commit_date_iso": "2026-12-01T23:15:37-07:00",
+     "result_date_iso": "2026-12-02T03:56:33-07:00",
+     "flags": "",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 1,
+     "version": "kbcache",
+     "commit": "2aa5498",
+     "commit_date_iso": "2026-12-01T23:15:37-07:00",
+     "result_date_iso": "2026-12-02T03:56:33-07:00",
+     "flags": "shadow_kb_cache=True",
+     "declared": {
+      "code": "no_change",
+      "scope_groups": [
+       "s1_0",
+       "s1_1"
+      ],
+      "named_cases": [],
+      "source": "e1eac44"
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 2,
+     "version": "note_image_v1",
+     "commit": "2aa5498",
+     "commit_date_iso": "2026-12-01T23:15:37-07:00",
+     "result_date_iso": "2026-12-02T03:56:33-07:00",
+     "flags": "shadow_kb_cache=True;shadow_kb_note_image=True",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 3,
+     "version": "note_image_prefixfix",
+     "commit": "9b4bd2b",
+     "commit_date_iso": "2026-12-02T03:56:33-07:00",
+     "result_date_iso": "2026-12-02T03:56:33-07:00",
+     "flags": "shadow_kb_cache=True;shadow_kb_note_image=True",
+     "declared": {
+      "code": "restores",
+      "scope_groups": [
+       "s1_1"
+      ],
+      "named_cases": [
+       "c22129",
+       "c22131",
+       "c22134",
+       "c22141"
+      ],
+      "source": "9b4bd2b"
+     },
+     "granularity": "per_case"
+    }
+   ],
+   "contract": null,
+   "rerun": null,
+   "notes_code": "v1 mismatches only at S1=1 on image-hit cycles (one goal STV); fix commit written after v1 result, before the fix run; step0 reference arm"
+  },
+  {
+   "history": "pq-stable-order",
+   "feature": "S1-prequery (shadow_note_stable_order, note image fracs)",
+   "task_ids": [
+    "t-2026-12-02-wmtm-prequery-stable-order"
+   ],
+   "outcome_measure": "answers identical to arm A (qsha and strict proof hash), status ok",
+   "case_set": {
+    "code": "21 captured live cycles x S1 off/on",
+    "n_cases": 42,
+    "n_conversations": 0
+   },
+   "versions": [
+    {
+     "step": 0,
+     "version": "A_off",
+     "commit": "bb58987",
+     "commit_date_iso": "2026-12-02T08:16:36-07:00",
+     "result_date_iso": "",
+     "flags": "",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 1,
+     "version": "B_stable_order",
+     "commit": "bb58987",
+     "commit_date_iso": "2026-12-02T08:16:36-07:00",
+     "result_date_iso": "",
+     "flags": "shadow_note_stable_order=True",
+     "declared": {
+      "code": "no_change",
+      "scope_groups": [
+       "s1_0",
+       "s1_1"
+      ],
+      "named_cases": [],
+      "source": "/srv/hive-evidence/t-2026-12-02-wmtm-prequery-stable-order/REPORT.md (task restated in Summary)"
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 2,
+     "version": "D_stable_order_images",
+     "commit": "bb58987",
+     "commit_date_iso": "2026-12-02T08:16:36-07:00",
+     "result_date_iso": "",
+     "flags": "shadow_kb_cache=True;shadow_kb_note_image=True;shadow_kb_note_image_fracs=0.5,1;shadow_note_stable_order=True",
+     "declared": {
+      "code": "no_change",
+      "scope_groups": [
+       "s1_0",
+       "s1_1"
+      ],
+      "named_cases": [],
+      "source": "/srv/hive-evidence/t-2026-12-02-wmtm-prequery-stable-order/REPORT.md (task restated in Summary)"
+     },
+     "granularity": "per_case"
+    }
+   ],
+   "contract": null,
+   "rerun": null,
+   "notes_code": "no result file on any branch (result_date empty); arm C configured, not run; D c22128 S1=1 canary timeout under load (outcome 0); solo rerun ab/rerun_s1D_c22128 rc=0 not merged into rows"
+  },
+  {
+   "history": "writeback-once",
+   "feature": "writeback (active_writeback, written-set persistence)",
+   "task_ids": [
+    "t-2026-12-01-wmtm-writeback-once"
+   ],
+   "outcome_measure": "each id written at most once per item lifetime over the 40-turn replay (branch: lifetimes.out per state; base: inferred from compare.out write counts)",
+   "case_set": {
+    "code": "frozen states R1-R3",
+    "n_cases": 3,
+    "n_conversations": 3
+   },
+   "versions": [
+    {
+     "step": 0,
+     "version": "base",
+     "commit": "9ae53b4",
+     "commit_date_iso": "2026-11-30T14:10:48-08:00",
+     "result_date_iso": "2026-11-30T18:04:08-07:00",
+     "flags": "",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 1,
+     "version": "writeback_once",
+     "commit": "8b080cb",
+     "commit_date_iso": "2026-11-30T17:40:56-07:00",
+     "result_date_iso": "2026-11-30T18:04:08-07:00",
+     "flags": "",
+     "declared": {
+      "code": "improves",
+      "scope_groups": [
+       "frozen_states"
+      ],
+      "named_cases": [],
+      "source": "order (restated in reports/t-2026-12-01-wmtm-writeback-once/REPORT.md Summary)"
+     },
+     "granularity": "per_case"
+    }
+   ],
+   "contract": null,
+   "rerun": null,
+   "notes_code": "base fail inferred: other outputs identical so lifetimes equal, base writes > branch writes; replay driver tools/m03_replay.py from be2a272"
+  },
+  {
+   "history": "snapshot-note-guard",
+   "feature": "S1-snapshot (master_loader per-note guard)",
+   "task_ids": [
+    "t-2026-12-05-wmtm-snapshot-note-guard",
+    "t-2026-12-06-wmtm-guard-mh-stepb-v2"
+   ],
+   "outcome_measure": "status == ok of build_snapshot on the stored spec",
+   "case_set": {
+    "code": "stored addfail specs + live c23943",
+    "n_cases": 32,
+    "n_conversations": 0
+   },
+   "versions": [
+    {
+     "step": 0,
+     "version": "base",
+     "commit": "318cc89",
+     "commit_date_iso": "2026-12-04T12:25:01-08:00",
+     "result_date_iso": "2026-12-04T17:52:48-07:00",
+     "flags": "",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 1,
+     "version": "note_guard",
+     "commit": "b52837e",
+     "commit_date_iso": "2026-12-04T17:48:15-07:00",
+     "result_date_iso": "2026-12-04T17:52:48-07:00",
+     "flags": "",
+     "declared": {
+      "code": "touches_named",
+      "scope_groups": [
+       "stored_specs"
+      ],
+      "named_cases": [
+       "c23788",
+       "c23792",
+       "c23805",
+       "c23820",
+       "c23834"
+      ],
+      "source": "reports/t-2026-12-03-wmtm-s1-step2-budget/REPORT.md (56088d5/1cba2ef)"
+     },
+     "granularity": "per_case"
+    }
+   ],
+   "contract": null,
+   "rerun": null,
+   "notes_code": "c23652 excluded (not replayable, both fail); c23786 and c23943 also flip but were not named before; 25 clean specs sha-identical; guard-mh-stepb-v2 replay_step1 files are byte-identical copies of replay_live_* here"
+  },
+  {
+   "history": "improvise-filter-p02",
+   "feature": "P-02/improvise (filters on improvised instances)",
+   "task_ids": [
+    "t-2026-12-06-wmtm-improvise-validate"
+   ],
+   "outcome_measure": "p02_rows: P-02 premise row present (of 33) per frozen improvise parse run",
+   "case_set": {
+    "code": "P-02 rows x improvise runs r1-r3",
+    "n_cases": 99,
+    "n_conversations": 3
+   },
+   "versions": [
+    {
+     "step": 0,
+     "version": "F0_none",
+     "commit": "bfb46b5",
+     "commit_date_iso": "2026-12-05T16:47:42-08:00",
+     "result_date_iso": "2026-12-05T22:30:25-07:00",
+     "flags": "",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 1,
+     "version": "F1_all",
+     "commit": "bfb46b5",
+     "commit_date_iso": "2026-12-05T16:47:42-08:00",
+     "result_date_iso": "2026-12-05T22:30:25-07:00",
+     "flags": "improvise_filter=F1_all",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 2,
+     "version": "F2_faithful_only",
+     "commit": "bfb46b5",
+     "commit_date_iso": "2026-12-05T16:47:42-08:00",
+     "result_date_iso": "2026-12-05T22:30:25-07:00",
+     "flags": "improvise_filter=F2_faithful_only",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 3,
+     "version": "F2b_drop_judged_bad",
+     "commit": "bfb46b5",
+     "commit_date_iso": "2026-12-05T16:47:42-08:00",
+     "result_date_iso": "2026-12-05T22:30:25-07:00",
+     "flags": "improvise_filter=F2b_drop_judged_bad",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 4,
+     "version": "F3_allow_time_partwhole_portion",
+     "commit": "bfb46b5",
+     "commit_date_iso": "2026-12-05T16:47:42-08:00",
+     "result_date_iso": "2026-12-05T22:30:25-07:00",
+     "flags": "improvise_filter=F3_allow_time_partwhole_portion",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 5,
+     "version": "F4_rule_read_templates",
+     "commit": "bfb46b5",
+     "commit_date_iso": "2026-12-05T16:47:42-08:00",
+     "result_date_iso": "2026-12-05T22:30:25-07:00",
+     "flags": "improvise_filter=F4_rule_read_templates",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    },
+    {
+     "step": 6,
+     "version": "F5_discount_all",
+     "commit": "bfb46b5",
+     "commit_date_iso": "2026-12-05T16:47:42-08:00",
+     "result_date_iso": "2026-12-05T22:30:25-07:00",
+     "flags": "improvise_filter=F5_discount_all",
+     "declared": {
+      "code": "none",
+      "scope_groups": [],
+      "named_cases": [],
+      "source": ""
+     },
+     "granularity": "per_case"
+    }
+   ],
+   "contract": null,
+   "rerun": null,
+   "notes_code": "report headline measure is admitted correct count (admitted_CWUQ, not k-of-n); filters are spec-level atom drops on arm C of t-2026-12-04-wmtm-manhin-ea005032, worker at bfb46b5; F0 = arm C replicate; step order = label order (all built in one task)"
+  }
+ ],
+ "excluded": [
+  {
+   "task_id": "t-2026-11-24-wmtm-s5-ops",
+   "reason": "ops_check_no_versions"
+  },
+  {
+   "task_id": "t-2026-11-26-wmtm-s1-switch",
+   "reason": "live_path_switch"
+  },
+  {
+   "task_id": "t-2026-11-30-wmtm-s1-switch-retry",
+   "reason": "live_path_switch"
+  },
+  {
+   "task_id": "t-2026-12-03-wmtm-s1-step2-budget",
+   "reason": "live_path_switch"
+  },
+  {
+   "task_id": "t-2026-12-02-wmtm-s2-exit-check#store-replay",
+   "reason": "no_binary_case_outcome"
+  },
+  {
+   "task_id": "t-2026-12-02-wmtm-s2-interactions",
+   "reason": "no_binary_case_outcome; s12_fix_totals_only_changed_test_file"
+  },
+  {
+   "task_id": "t-2026-12-03-wmtm-s2-reasoner-replay",
+   "reason": "no_binary_case_outcome (spot-check better/same/worse)"
+  },
+  {
+   "task_id": "t-2026-12-02-wmtm-prequery-cache-v2",
+   "reason": "no_new_run (carry-over; listed in pqc-kbcache-answers)"
+  },
+  {
+   "task_id": "t-2026-12-01-wmtm-writeback-live-off",
+   "reason": "live_path_switch"
+  },
+  {
+   "task_id": "t-2026-12-01-wmtm-writeback-live-off-v2",
+   "reason": "live_path_switch"
+  },
+  {
+   "task_id": "t-2026-12-06-wmtm-guard-mh-stepb-v2",
+   "reason": "live_path_switch; replay_step1 duplicate_of_snapshot_note_guard"
+  },
+  {
+   "task_id": "t-2026-12-09-wmtm-guard-mh-stepb-v2-rebase",
+   "reason": "no_replay (rebase, pytest only)"
+  },
+  {
+   "task_id": "t-2026-12-09-wmtm-derived-grace",
+   "reason": "no_binary_case_outcome (arms base/U/G/G25/GU25 descriptive)"
+  },
+  {
+   "task_id": "t-2026-12-10-wmtm-derived-crossnote",
+   "reason": "no_binary_case_outcome"
+  },
+  {
+   "task_id": "t-2026-12-09-wmtm-improvise-shadow",
+   "reason": "no_shared_case_outcome (judged shadow arm only)"
+  }
+ ]
+}
