@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from selfpln_wmtm import truth as tv
 from selfpln_wmtm.ledger import Ledger, holds
 from selfpln_wmtm.library import HEAD, Library, being, holds as fact, link, on_changed
+from selfpln_wmtm import skills as sk
 
 
 def fingerprint(folder):
@@ -66,7 +67,33 @@ def copies(repo):
     assert fingerprint(repo) == before
 
 
+def skills():
+    """WP2: each skill function has a block on which it must hold and one on which it must not."""
+    topic_of = {'h1': 3, 'h2': 3, 'd1': 3, 'x1': 5, 'x2': 5, 'b1': None}
+    assert sk.no_outdated(['h1', 'new-1', 'x1'], {'old-1', 'old-2'})                    # must pass: the correction, not the corrected note
+    assert not sk.no_outdated(['h1', 'old-2', 'x1'], {'old-1', 'old-2'})                # must fail: a corrected note is shown
+    assert sk.on_subject(['h1', 'x1', 'd1', 'b1'], 3, topic_of)                         # must pass: 2 of 4 (exactly half) about topic 3
+    assert not sk.on_subject(['h1', 'x1', 'x2', 'b1'], 3, topic_of)                     # must fail: 1 of 4
+    assert not sk.on_subject([], 3, topic_of)                                           # and an empty block is about nothing
+    assert sk.some_needed(['x1', 'h2'], {'h1', 'h2'})                                   # must pass: one needed note is shown
+    assert not sk.some_needed(['x1', 'd1', 'b1'], {'h1', 'h2'})                         # must fail: none is
+    r = dict(topics=[3, 5], needed={3: ['h1'], 5: []}, probes=[['old-1', 'new-1', 3]], topic_of=topic_of)
+    assert [c for c in sk.SKILLS['some-needed'].cases(r, range(2))] == [(0, None)]      # a turn whose subject needs nothing is no case
+    assert sk.SKILLS['in-view'].cases(r, range(2)) == [(0, 'h1')] and sk.SKILLS['no-outdated'].holds(r, ['new-1'], (0, None))
+
+
+def probes(repo):
+    """WP2: the probe pairs are corrections by WMTM's own rule (E-07, wmtm/corrections.py): with it, every corrected note is
+    dropped and nothing else; the turns and needed notes are those of the conversation without probes."""
+    from selfpln_wmtm import agent as ag
+    c, c0 = ag.conversation(repo, 101, probes=True), ag.conversation(repo, 101)
+    assert len(c['probes']) == 10 and c['turns'] == c0['turns'] and c['needed'] == c0['needed'] and not c0['probes']
+    sys.path.insert(0, repo); from wmtm.journal import resolve_supersedes; from wmtm.recall_bridge import parse_journal; from wmtm.corrections import apply
+    ids = lambda cl: {x.id for x in cl}; before = parse_journal(resolve_supersedes(c['journal'].splitlines(True)))
+    assert ids(before) - ids(apply(before)[0]) == {old for old, _, _ in c['probes']}
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 4: sys.exit(__doc__)
     repo, petta, library = map(os.path.abspath, sys.argv[1:4]); L = Library(petta, library)
-    for f, a in ((ledger, ()), (functions, (L,)), (questions, (L,)), (copies, (repo,))): f(*a); print('passed:', f.__name__, flush=True)
+    for f, a in ((ledger, ()), (functions, (L,)), (questions, (L,)), (copies, (repo,)), (skills, ()), (probes, (repo,))): f(*a); print('passed:', f.__name__, flush=True)

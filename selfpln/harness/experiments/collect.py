@@ -12,6 +12,9 @@ About a minute per conversation and core.  Conversations already in the output f
   nudge     a copy gets one extra message before turn 30, and no flag is touched
   asked     at every third turn a copy is asked about each of the topics
 For comparison a copy that is not changed goes through the first three as well ("unchanged").
+
+WP2: --probes adds one probe pair per topic to each journal (agent.add_probes) and the change statement-corrections-on;
+--first sets the seed of the first conversation (default 1).
 """
 import argparse, glob, gzip, json, multiprocessing, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -21,10 +24,11 @@ START, BACK, TURNS, STEP = 30, 60, 120, 3
 NUDGE = 'thanks, that is all clear'
 
 
-def run(repo, seed):
-    conv = ag.conversation(repo, seed); W = {**ag.CHANGES, 'unchanged': {}}
+def run(repo, seed, probes=False):
+    conv = ag.conversation(repo, seed, probes); W = {**ag.CHANGES, **(ag.PROBE_CHANGES if probes else {}), 'unchanged': {}}
     R = dict(seed=seed, needed=conv['needed'], topics=[t['topic'] for t in conv['turns']], base=[], store=[],
              at_once={w: {} for w in W}, running={}, back={}, five={}, nudge={}, asked={})
+    if probes: R['probes'] = conv['probes']
     a = ag.Agent(conv)
     for i in range(TURNS):
         if i == START: origin = a.copy()
@@ -47,9 +51,9 @@ def run(repo, seed):
 
 
 def job(x):
-    repo, seed, out = x
+    repo, seed, out, probes = x
     if 'wmtm.api' not in sys.modules: ag.setup(repo)
-    R = run(repo, seed)
+    R = run(repo, seed, probes)
     with gzip.open(f'{out}/conversation_{seed:03d}.json.gz', 'wt') as f: json.dump(R, f)
     return seed
 
@@ -70,7 +74,8 @@ def load(folder):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('repo'); p.add_argument('--conversations', type=int, default=24); p.add_argument('--jobs', type=int, default=2); p.add_argument('--out', default='runs')
+    p.add_argument('--first', type=int, default=1); p.add_argument('--probes', action='store_true')
     o = p.parse_args(); repo, out = os.path.abspath(o.repo), os.path.abspath(o.out); os.makedirs(out, exist_ok=True)
-    todo = [(repo, s, out) for s in range(1, o.conversations + 1) if not os.path.exists(f'{out}/conversation_{s:03d}.json.gz')]
+    todo = [(repo, s, out, o.probes) for s in range(o.first, o.first + o.conversations) if not os.path.exists(f'{out}/conversation_{s:03d}.json.gz')]
     with multiprocessing.get_context('spawn').Pool(o.jobs) as pool:
         for s in pool.imap_unordered(job, todo): print('conversation', s, 'done', flush=True)
