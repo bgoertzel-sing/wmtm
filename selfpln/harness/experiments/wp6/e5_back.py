@@ -111,7 +111,7 @@ def main(runs, probes, repo, petta, library, out):
 
 def counted_of(x):
     import re
-    k, n = re.search(r'\(Counted (\S+) (\S+)\)', x['kb'][0]).groups(); return float(k), float(n)
+    k, n = re.search(r'\(Counted ([0-9.eE+-]+) ([0-9.eE+-]+)\)', x['kb'][0]).groups(); return float(k), float(n)
 
 
 def report(rows, curves, out):
