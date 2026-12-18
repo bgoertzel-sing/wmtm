@@ -1,0 +1,10 @@
+7500 questions to the library
+   method                              asked   said  holds  worst  width  error judged
+   old record kept                      1500   1500   0.35   0.00   0.11  0.158      0   (worst: spread-add-25)
+   new record                           1500   1500   0.87   0.54   0.31  0.089     20   (worst: context-rank-off)
+   Crossing                             1500   1500   0.67   0.00   0.33  0.155      0   (worst: statement-corrections-on)
+   Retest                               1500   1500   0.77   0.51   0.16  0.060     18   (worst: context-rank-off)
+   Retest and new record                1500   1500   0.77   0.41   0.14  0.055     38   (worst: context-rank-off)
+   Retest of library 1.0                1500   1500   0.59   0.00   0.14  0.085     18   (worst: statement-corrections-on)
+
+   the old version had no-outdated in 0.39 of all cases, and in 0.00 to 0.75 of those on which a change made a difference

@@ -1,0 +1,56 @@
+skill some-needed; 24 conversations (seeds 1 to 24), 1081 cases from turn 70 on
+
+1. The skill.  v0 (default flags): held in 835 of 1081 cases (0.77); by conversation from 0.32 to 1.00
+   change                            cases touched    held, changed version   held for v0 on touched
+   spread-add-0                  138 of 1081 (0.13)     847 of 1081 (0.78)       63 of 138 (0.46)
+   spread-add-25                 224 of 1081 (0.21)     817 of 1081 (0.76)      121 of 224 (0.54)
+   spread-fallback-25            194 of 1081 (0.18)     819 of 1081 (0.76)      105 of 194 (0.54)
+   spread-fallback-50            204 of 1081 (0.19)     783 of 1081 (0.72)      128 of 204 (0.63)
+   spread-seeds-all              316 of 1081 (0.29)     711 of 1081 (0.66)      220 of 316 (0.70)
+   recall-budget-5               139 of 1081 (0.13)     868 of 1081 (0.80)       53 of 139 (0.38)
+   recall-budget-20              114 of 1081 (0.11)     829 of 1081 (0.77)       60 of 114 (0.53)
+   relevance-floor-0             181 of 1081 (0.17)     840 of 1081 (0.78)       88 of 181 (0.49)
+   max-items-8                   159 of 1081 (0.15)     750 of 1081 (0.69)      122 of 159 (0.77)
+   min-request-items-2           117 of 1081 (0.11)     856 of 1081 (0.79)       48 of 117 (0.41)
+   context-rank-off              391 of 1081 (0.36)     616 of 1081 (0.57)      305 of 391 (0.78)
+   bounded-stimulus-on           125 of 1081 (0.12)     862 of 1081 (0.80)       49 of 125 (0.39)
+   usefulness-signal-on          157 of 1081 (0.15)     904 of 1081 (0.84)       44 of 157 (0.28)
+   request-item-off               29 of 1081 (0.03)     836 of 1081 (0.77)       14 of 29 (0.48)
+
+2. The ledger e1_some-needed_ledger.jsonl: 8400 forecasts settled, 100 draws per change, 0 without an answer
+   change                        Retest held  new record held  Retest width  new rec. width  ratio  judged
+   spread-add-0                  76 of 100      80 of 100         0.134           0.276   0.49    19.4
+   spread-add-25                 83 of 100      85 of 100         0.172           0.283   0.61    20.0
+   spread-fallback-25            80 of 100      92 of 100         0.159           0.297   0.54    20.0
+   spread-fallback-50            84 of 100      84 of 100         0.161           0.302   0.53    20.0
+   spread-seeds-all              86 of 100      93 of 100         0.214           0.324   0.66    20.0
+   recall-budget-5               73 of 100      87 of 100         0.131           0.273   0.48    19.2
+   recall-budget-20              62 of 100      81 of 100         0.126           0.281   0.45    17.8
+   relevance-floor-0             76 of 100      81 of 100         0.154           0.287   0.54    20.0
+   max-items-8                   55 of 100      84 of 100         0.139           0.320   0.43    19.8
+   min-request-items-2           67 of 100      88 of 100         0.128           0.275   0.46    18.9
+   context-rank-off              58 of 100      71 of 100         0.241           0.336   0.72    20.0
+   bounded-stimulus-on           74 of 100      87 of 100         0.129           0.268   0.48    19.1
+   usefulness-signal-on          67 of 100      79 of 100         0.136           0.248   0.55    19.6
+   request-item-off              63 of 100      82 of 100         0.103           0.285   0.36     5.4
+   the 14 changes of the pilot: Retest held on average 0.717, worst max-items-8 0.55; width ratio to a new record 0.52; pass line (>= 0.85, every change >= 0.80, ratio <= 0.67): FAIL
+
+3. truth.py with seed 2026121803 gives the same draws, outcomes and judged counts as the ledger; largest difference in a truth value: 5.0e-07
+
+4. Resampling conversations: 200 replicates of 24 conversations drawn with replacement, 100 draws per change each (seed 2026121811); 90% intervals
+   change                        Retest held  new record held    width ratio
+   spread-add-0                 [0.53, 0.71]     [0.73, 0.88]   [0.43, 0.53]
+   spread-add-25                [0.79, 0.91]     [0.83, 0.93]   [0.54, 0.63]
+   spread-fallback-25           [0.76, 0.91]     [0.81, 0.93]   [0.49, 0.59]
+   spread-fallback-50           [0.75, 0.89]     [0.82, 0.92]   [0.49, 0.57]
+   spread-seeds-all             [0.80, 0.93]     [0.84, 0.93]   [0.60, 0.72]
+   recall-budget-5              [0.69, 0.85]     [0.81, 0.92]   [0.45, 0.54]
+   recall-budget-20             [0.59, 0.78]     [0.77, 0.90]   [0.40, 0.48]
+   relevance-floor-0            [0.69, 0.88]     [0.81, 0.91]   [0.49, 0.57]
+   max-items-8                  [0.52, 0.77]     [0.76, 0.90]   [0.41, 0.48]
+   min-request-items-2          [0.55, 0.86]     [0.77, 0.91]   [0.42, 0.51]
+   context-rank-off             [0.57, 0.75]     [0.69, 0.84]   [0.62, 0.80]
+   bounded-stimulus-on          [0.62, 0.81]     [0.78, 0.90]   [0.43, 0.53]
+   usefulness-signal-on         [0.65, 0.83]     [0.77, 0.90]   [0.49, 0.60]
+   request-item-off             [0.49, 0.77]     [0.77, 0.91]   [0.35, 0.38]
+   the 14 changes of the pilot: Retest held on average [0.70, 0.79], worst change [0.48, 0.66], width ratio [0.50, 0.55]; pass line met in 0 of 200 replicates
