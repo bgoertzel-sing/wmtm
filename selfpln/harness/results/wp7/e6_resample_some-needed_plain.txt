@@ -1,0 +1,9 @@
+Experiment 6, skill some-needed: Python gives what the library gave in 1200 of 1200 forecasts of the ledger
+   intervals from 200 replicates of the 24 forks drawn with replacement, 50 draws each (5th, 50th, 95th percentile)
+   variant method                                 held                    width  replicates with held >= 0.85
+   keep    library                   0.680 0.940 1.000        0.147 0.161 0.173  158 of 200
+   keep    as if independent         0.680 0.930 1.000        0.142 0.155 0.166  153 of 200
+   keep    one copy                  0.779 0.980 1.000        0.179 0.203 0.229  181 of 200
+   empty   library                   0.678 0.920 1.000        0.153 0.166 0.180  149 of 200
+   empty   as if independent         0.699 0.920 1.000        0.147 0.160 0.173  146 of 200
+   empty   one copy                  0.820 0.980 1.000        0.192 0.219 0.247  184 of 200

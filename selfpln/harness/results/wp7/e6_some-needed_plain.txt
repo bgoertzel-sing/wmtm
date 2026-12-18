@@ -1,0 +1,21 @@
+1200 questions to the library
+
+Experiment 6, skill some-needed: forecasts for the merged agent, by store variant and method
+   variant method              asked  said       held  share  width  error  claims > distinct  > worth max claimed/distinct
+   keep    library               200   200  186 of 200  0.930  0.159  0.045       0 of  200        0                0.168
+   keep    as if independent     200   200  190 of 200  0.950  0.153  0.044       0 of  200        0                0.182
+   keep    one copy              200   200  194 of 200  0.970  0.202  0.052       0 of  200        0                0.183
+   empty   library               200   200  185 of 200  0.925  0.166  0.051       0 of  200        0                0.152
+   empty   as if independent     200   200  188 of 200  0.940  0.159  0.048       0 of  200        0                0.164
+   empty   one copy              200   200  195 of 200  0.975  0.220  0.058       0 of  200        0                0.155
+
+   the skill: share of cases on which it held (cases, forks)
+   past           0.812  (696 of 857, 24 forks)
+   lifea          0.792  (1126 of 1421, 24 forks)
+   lifeb          0.813  (1167 of 1435, 24 forks)
+   outcome-keep   0.846  (1201 of 1419, 24 forks)
+   outcome-empty  0.851  (1208 of 1419, 24 forks)
+   linka-keep     0.846  (1201 of 1419, 24 forks)
+   linkb-keep     0.801  (1136 of 1419, 24 forks)
+   linka-empty    0.829  (1176 of 1419, 24 forks)
+   linkb-empty    0.807  (1145 of 1419, 24 forks)

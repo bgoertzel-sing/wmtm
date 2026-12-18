@@ -1,0 +1,20 @@
+2026-12-18T13:58:24Z start
+2026-12-18T14:04:01Z run exit 0
+2026-12-18T14:05:03Z ask no-outdated byconv exit 0
+2026-12-18T14:05:05Z ask in-view byconv exit 0
+2026-12-18T14:08:00Z resample no-outdated byconv exit 0
+2026-12-18T14:08:57Z resample in-view byconv exit 0
+2026-12-18T14:09:49Z ask some-needed byconv exit 0
+2026-12-18T14:09:50Z ask on-subject byconv exit 0
+2026-12-18T14:12:34Z resample on-subject byconv exit 0
+2026-12-18T14:12:36Z resample some-needed byconv exit 0
+2026-12-18T14:13:40Z ask in-view plain exit 0
+2026-12-18T14:13:41Z ask no-outdated plain exit 0
+2026-12-18T14:16:15Z resample no-outdated plain exit 0
+2026-12-18T14:17:05Z resample in-view plain exit 0
+2026-12-18T14:18:08Z ask some-needed plain exit 0
+2026-12-18T14:18:11Z ask on-subject plain exit 0
+2026-12-18T14:20:30Z resample some-needed plain exit 0
+2026-12-18T14:20:30Z resample on-subject plain exit 0
+2026-12-18T14:20:31Z ALL-E6-DONE
+summary exit 0
