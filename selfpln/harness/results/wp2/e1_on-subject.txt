@@ -1,0 +1,10 @@
+7000 questions to the library
+   method                              asked   said  holds  worst  width  error judged
+   old record kept                      1400   1400   0.43   0.00   0.11  0.132      0   (worst: spread-seeds-all)
+   new record                           1400   1400   0.87   0.80   0.31  0.086     20   (worst: recall-budget-5)
+   Crossing                             1400   1400   0.77   0.00   0.31  0.131      0   (worst: spread-seeds-all)
+   Retest                               1400   1400   0.81   0.68   0.16  0.052     18   (worst: request-item-off)
+   Retest and new record                1400   1400   0.79   0.66   0.14  0.048     38   (worst: request-item-off)
+   Retest of library 1.0                1400   1400   0.65   0.00   0.14  0.080     18   (worst: spread-seeds-all)
+
+   the old version had on-subject in 0.56 of all cases, and in 0.17 to 1.00 of those on which a change made a difference

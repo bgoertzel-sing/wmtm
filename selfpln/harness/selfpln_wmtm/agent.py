@@ -19,6 +19,9 @@ CHANGES = {
     'context-rank-off': dict(context_rank=False), 'bounded-stimulus-on': dict(bounded_stimulus=True),
     'usefulness-signal-on': dict(usefulness_signal=True), 'request-item-off': dict(request_item=False)}
 
+# WP2: one more change, tried only on conversations with probe pairs (conversation(..., probes=True)), where it should matter.
+PROBE_CHANGES = {'statement-corrections-on': dict(statement_corrections=True)}
+
 
 def setup(repo):
     """Import WMTM from a checkout, with a clock set by us and without its background workers.  Once per process."""
@@ -36,13 +39,14 @@ def setup(repo):
             if hasattr(module, n): setattr(module, n, lambda *a, **k: None)
 
 
-def conversation(repo, seed):
+def conversation(repo, seed, probes=False):
     """A journal and 120 user turns: the generator's 30, then 90 that come back to the same ten topics, some often and some
-    rarely.  `needed` lists, for each topic, the notes that the generator marks as useful for it."""
+    rarely.  `needed` lists, for each topic, the notes that the generator marks as useful for it; `topic_of` gives the topic of
+    every note (None for background).  With probes=True (WP2), one probe pair per topic is added: see add_probes."""
     folder = tempfile.mkdtemp(dir=RAM)
     subprocess.run([sys.executable, '-B', os.path.join(repo, GENERATOR), '--out', folder, '--seed', str(seed)], check=True, stdout=subprocess.DEVNULL)
     with open(folder + '/turns.json') as f: T = json.load(f)
-    with open(folder + '/labels.json') as f: labels = json.load(f)['labels']
+    with open(folder + '/labels.json') as f: L = json.load(f); labels, keywords = L['labels'], L['topics']
     with open(folder + '/journal.metta') as f: journal = f.read()
     shutil.rmtree(folder)
     first, R, more, needed = T['turns'][:30], random.Random(seed * 7 + 1), [], {}
@@ -53,7 +57,33 @@ def conversation(repo, seed):
         for _ in range(R.choice((0, 1, 1, 2))): more.append(dict(topic=k, q='consequence then, what follows next'))
     for note, l in labels.items():
         if l['useful']: needed.setdefault(l['topic'], []).append(note)
-    return dict(journal=journal, now=float(T['fixed_now']), turns=first + more[:90], ask=q2, needed=needed)
+    topic_of, pairs = {note: l['topic'] for note, l in labels.items()}, []
+    if probes: journal, pairs = add_probes(journal, keywords, seed)
+    for old, new, t in pairs: topic_of[old] = topic_of[new] = t
+    return dict(journal=journal, now=float(T['fixed_now']), turns=first + more[:90], ask=q2, needed=needed, topic_of=topic_of, probes=pairs)
+
+
+def add_probes(journal, keywords, seed):
+    """WP2, for the skill no-outdated.  For each topic, two notes are put into the journal one right after the other: the
+    first says that "the <keyword> review is on <date>", the second gives another date for the same thing.  The second
+    corrects the first in the form that E-07 (wmtm/corrections.py, flag statement_corrections) recognises: same subject and
+    preposition, a date, the next note.  Neither is linked to anything or counted as needed.  Returns the new journal and
+    the pairs (outdated note, correcting note, topic)."""
+    R, blocks = random.Random(seed * 11 + 3), re.split(r'(?<=\n)(?=;;; BEGIN MemoryCluster )', journal)
+    stamp, taken, pairs = re.search(r'\(ClusterOpenedAt \S+ (\S+)\)', journal).group(1), set(re.findall(r'MemoryCluster (\S+)', journal)), []
+    def block(cid, text):
+        return (f';;; BEGIN MemoryCluster {cid}\n(MemoryCluster {cid})\n(SchemaVersion {cid} medium-memory-v1)\n(ClusterType {cid} Episode)\n'
+                f'(ClusterSource {cid} synthetic)\n(ClusterOpenedAt {cid} {stamp})\n(Contains {cid} ev-{cid})\n(ObservedEvent ev-{cid})\n'
+                f'(About {cid} journal)\n(EventNote ev-{cid} "{text}")\n;;; END MemoryCluster {cid}\n')
+    def new_id():
+        while True:
+            cid = 'syn-%010x' % R.getrandbits(40)
+            if cid not in taken: taken.add(cid); return cid
+    for t, kws in enumerate(keywords):
+        kw, (d1, d2) = R.choice(kws), R.sample(['2027-%02d-%02d' % (m, d) for m in range(1, 13) for d in (4, 11, 18, 25)], 2)
+        old, new = new_id(), new_id(); pairs.append((old, new, t))
+        blocks.insert(R.randint(0, len(blocks)), block(old, f'the {kw} review is on {d1}.') + block(new, f'the {kw} review is on {d2}.'))
+    return ''.join(blocks), pairs
 
 
 class Agent:
