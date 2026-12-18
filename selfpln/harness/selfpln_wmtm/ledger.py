@@ -37,13 +37,16 @@ class Ledger:
                      truth=truth and [round(x, 6) for x in truth], evidence=list(evidence), judged=judged, **more)
         return i
 
-    def settle(self, i, k, n, how):
-        """It was the case in k of n cases."""
+    def settle(self, i, k, n, how, **more):
+        """It was the case in k of n cases.  more: further fields of the outcome line (WP2 round 2: the raw cases when k of n
+        are counted by conversation); without them the line is as before."""
         if i not in self.forecasts: raise ValueError(f'forecast {i} was never made')
         if i in self.outcomes: raise ValueError(f'forecast {i} has been settled already')
-        self._append(kind='outcome', id=i, k=int(k), n=int(n), how=how)
+        self._append(kind='outcome', id=i, k=int(k), n=int(n), how=how, **more)
 
-    def settled(self): return [dict(self.forecasts[i], k=o['k'], n=o['n']) for i, o in self.outcomes.items()]
+    def settled(self):
+        keep = lambda o: {x: v for x, v in o.items() if x not in ('kind', 'id', 'k', 'n', 'how', 'time', 'previous')}
+        return [dict(self.forecasts[i], k=o['k'], n=o['n'], **{f'outcome_{x}': v for x, v in keep(o).items()}) for i, o in self.outcomes.items()]
 
 
 def holds(T, k, n):
