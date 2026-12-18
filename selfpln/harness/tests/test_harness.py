@@ -115,7 +115,39 @@ def by_conversation(L):
     T = tv.cross(tv.count(171.2, 200.5), tv.count(45.5, 50.25)); assert abs(a.truth[0] - T[0]) < 1e-6 and abs(a.truth[1] - T[1]) < 1e-6, (a, T)
 
 
+def merging(repo):
+    """WP7: merge(a, b).  Two unchanged copies merge into an agent identical to them: the same journal, byte for byte, the same
+    state, and the same notes shown on every later turn, with either store kept.  Copies that wrote notes of their own merge
+    into one journal with every note once, in order of time; the same note written by both is kept once; two different notes
+    under one id are both kept, the second under WMTM's next id; a store variant that does not exist is refused; an empty
+    store is empty; WMTM's own notes take the harness's clock; and the checkout is untouched."""
+    before = fingerprint(repo); from selfpln_wmtm import agent as ag, lives as lv
+    ag.setup(repo); conv = ag.conversation(repo, 2, probes=True); a = ag.Agent(conv)
+    for i in range(20): a.turn(i)
+    b = a.copy(); state = lambda x: open(x.folder + '/_wmtm_state.json', 'rb').read()
+    for keep in ('a', 'b'):
+        m = ag.merge(a, b, keep); assert ag.journal_text(m) == ag.journal_text(a) == ag.journal_text(b) and state(m) == state(a)
+        c, d = a.copy(), b.copy(); x, y, z = ([k.turn(i) for i in range(20, 35)] for k in (m, c, d)); assert x == y == z and x; c.close(); d.close(); m.close()
+    taken = {cid for cid, _ in ag.notes(conv['journal'])}; R = random.Random(3)
+    na = lv.Writer(conv, R, taken).write(a, 21, 4); nb = lv.Writer(conv, R, taken).write(b, 20, 6)
+    both = lv.Writer(conv, random.Random(9), set(taken)).write(a, 22, 1); lv.Writer(conv, random.Random(9), set(taken)).write(b, 22, 1)
+    m = ag.merge(a, b, 'a'); J = ag.notes(ag.journal_text(m)); ids = [cid for cid, _ in J]
+    assert len(ids) == len(set(ids)) == len(ag.notes(conv['journal'])) + 3 and ids[-3:] == [nb, na, both], ids[-3:]
+    assert [ag.opened(x) for _, x in J] == sorted(ag.opened(x) for _, x in J)        # the generator's notes all have one time
+    e = ag.merge(a, b, None); assert ag.journal_text(e) == ag.journal_text(m) and not os.path.exists(e.folder + '/_wmtm_state.json')
+    with open(ag.PettaJournal(b.folder + '/_journal').path) as f: text = f.read()
+    with open(ag.PettaJournal(b.folder + '/_journal').path, 'w') as f: f.write(text.replace(f'(MemoryCluster {both})', f'(MemoryCluster {both}) ', 1))
+    J = ag.notes(ag.journal_text(ag.merge(a, b, 'a'))); ids = [cid for cid, _ in J]                  # two notes under one id
+    assert ids[-4:] == [nb, na, both, f'{both}-2'] and len(ids) == len(set(ids)) == len(ag.notes(conv['journal'])) + 4, ids[-4:]
+    assert f'(MemoryCluster {both}-2) ' in dict(J)[f'{both}-2'] and f'ev-{both}-2' in dict(J)[f'{both}-2']
+    assert refused(ag.merge, a, a, 'c')
+    lv.simulated_journal_clock(); ag.CLOCK[0] = 1794350000.0; ag.PettaJournal(a.folder + '/_journal').append('x')   # WMTM's own notes
+    assert ag.notes(ag.journal_text(a))[-1][0] == 'ep-note-20261110T223320Z'
+    for k in (a, b, m, e): k.close()
+    assert fingerprint(repo) == before
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 4: sys.exit(__doc__)
     repo, petta, library = map(os.path.abspath, sys.argv[1:4]); L = Library(petta, library)
-    for f, a in ((ledger, ()), (functions, (L,)), (questions, (L,)), (copies, (repo,)), (skills, ()), (probes, (repo,)), (by_conversation, (L,))): f(*a); print('passed:', f.__name__, flush=True)
+    for f, a in ((ledger, ()), (functions, (L,)), (questions, (L,)), (copies, (repo,)), (skills, ()), (probes, (repo,)), (by_conversation, (L,)), (merging, (repo,))): f(*a); print('passed:', f.__name__, flush=True)

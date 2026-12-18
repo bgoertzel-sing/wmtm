@@ -1,0 +1,7 @@
+library tests exit 0
+test_harness exit 0
+e0 exit 0
+e1 exit 0
+e0_pilot identical apart from the took line
+e1_one_change identical apart from the took line
+CHECKS-DONE
