@@ -63,7 +63,7 @@ class RealAgent(ag.Agent):
     def copy(self, flags=None):
         folder = tempfile.mkdtemp(prefix='wmtmr_', dir=ag.RAM); shutil.copytree(self.folder, folder, dirs_exist_ok=True)
         c = RealAgent(self.conv, folder); c.base_flags = self.base_flags
-        if flags is not None: c.set_flags(flags)
+        c.set_flags(flags or {})        # always: parse_budget_dir must point into this copy, never into its parent
         return c
 
     def _step(self, q, t):
