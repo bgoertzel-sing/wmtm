@@ -46,3 +46,17 @@ seeds reported beside the first.
 
 ## Reported per stretch
 Rates per stretch (v0 in-view rate, per change rate, holds rates) and their spread (min, max, between-stretch SD tau).
+
+## Amendment 1 (2026-12-18 12:50, operator decision relayed by the chief of staff; written before any E1/E2 analysis run)
+- Rule B (shared rare 8-word run) is dropped as ground truth for "needed notes": in the operator's check of the 50 drawn
+  labels, 32 of 46 rule-B draws only echo the incoming message (mostly file paths), the project-path tag matches 10 of 50,
+  and 13 of 50 "user messages" are tool loops or hive-channel text. Every A+B result is VOID and counts toward no pass line.
+- Rule A (note id quoted) is the only label set reported, and only as a thin baseline / sanity check, not as a verdict on
+  the library. A language-model judge replaces the labels in a later task (not here).
+- Consequences fixed now, from label counts only (no outcomes looked at):
+  - E1 rule A: unique (turn, note) cases at turn >= 70 exist in 5 stretches only: s-20261117 16, s-20261112 3,
+    s-20261122 3, s-20261028 2, s-20261118 1 (25 cases). The evidence/outcome split is therefore over these 5 stretches
+    (wp1_e1_real.py: half = 2 evidence, 3 outcome), not 6/6 of 12. E0 collection is only needed on these 5; the other 7
+    stretches have no rule-A case at turn >= 70 and are not collected.
+  - E2: none of the 20 asked pairs of any stretch carries a rule-A label (0/20 on all 12), so E2 has no rule-A result.
+    E2 is reported as VOID (pairs chosen from the A+B population) and is not re-run with new pairs here.
