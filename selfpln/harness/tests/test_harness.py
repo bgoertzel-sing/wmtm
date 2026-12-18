@@ -9,6 +9,7 @@ from selfpln_wmtm import truth as tv
 from selfpln_wmtm.ledger import Ledger, holds
 from selfpln_wmtm.library import HEAD, Library, being, holds as fact, link, on_changed
 from selfpln_wmtm import skills as sk
+from selfpln_wmtm import counting as cn
 
 
 def fingerprint(folder):
@@ -93,7 +94,28 @@ def probes(repo):
     assert ids(before) - ids(apply(before)[0]) == {old for old, _, _ in c['probes']}
 
 
+def by_conversation(L):
+    """WP2 round 2: counting by conversation (A.8).  The copy in counting.py is e2_time.by_conversation; off, the counts are
+    the plain ones; on, cases that agree across conversations keep their number, cases that cluster are worth about as
+    many as the conversations; one conversation is taken as it is; the library takes counts that are not whole numbers."""
+    import numpy as np
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'experiments')); from e2_time import by_conversation as ben
+    R = np.random.default_rng(5)
+    for _ in range(200):
+        G = [R.random(R.integers(1, 30)) < R.random() for _ in range(R.integers(2, 13))]
+        assert cn.by_conversation(G) == ben(G), G
+    v, g = np.array([1, 0, 1, 1, 0, 0, 1, 1]), np.array([1, 1, 2, 2, 3, 3, 4, 4])
+    assert cn.counted(v, g, False) == (5, 8) and type(cn.counted(v, g, False)[0]) is int
+    even = np.tile([1, 0, 0, 0, 1], 24) == 1; assert cn.counted(even, np.repeat(np.arange(12), 10), True) == (48., 120.)   # rate 0.4 in every conversation
+    lump = np.repeat(np.arange(12) < 6, 10); k, n = cn.counted(lump, np.repeat(np.arange(12), 10), True)
+    tau2 = np.var([1.] * 6 + [0.] * 6, ddof=1) - .25 / 10; assert abs(n - .25 / (.25 / 120 + tau2 / 12)) < 1e-3 and abs(k - n / 2) < 1e-3 and 10 < n < 12
+    assert cn.counted(v, np.ones(8), True) == (5, 8) and cn.counted(v[:0], g[:0], True) == (0, 0)
+    assert cn.outcome(lump, np.repeat(np.arange(12), 10), True) == (round(k), round(n)) and cn.outcome(lump, np.repeat(np.arange(12), 10), False) == (60, 120)
+    kb = [fact('v1', 'skill', 45.5, 50.25, 'old-1'), link('v2', 'v1', 'skill', 171.2, 200.5, 'side-1')]; a, = L.ask([(kb, being('v2', 'skill'))])
+    T = tv.cross(tv.count(171.2, 200.5), tv.count(45.5, 50.25)); assert abs(a.truth[0] - T[0]) < 1e-6 and abs(a.truth[1] - T[1]) < 1e-6, (a, T)
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 4: sys.exit(__doc__)
     repo, petta, library = map(os.path.abspath, sys.argv[1:4]); L = Library(petta, library)
-    for f, a in ((ledger, ()), (functions, (L,)), (questions, (L,)), (copies, (repo,)), (skills, ()), (probes, (repo,))): f(*a); print('passed:', f.__name__, flush=True)
+    for f, a in ((ledger, ()), (functions, (L,)), (questions, (L,)), (copies, (repo,)), (skills, ()), (probes, (repo,)), (by_conversation, (L,))): f(*a); print('passed:', f.__name__, flush=True)

@@ -1,0 +1,10 @@
+7000 questions to the library
+   method                              asked   said  holds  worst  width  error judged
+   old record kept                      1400   1400   0.50   0.05   0.10  0.072      0   (worst: context-rank-off)
+   new record                           1400   1400   0.86   0.76   0.29  0.084     20   (worst: spread-add-0)
+   Crossing                             1400   1400   0.88   0.69   0.25  0.068      0   (worst: request-item-off)
+   Retest                               1400   1400   0.75   0.63   0.15  0.059     19   (worst: request-item-off)
+   Retest and new record                1400   1400   0.73   0.59   0.14  0.055     39   (worst: request-item-off)
+   Retest of library 1.0                1400   1400   0.68   0.56   0.14  0.059     19   (worst: recall-budget-5)
+
+   the old version had some-needed in 0.77 of all cases, and in 0.28 to 0.78 of those on which a change made a difference

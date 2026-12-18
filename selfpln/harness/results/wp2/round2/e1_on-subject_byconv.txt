@@ -1,0 +1,18 @@
+7000 questions to the library
+   method                              asked   said  holds  worst  width  error judged
+   old record kept                      1400   1400   0.58   0.00   0.15  0.131      0   (worst: spread-seeds-all)
+   new record                           1400   1400   0.91   0.86   0.34  0.084     20   (worst: min-request-items-2)
+   Crossing                             1400   1400   0.80   0.00   0.35  0.129      0   (worst: context-rank-off)
+   Retest                               1400   1400   0.91   0.80   0.20  0.052     18   (worst: context-rank-off)
+   Retest and new record                1400   1400   0.90   0.81   0.17  0.047     38   (worst: spread-fallback-50)
+   Retest of library 1.0                1400   1400   0.76   0.00   0.18  0.079     18   (worst: context-rank-off)
+
+   counted by conversation (A.8): what the cases are worth as independent ones, mean over draws (draws with cases)
+   record     123.3  (1400 draws)
+   side       130.9  (1400 draws)
+   new         14.2  (1400 draws)
+   old         14.2  (1400 draws)
+   tests       17.4  (1400 draws)
+   outcome    312.7  of 600.0 cases held out
+
+   the old version had on-subject in 0.56 of all cases, and in 0.17 to 1.00 of those on which a change made a difference
