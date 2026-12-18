@@ -15,3 +15,11 @@ Note A (pilot, 6 changes shown-identical to base on turns 30..119), reachability
 - spread-add-0 / spread-add-25 / spread-fallback-25 / spread-fallback-50: flag written to _wmtm_flags.json and read by api.py; candidates and scores byte-identical for add_pct 0/10/25 and fallback 0/25 (turns 0..5, top_k=10000). The top-STI residents that add_pct would add are already in the keyword seeds (turns 0..3: 5/5, 7/7, 9/9, 12/12); 0 of turns 30..119 have an empty keyword seed set, so fallback never fires. Structural null, not a harness no-op.
 - relevance-floor-0: reachable, admits 53..575 extra low-score candidates per turn, none reaches the top 10 shown.
 - request-item-off: reachable, turns 0..9 from the start: shown differs on 1 turn, store on 10.
+# WP1 checks ledger (SANITY_GATE.md item 5): expected vs observed
+
+| When (PT) | Check | Expected | Observed | Verdict |
+|---|---|---|---|---|
+| 2026-12-17 20:32 | Determinism s-20261028 (gap 0), 2 unchanged copies | identical every turn | identical on all 120 turns | pass |
+| 2026-12-17 23:2x | Pilot E0 s-20261028, check() | well-formed unit | written, 8577 s wall | pass |
+| 2026-12-18 00:16-01:11 | Reachability of 6 zero-diff changes on pilot | flag reaches code | spread-add-0/25, spread-fallback-25/50: flag read, no effect (top-STI seeds already keyword seeds 5/5..12/12; 0/90 turns with empty keyword seeds, fallback never fires). relevance-floor-0: 53-575 extra candidates/turn, none in top 10. request-item-off: non-user store diffs from turn 5, 1 shown diff on turn 6 (turns 0-9). | not no-ops; true nulls on this stretch |
+| 2026-12-18 01:15 | E1 canary (SANITY_GATE 1b): 2 copies of pilot with running == base for all 14 changes, rule AB, 10 draws, same Library/PeTTa path | Retest held >= 85%; side link 200/200 | 0 running!=base entries; 1120 questions, 0 null answers; Retest held 1.000 (script and by_stretch), worst 1.000, width ratio 0.353 | pass |
