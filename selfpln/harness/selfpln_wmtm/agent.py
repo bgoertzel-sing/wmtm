@@ -125,3 +125,74 @@ class Agent:
     def store(self): return sorted(it.id for it in self.mem.orchestrator.store.get_active_set())
 
     def close(self): self.mem.close(); shutil.rmtree(self.folder, ignore_errors=True)
+
+
+# ------------------------------------------------------------------------------------------------- WP7: two lives
+BLOCK = re.compile(r';;; BEGIN MemoryCluster (\S+)\n.*?;;; END MemoryCluster \1\n', re.S)
+OPENED = re.compile(r'\(ClusterOpenedAt \S+ (\S+)\)')
+
+
+def notes(text):
+    """The notes of a journal, in the order in which they are written: a list of (id, block).  The journal has to consist of
+    MemoryCluster blocks and nothing else, and no id may occur twice; otherwise ValueError."""
+    out, pos, seen = [], 0, set()
+    for m in BLOCK.finditer(text):
+        if text[pos:m.start()].strip(): raise ValueError(f'text between notes before {m.group(1)}')
+        if m.group(1) in seen: raise ValueError(f'note {m.group(1)} occurs twice')
+        seen.add(m.group(1)); out.append((m.group(1), m.group(0))); pos = m.end()
+    if text[pos:].strip(): raise ValueError('text after the last note')
+    return out
+
+
+def opened(block):
+    """When a note was written (ClusterOpenedAt, ISO 8601 in UTC, so that the strings sort as the times do)."""
+    return OPENED.search(block).group(1)
+
+
+def merge_journals(ja, jb):
+    """The union of two journals in order of time, each note once.  The notes of the first keep their order; each note that
+    only the second has is put in by its time (after the first's notes of the same time), and the second's own notes keep
+    their order among themselves.  A note with the same id and the same text in both is one note, kept once.  Two different
+    notes under one id are two notes: WMTM makes the ids of the notes it writes itself from the time (journal.py,
+    _unique_cluster_id), unique only within one journal, so two copies that write at the same time can give one id to
+    different notes.  The second's note then gets the next free id by WMTM's own rule (<id>-2, <id>-3, ...), in its block and
+    wherever the second's own notes refer to it.  For two journals that are the same, the result is the first, unchanged."""
+    A, B = notes(ja), notes(jb); first = dict(A); taken = set(first) | {cid for cid, _ in B}; rename = {}
+    for cid, block in B:
+        if cid in first and first[cid] != block:
+            n = 2
+            while f'{cid}-{n}' in taken: n += 1
+            rename[cid] = f'{cid}-{n}'; taken.add(rename[cid])
+    def renamed(block):
+        for old, new in rename.items(): block = re.sub(re.escape(old) + r'(?![\w-])', new, block)
+        return block
+    only = [(rename.get(cid, cid), renamed(block)) for cid, block in B if cid not in first or first[cid] != block]; out, i, j = [], 0, 0
+    while i < len(A) or j < len(only):
+        if j == len(only) or (i < len(A) and opened(A[i][1]) <= opened(only[j][1])): out.append(A[i]); i += 1
+        else: out.append(only[j]); j += 1
+    return ''.join(block for _, block in out)
+
+
+def journal_text(agent):
+    with open(PettaJournal(agent.folder + '/_journal').path) as f: return f.read()
+
+
+def merge(a, b, store='a'):
+    """WP7.  The agent that two agents with a common past become when they are merged.  Its journal is the union of theirs in
+    order of time, each note once (merge_journals).  store='a' or 'b': it starts with the state (store, utilities, cycle) and
+    flags of that agent; store=None: with an empty store, and the flags of a, which must then be b's as well.  a and b are not
+    touched.  For an unchanged copy b of a, merge(a, b) is an agent identical to a (tests/test_harness.py)."""
+    journal = merge_journals(journal_text(a), journal_text(b))
+    if store in ('a', 'b'):
+        keep = a if store == 'a' else b; folder = tempfile.mkdtemp(prefix='wmtm_', dir=RAM)
+        shutil.copytree(keep.folder, folder, dirs_exist_ok=True)
+        with open(PettaJournal(folder + '/_journal').path, 'w') as f: f.write(journal)
+        return Agent(keep.conv, folder)
+    if store is not None: raise ValueError(store)
+    with open(a.folder + '/_wmtm_flags.json') as f: flags = json.load(f)
+    with open(b.folder + '/_wmtm_flags.json') as f:
+        if json.load(f) != flags: raise ValueError('the two have different flags; say whose store, and so whose flags, to keep')
+    folder = tempfile.mkdtemp(prefix='wmtm_', dir=RAM); os.makedirs(folder + '/_journal')
+    with open(PettaJournal(folder + '/_journal').path, 'w') as f: f.write(journal)
+    with open(folder + '/_wmtm_flags.json', 'w') as f: json.dump(flags, f)
+    return Agent(a.conv, folder)
