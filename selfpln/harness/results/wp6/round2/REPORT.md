@@ -1,5 +1,7 @@
 # WP6 round 2, Experiment 5 part 2 with correlated evidence discounted
 
+Supersedes: t-2026-12-18-selfpln-wp6-who-am-i
+
 Task t-2026-12-18-selfpln-wp6-round2. Synthetic conversations only. No live agent, no language model, no parse calls.
 lib_selfpln.metta 1.1 is unchanged. Round 1: results/wp6/REPORT.md.
 
@@ -34,7 +36,7 @@ or credence computed).
 
 | Item | Value |
 |---|---|
-| wmtm (this repository) | start 5712c58 (WP6 round 1 head, review passed, on base 6bebed3; origin/main does not yet contain round 1), branch hive/t-2026-12-18-selfpln-wp6-round2 |
+| wmtm (this repository) | base main b22c402 (after the rebase below); branch hive/t-2026-12-18-selfpln-wp6-round2 = round 1 rebased onto main (ead7e57) + this round. The runs themselves were made from 4fdf66a (round 1 head 5712c58 on 6bebed3) and repeated on the rebased tree (section 10) |
 | WMTM for collection and test_harness | clean detached checkout of 6bebed3 (git status empty after all runs) |
 | Conversations | new: seeds 601-624, harness/runs_r2 (collect.py unchanged, 27 min with 4 jobs); round 1's harness/runs (1-24) for the reproduction and the secondary run |
 | Split | learn 601-612, test 613-624 |
@@ -149,12 +151,33 @@ pin down profiles of settings that differ little.
   Rule 10 now uses only their means. Also add a profile for the first turns after a change.
 - Part 3 is not touched by this round. It passed in round 1.
 
+## 10. Rebased onto main (cos note: PR #107 conflicted with main)
+
+Round 1 (f890172 1f74f41 359e9ce 5712c58) was rebased onto main b22c402, giving 86a30ae 867b9a5 0432110 ead7e57. This round
+(e0e199c 4fdf66a dc4afa5) was rebased on top, giving 1fb03d0 4aeeeeb and the results commit. Nothing of main was dropped.
+WMTM outside selfpln/ is identical between 6bebed3 and b22c402.
+
+Conflicts resolved, all in selfpln/harness/tests/test_harness.py:
+1. Rebasing round 1's f890172: main added WP7's `merging(repo)` where round 1 added `profiles(L)`, and both edited the runner
+   tuple in `__main__`. Kept both functions (merging, then profiles); the runner gets ... (by_conversation), (merging), (profiles).
+2. Rebasing e0e199c: the same runner tuple, where this round adds `discount`. The runner gets ... (merging), (profiles), (discount).
+
+No other file conflicted. profiles.py, e5_profiles.py, PREREG.md and lib_selfpln.metta are byte-identical before and after
+the rebase (`git diff dc4afa5 HEAD` on them is empty).
+
+Checks on the rebased tree, against a clean checkout of b22c402 (rerun/on_main/; round 1 checks in rerun/on_main/round1_on_ead7e57/):
+- library/run_tests.py: 112 passed, 0 failed. test_harness.py: 10 checks passed, including merging, profiles and discount.
+- Round 2 part 2 rerun: part2_round2.txt, part2_round2_calibration.csv and discount.json byte-identical to the original run; 226,800 ledger lines identical apart from time stamps and the hash chain (rerun/on_main/round2_part2_compare.txt). The b22c402 checkout was clean afterwards.
+- Round 1 parts 2 and 3 on ead7e57, done by the note-handling session: part2.txt, part2_calibration.csv, part3.txt and
+  part3_curve.csv are byte-identical, and the ledgers are identical apart from time stamps and the hash chain. results/wp6/SHA256SUMS
+  gives 18 OK.
+
 ## 9. How to run it again
 
     source env (SWI-Prolog 9.3.36 and the venv on PATH; LANG=C.UTF-8; every WMTM_* variable unset)
-    WMTM=<clean checkout of wmtm 6bebed3>; PETTA=<PeTTa 76ae601>; cd selfpln
+    WMTM=<clean checkout of wmtm b22c402 (or 6bebed3; identical outside selfpln/)>; PETTA=<PeTTa 76ae601>; cd selfpln
     python3 library/run_tests.py $PETTA                                          # rerun/run_tests_last_line.txt
-    python3 harness/tests/test_harness.py $WMTM $PETTA library/lib_selfpln.metta   # rerun/test_harness.txt, 9 checks passed
+    python3 harness/tests/test_harness.py $WMTM $PETTA library/lib_selfpln.metta   # rerun/on_main/test_harness.txt, 10 checks passed on main (9 before the rebase: rerun/test_harness.txt)
     cd harness
     python3 experiments/collect.py $WMTM --conversations 24 --first 601 --jobs 4 --out runs_r2   # = runs_r2 (SHA256SUMS)
     python3 experiments/wp6/e5_profiles.py runs_r2 $WMTM $PETTA ../library/lib_selfpln.metta OUT --mode round2

@@ -1,0 +1,142 @@
+discount (learning half): {"rho": {"shown": 0.015149840245623226, "kept": 0.06262547132955636, "age": 0.006787037461343116, "words": 0.036129533390813935}, "rho_joint": 0.010987280862488147, "weight": {"shown": 0.5999235606897927, "kept": 0.7902926330041006, "age": 0.9841357476201859, "words": 0.6627009888995067}}
+37800 questions to the library
+Experiment 5, part 2: 12 test conversations (seeds 613-624), profiles learned on 12 (seeds 601-612);
+15 settings in force x 7 moments (after 1, 3, 5, 10, 20, 40, 90 turns) x 15 candidates = 18900 credences per arm.
+
+Rule 10, discounted
+   credence        n   mean   true   freq convs   n(A.8)  90% by conversation      90% plain
+   0.0-0.1     14914  0.026    774  0.052    12  14914.0  [0.050, 0.054]     [0.049, 0.055]
+   0.1-0.2      2406  0.139    224  0.093    12   2406.0  [0.087, 0.099]     [0.084, 0.103]
+   0.2-0.3       788  0.243     90  0.114    12    407.0  [0.094, 0.137]     [0.097, 0.134]
+   0.3-0.4       481  0.344     63  0.131    12    332.8  [0.104, 0.160]     [0.107, 0.158]
+   0.4-0.5       193  0.432     21  0.109    12    193.0  [0.080, 0.141]     [0.076, 0.150]
+   0.5-0.6        40  0.524     10  0.250     9     40.0  [0.170, 0.409]     [0.152, 0.373]
+   0.6-0.7         4  0.681      4  1.000     4      4.0  [1.000, 1.000]     [0.638, 1.000]
+   0.7-0.8         4  0.734      4  1.000     4      4.0  [1.000, 1.000]     [0.638, 1.000]
+   0.8-0.9         4  0.827      4  1.000     4      4.0  [1.000, 1.000]     [0.638, 1.000]
+   0.9-1.0        66  0.990     66  1.000    12     66.0  [1.000, 1.000]     [0.971, 1.000]
+   pass line (credences in [0.7, 0.9): true setting in 0.70-0.90 of them, at least 30): cannot say, 8 credences
+   credence in the true setting, mean after 1, 3, 5, 10, 20, 40, 90 turns: 0.08  0.13  0.15  0.15  0.15  0.15  0.25
+   expected calibration error 0.041;  mean log credence in the true setting -3.117 (floor 1e-15);  top choice right 0.180
+
+Rule 10, round 1 mode
+   credence        n   mean   true   freq convs   n(A.8)  90% by conversation      90% plain
+   0.0-0.1     15294  0.022    768  0.050    12  15294.0  [0.048, 0.052]     [0.047, 0.053]
+   0.1-0.2      1930  0.137    170  0.088    12   1930.0  [0.081, 0.096]     [0.078, 0.099]
+   0.2-0.3       776  0.241     94  0.121    12    509.2  [0.101, 0.145]     [0.103, 0.141]
+   0.3-0.4       354  0.352     47  0.133    12    354.0  [0.109, 0.159]     [0.105, 0.165]
+   0.4-0.5       188  0.448     28  0.149    12    188.0  [0.112, 0.190]     [0.110, 0.196]
+   0.5-0.6       119  0.546     27  0.227    12     49.5  [0.156, 0.300]     [0.169, 0.295]
+   0.6-0.7        73  0.649     15  0.205    12     73.0  [0.121, 0.280]     [0.137, 0.291]
+   0.7-0.8        22  0.752      7  0.318     8     16.3  [0.222, 0.444]     [0.178, 0.492]
+   0.8-0.9        28  0.856      7  0.250    11     18.2  [0.138, 0.412]     [0.137, 0.399]
+   0.9-1.0       116  0.986     97  0.836    12     54.8  [0.730, 0.945]     [0.774, 0.886]
+   pass line (credences in [0.7, 0.9): true setting in 0.70-0.90 of them, at least 30): fail: 14 of 50 = 0.280
+   credence in the true setting, mean after 1, 3, 5, 10, 20, 40, 90 turns: 0.09  0.15  0.16  0.17  0.17  0.23  0.31
+   expected calibration error 0.046;  mean log credence in the true setting -3.574 (floor 1e-15);  top choice right 0.194
+
+full likelihood
+   credence        n   mean   true   freq convs   n(A.8)  90% by conversation      90% plain
+   0.0-0.1     16341  0.026    747  0.046    12  16341.0  [0.044, 0.048]     [0.043, 0.048]
+   0.1-0.2      1213  0.139    141  0.116    12   1213.0  [0.104, 0.130]     [0.102, 0.132]
+   0.2-0.3       460  0.243     70  0.152    12    330.0  [0.115, 0.189]     [0.126, 0.181]
+   0.3-0.4       248  0.349     54  0.218    12    248.0  [0.182, 0.252]     [0.177, 0.263]
+   0.4-0.5       148  0.447     42  0.284    12    148.0  [0.247, 0.333]     [0.226, 0.348]
+   0.5-0.6        67  0.547     12  0.179    12     29.6  [0.096, 0.279]     [0.113, 0.266]
+   0.6-0.7       115  0.646     30  0.261    12     50.3  [0.171, 0.369]     [0.198, 0.332]
+   0.7-0.8        50  0.748      8  0.160    12     50.0  [0.093, 0.227]     [0.090, 0.259]
+   0.8-0.9        53  0.850     23  0.434    12     53.0  [0.367, 0.522]     [0.326, 0.547]
+   0.9-1.0       205  0.980    133  0.649    12     87.9  [0.569, 0.744]     [0.593, 0.702]
+   pass line (credences in [0.7, 0.9): true setting in 0.70-0.90 of them, at least 30): fail: 31 of 103 = 0.301
+   credence in the true setting, mean after 1, 3, 5, 10, 20, 40, 90 turns: 0.10  0.15  0.18  0.21  0.26  0.30  0.40
+   expected calibration error 0.033;  mean log credence in the true setting -2.940 (floor 1e-15);  top choice right 0.250
+
+full likelihood, turns discounted
+   credence        n   mean   true   freq convs   n(A.8)  90% by conversation      90% plain
+   0.0-0.1     16142  0.029    729  0.045    12  16142.0  [0.043, 0.047]     [0.043, 0.048]
+   0.1-0.2      1403  0.139    149  0.106    12   1403.0  [0.096, 0.116]     [0.093, 0.120]
+   0.2-0.3       510  0.240     85  0.167    12    481.3  [0.132, 0.204]     [0.141, 0.195]
+   0.3-0.4       286  0.345     67  0.234    12    286.0  [0.203, 0.262]     [0.195, 0.277]
+   0.4-0.5       150  0.443     38  0.253    12    130.5  [0.197, 0.307]     [0.199, 0.315]
+   0.5-0.6       106  0.550     27  0.255    12    106.0  [0.184, 0.324]     [0.190, 0.329]
+   0.6-0.7        70  0.639     19  0.271    12     25.9  [0.179, 0.404]     [0.192, 0.365]
+   0.7-0.8        41  0.747     10  0.244    12     41.0  [0.182, 0.319]     [0.148, 0.365]
+   0.8-0.9        41  0.857     19  0.463    12     23.9  [0.326, 0.632]     [0.340, 0.591]
+   0.9-1.0       151  0.977    117  0.775    12     56.2  [0.678, 0.890]     [0.715, 0.827]
+   pass line (credences in [0.7, 0.9): true setting in 0.70-0.90 of them, at least 30): fail: 29 of 82 = 0.354
+   credence in the true setting, mean after 1, 3, 5, 10, 20, 40, 90 turns: 0.10  0.15  0.18  0.21  0.26  0.30  0.39
+   expected calibration error 0.028;  mean log credence in the true setting -2.537 (floor 1e-15);  top choice right 0.250
+
+Bayes, turns discounted only
+   credence        n   mean   true   freq convs   n(A.8)  90% by conversation      90% plain
+   0.0-0.1     14901  0.025    747  0.050    12  14901.0  [0.048, 0.052]     [0.047, 0.053]
+   0.1-0.2      2363  0.139    211  0.089    12   2363.0  [0.085, 0.095]     [0.080, 0.099]
+   0.2-0.3       799  0.243    109  0.136    12    330.0  [0.113, 0.162]     [0.117, 0.157]
+   0.3-0.4       497  0.340     64  0.129    12    315.7  [0.101, 0.160]     [0.106, 0.155]
+   0.4-0.5       190  0.436     27  0.142    12    190.0  [0.117, 0.174]     [0.105, 0.188]
+   0.5-0.6        67  0.526     19  0.284    12     67.0  [0.198, 0.397]     [0.201, 0.380]
+   0.6-0.7         3  0.641      3  1.000     3      3.0  [1.000, 1.000]     [0.556, 0.999]
+   0.7-0.8         2  0.722      2  1.000     2      2.0  [0.000, 1.000]     [0.431, 0.999]
+   0.8-0.9         8  0.851      8  1.000     7      8.0  [1.000, 1.000]     [0.792, 1.000]
+   0.9-1.0        70  0.996     70  1.000    12     70.0  [1.000, 1.000]     [0.973, 1.000]
+   pass line (credences in [0.7, 0.9): true setting in 0.70-0.90 of them, at least 30): cannot say, 10 credences
+   credence in the true setting, mean after 1, 3, 5, 10, 20, 40, 90 turns: 0.09  0.14  0.15  0.16  0.15  0.17  0.28
+   expected calibration error 0.040;  mean log credence in the true setting -3.087 (floor 1e-15);  top choice right 0.196
+
+Bayes, features discounted only
+   credence        n   mean   true   freq convs   n(A.8)  90% by conversation      90% plain
+   0.0-0.1     15286  0.023    791  0.052    12  15286.0  [0.050, 0.054]     [0.049, 0.055]
+   0.1-0.2      2029  0.140    186  0.092    12   2029.0  [0.084, 0.101]     [0.082, 0.103]
+   0.2-0.3       679  0.246     75  0.110    12    679.0  [0.094, 0.129]     [0.092, 0.131]
+   0.3-0.4       412  0.348     52  0.126    12    412.0  [0.101, 0.152]     [0.101, 0.155]
+   0.4-0.5       208  0.443     24  0.115    12    208.0  [0.083, 0.148]     [0.083, 0.156]
+   0.5-0.6       101  0.548     21  0.208    12    101.0  [0.144, 0.272]     [0.148, 0.280]
+   0.6-0.7        44  0.639      9  0.205    12     44.0  [0.128, 0.294]     [0.120, 0.317]
+   0.7-0.8        26  0.748      7  0.269    10     26.0  [0.154, 0.375]     [0.148, 0.426]
+   0.8-0.9        20  0.862      9  0.450    10     14.6  [0.261, 0.684]     [0.280, 0.630]
+   0.9-1.0        95  0.986     86  0.905    12     62.5  [0.833, 0.968]     [0.847, 0.946]
+   pass line (credences in [0.7, 0.9): true setting in 0.70-0.90 of them, at least 30): fail: 16 of 46 = 0.348
+   credence in the true setting, mean after 1, 3, 5, 10, 20, 40, 90 turns: 0.08  0.14  0.15  0.16  0.16  0.20  0.31
+   expected calibration error 0.046;  mean log credence in the true setting -3.465 (floor 1e-15);  top choice right 0.185
+
+flags file
+   credence        n   mean   true   freq convs   n(A.8)  90% by conversation      90% plain
+   0.0-0.1     17640  0.000      0  0.000    12  17640.0  [0.000, 0.000]     [0.000, 0.000]
+   0.1-0.2         0
+   0.2-0.3         0
+   0.3-0.4         0
+   0.4-0.5         0
+   0.5-0.6         0
+   0.6-0.7         0
+   0.7-0.8         0
+   0.8-0.9         0
+   0.9-1.0      1260  1.000   1260  1.000    12   1260.0  [1.000, 1.000]     [0.998, 1.000]
+   pass line (credences in [0.7, 0.9): true setting in 0.70-0.90 of them, at least 30): cannot say, 0 credences
+   credence in the true setting, mean after 1, 3, 5, 10, 20, 40, 90 turns: 1.00  1.00  1.00  1.00  1.00  1.00  1.00
+   expected calibration error 0.000;  mean log credence in the true setting 0.000 (floor 1e-15);  top choice right 1.000
+
+Round 2: the line, resampled by conversation (90% intervals, 2000 resamples of the 12 test conversations)
+   Rule 10, discounted                8 of 8 in [0.7, 0.9) true = 1.000, interval [1.000, 1.000]; conversations with such credences 6 of 12; top choice right 0.180
+   Rule 10, round 1 mode              14 of 50 in [0.7, 0.9) true = 0.280, interval [0.216, 0.355]; conversations with such credences 11 of 12; top choice right 0.194
+   full likelihood                    31 of 103 in [0.7, 0.9) true = 0.301, interval [0.250, 0.359]; conversations with such credences 12 of 12; top choice right 0.250
+   full likelihood, turns discounted  29 of 82 in [0.7, 0.9) true = 0.354, interval [0.281, 0.440]; conversations with such credences 12 of 12; top choice right 0.250
+   Bayes, turns discounted only       10 of 10 in [0.7, 0.9) true = 1.000, interval [1.000, 1.000]; conversations with such credences 8 of 12; top choice right 0.196
+   Bayes, features discounted only    16 of 46 in [0.7, 0.9) true = 0.348, interval [0.256, 0.462]; conversations with such credences 10 of 12; top choice right 0.185
+   primary minus control, frequency in [0.7, 0.9): interval [0.644, 0.784]
+   primary minus control, top choice right: -0.014, interval [-0.029, -0.001]
+   U2 (calibrated by squashing?): bin [0.7, 0.9) holds 8 credences (control 50); credences of 0.7 or more 74 (control 166); YES, squashed: a pass would not count
+   VERDICT (primary arm, pre-registered): cannot say
+
+Credence in the true setting after 90 turns, median over test conversations, by setting in force:
+   Rule 10, discounted        unchanged=0.11  spread-add-0=0.19  spread-add-25=0.29  spread-fallback-25=0.20  spread-fallback-50=0.37  spread-seeds-all=0.49  recall-budget-5=0.10  recall-budget-20=0.10  relevance-floor-0=0.36  max-items-8=0.12  min-request-items-2=0.13  context-rank-off=1.00  bounded-stimulus-on=0.11  usefulness-signal-on=0.22  request-item-off=0.12
+   Rule 10, round 1 mode      unchanged=0.02  spread-add-0=0.01  spread-add-25=0.21  spread-fallback-25=0.04  spread-fallback-50=0.79  spread-seeds-all=0.97  recall-budget-5=0.01  recall-budget-20=0.01  relevance-floor-0=0.36  max-items-8=0.12  min-request-items-2=0.03  context-rank-off=1.00  bounded-stimulus-on=0.09  usefulness-signal-on=0.69  request-item-off=0.03
+   full likelihood            unchanged=0.01  spread-add-0=1.00  spread-add-25=0.15  spread-fallback-25=0.14  spread-fallback-50=0.97  spread-seeds-all=1.00  recall-budget-5=0.08  recall-budget-20=0.00  relevance-floor-0=0.36  max-items-8=0.07  min-request-items-2=0.00  context-rank-off=1.00  bounded-stimulus-on=0.01  usefulness-signal-on=1.00  request-item-off=0.01
+   full likelihood, turns discounted unchanged=0.05  spread-add-0=0.96  spread-add-25=0.25  spread-fallback-25=0.23  spread-fallback-50=0.84  spread-seeds-all=1.00  recall-budget-5=0.11  recall-budget-20=0.02  relevance-floor-0=0.36  max-items-8=0.10  min-request-items-2=0.04  context-rank-off=1.00  bounded-stimulus-on=0.08  usefulness-signal-on=0.99  request-item-off=0.06
+   Bayes, turns discounted only unchanged=0.11  spread-add-0=0.27  spread-add-25=0.30  spread-fallback-25=0.19  spread-fallback-50=0.44  spread-seeds-all=0.62  recall-budget-5=0.10  recall-budget-20=0.09  relevance-floor-0=0.38  max-items-8=0.13  min-request-items-2=0.14  context-rank-off=1.00  bounded-stimulus-on=0.11  usefulness-signal-on=0.25  request-item-off=0.12
+   Bayes, features discounted only unchanged=0.03  spread-add-0=0.01  spread-add-25=0.23  spread-fallback-25=0.05  spread-fallback-50=0.79  spread-seeds-all=0.94  recall-budget-5=0.02  recall-budget-20=0.02  relevance-floor-0=0.35  max-items-8=0.12  min-request-items-2=0.05  context-rank-off=1.00  bounded-stimulus-on=0.13  usefulness-signal-on=0.62  request-item-off=0.05
+
+real	11m51.597s
+user	9m25.869s
+sys	0m49.951s
+exit 0
+DONE
