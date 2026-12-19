@@ -1,0 +1,705 @@
+{
+ "kind": "synthetic",
+ "thin": false,
+ "conversations": [
+  "seed-201",
+  "seed-202",
+  "seed-203",
+  "seed-204",
+  "seed-205",
+  "seed-206",
+  "seed-207",
+  "seed-208",
+  "seed-209",
+  "seed-210",
+  "seed-211",
+  "seed-212",
+  "seed-213",
+  "seed-214",
+  "seed-215",
+  "seed-216",
+  "seed-217",
+  "seed-218",
+  "seed-219",
+  "seed-220",
+  "seed-221",
+  "seed-222",
+  "seed-223",
+  "seed-224"
+ ],
+ "splits": 100,
+ "questions": 4000,
+ "cannot_say": {},
+ "holds": {
+  "3-yes": {
+   "by_conversation": 0.85,
+   "every_case": 0.56,
+   "splits": [
+    100,
+    100
+   ]
+  },
+  "3-no": {
+   "by_conversation": 0.82,
+   "every_case": 0.56,
+   "splits": [
+    100,
+    100
+   ]
+  },
+  "15-yes": {
+   "by_conversation": 0.84,
+   "every_case": 0.39,
+   "splits": [
+    100,
+    100
+   ]
+  },
+  "15-no": {
+   "by_conversation": 0.87,
+   "every_case": 0.42,
+   "splits": [
+    100,
+    100
+   ]
+  },
+  "30-yes": {
+   "by_conversation": 0.82,
+   "every_case": 0.38,
+   "splits": [
+    100,
+    100
+   ]
+  },
+  "30-no": {
+   "by_conversation": 0.89,
+   "every_case": 0.49,
+   "splits": [
+    100,
+    100
+   ]
+  },
+  "60-yes": {
+   "by_conversation": 0.8,
+   "every_case": 0.47,
+   "splits": [
+    100,
+    100
+   ]
+  },
+  "60-no": {
+   "by_conversation": 0.9,
+   "every_case": 0.55,
+   "splits": [
+    100,
+    100
+   ]
+  }
+ },
+ "held_by_conversation": 0.84875,
+ "single_note_60": {
+  "score": {
+   "law (library)": {
+    "by_conversation": -0.20900681437378665,
+    "plain": -0.20764747988586837
+   },
+   "law (plain rates, Ben)": {
+    "by_conversation": -0.20901386767462546,
+    "plain": -0.20765163736072792
+   },
+   "base rate": {
+    "by_conversation": -0.4835700390519071,
+    "plain": -0.48306343351703723
+   },
+   "in store now": {
+    "by_conversation": -0.4662698956647254,
+    "plain": -0.4656121781741871
+   },
+   "3-turn chain": {
+    "by_conversation": -0.4153913326972037,
+    "plain": -0.4140405014019378
+   },
+   "(a) STI logistic": {
+    "by_conversation": -0.4664085846165293,
+    "plain": -0.4654050915567064
+   }
+  },
+  "margins": {
+   "law (plain rates, Ben)": {
+    "by_conversation": 7.0533008387586465e-06,
+    "by_conversation_ci": [
+     -4.0174252991155306e-05,
+     5.5538943000903244e-05
+    ],
+    "plain": 4.157474859550486e-06,
+    "plain_ci": [
+     -4.120769719358528e-05,
+     5.12174034303972e-05
+    ]
+   },
+   "base rate": {
+    "by_conversation": 0.27456322467812044,
+    "by_conversation_ci": [
+     0.2531368542999804,
+     0.2967681643489694
+    ],
+    "plain": 0.27541595363116883,
+    "plain_ci": [
+     0.2543155643216171,
+     0.29672711792582585
+    ]
+   },
+   "in store now": {
+    "by_conversation": 0.25726308129093867,
+    "by_conversation_ci": [
+     0.23096663242883272,
+     0.2839638104577648
+    ],
+    "plain": 0.2579646982883187,
+    "plain_ci": [
+     0.23278781674478682,
+     0.28377749804342595
+    ]
+   },
+   "3-turn chain": {
+    "by_conversation": 0.206384518323417,
+    "by_conversation_ci": [
+     0.18315635556989446,
+     0.23111351181161693
+    ],
+    "plain": 0.20639302151606942,
+    "plain_ci": [
+     0.18346400231723028,
+     0.2312045051764769
+    ]
+   },
+   "(a) STI logistic": {
+    "by_conversation": 0.25740177024274263,
+    "by_conversation_ci": [
+     0.23303099335608926,
+     0.28231013630127
+    ],
+    "plain": 0.25775761167083805,
+    "plain_ci": [
+     0.23398532135893235,
+     0.2816874754214078
+    ]
+   }
+  }
+ },
+ "logistic_fits": {
+  "b0_mean": -1.6476499701240883,
+  "b1_mean": 0.6159816194357025
+ },
+ "change": {
+  "context-rank-off 3": {
+   "score": {
+    "change law (library)": -0.31861588655751844,
+    "default law, change ignored": -0.6535874040185038,
+    "base rate under the change": -0.32604716525345295
+   },
+   "margins": {
+    "default law, change ignored": {
+     "by_conversation": 0.33497151746098525,
+     "by_conversation_ci": [
+      0.29015875410860636,
+      0.3816580774769349
+     ],
+     "plain": 0.33221350589795556,
+     "plain_ci": [
+      0.28656980942580945,
+      0.3782892032061115
+     ]
+    },
+    "base rate under the change": {
+     "by_conversation": 0.007431278695934424,
+     "by_conversation_ci": [
+      -0.0006607419318200185,
+      0.015475777894858387
+     ],
+     "plain": 0.008135831438900355,
+     "plain_ci": [
+      7.32563330960394e-05,
+      0.016173476567421834
+     ]
+    }
+   }
+  },
+  "context-rank-off 15": {
+   "score": {
+    "change law (library)": -0.31726612283844874,
+    "default law, change ignored": -0.5787965777425128,
+    "base rate under the change": -0.32312162537519656
+   },
+   "margins": {
+    "default law, change ignored": {
+     "by_conversation": 0.26153045490406407,
+     "by_conversation_ci": [
+      0.22746898054557582,
+      0.299080598628613
+     ],
+     "plain": 0.25955749380750326,
+     "plain_ci": [
+      0.2263528673247085,
+      0.2964036757034349
+     ]
+    },
+    "base rate under the change": {
+     "by_conversation": 0.005855502536747902,
+     "by_conversation_ci": [
+      -0.000806086385861682,
+      0.012269624938603988
+     ],
+     "plain": 0.006412013777834991,
+     "plain_ci": [
+      -0.00019211746555115647,
+      0.012595535181742836
+     ]
+    }
+   }
+  },
+  "context-rank-off 30": {
+   "score": {
+    "change law (library)": -0.31019749529840296,
+    "default law, change ignored": -0.5576881343311232,
+    "base rate under the change": -0.31560703713228316
+   },
+   "margins": {
+    "default law, change ignored": {
+     "by_conversation": 0.24749063903272026,
+     "by_conversation_ci": [
+      0.2137491019308939,
+      0.28268889908874517
+     ],
+     "plain": 0.24590023493720445,
+     "plain_ci": [
+      0.2124850345184367,
+      0.28062738962136496
+     ]
+    },
+    "base rate under the change": {
+     "by_conversation": 0.005409541833880187,
+     "by_conversation_ci": [
+      -0.0008233034401488674,
+      0.01153157111602895
+     ],
+     "plain": 0.005888129330839586,
+     "plain_ci": [
+      -0.0002107761110019644,
+      0.01184212021063325
+     ]
+    }
+   }
+  },
+  "context-rank-off 60": {
+   "score": {
+    "change law (library)": -0.30865901819244485,
+    "default law, change ignored": -0.5375754111664827,
+    "base rate under the change": -0.3131215457218701
+   },
+   "margins": {
+    "default law, change ignored": {
+     "by_conversation": 0.22891639297403796,
+     "by_conversation_ci": [
+      0.19884311124089643,
+      0.26095070117624186
+     ],
+     "plain": 0.22774683068585266,
+     "plain_ci": [
+      0.19852614890994127,
+      0.26016033685306417
+     ]
+    },
+    "base rate under the change": {
+     "by_conversation": 0.004462527529425332,
+     "by_conversation_ci": [
+      -0.001029079939168008,
+      0.00986883105772688
+     ],
+     "plain": 0.004845913569340016,
+     "plain_ci": [
+      -0.0005610803663225115,
+      0.01010312995260763
+     ]
+    }
+   }
+  },
+  "spread-fallback-50 3": {
+   "score": {
+    "change law (library)": -0.17022133377398832,
+    "default law, change ignored": -0.1777915746905674,
+    "base rate under the change": -0.4570607839838954
+   },
+   "margins": {
+    "default law, change ignored": {
+     "by_conversation": 0.007570240916579076,
+     "by_conversation_ci": [
+      0.0014206402960563514,
+      0.013795224172712334
+     ],
+     "plain": 0.007088331476263632,
+     "plain_ci": [
+      0.0009324128127560395,
+      0.013301392127691571
+     ]
+    },
+    "base rate under the change": {
+     "by_conversation": 0.28683945020990703,
+     "by_conversation_ci": [
+      0.25149515135993916,
+      0.32256615675121686
+     ],
+     "plain": 0.2865393602175108,
+     "plain_ci": [
+      0.24886936450833771,
+      0.32334718834409987
+     ]
+    }
+   }
+  },
+  "spread-fallback-50 15": {
+   "score": {
+    "change law (library)": -0.25616510728865066,
+    "default law, change ignored": -0.26465326349513857,
+    "base rate under the change": -0.4855915378740761
+   },
+   "margins": {
+    "default law, change ignored": {
+     "by_conversation": 0.008488156206487893,
+     "by_conversation_ci": [
+      0.0026207656964600135,
+      0.01443226193383339
+     ],
+     "plain": 0.008359149614154253,
+     "plain_ci": [
+      0.0023184786676098638,
+      0.014413068942692928
+     ]
+    },
+    "base rate under the change": {
+     "by_conversation": 0.22942643058542547,
+     "by_conversation_ci": [
+      0.2043340857222777,
+      0.2577504339842771
+     ],
+     "plain": 0.22978183171412989,
+     "plain_ci": [
+      0.2045268776490569,
+      0.25776591977997504
+     ]
+    }
+   }
+  },
+  "spread-fallback-50 30": {
+   "score": {
+    "change law (library)": -0.24342644194794047,
+    "default law, change ignored": -0.25134356927372303,
+    "base rate under the change": -0.463622725602482
+   },
+   "margins": {
+    "default law, change ignored": {
+     "by_conversation": 0.007917127325782576,
+     "by_conversation_ci": [
+      0.0018721224197376046,
+      0.014562017160168526
+     ],
+     "plain": 0.008275038562682356,
+     "plain_ci": [
+      0.002435827070565396,
+      0.01445322506491527
+     ]
+    },
+    "base rate under the change": {
+     "by_conversation": 0.22019628365454155,
+     "by_conversation_ci": [
+      0.19423418465261724,
+      0.24682157160730625
+     ],
+     "plain": 0.2194557658966668,
+     "plain_ci": [
+      0.19417904540535366,
+      0.2445934592441853
+     ]
+    }
+   }
+  },
+  "spread-fallback-50 60": {
+   "score": {
+    "change law (library)": -0.26357845763057935,
+    "default law, change ignored": -0.2676534348559649,
+    "base rate under the change": -0.48108941996856003
+   },
+   "margins": {
+    "default law, change ignored": {
+     "by_conversation": 0.004074977225385458,
+     "by_conversation_ci": [
+      -0.002048638429425582,
+      0.009953611668670039
+     ],
+     "plain": 0.004014654426654141,
+     "plain_ci": [
+      -0.0023780684466045035,
+      0.010117880184643466
+     ]
+    },
+    "base rate under the change": {
+     "by_conversation": 0.2175109623379806,
+     "by_conversation_ci": [
+      0.1863420568146247,
+      0.24906930438819014
+     ],
+     "plain": 0.21804609521182788,
+     "plain_ci": [
+      0.18600971507745923,
+      0.2505520108866435
+     ]
+    }
+   }
+  },
+  "spread-seeds-all 3": {
+   "score": {
+    "change law (library)": -0.24516119777330583,
+    "default law, change ignored": -0.36816923754888314,
+    "base rate under the change": -0.36072495975060725
+   },
+   "margins": {
+    "default law, change ignored": {
+     "by_conversation": 0.12300803977557728,
+     "by_conversation_ci": [
+      0.09979178640835294,
+      0.14943948175450533
+     ],
+     "plain": 0.12209296699104696,
+     "plain_ci": [
+      0.09976686051381742,
+      0.14765758033327522
+     ]
+    },
+    "base rate under the change": {
+     "by_conversation": 0.11556376197730141,
+     "by_conversation_ci": [
+      0.096314423799784,
+      0.13350847425297319
+     ],
+     "plain": 0.11729842290441646,
+     "plain_ci": [
+      0.09767155884144295,
+      0.13505371777024938
+     ]
+    }
+   }
+  },
+  "spread-seeds-all 15": {
+   "score": {
+    "change law (library)": -0.23013047515779336,
+    "default law, change ignored": -0.3111333508585021,
+    "base rate under the change": -0.3540136974705521
+   },
+   "margins": {
+    "default law, change ignored": {
+     "by_conversation": 0.08100287570070867,
+     "by_conversation_ci": [
+      0.06372029544446617,
+      0.09857093502662136
+     ],
+     "plain": 0.08010141019368099,
+     "plain_ci": [
+      0.06265562717315436,
+      0.09734773964522879
+     ]
+    },
+    "base rate under the change": {
+     "by_conversation": 0.12388322231275872,
+     "by_conversation_ci": [
+      0.10305458764468338,
+      0.14485845200169478
+     ],
+     "plain": 0.12607497456984318,
+     "plain_ci": [
+      0.10447314170472997,
+      0.14784673629302192
+     ]
+    }
+   }
+  },
+  "spread-seeds-all 30": {
+   "score": {
+    "change law (library)": -0.22577559288888027,
+    "default law, change ignored": -0.29717125937577,
+    "base rate under the change": -0.3552530610023823
+   },
+   "margins": {
+    "default law, change ignored": {
+     "by_conversation": 0.07139566648688972,
+     "by_conversation_ci": [
+      0.05482997613802342,
+      0.0886189084387907
+     ],
+     "plain": 0.07140221087121822,
+     "plain_ci": [
+      0.05493001355835474,
+      0.08816565534219079
+     ]
+    },
+    "base rate under the change": {
+     "by_conversation": 0.129477468113502,
+     "by_conversation_ci": [
+      0.11437425907736687,
+      0.14412519103008506
+     ],
+     "plain": 0.12966417915556067,
+     "plain_ci": [
+      0.11463262769126008,
+      0.14419905131086405
+     ]
+    }
+   }
+  },
+  "spread-seeds-all 60": {
+   "score": {
+    "change law (library)": -0.23349408987786957,
+    "default law, change ignored": -0.2909979506008693,
+    "base rate under the change": -0.363826005870163
+   },
+   "margins": {
+    "default law, change ignored": {
+     "by_conversation": 0.057503860722999754,
+     "by_conversation_ci": [
+      0.04467743309403971,
+      0.07108670881608069
+     ],
+     "plain": 0.05821261422836838,
+     "plain_ci": [
+      0.04533893653174007,
+      0.07203683340869249
+     ]
+    },
+    "base rate under the change": {
+     "by_conversation": 0.1303319159922934,
+     "by_conversation_ci": [
+      0.11197596778234872,
+      0.14978638710864325
+     ],
+     "plain": 0.13005845608471964,
+     "plain_ci": [
+      0.1115086655412683,
+      0.1494386677279314
+     ]
+    }
+   }
+  }
+ },
+ "still_sure": {
+  "calibration": {
+   "claims": 344043,
+   "said": 0.8739276492937725,
+   "said_by_conversation": 0.87391882886365,
+   "plain": 0.8670689419636499,
+   "by_conversation": 0.8681763434212604,
+   "conversations": 24,
+   "splits_sure": 73
+  },
+  "score": {
+   "sure forecast (library)": -0.21813401249016398,
+   "base rate of sure": -0.3526258797334309,
+   "in store now": -0.344045784888859
+  },
+  "margins": {
+   "base rate of sure": {
+    "by_conversation": 0.13449186724326692,
+    "by_conversation_ci": [
+     0.10648490089878401,
+     0.1572561496464592
+    ],
+    "plain": 0.13600756628758137,
+    "plain_ci": [
+     0.10863878764886734,
+     0.1586545333968961
+    ]
+   },
+   "in store now": {
+    "by_conversation": 0.12591177239869508,
+    "by_conversation_ci": [
+     0.09673622795843916,
+     0.150430018013703
+    ],
+    "plain": 0.1272050239254689,
+    "plain_ci": [
+     0.09855164831822424,
+     0.15148050228838203
+    ]
+   }
+  }
+ },
+ "lookup": {
+  "not known (library law-3)": {
+   "lookups": 307300,
+   "found": 2348654,
+   "missed": 2350227,
+   "found_per_lookup_plain": 7.642870159453303,
+   "found_per_lookup_plain_ci": [
+    7.3378058557409185,
+    7.967232678840926
+   ],
+   "found_per_lookup_by_conversation": 7.655879260916303,
+   "found_per_lookup_by_conversation_ci": [
+    7.347554278710664,
+    7.983018139982636
+   ],
+   "share_of_missed_found": 0.9993307029491194
+  },
+  "always": {
+   "lookups": 313200,
+   "found": 2350227,
+   "missed": 2350227,
+   "found_per_lookup_plain": 7.503917624521073,
+   "found_per_lookup_plain_ci": [
+    7.2151949429138496,
+    7.828441929004226
+   ],
+   "found_per_lookup_by_conversation": 7.518358876117496,
+   "found_per_lookup_by_conversation_ci": [
+    7.228575989782887,
+    7.847557471264367
+   ],
+   "share_of_missed_found": 1.0
+  },
+  "a needed note not in store": {
+   "lookups": 308721,
+   "found": 2340743,
+   "missed": 2350227,
+   "found_per_lookup_plain": 7.582066007819358,
+   "found_per_lookup_plain_ci": [
+    7.293401109780361,
+    7.898760534716372
+   ],
+   "found_per_lookup_by_conversation": 7.595371979441974,
+   "found_per_lookup_by_conversation_ci": [
+    7.3147319084420035,
+    7.913582226663246
+   ],
+   "share_of_missed_found": 0.9959646451172589
+  },
+  "never": {
+   "lookups": 0,
+   "found": 0,
+   "missed": 2350227,
+   "found_per_lookup_plain": 0.0,
+   "found_per_lookup_plain_ci": [
+    0.0,
+    0.0
+   ],
+   "found_per_lookup_by_conversation": null,
+   "found_per_lookup_by_conversation_ci": null,
+   "share_of_missed_found": 0.0
+  }
+ },
+ "passes": {
+  "beats_every_rival": true,
+  "holds_085": false,
+  "beats_incl_ben_plain": false,
+  "still_sure_within_10": true,
+  "passes_6_2": false
+ },
+ "seconds": 32
+}

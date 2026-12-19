@@ -162,7 +162,9 @@ def main():
                        found_per_lookup_by_conversation_ci=[float(np.nanpercentile(bc, 2.5)), float(np.nanpercentile(bc, 97.5))] if np.isfinite(bc).any() else None,
                        share_of_missed_found=float(a[:, 1].sum() / max(a[:, 2].sum(), 1)))
 
-    passes = dict(beats_every_rival=all(v['by_conversation_ci'][0] > 0 for v in margins.values()), holds_085=held_bc >= .85,
+    RIV = [m for m in margins if m != 'law (plain rates, Ben)']   # PREREG 4: Ben's plain-rate law is printed beside the law, not a rival
+    passes = dict(beats_every_rival=all(margins[m]['by_conversation_ci'][0] > 0 for m in RIV), holds_085=held_bc >= .85,
+                  beats_incl_ben_plain=all(v['by_conversation_ci'][0] > 0 for v in margins.values()),
                   still_sure_within_10=None if not calib['claims'] else abs(calib['by_conversation'] - calib['said_by_conversation']) <= .10)
     passes['passes_6_2'] = bool(passes['beats_every_rival'] and passes['holds_085'] and passes['still_sure_within_10'])
     res = dict(kind=o.kind, thin=o.kind == 'real', conversations=D['names'], splits=o.splits, questions=len(Q), cannot_say=cannot,

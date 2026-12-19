@@ -265,8 +265,9 @@
  "passes": {
   "beats_every_rival": false,
   "holds_085": false,
+  "beats_incl_ben_plain": false,
   "still_sure_within_10": false,
   "passes_6_2": false
  },
- "seconds": 16
+ "seconds": 10
 }

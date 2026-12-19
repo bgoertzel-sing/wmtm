@@ -13,4 +13,4 @@ single notes, 60 turns: mean log score (by conversation / plain); margin law - r
    (d) always                       lookups 60900 found 57057 of 57057 missed; per lookup 0.8668582375478927 (by conv) 0.937 (plain)
    (d) a needed note not in store   lookups 51726 found 50613 of 57057 missed; per lookup 0.9102564102564102 (by conv) 0.978 (plain)
    (d) never                        lookups 0 found 0 of 57057 missed; per lookup None (by conv) 0.000 (plain)
-passes: {'beats_every_rival': False, 'holds_085': False, 'still_sure_within_10': False, 'passes_6_2': False} took 16 s
+passes: {'beats_every_rival': False, 'holds_085': False, 'beats_incl_ben_plain': False, 'still_sure_within_10': False, 'passes_6_2': False} took 10 s
