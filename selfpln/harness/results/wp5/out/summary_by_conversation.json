@@ -1,0 +1,1854 @@
+{
+ "per": {
+  "policy|0": {
+   "coverage": 0.95,
+   "cov_first": 0.9,
+   "cov_last": 1.0,
+   "accuracy": 0.825,
+   "lost": 0.04181431608788096,
+   "bad": 7,
+   "caught": 5,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 1,
+   "takebacks": 5,
+   "takebacks_right": 4,
+   "asked": 16,
+   "used": 874
+  },
+  "policy|1": {
+   "coverage": 0.825,
+   "cov_first": 0.85,
+   "cov_last": 0.8,
+   "accuracy": 0.8,
+   "lost": 0.11479807963852022,
+   "bad": 12,
+   "caught": 7,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 1,
+   "takebacks": 9,
+   "takebacks_right": 7,
+   "asked": 24,
+   "used": 1106
+  },
+  "policy|2": {
+   "coverage": 0.9,
+   "cov_first": 0.85,
+   "cov_last": 0.95,
+   "accuracy": 0.75,
+   "lost": 0.08238776517020226,
+   "bad": 9,
+   "caught": 6,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 1,
+   "takebacks": 8,
+   "takebacks_right": 7,
+   "asked": 23,
+   "used": 1032
+  },
+  "policy|3": {
+   "coverage": 0.925,
+   "cov_first": 0.9,
+   "cov_last": 0.95,
+   "accuracy": 0.8,
+   "lost": 0.015500507025930754,
+   "bad": 8,
+   "caught": 7,
+   "wrong_decl": 12,
+   "wrong_decl_bad": 4,
+   "wrong_decl_caught": 3,
+   "takebacks": 6,
+   "takebacks_right": 4,
+   "asked": 22,
+   "used": 1128
+  },
+  "policy|4": {
+   "coverage": 0.9,
+   "cov_first": 1.0,
+   "cov_last": 0.8,
+   "accuracy": 0.8,
+   "lost": 0.0408276628246077,
+   "bad": 9,
+   "caught": 8,
+   "wrong_decl": 9,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 3,
+   "takebacks": 8,
+   "takebacks_right": 6,
+   "asked": 24,
+   "used": 1158
+  },
+  "policy|5": {
+   "coverage": 0.825,
+   "cov_first": 0.7,
+   "cov_last": 0.95,
+   "accuracy": 0.825,
+   "lost": 0.07048523519810063,
+   "bad": 11,
+   "caught": 9,
+   "wrong_decl": 14,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 2,
+   "takebacks": 7,
+   "takebacks_right": 7,
+   "asked": 25,
+   "used": 1214
+  },
+  "policy|6": {
+   "coverage": 0.95,
+   "cov_first": 0.9,
+   "cov_last": 1.0,
+   "accuracy": 0.8,
+   "lost": 0.07851959361393324,
+   "bad": 9,
+   "caught": 6,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 1,
+   "wrong_decl_caught": 1,
+   "takebacks": 4,
+   "takebacks_right": 3,
+   "asked": 18,
+   "used": 1050
+  },
+  "policy|7": {
+   "coverage": 0.925,
+   "cov_first": 0.95,
+   "cov_last": 0.9,
+   "accuracy": 0.775,
+   "lost": 0.06751306945481703,
+   "bad": 7,
+   "caught": 4,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 2,
+   "takebacks": 9,
+   "takebacks_right": 6,
+   "asked": 28,
+   "used": 1222
+  },
+  "policy|8": {
+   "coverage": 0.925,
+   "cov_first": 1.0,
+   "cov_last": 0.85,
+   "accuracy": 0.85,
+   "lost": 0.03351351351351353,
+   "bad": 8,
+   "caught": 6,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 2,
+   "takebacks": 8,
+   "takebacks_right": 6,
+   "asked": 21,
+   "used": 1050
+  },
+  "policy|9": {
+   "coverage": 0.9,
+   "cov_first": 0.85,
+   "cov_last": 0.95,
+   "accuracy": 0.825,
+   "lost": 0.05177754831096029,
+   "bad": 13,
+   "caught": 10,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 5,
+   "takebacks": 6,
+   "takebacks_right": 5,
+   "asked": 24,
+   "used": 1130
+  },
+  "policy|10": {
+   "coverage": 0.925,
+   "cov_first": 1.0,
+   "cov_last": 0.85,
+   "accuracy": 0.9,
+   "lost": 0.0619894982497083,
+   "bad": 11,
+   "caught": 10,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 5,
+   "takebacks": 6,
+   "takebacks_right": 5,
+   "asked": 16,
+   "used": 936
+  },
+  "policy|11": {
+   "coverage": 0.7,
+   "cov_first": 1.0,
+   "cov_last": 0.4,
+   "accuracy": 0.875,
+   "lost": 0.039736952567510836,
+   "bad": 9,
+   "caught": 6,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 2,
+   "takebacks": 6,
+   "takebacks_right": 4,
+   "asked": 15,
+   "used": 922
+  },
+  "one record|0": {
+   "coverage": 0.15,
+   "cov_first": 0.3,
+   "cov_last": 0.0,
+   "accuracy": 0.825,
+   "lost": 0.25131112686038276,
+   "bad": 7,
+   "caught": 0,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 0,
+   "takebacks": 5,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 200
+  },
+  "one record|1": {
+   "coverage": 0.525,
+   "cov_first": 0.35,
+   "cov_last": 0.7,
+   "accuracy": 0.7,
+   "lost": 0.43744704885625535,
+   "bad": 12,
+   "caught": 0,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 0,
+   "takebacks": 9,
+   "takebacks_right": 6,
+   "asked": 0,
+   "used": 200
+  },
+  "one record|2": {
+   "coverage": 0.35,
+   "cov_first": 0.1,
+   "cov_last": 0.6,
+   "accuracy": 0.775,
+   "lost": 0.332511100148002,
+   "bad": 9,
+   "caught": 0,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 0,
+   "takebacks": 8,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 200
+  },
+  "one record|3": {
+   "coverage": 0.125,
+   "cov_first": 0.25,
+   "cov_last": 0.0,
+   "accuracy": 0.8,
+   "lost": 0.39779805881500796,
+   "bad": 8,
+   "caught": 0,
+   "wrong_decl": 12,
+   "wrong_decl_bad": 4,
+   "wrong_decl_caught": 0,
+   "takebacks": 6,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 200
+  },
+  "one record|4": {
+   "coverage": 0.175,
+   "cov_first": 0.2,
+   "cov_last": 0.15,
+   "accuracy": 0.775,
+   "lost": 0.46090820719344533,
+   "bad": 9,
+   "caught": 0,
+   "wrong_decl": 9,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 0,
+   "takebacks": 8,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 200
+  },
+  "one record|5": {
+   "coverage": 0.275,
+   "cov_first": 0.55,
+   "cov_last": 0.0,
+   "accuracy": 0.725,
+   "lost": 1.102834248404808,
+   "bad": 11,
+   "caught": 0,
+   "wrong_decl": 14,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 0,
+   "takebacks": 7,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 200
+  },
+  "one record|6": {
+   "coverage": 0.175,
+   "cov_first": 0.1,
+   "cov_last": 0.25,
+   "accuracy": 0.775,
+   "lost": 0.6879535558780843,
+   "bad": 9,
+   "caught": 0,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 1,
+   "wrong_decl_caught": 0,
+   "takebacks": 4,
+   "takebacks_right": 1,
+   "asked": 0,
+   "used": 200
+  },
+  "one record|7": {
+   "coverage": 0.15,
+   "cov_first": 0.1,
+   "cov_last": 0.2,
+   "accuracy": 0.825,
+   "lost": 0.468857356235997,
+   "bad": 7,
+   "caught": 0,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 0,
+   "takebacks": 9,
+   "takebacks_right": 7,
+   "asked": 0,
+   "used": 200
+  },
+  "one record|8": {
+   "coverage": 0.325,
+   "cov_first": 0.1,
+   "cov_last": 0.55,
+   "accuracy": 0.8,
+   "lost": 0.36077220077220085,
+   "bad": 8,
+   "caught": 0,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 0,
+   "takebacks": 8,
+   "takebacks_right": 7,
+   "asked": 0,
+   "used": 200
+  },
+  "one record|9": {
+   "coverage": 0.3,
+   "cov_first": 0.5,
+   "cov_last": 0.1,
+   "accuracy": 0.675,
+   "lost": 0.7119044106800413,
+   "bad": 13,
+   "caught": 0,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 0,
+   "takebacks": 6,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 200
+  },
+  "one record|10": {
+   "coverage": 0.275,
+   "cov_first": 0.3,
+   "cov_last": 0.25,
+   "accuracy": 0.725,
+   "lost": 0.750583430571762,
+   "bad": 11,
+   "caught": 0,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 0,
+   "takebacks": 6,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 200
+  },
+  "one record|11": {
+   "coverage": 0.1,
+   "cov_first": 0.2,
+   "cov_last": 0.0,
+   "accuracy": 0.775,
+   "lost": 0.5504407443682664,
+   "bad": 9,
+   "caught": 0,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 0,
+   "takebacks": 6,
+   "takebacks_right": 3,
+   "asked": 0,
+   "used": 200
+  },
+  "new record 25|0": {
+   "coverage": 0.775,
+   "cov_first": 0.75,
+   "cov_last": 0.8,
+   "accuracy": 0.55,
+   "lost": 0.135223245924876,
+   "bad": 7,
+   "caught": 3,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 1,
+   "takebacks": 5,
+   "takebacks_right": 1,
+   "asked": 0,
+   "used": 1000
+  },
+  "new record 25|1": {
+   "coverage": 0.925,
+   "cov_first": 0.9,
+   "cov_last": 0.95,
+   "accuracy": 0.525,
+   "lost": 0.29101948602089805,
+   "bad": 12,
+   "caught": 5,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 1,
+   "takebacks": 9,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 1000
+  },
+  "new record 25|2": {
+   "coverage": 0.925,
+   "cov_first": 1.0,
+   "cov_last": 0.85,
+   "accuracy": 0.6,
+   "lost": 0.11725045222825194,
+   "bad": 9,
+   "caught": 5,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 1,
+   "takebacks": 8,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 1000
+  },
+  "new record 25|3": {
+   "coverage": 0.95,
+   "cov_first": 0.95,
+   "cov_last": 0.95,
+   "accuracy": 0.575,
+   "lost": 0.10386788352890046,
+   "bad": 8,
+   "caught": 5,
+   "wrong_decl": 12,
+   "wrong_decl_bad": 4,
+   "wrong_decl_caught": 3,
+   "takebacks": 6,
+   "takebacks_right": 1,
+   "asked": 0,
+   "used": 1000
+  },
+  "new record 25|4": {
+   "coverage": 0.85,
+   "cov_first": 0.85,
+   "cov_last": 0.85,
+   "accuracy": 0.625,
+   "lost": 0.12845438133592557,
+   "bad": 9,
+   "caught": 5,
+   "wrong_decl": 9,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 0,
+   "takebacks": 8,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 1000
+  },
+  "new record 25|5": {
+   "coverage": 0.875,
+   "cov_first": 0.85,
+   "cov_last": 0.9,
+   "accuracy": 0.65,
+   "lost": 0.07226591482415787,
+   "bad": 11,
+   "caught": 8,
+   "wrong_decl": 14,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 1,
+   "takebacks": 7,
+   "takebacks_right": 6,
+   "asked": 0,
+   "used": 1000
+  },
+  "new record 25|6": {
+   "coverage": 0.925,
+   "cov_first": 0.95,
+   "cov_last": 0.9,
+   "accuracy": 0.625,
+   "lost": 0.15007256894049348,
+   "bad": 9,
+   "caught": 6,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 1,
+   "wrong_decl_caught": 0,
+   "takebacks": 4,
+   "takebacks_right": 3,
+   "asked": 0,
+   "used": 1000
+  },
+  "new record 25|7": {
+   "coverage": 0.925,
+   "cov_first": 0.9,
+   "cov_last": 0.95,
+   "accuracy": 0.65,
+   "lost": 0.13278566094100072,
+   "bad": 7,
+   "caught": 4,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 2,
+   "takebacks": 9,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 1000
+  },
+  "new record 25|8": {
+   "coverage": 0.925,
+   "cov_first": 0.95,
+   "cov_last": 0.9,
+   "accuracy": 0.625,
+   "lost": 0.18795366795366802,
+   "bad": 8,
+   "caught": 3,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 0,
+   "takebacks": 8,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 1000
+  },
+  "new record 25|9": {
+   "coverage": 0.925,
+   "cov_first": 1.0,
+   "cov_last": 0.85,
+   "accuracy": 0.675,
+   "lost": 0.2056350494173182,
+   "bad": 13,
+   "caught": 8,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 3,
+   "takebacks": 6,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 1000
+  },
+  "new record 25|10": {
+   "coverage": 0.925,
+   "cov_first": 0.95,
+   "cov_last": 0.9,
+   "accuracy": 0.7,
+   "lost": 0.10210035005834309,
+   "bad": 11,
+   "caught": 9,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 3,
+   "takebacks": 6,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 1000
+  },
+  "new record 25|11": {
+   "coverage": 0.825,
+   "cov_first": 0.85,
+   "cov_last": 0.8,
+   "accuracy": 0.625,
+   "lost": 0.10633832377221213,
+   "bad": 9,
+   "caught": 6,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 1,
+   "takebacks": 6,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 1000
+  },
+  "new record 50|0": {
+   "coverage": 0.9,
+   "cov_first": 0.9,
+   "cov_last": 0.9,
+   "accuracy": 0.65,
+   "lost": 0.10389794472005671,
+   "bad": 7,
+   "caught": 4,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 1,
+   "takebacks": 5,
+   "takebacks_right": 2,
+   "asked": 0,
+   "used": 2000
+  },
+  "new record 50|1": {
+   "coverage": 0.875,
+   "cov_first": 0.9,
+   "cov_last": 0.85,
+   "accuracy": 0.6,
+   "lost": 0.13795537983620448,
+   "bad": 12,
+   "caught": 7,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 1,
+   "takebacks": 9,
+   "takebacks_right": 8,
+   "asked": 0,
+   "used": 2000
+  },
+  "new record 50|2": {
+   "coverage": 0.95,
+   "cov_first": 1.0,
+   "cov_last": 0.9,
+   "accuracy": 0.625,
+   "lost": 0.07712547278408158,
+   "bad": 9,
+   "caught": 7,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 1,
+   "takebacks": 8,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 2000
+  },
+  "new record 50|3": {
+   "coverage": 0.85,
+   "cov_first": 0.8,
+   "cov_last": 0.9,
+   "accuracy": 0.575,
+   "lost": 0.08228306533391279,
+   "bad": 8,
+   "caught": 6,
+   "wrong_decl": 12,
+   "wrong_decl_bad": 4,
+   "wrong_decl_caught": 2,
+   "takebacks": 6,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 2000
+  },
+  "new record 50|4": {
+   "coverage": 0.95,
+   "cov_first": 1.0,
+   "cov_last": 0.9,
+   "accuracy": 0.725,
+   "lost": 0.03360644354950701,
+   "bad": 9,
+   "caught": 7,
+   "wrong_decl": 9,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 2,
+   "takebacks": 8,
+   "takebacks_right": 6,
+   "asked": 0,
+   "used": 2000
+  },
+  "new record 50|5": {
+   "coverage": 0.85,
+   "cov_first": 0.85,
+   "cov_last": 0.85,
+   "accuracy": 0.625,
+   "lost": 0.1087698471583321,
+   "bad": 11,
+   "caught": 7,
+   "wrong_decl": 14,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 1,
+   "takebacks": 7,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 2000
+  },
+  "new record 50|6": {
+   "coverage": 0.95,
+   "cov_first": 0.9,
+   "cov_last": 1.0,
+   "accuracy": 0.575,
+   "lost": 0.074455732946299,
+   "bad": 9,
+   "caught": 7,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 1,
+   "wrong_decl_caught": 1,
+   "takebacks": 4,
+   "takebacks_right": 3,
+   "asked": 0,
+   "used": 2000
+  },
+  "new record 50|7": {
+   "coverage": 0.975,
+   "cov_first": 0.95,
+   "cov_last": 1.0,
+   "accuracy": 0.675,
+   "lost": 0.04854368932038834,
+   "bad": 7,
+   "caught": 5,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 3,
+   "takebacks": 9,
+   "takebacks_right": 7,
+   "asked": 0,
+   "used": 2000
+  },
+  "new record 50|8": {
+   "coverage": 0.925,
+   "cov_first": 0.9,
+   "cov_last": 0.95,
+   "accuracy": 0.6,
+   "lost": 0.04277992277992279,
+   "bad": 8,
+   "caught": 5,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 2,
+   "takebacks": 8,
+   "takebacks_right": 6,
+   "asked": 0,
+   "used": 2000
+  },
+  "new record 50|9": {
+   "coverage": 0.925,
+   "cov_first": 0.9,
+   "cov_last": 0.95,
+   "accuracy": 0.675,
+   "lost": 0.23853075674878302,
+   "bad": 13,
+   "caught": 9,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 4,
+   "takebacks": 6,
+   "takebacks_right": 3,
+   "asked": 0,
+   "used": 2000
+  },
+  "new record 50|10": {
+   "coverage": 0.9,
+   "cov_first": 0.95,
+   "cov_last": 0.85,
+   "accuracy": 0.6,
+   "lost": 0.22447491248541424,
+   "bad": 11,
+   "caught": 6,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 2,
+   "takebacks": 6,
+   "takebacks_right": 3,
+   "asked": 0,
+   "used": 2000
+  },
+  "new record 50|11": {
+   "coverage": 0.95,
+   "cov_first": 0.9,
+   "cov_last": 1.0,
+   "accuracy": 0.725,
+   "lost": 0.025325311319434718,
+   "bad": 9,
+   "caught": 7,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 2,
+   "takebacks": 6,
+   "takebacks_right": 6,
+   "asked": 0,
+   "used": 2000
+  },
+  "full replay|0": {
+   "coverage": 0.45,
+   "cov_first": 0.55,
+   "cov_last": 0.35,
+   "accuracy": 0.85,
+   "lost": 0.01587526576895819,
+   "bad": 7,
+   "caught": 6,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 2,
+   "takebacks": 5,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 26749
+  },
+  "full replay|1": {
+   "coverage": 0.9,
+   "cov_first": 1.0,
+   "cov_last": 0.8,
+   "accuracy": 0.95,
+   "lost": 0.013555492798644458,
+   "bad": 12,
+   "caught": 11,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 2,
+   "takebacks": 9,
+   "takebacks_right": 9,
+   "asked": 0,
+   "used": 52867
+  },
+  "full replay|2": {
+   "coverage": 0.95,
+   "cov_first": 1.0,
+   "cov_last": 0.9,
+   "accuracy": 0.9,
+   "lost": 0.042591679000164445,
+   "bad": 9,
+   "caught": 7,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 2,
+   "takebacks": 8,
+   "takebacks_right": 7,
+   "asked": 0,
+   "used": 76194
+  },
+  "full replay|3": {
+   "coverage": 0.8,
+   "cov_first": 0.8,
+   "cov_last": 0.8,
+   "accuracy": 0.925,
+   "lost": 0.0,
+   "bad": 8,
+   "caught": 8,
+   "wrong_decl": 12,
+   "wrong_decl_bad": 4,
+   "wrong_decl_caught": 4,
+   "takebacks": 6,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 81542
+  },
+  "full replay|4": {
+   "coverage": 0.75,
+   "cov_first": 0.55,
+   "cov_last": 0.95,
+   "accuracy": 0.9,
+   "lost": 0.027218441883071792,
+   "bad": 9,
+   "caught": 7,
+   "wrong_decl": 9,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 1,
+   "takebacks": 8,
+   "takebacks_right": 6,
+   "asked": 0,
+   "used": 64551
+  },
+  "full replay|5": {
+   "coverage": 0.25,
+   "cov_first": 0.3,
+   "cov_last": 0.2,
+   "accuracy": 0.85,
+   "lost": 0.012761537320077176,
+   "bad": 11,
+   "caught": 10,
+   "wrong_decl": 14,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 3,
+   "takebacks": 7,
+   "takebacks_right": 7,
+   "asked": 0,
+   "used": 33161
+  },
+  "full replay|6": {
+   "coverage": 0.875,
+   "cov_first": 0.95,
+   "cov_last": 0.8,
+   "accuracy": 0.95,
+   "lost": 0.0193033381712627,
+   "bad": 9,
+   "caught": 8,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 1,
+   "wrong_decl_caught": 1,
+   "takebacks": 4,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 94711
+  },
+  "full replay|7": {
+   "coverage": 0.975,
+   "cov_first": 0.95,
+   "cov_last": 1.0,
+   "accuracy": 0.95,
+   "lost": 0.01329350261389095,
+   "bad": 7,
+   "caught": 6,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 3,
+   "takebacks": 9,
+   "takebacks_right": 9,
+   "asked": 0,
+   "used": 87837
+  },
+  "full replay|8": {
+   "coverage": 0.825,
+   "cov_first": 0.95,
+   "cov_last": 0.7,
+   "accuracy": 0.85,
+   "lost": 0.05436293436293438,
+   "bad": 8,
+   "caught": 5,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 2,
+   "takebacks": 8,
+   "takebacks_right": 8,
+   "asked": 0,
+   "used": 57180
+  },
+  "full replay|9": {
+   "coverage": 0.875,
+   "cov_first": 0.95,
+   "cov_last": 0.8,
+   "accuracy": 0.9,
+   "lost": 0.017701725918277025,
+   "bad": 13,
+   "caught": 12,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 5,
+   "takebacks": 6,
+   "takebacks_right": 6,
+   "asked": 0,
+   "used": 74225
+  },
+  "full replay|10": {
+   "coverage": 0.825,
+   "cov_first": 0.85,
+   "cov_last": 0.8,
+   "accuracy": 0.975,
+   "lost": 0.0,
+   "bad": 11,
+   "caught": 11,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 5,
+   "takebacks": 6,
+   "takebacks_right": 6,
+   "asked": 0,
+   "used": 99246
+  },
+  "full replay|11": {
+   "coverage": 0.975,
+   "cov_first": 0.95,
+   "cov_last": 1.0,
+   "accuracy": 0.875,
+   "lost": 0.03707849447320552,
+   "bad": 9,
+   "caught": 6,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 2,
+   "takebacks": 6,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 64508
+  },
+  "plain majority|0": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.8,
+   "lost": 0.01587526576895819,
+   "bad": 7,
+   "caught": 6,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 2,
+   "takebacks": 5,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 470
+  },
+  "plain majority|1": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.675,
+   "lost": 0.07540242869245976,
+   "bad": 12,
+   "caught": 8,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 1,
+   "takebacks": 9,
+   "takebacks_right": 7,
+   "asked": 0,
+   "used": 664
+  },
+  "plain majority|2": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.7,
+   "lost": 0.06446308172997862,
+   "bad": 9,
+   "caught": 7,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 1,
+   "takebacks": 8,
+   "takebacks_right": 6,
+   "asked": 0,
+   "used": 594
+  },
+  "plain majority|3": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.8,
+   "lost": 0.0,
+   "bad": 8,
+   "caught": 8,
+   "wrong_decl": 12,
+   "wrong_decl_bad": 4,
+   "wrong_decl_caught": 4,
+   "takebacks": 6,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 602
+  },
+  "plain majority|4": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.85,
+   "lost": 0.0,
+   "bad": 9,
+   "caught": 9,
+   "wrong_decl": 9,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 3,
+   "takebacks": 8,
+   "takebacks_right": 6,
+   "asked": 0,
+   "used": 634
+  },
+  "plain majority|5": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.775,
+   "lost": 0.08962754117821636,
+   "bad": 11,
+   "caught": 8,
+   "wrong_decl": 14,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 1,
+   "takebacks": 7,
+   "takebacks_right": 7,
+   "asked": 0,
+   "used": 622
+  },
+  "plain majority|6": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.825,
+   "lost": 0.0193033381712627,
+   "bad": 9,
+   "caught": 8,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 1,
+   "wrong_decl_caught": 1,
+   "takebacks": 4,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 560
+  },
+  "plain majority|7": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.6,
+   "lost": 0.054219566840926076,
+   "bad": 7,
+   "caught": 5,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 2,
+   "takebacks": 9,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 758
+  },
+  "plain majority|8": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.875,
+   "lost": 0.0,
+   "bad": 8,
+   "caught": 8,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 3,
+   "takebacks": 8,
+   "takebacks_right": 7,
+   "asked": 0,
+   "used": 596
+  },
+  "plain majority|9": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.8,
+   "lost": 0.034075822392683267,
+   "bad": 13,
+   "caught": 11,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 5,
+   "takebacks": 6,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 642
+  },
+  "plain majority|10": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.775,
+   "lost": 0.0,
+   "bad": 11,
+   "caught": 11,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 5,
+   "takebacks": 6,
+   "takebacks_right": 3,
+   "asked": 0,
+   "used": 472
+  },
+  "plain majority|11": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.875,
+   "lost": 0.027843850566671324,
+   "bad": 9,
+   "caught": 7,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 2,
+   "takebacks": 6,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 494
+  },
+  "always keep|0": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.825,
+   "lost": 0.25131112686038276,
+   "bad": 7,
+   "caught": 0,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 0,
+   "takebacks": 5,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 0
+  },
+  "always keep|1": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.7,
+   "lost": 0.43744704885625535,
+   "bad": 12,
+   "caught": 0,
+   "wrong_decl": 8,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 0,
+   "takebacks": 9,
+   "takebacks_right": 6,
+   "asked": 0,
+   "used": 0
+  },
+  "always keep|2": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.775,
+   "lost": 0.332511100148002,
+   "bad": 9,
+   "caught": 0,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 0,
+   "takebacks": 8,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 0
+  },
+  "always keep|3": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.8,
+   "lost": 0.39779805881500796,
+   "bad": 8,
+   "caught": 0,
+   "wrong_decl": 12,
+   "wrong_decl_bad": 4,
+   "wrong_decl_caught": 0,
+   "takebacks": 6,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 0
+  },
+  "always keep|4": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.775,
+   "lost": 0.46090820719344533,
+   "bad": 9,
+   "caught": 0,
+   "wrong_decl": 9,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 0,
+   "takebacks": 8,
+   "takebacks_right": 5,
+   "asked": 0,
+   "used": 0
+  },
+  "always keep|5": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.725,
+   "lost": 1.102834248404808,
+   "bad": 11,
+   "caught": 0,
+   "wrong_decl": 14,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 0,
+   "takebacks": 7,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 0
+  },
+  "always keep|6": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.775,
+   "lost": 0.6879535558780843,
+   "bad": 9,
+   "caught": 0,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 1,
+   "wrong_decl_caught": 0,
+   "takebacks": 4,
+   "takebacks_right": 1,
+   "asked": 0,
+   "used": 0
+  },
+  "always keep|7": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.825,
+   "lost": 0.468857356235997,
+   "bad": 7,
+   "caught": 0,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 0,
+   "takebacks": 9,
+   "takebacks_right": 7,
+   "asked": 0,
+   "used": 0
+  },
+  "always keep|8": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.8,
+   "lost": 0.36077220077220085,
+   "bad": 8,
+   "caught": 0,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 3,
+   "wrong_decl_caught": 0,
+   "takebacks": 8,
+   "takebacks_right": 7,
+   "asked": 0,
+   "used": 0
+  },
+  "always keep|9": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.675,
+   "lost": 0.7119044106800413,
+   "bad": 13,
+   "caught": 0,
+   "wrong_decl": 10,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 0,
+   "takebacks": 6,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 0
+  },
+  "always keep|10": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.725,
+   "lost": 0.750583430571762,
+   "bad": 11,
+   "caught": 0,
+   "wrong_decl": 7,
+   "wrong_decl_bad": 5,
+   "wrong_decl_caught": 0,
+   "takebacks": 6,
+   "takebacks_right": 4,
+   "asked": 0,
+   "used": 0
+  },
+  "always keep|11": {
+   "coverage": NaN,
+   "cov_first": NaN,
+   "cov_last": NaN,
+   "accuracy": 0.775,
+   "lost": 0.5504407443682664,
+   "bad": 9,
+   "caught": 0,
+   "wrong_decl": 13,
+   "wrong_decl_bad": 2,
+   "wrong_decl_caught": 0,
+   "takebacks": 6,
+   "takebacks_right": 3,
+   "asked": 0,
+   "used": 0
+  }
+ },
+ "pooled": {
+  "policy": {
+   "coverage": [
+    0.8875000000000001,
+    0.8458333333333333,
+    0.9208333333333335
+   ],
+   "cov_first": [
+    0.9083333333333333,
+    0.8583333333333333,
+    0.9541666666666666
+   ],
+   "cov_last": [
+    0.8666666666666666,
+    0.7666666666666667,
+    0.9375
+   ],
+   "accuracy": [
+    0.81875,
+    0.7979166666666666,
+    0.8416666666666667
+   ],
+   "lost": [
+    0.058238645137973805,
+    0.04430998616223421,
+    0.07313045963171672
+   ],
+   "bad": [
+    9.416666666666666,
+    8.416666666666666,
+    10.5
+   ],
+   "caught": [
+    7.0,
+    6.0,
+    8.0
+   ],
+   "wrong_decl": [
+    10.333333333333334,
+    9.0,
+    11.75
+   ],
+   "wrong_decl_bad": [
+    3.0,
+    2.3333333333333335,
+    3.6666666666666665
+   ],
+   "wrong_decl_caught": [
+    2.3333333333333335,
+    1.5833333333333333,
+    3.1666666666666665
+   ],
+   "takebacks": [
+    6.833333333333333,
+    6.0,
+    7.666666666666667
+   ],
+   "takebacks_right": [
+    5.333333333333333,
+    4.583333333333333,
+    6.083333333333333
+   ],
+   "asked": [
+    21.333333333333332,
+    19.083333333333332,
+    23.583333333333332
+   ],
+   "used": [
+    1068.5,
+    1006.6666666666666,
+    1127.6708333333333
+   ]
+  },
+  "one record": {
+   "coverage": [
+    0.24375,
+    0.18125,
+    0.3145833333333333
+   ],
+   "cov_first": [
+    0.25416666666666665,
+    0.17083333333333336,
+    0.34583333333333327
+   ],
+   "cov_last": [
+    0.23333333333333336,
+    0.10416666666666667,
+    0.37916666666666665
+   ],
+   "accuracy": [
+    0.7645833333333334,
+    0.7374999999999999,
+    0.7895833333333333
+   ],
+   "lost": [
+    0.5427767907320211,
+    0.4257060745002154,
+    0.6778645315047305
+   ],
+   "bad": [
+    9.416666666666666,
+    8.416666666666666,
+    10.5
+   ],
+   "caught": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "wrong_decl": [
+    10.333333333333334,
+    8.916666666666666,
+    11.75
+   ],
+   "wrong_decl_bad": [
+    3.0,
+    2.3333333333333335,
+    3.6666666666666665
+   ],
+   "wrong_decl_caught": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "takebacks": [
+    6.833333333333333,
+    6.0,
+    7.666666666666667
+   ],
+   "takebacks_right": [
+    4.583333333333333,
+    3.6666666666666665,
+    5.5
+   ],
+   "asked": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "used": [
+    200.0,
+    200.0,
+    200.0
+   ]
+  },
+  "new record 25": {
+   "coverage": [
+    0.8958333333333335,
+    0.8645833333333334,
+    0.9208333333333335
+   ],
+   "cov_first": [
+    0.9083333333333332,
+    0.8666666666666666,
+    0.9458333333333333
+   ],
+   "cov_last": [
+    0.8833333333333334,
+    0.8541666666666666,
+    0.9125
+   ],
+   "accuracy": [
+    0.61875,
+    0.5916666666666667,
+    0.6458333333333334
+   ],
+   "lost": [
+    0.14441391541217047,
+    0.1158848108335328,
+    0.17924307902914804
+   ],
+   "bad": [
+    9.416666666666666,
+    8.416666666666666,
+    10.5
+   ],
+   "caught": [
+    5.583333333333333,
+    4.583333333333333,
+    6.666666666666667
+   ],
+   "wrong_decl": [
+    10.333333333333334,
+    8.916666666666666,
+    11.75
+   ],
+   "wrong_decl_bad": [
+    3.0,
+    2.3333333333333335,
+    3.6666666666666665
+   ],
+   "wrong_decl_caught": [
+    1.3333333333333333,
+    0.75,
+    2.0
+   ],
+   "takebacks": [
+    6.833333333333333,
+    6.0,
+    7.666666666666667
+   ],
+   "takebacks_right": [
+    3.8333333333333335,
+    3.0,
+    4.583333333333333
+   ],
+   "asked": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "used": [
+    1000.0,
+    1000.0,
+    1000.0
+   ]
+  },
+  "new record 50": {
+   "coverage": [
+    0.9166666666666666,
+    0.8937499999999999,
+    0.9395833333333332
+   ],
+   "cov_first": [
+    0.9125000000000001,
+    0.8833333333333333,
+    0.9416666666666668
+   ],
+   "cov_last": [
+    0.9208333333333333,
+    0.8875000000000001,
+    0.9541666666666666
+   ],
+   "accuracy": [
+    0.6375,
+    0.6104166666666666,
+    0.6666666666666666
+   ],
+   "lost": [
+    0.09981237324852806,
+    0.0652884860163289,
+    0.13971054426785373
+   ],
+   "bad": [
+    9.416666666666666,
+    8.416666666666666,
+    10.5
+   ],
+   "caught": [
+    6.416666666666667,
+    5.666666666666667,
+    7.083333333333333
+   ],
+   "wrong_decl": [
+    10.333333333333334,
+    8.916666666666666,
+    11.75
+   ],
+   "wrong_decl_bad": [
+    3.0,
+    2.3333333333333335,
+    3.6666666666666665
+   ],
+   "wrong_decl_caught": [
+    1.8333333333333333,
+    1.3333333333333333,
+    2.4166666666666665
+   ],
+   "takebacks": [
+    6.833333333333333,
+    5.916666666666667,
+    7.666666666666667
+   ],
+   "takebacks_right": [
+    4.833333333333333,
+    3.8333333333333335,
+    5.833333333333333
+   ],
+   "asked": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "used": [
+    2000.0,
+    2000.0,
+    2000.0
+   ]
+  },
+  "full replay": {
+   "coverage": [
+    0.7875,
+    0.6520833333333333,
+    0.8916666666666666
+   ],
+   "cov_first": [
+    0.8166666666666665,
+    0.6833333333333335,
+    0.9291666666666666
+   ],
+   "cov_last": [
+    0.7583333333333334,
+    0.6166666666666666,
+    0.8750000000000001
+   ],
+   "accuracy": [
+    0.90625,
+    0.8833333333333333,
+    0.9312499999999998
+   ],
+   "lost": [
+    0.02114520102587389,
+    0.012682017964430742,
+    0.03041639531017028
+   ],
+   "bad": [
+    9.416666666666666,
+    8.416666666666666,
+    10.5
+   ],
+   "caught": [
+    8.083333333333334,
+    6.833333333333333,
+    9.416666666666666
+   ],
+   "wrong_decl": [
+    10.333333333333334,
+    8.916666666666666,
+    11.75
+   ],
+   "wrong_decl_bad": [
+    3.0,
+    2.3333333333333335,
+    3.6666666666666665
+   ],
+   "wrong_decl_caught": [
+    2.6666666666666665,
+    1.9166666666666667,
+    3.4166666666666665
+   ],
+   "takebacks": [
+    6.833333333333333,
+    6.0,
+    7.666666666666667
+   ],
+   "takebacks_right": [
+    6.25,
+    5.25,
+    7.25
+   ],
+   "asked": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "used": [
+    67730.91666666667,
+    54917.71041666666,
+    79772.65208333333
+   ]
+  },
+  "plain majority": {
+   "coverage": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "cov_first": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "cov_last": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "accuracy": [
+    0.7791666666666667,
+    0.7312500000000002,
+    0.8208333333333333
+   ],
+   "lost": [
+    0.03173424127842969,
+    0.015086768165620323,
+    0.049737293187789425
+   ],
+   "bad": [
+    9.416666666666666,
+    8.416666666666666,
+    10.5
+   ],
+   "caught": [
+    8.0,
+    7.083333333333333,
+    9.0
+   ],
+   "wrong_decl": [
+    10.333333333333334,
+    8.916666666666666,
+    11.75
+   ],
+   "wrong_decl_bad": [
+    3.0,
+    2.3333333333333335,
+    3.6666666666666665
+   ],
+   "wrong_decl_caught": [
+    2.5,
+    1.75,
+    3.3333333333333335
+   ],
+   "takebacks": [
+    6.833333333333333,
+    6.0,
+    7.666666666666667
+   ],
+   "takebacks_right": [
+    5.166666666666667,
+    4.416666666666667,
+    5.916666666666667
+   ],
+   "asked": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "used": [
+    592.3333333333334,
+    546.5,
+    638.3333333333334
+   ]
+  },
+  "always keep": {
+   "coverage": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "cov_first": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "cov_last": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "accuracy": [
+    0.7645833333333334,
+    0.7374999999999999,
+    0.7895833333333334
+   ],
+   "lost": [
+    0.5427767907320211,
+    0.4261509456918476,
+    0.6792027501524628
+   ],
+   "bad": [
+    9.416666666666666,
+    8.416666666666666,
+    10.5
+   ],
+   "caught": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "wrong_decl": [
+    10.333333333333334,
+    8.916666666666666,
+    11.75
+   ],
+   "wrong_decl_bad": [
+    3.0,
+    2.3333333333333335,
+    3.6666666666666665
+   ],
+   "wrong_decl_caught": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "takebacks": [
+    6.833333333333333,
+    6.0,
+    7.666666666666667
+   ],
+   "takebacks_right": [
+    4.583333333333333,
+    3.6666666666666665,
+    5.5
+   ],
+   "asked": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "used": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

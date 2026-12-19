@@ -1,0 +1,20 @@
+season 0 done
+season 1 done
+season 2 done
+season 3 done
+season 4 done
+season 5 done
+season 6 done
+season 7 done
+season 8 done
+season 9 done
+season 10 done
+season 11 done
+pooled over seasons (by_conversation); mean [95% CI]
+  policy           coverage=0.888[0.846,0.921]  cov_first=0.908[0.858,0.954]  cov_last=0.867[0.767,0.938]  accuracy=0.819[0.798,0.842]  lost=0.058[0.044,0.073]
+  one record       coverage=0.244[0.181,0.315]  cov_first=0.254[0.171,0.346]  cov_last=0.233[0.104,0.379]  accuracy=0.765[0.737,0.790]  lost=0.543[0.426,0.678]
+  new record 25    coverage=0.896[0.865,0.921]  cov_first=0.908[0.867,0.946]  cov_last=0.883[0.854,0.912]  accuracy=0.619[0.592,0.646]  lost=0.144[0.116,0.179]
+  new record 50    coverage=0.917[0.894,0.940]  cov_first=0.913[0.883,0.942]  cov_last=0.921[0.888,0.954]  accuracy=0.637[0.610,0.667]  lost=0.100[0.065,0.140]
+  full replay      coverage=0.787[0.652,0.892]  cov_first=0.817[0.683,0.929]  cov_last=0.758[0.617,0.875]  accuracy=0.906[0.883,0.931]  lost=0.021[0.013,0.030]
+  plain majority   coverage=nan[nan,nan]  cov_first=nan[nan,nan]  cov_last=nan[nan,nan]  accuracy=0.779[0.731,0.821]  lost=0.032[0.015,0.050]
+  always keep      coverage=nan[nan,nan]  cov_first=nan[nan,nan]  cov_last=nan[nan,nan]  accuracy=0.765[0.737,0.790]  lost=0.543[0.426,0.679]
