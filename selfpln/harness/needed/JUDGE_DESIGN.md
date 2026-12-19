@@ -4,8 +4,16 @@ No judge call is made in stage 1. Stage 2 may start only after andy approves pro
 
 ## Provider and model (proposed; andy decides)
 - Provider: anthropic (Messages API). Model: claude-opus-5-5 (exact id `claude-opus-5-5`, version pinned by id;
-  the response `model` field is recorded per call). temperature 0, top_p unset, max_tokens 1500, no tools, no system
-  cache sharing with the agent, separate API key/quota from the live agent (never the agent's quota).
+  the response `model` field is recorded per call). No tools, no system cache sharing with the agent, separate API
+  key/quota from the live agent (never the agent's quota).
+- Amendment 1 (2026-12-18 23:35 PT, review 1, still before any judge call): claude-opus-5-5 accepts no sampling
+  parameters (temperature, top_p, top_k return HTTP 400) and always uses adaptive thinking, so it has NO deterministic
+  setting. The earlier "temperature 0, max_tokens 1500" is withdrawn. Instead: no sampling parameters are sent;
+  `output_config.effort = "low"` is the substitute for temperature 0; max_tokens 8000 so thinking cannot cut off the
+  JSON; each call's `usage` (input, output incl. thinking) and `stop_reason` are recorded; a call that stops on
+  max_tokens counts as a parse failure (one retry, then cannot-say). Non-determinism is accepted and measured: in
+  stage 2, 5 of the 40 validation cases are judged twice and the pair-level agreement is reported.
+  If andy wants a judge that takes temperature 0, a model that accepts it must be named instead.
 - Why: the frozen conversations already went to anthropic/claude-opus-5-5 (1443 of 1447 assistant records in the
   frozen sessions; live primary is the same), so judging sends no message text to a provider that has not seen it.
 - Fallback if andy prefers a local judge: ollama on pop-os (127.0.0.1:11434) - would need its own validation.

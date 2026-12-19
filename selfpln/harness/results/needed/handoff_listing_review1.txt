@@ -1,0 +1,51 @@
+# ids-and-permissions listing of Ben's handoff dir, 2026-12-18 23:35:22 MST, no file contents
+total 904
+drwxrws---+ 2 openclaw openclaw-handoff   4096 Dec 18 23:02 .
+drwxrws---+ 4 root     openclaw-handoff   4096 Dec 18 22:55 ..
+-rw-r-----+ 1 openclaw openclaw-handoff 904447 Dec 18 23:02 cases.jsonl
+-rwxr-x---+ 1 openclaw openclaw-handoff   2862 Dec 18 23:02 viewer.py
+
+# file: /srv/openclaw/handoff/to-human/needed-judge-20261219
+# owner: openclaw
+# group: openclaw-handoff
+# flags: -s-
+user::rwx
+user:ben:rwx
+user:openclaw:rwx
+group::rwx
+group:openclaw-handoff:rwx
+mask::rwx
+other::---
+default:user::rwx
+default:user:ben:rwx
+default:user:openclaw:rwx
+default:group::rwx
+default:group:openclaw-handoff:rwx
+default:mask::rwx
+default:other::---
+
+# file: /srv/openclaw/handoff/to-human/needed-judge-20261219/cases.jsonl
+# owner: openclaw
+# group: openclaw-handoff
+user::rw-
+user:ben:rwx	#effective:r--
+user:openclaw:rwx	#effective:r--
+group::rwx	#effective:r--
+group:openclaw-handoff:rwx	#effective:r--
+mask::r--
+other::---
+
+# file: /srv/openclaw/handoff/to-human/needed-judge-20261219/viewer.py
+# owner: openclaw
+# group: openclaw-handoff
+user::rwx
+user:ben:rwx	#effective:r-x
+user:openclaw:rwx	#effective:r-x
+group::rwx	#effective:r-x
+group:openclaw-handoff:rwx	#effective:r-x
+mask::r-x
+other::---
+
+
+labels_ben.jsonl: ABSENT
+0172ee8f483fd9f0546589d398d99fe57c1d60ba00207afd256649bfa130284e  /srv/openclaw/handoff/to-human/needed-judge-20261219/viewer.py

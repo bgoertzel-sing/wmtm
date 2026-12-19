@@ -19,7 +19,11 @@ def load():
 def main():
     cases = [json.loads(l) for l in open(CASES)]; done = load()
     total = sum(len(c["notes"]) for c in cases)
-    out = open(LABELS, "a"); os.chmod(LABELS, 0o640)
+    new_file = not os.path.exists(LABELS)
+    out = open(LABELS, "a")
+    if new_file:  # only tighten a file this run created; never fail on a pre-existing file owned by someone else
+        try: os.chmod(LABELS, 0o640)
+        except PermissionError: pass
     for c in cases:
         todo = [n for n in c["notes"] if (c["record_id"], n["note_id"]) not in done]
         if not todo: continue

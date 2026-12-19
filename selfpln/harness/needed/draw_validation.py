@@ -1,6 +1,6 @@
 """Draw Ben's 40 validation cases (was 100; cut by cos answer 1) (Do 4). Fixed before running. Ids/hashes only in output.
 Population = the 1108 kept messages in results/needed/candidates.jsonl, in file order (stretch, i).
-Sampler: random.Random(20261219).sample(range(N), 100), then sorted by (stretch, i)."""
+Sampler: random.Random(20261219).sample(range(N), K) with K=40, then sorted by (stretch, i)."""
 import json, random, hashlib, sys
 SEED, K = 20261219, 40   # cut from 100 to 40 by cos answer 1 (2026-12-19)
 R = [json.loads(l) for l in open("results/needed/candidates.jsonl")]
