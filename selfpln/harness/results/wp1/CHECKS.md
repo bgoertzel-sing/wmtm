@@ -25,6 +25,7 @@
 | 2c | wp1_collect_real.check() on E0 s-20261122 | DONE line, no assertion | DONE 21564 s; base 120, asked 30, pairs 20, running 14, labels 78, empty_turns 0; check() on the reloaded json.gz passes after int-key restore (note C) | 2026-12-18 09:30 |
 | 2d | wp1_collect_real.check() on E0 s-20261124 | DONE line, no assertion | DONE 22878 s; base 120, asked 30, pairs 20, running 14, labels 138, empty_turns 0; check() on the reloaded json.gz passes after int-key restore (note C) | 2026-12-18 12:42 |
 | 2e | wp1_collect_real.check() on E0 s-20261112 | DONE line, no assertion | DONE 16297 s; base 120, asked 30, pairs 20, running 14, labels 100, empty_turns 8 (empty-reply turns, labels on them excluded by check()); check() on the reloaded json.gz passes after int-key restore (note C) | 2026-12-18 14:18 |
+| 2f | wp1_collect_real.check() on E0 s-20261118 | DONE line, no assertion | DONE 11867 s; base 120, asked 30, pairs 20, running 14, labels 104, empty_turns 0; check() on the reloaded json.gz passes after int-key restore (note C) | 2026-12-18 17:08 |
 
 
 Note on running the library: run.sh calls `swipl` from PATH; on this host it must be
