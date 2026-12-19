@@ -1,0 +1,62 @@
+{
+ "all": {
+  "cases": 25,
+  "distinct_cases_old_200": {
+   "max": 19,
+   "median": 5.0,
+   "min": 3
+  },
+  "distinct_cases_side_200": {
+   "max": 19,
+   "median": 5.0,
+   "min": 3
+  },
+  "distinct_stretches_old_200": {
+   "max": 2,
+   "median": 2.0,
+   "min": 2
+  },
+  "evidence_stretches_per_draw": 2,
+  "stretches": 5
+ },
+ "exact": {
+  "cases": 18,
+  "distinct_cases_old_200": {
+   "max": 16,
+   "median": 2.0,
+   "min": 2
+  },
+  "distinct_cases_side_200": {
+   "max": 16,
+   "median": 2.0,
+   "min": 2
+  },
+  "distinct_stretches_old_200": {
+   "max": 1,
+   "median": 1.0,
+   "min": 1
+  },
+  "evidence_stretches_per_draw": 1,
+  "stretches": 2
+ },
+ "rebuilt": {
+  "cases": 7,
+  "distinct_cases_old_200": {
+   "max": 3,
+   "median": 3.0,
+   "min": 1
+  },
+  "distinct_cases_side_200": {
+   "max": 3,
+   "median": 3.0,
+   "min": 1
+  },
+  "distinct_stretches_old_200": {
+   "max": 1,
+   "median": 1.0,
+   "min": 1
+  },
+  "evidence_stretches_per_draw": 1,
+  "stretches": 3
+ }
+}

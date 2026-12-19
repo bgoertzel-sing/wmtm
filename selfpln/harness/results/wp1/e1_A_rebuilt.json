@@ -1,0 +1,760 @@
+{
+ "rule": "A",
+ "stratum": "rebuilt",
+ "cases": 7,
+ "stretches": [
+  "s-20261112",
+  "s-20261118",
+  "s-20261122"
+ ],
+ "draws": 100,
+ "seed": 20261218,
+ "result": {
+  "script": {
+   "per_change": {
+    "spread-add-0": {
+     "old record kept": {
+      "held": 0.24,
+      "width": 0.03363973496263396,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 1.0,
+      "width": 0.14407682483409462,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.24,
+      "width": 0.03549978629146647,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.24,
+      "width": 0.03549978629146647,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "spread-add-25": {
+     "old record kept": {
+      "held": 0.31,
+      "width": 0.04056947332733159,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.99,
+      "width": 0.16142777193198266,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.31,
+      "width": 0.04271038330351422,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.31,
+      "width": 0.04271038330351422,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "spread-fallback-25": {
+     "old record kept": {
+      "held": 0.34,
+      "width": 0.04333421739305888,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.99,
+      "width": 0.1685772145403905,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.34,
+      "width": 0.04558636072864964,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.34,
+      "width": 0.04558636072864964,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "spread-fallback-50": {
+     "old record kept": {
+      "held": 0.4,
+      "width": 0.04969955061387887,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 1.0,
+      "width": 0.18321746910943523,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.4,
+      "width": 0.05221137168206465,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.4,
+      "width": 0.05221137168206465,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "spread-seeds-all": {
+     "old record kept": {
+      "held": 0.35,
+      "width": 0.04418822537584792,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.09,
+      "width": 0.17297855790247738,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.35,
+      "width": 0.158362544308113,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.0,
+      "width": 0.06459191937659686,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "recall-budget-5": {
+     "old record kept": {
+      "held": 0.32,
+      "width": 0.0413349253269619,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.99,
+      "width": 0.1640745255314052,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.32,
+      "width": 0.043505962087981756,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.32,
+      "width": 0.043505962087981756,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "recall-budget-20": {
+     "old record kept": {
+      "held": 1.0,
+      "width": 0.04138588210463096,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 1.0,
+      "width": 0.09037934877929009,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 1.0,
+      "width": 0.15144689237161568,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 1.0,
+      "width": 0.05415025487368236,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "relevance-floor-0": {
+     "old record kept": {
+      "held": 0.3,
+      "width": 0.03894734098655253,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.98,
+      "width": 0.16175296384859905,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.3,
+      "width": 0.041019992821316846,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.3,
+      "width": 0.041019992821316846,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "max-items-8": {
+     "old record kept": {
+      "held": 0.27,
+      "width": 0.036325944588911134,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.99,
+      "width": 0.15174220970168073,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.27,
+      "width": 0.03829373776758808,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.27,
+      "width": 0.03829373776758808,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "min-request-items-2": {
+     "old record kept": {
+      "held": 1.0,
+      "width": 0.04250162958878035,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 1.0,
+      "width": 0.09037934877929009,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 1.0,
+      "width": 0.15503965203787107,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 1.0,
+      "width": 0.055823754034236,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "context-rank-off": {
+     "old record kept": {
+      "held": 0.34,
+      "width": 0.043456649940602776,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.0,
+      "width": 0.09037934877929012,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.4927536231884058,
+      "width": 0.3884779151316289,
+      "n": 100,
+      "cannot_say": 31
+     },
+     "Retest": {
+      "held": 0.0,
+      "width": 0.12311138199475569,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "bounded-stimulus-on": {
+     "old record kept": {
+      "held": 0.36,
+      "width": 0.045747442800243246,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.99,
+      "width": 0.17510622792065844,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.36,
+      "width": 0.04809911802402929,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.36,
+      "width": 0.04809911802402929,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "usefulness-signal-on": {
+     "old record kept": {
+      "held": 0.38,
+      "width": 0.04710887642463166,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 1.0,
+      "width": 0.17833879075909784,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.38,
+      "width": 0.04951327065706513,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.38,
+      "width": 0.04951327065706513,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "request-item-off": {
+     "old record kept": {
+      "held": 0.37,
+      "width": 0.04617277738250856,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.09,
+      "width": 0.1772239506714546,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.37,
+      "width": 0.1729526554135513,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.0,
+      "width": 0.06852341759547598,
+      "n": 100,
+      "cannot_say": 0
+     }
+    }
+   },
+   "cover": 0.3514285714285714,
+   "worst": "spread-seeds-all",
+   "worst_held": 0.0,
+   "width_ratio": 0.36150027980727734,
+   "passes": false
+  },
+  "by_stretch": {
+   "per_change": {
+    "spread-add-0": {
+     "old record kept": {
+      "held": 0.24,
+      "width": 0.03363973496263396,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 1.0,
+      "width": 0.14407682483409462,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.24,
+      "width": 0.03549978629146647,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.24,
+      "width": 0.03549978629146647,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "spread-add-25": {
+     "old record kept": {
+      "held": 0.31,
+      "width": 0.04056947332733159,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.99,
+      "width": 0.16142777193198266,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.31,
+      "width": 0.04271038330351422,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.31,
+      "width": 0.04271038330351422,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "spread-fallback-25": {
+     "old record kept": {
+      "held": 0.34,
+      "width": 0.04333421739305888,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.99,
+      "width": 0.1685772145403905,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.34,
+      "width": 0.04558636072864964,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.34,
+      "width": 0.04558636072864964,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "spread-fallback-50": {
+     "old record kept": {
+      "held": 0.4,
+      "width": 0.04969955061387887,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 1.0,
+      "width": 0.18321746910943523,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.4,
+      "width": 0.05221137168206465,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.4,
+      "width": 0.05221137168206465,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "spread-seeds-all": {
+     "old record kept": {
+      "held": 0.35,
+      "width": 0.04418822537584792,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.45,
+      "width": 0.17297855790247738,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.35,
+      "width": 0.158362544308113,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.0,
+      "width": 0.06459191937659686,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "recall-budget-5": {
+     "old record kept": {
+      "held": 0.32,
+      "width": 0.0413349253269619,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.99,
+      "width": 0.1640745255314052,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.32,
+      "width": 0.043505962087981756,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.32,
+      "width": 0.043505962087981756,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "recall-budget-20": {
+     "old record kept": {
+      "held": 1.0,
+      "width": 0.04138588210463096,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 1.0,
+      "width": 0.09037934877929009,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 1.0,
+      "width": 0.15144689237161568,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 1.0,
+      "width": 0.05415025487368236,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "relevance-floor-0": {
+     "old record kept": {
+      "held": 0.3,
+      "width": 0.03894734098655253,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.98,
+      "width": 0.16175296384859905,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.3,
+      "width": 0.041019992821316846,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.3,
+      "width": 0.041019992821316846,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "max-items-8": {
+     "old record kept": {
+      "held": 0.27,
+      "width": 0.036325944588911134,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.99,
+      "width": 0.15174220970168073,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.27,
+      "width": 0.03829373776758808,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.27,
+      "width": 0.03829373776758808,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "min-request-items-2": {
+     "old record kept": {
+      "held": 1.0,
+      "width": 0.04250162958878035,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 1.0,
+      "width": 0.09037934877929009,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 1.0,
+      "width": 0.15503965203787107,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 1.0,
+      "width": 0.055823754034236,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "context-rank-off": {
+     "old record kept": {
+      "held": 0.65,
+      "width": 0.043456649940602776,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.0,
+      "width": 0.09037934877929012,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.4927536231884058,
+      "width": 0.3884779151316289,
+      "n": 100,
+      "cannot_say": 31
+     },
+     "Retest": {
+      "held": 0.08,
+      "width": 0.12311138199475569,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "bounded-stimulus-on": {
+     "old record kept": {
+      "held": 0.36,
+      "width": 0.045747442800243246,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.99,
+      "width": 0.17510622792065844,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.36,
+      "width": 0.04809911802402929,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.36,
+      "width": 0.04809911802402929,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "usefulness-signal-on": {
+     "old record kept": {
+      "held": 0.38,
+      "width": 0.04710887642463166,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 1.0,
+      "width": 0.17833879075909784,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.38,
+      "width": 0.04951327065706513,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.38,
+      "width": 0.04951327065706513,
+      "n": 100,
+      "cannot_say": 0
+     }
+    },
+    "request-item-off": {
+     "old record kept": {
+      "held": 0.37,
+      "width": 0.04617277738250856,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "new record": {
+      "held": 0.35,
+      "width": 0.1772239506714546,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Crossing": {
+      "held": 0.37,
+      "width": 0.1729526554135513,
+      "n": 100,
+      "cannot_say": 0
+     },
+     "Retest": {
+      "held": 0.0,
+      "width": 0.06852341759547598,
+      "n": 100,
+      "cannot_say": 0
+     }
+    }
+   },
+   "cover": 0.35714285714285715,
+   "worst": "spread-seeds-all",
+   "worst_held": 0.0,
+   "width_ratio": 0.36150027980727734,
+   "passes": false
+  }
+ }
+}
