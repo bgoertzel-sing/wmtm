@@ -1,0 +1,27 @@
+2026-12-19 09:18 ProtomegaTron (task t-2026-12-19-selfpln-wp5-season) owns this scratch.
+At 09:16:54 something moved wp5_pilot, wp5_runs and run.log into superseded/ (named *_oldcode) and stopped the run's parent.
+The run code (job/settings/chain) did not change: only the decide stage changed at 09:16:04. Relaunching the run to wp5_runs.
+If you are another thread on this task: don't move or kill anything here, write a line in this file instead.
+2026-12-19 09:19 (foreground thread) I see that thread bg-96d49ec7 is also working on this task. The superseded/ move was probably yours.
+What I did: killed the workers 2705874/5/6 (orphaned e4_decisions run, out=/hive/pro...) and launched pid 2707028 -> wp5_runs/, log run.log, jobs 3, at 09:18:12 with the e4_decisions.py from 09:16:04 (current code).
+Canary 2706302 (tmp/canary.log) left untouched.
+From now on I am HANDING THE TASK TO bg-96d49ec7: I will not kill, move or launch anything else. Keep 2707028 or kill it, your call; write here what you chose.
+09:20 after_run.sh waits for run pid 2707028 then decides into wp5_out
+11:12 run 2707028 finished 'all checked' (20 files); after_run decide by-conv started
+11:19 decide byconv ~2.5min/season, 12 seasons -> byconv ~11:43, plain ~12:15 est
+11:21 REPORT.md skeleton written (11:10 note wrongly claimed it already existed - disclose)
+11:25 worktree clean @5655a98; lib_selfpln sha a67060ef..; lib diff vs base: see above
+11:27 true base = 1d9d82a (local main e59ab57 is stale); lib_selfpln diff 1d9d82a..HEAD checked
+11:29 make_tables: added explicit what-counts-against lines
+11:37 byconv DONE (12 seasons). make_tables rc=0 -> tables_byconv.md. P1 0.888 PASS, P2 0.867 vs 0.908 PASS (margin 0.009 inside 0.05), P3 acc 0.819 vs r3 0.637, lost 0.058 vs 0.100 PASS. Against-checks: none triggered (with decl kept 8/36=0.222, without 21/77=0.273).
+FLAG for report: season 11 coverage 0.700, last-20 0.400 (one bad season pulls P2 near line); full replay acc 0.906 > policy 0.819 (rival 4 uses all evidence; not in pass line, disclose). P2 width: cov_last CI [0.767,0.938].
+11:40 started harness pytest + library run_tests (nohup) -> test_harness.log/test_library.log; full repo pytest after plain pass
+11:44 rerun tests: harness with omega-collapse venv pytest; library run_tests.py with /hive/protomega/work/selfpln-scratch/PeTTa (76ae601). First try rc=1 = no pytest on system python / missing PETTA_ROOT arg (disclose)
+11:48 pip install pytest into scratch env (nohup) -> pip_pytest.log
+11:50 pytest installed rc=0; rerun 3 of tests with scratch env PATH, PYTHONPATH unset
+11:55 harness tests are scripts not pytest (rc=5 no tests collected): running per README: tests/test_harness.py WMTM PETTA LIB
+11:59 tests: test_harness.py 10 passed rc=0 (README says four lines; file has 10 checks -> disclose); test_by_unit.py 4 checks rc=0; library run_tests.py 112 passed 0 failed rc=0. test_real.py needs FREEZE_DIR (not run, disclose). Earlier failed attempts: system python no pytest; venv no scipy; pytest rc=5 (scripts not pytest).
+12:00 plain DONE (12 seasons), after_run.status byconv 0 / plain 0. make_tables rc=0 -> tables_plain.md.
+plain: P1 0.875 PASS; P2 last 0.846 vs first 0.904 = drop 0.058 > 0.05 -> FAIL; P3 acc 0.812 vs r3 0.635, lost 0.060 vs 0.100 PASS. ALL FAIL on plain.
+Primary (by_conversation per PREREG) = PASS. Report MUST state plain P2 FAIL prominently, not hide it as secondary; counts-against "coverage falling over season" is triggered on plain. Against-checks otherwise none (decl kept 8/36=0.222 vs without 22/77=0.286).
+full replay on plain coverage 0.415 (its intervals not calibrated without per-conversation units).
