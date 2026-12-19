@@ -30,10 +30,20 @@ Still open: andy has to approve the judge provider and model (proposed: anthropi
 - 8fb9323: 40-case draw, seed 20261219, population 1108, population sha256 f3c47b7dceef...
 
 ## Self-check
-- Filter fixed before content: yes (04b2c6b comes before any content-reading step).
-- Candidates are local only, with no WMTM import or recall block: yes. Every message has 25 distinct candidates, and the structural check found 0 bad rows.
-- Rule-A recall reported as found: 14/41.
-- Judge design and pass bar committed before any judge call: yes. No judge call was made.
-- Validation draw is seeded and reproducible: seed 20261219, random.Random(seed).sample, ids only.
-- Viewer works: a 5-case mechanics test gave 125 labels, resume worked, exit 0. The 40-case store has 40 cases, each with 25 distinct keys.
-- No text in git: 2235 eight-word probes of the 40-case text had 0 hits in `git diff f2bf418..HEAD`. The superseded 100-case store was deleted.
+Order items as numbered in the order (Do 1-5 = acceptance A1-A5; A6 = no text in git, reports or logs).
+- A1 real-user filter committed before reading content: done. 04b2c6b (FILTER_RULE.md, filter_rule.py) precedes bca0368 counts; 1108 of 1440 kept (T1 272, H1 58, I1 2 excluded). Duplicate filter fb2779a from a parallel thread removed in 7b7d8fc; canonical = selfpln/harness/needed/filter_rule.py.
+- A2 20-30 candidates per message from keywords + local embeddings, with rule-A recall: done. 37fe061 method, 03327ed results/needed/candidates.jsonl; structural check printed "rows 1108 bad 0" (25 distinct each); rule-A recall 14/41 = 0.341.
+- A3 judge design + stage-2 pass bar committed before any judge call: done. 6c7601e needed/JUDGE_DESIGN.md (kappa>=0.6 AND precision>=0.8); updated to 40 cases in e8d38d9. Zero judge calls.
+- A4 validation cases + viewer Ben can run, timed on 5 cases: done (40 cases per cos answer 1, not 100). e8d38d9 then 8fb9323 draw (seed 20261219, pop 1108, sha f3c47b7dceef); 52c75fe viewer; 5-case mechanics test: 125 labels, resume OK, exit 0, 0.13 s. Human reading time is an estimate (6-8 h), not measured. Ben's access checked by ACL (effective r-- cases, r-x viewer), not by running as ben (no sudo).
+- A5 block needs:decision for andy (provider, prior exposure as ids, call count and cost): done. Block posted 22:58; cos answered item 2 (cut to 40); item 1 is with andy and stays OPEN. No judge call made.
+- A6 no text in git, reports or logs: done. 2235 eight-word probes of the 40-case text: 0 hits in `git diff f2bf418..HEAD`; text only in /srv/openclaw/handoff/to-human/needed-judge-20261219 (ACL ben+openclaw); superseded 100-case store deleted.
+- U1 useless if the filter was chosen after reading content: not triggered (see A1 commit order).
+- U2 useless if any judge call / paid API was made in stage 1: not triggered. Candidates ran on local CPU (BM25 + bge-small), no API.
+
+Standing checks
+- Everything committed: yes, git status clean at head. Pushed: NO, `git push` fails (no GitHub credentials on pop-os); branch hive/t-2026-12-19-selfpln-needed-judge is local in needed-judge/wt.
+- Checksums: yes for this task: needed/SHA256SUMS covers every file this task added (sha256sum -c all OK). selfpln/SHA256SUMS fails on 9 entries, identical at base f2bf418 (checked on `git archive f2bf418`); this task changed none of those files (diff is only harness/needed and harness/results/needed).
+- Credit: BM25 (own code), BAAI/bge-small-en-v1.5 (MIT) via sentence-transformers; filter_copy._extract_direct_request from the harness.
+- No note or chat text in a repository: yes (A6).
+- Full test suite: yes. tests/test_harness.py vs wmtm 8a6c45a: 10 lines "passed", exit 0 (results/needed/test_harness_last.txt); library/run_tests.py: 112 passed, 0 failed.
+- Numbers from the final runs only: yes; candidates from the all-stretch run (exit 0 22:48), draw from 8fb9323, pilot outputs deleted.
