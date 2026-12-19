@@ -1,9 +1,21 @@
 # WP5 - Season with decisions (Experiment 4) - t-2026-12-19-selfpln-wp5-season
 
 ## Summary
-WP5 asked whether a keep / take-back / ask-10-more policy that uses only library outputs does better than the rivals over at least ten seasons of forty changes, with wrong declarations and later take-backs included. We ran 12 seasons x 40 changes. In the primary by-conversation pass the policy meets all three pre-registered pass lines. Coverage is 0.888 [0.846,0.921]. Coverage in the last 20 versions is 0.867 against 0.908 in the first 20, within the 0.05 allowed. Decision accuracy is 0.819 [0.798,0.842], against 0.637 for new-record-50 and 0.765 for always-keep. Rate lost is 0.058 against 0.100. Bad changes with a wrong declaration were caught 28/36 times (kept 0.222, versus 0.273 for bad changes without one), so the report record does its work. Neither against-check triggered.
+WP5 asked whether a keep / take-back / ask-10-more policy that uses only library outputs beats the rivals over 12 seasons x 40 changes, with wrong declarations and later take-backs included. In the primary by-conversation count the policy meets the three pre-registered pass lines:
+- P1 coverage 0.888 [0.846,0.921].
+- P2 coverage 0.908 in the first 20 versions and 0.867 in the last 20 (allowed drop 0.05).
+- P3 accuracy 0.819 [0.798,0.842] against 0.637 for new-record-50, and rate lost 0.058 against 0.100.
 
-Open: in the plain pass P2 fails (coverage last 0.846 vs first 0.904, a drop of 0.058 against the 0.05 allowed), so coverage falls over the season without the by-conversation grouping. Full replay is more accurate (0.906) but uses about 63x the verdicts (67731 vs 1068 per season) and covers worse (0.787).
+The policy beats always-keep (0.765) and both new-record rivals on accuracy. Bad changes with a wrong declaration were kept 8/36 times, versus 20/76 for bad changes with no declaration, so the report record does its work.
+
+Not everything is clean. Of the four pre-registered 'counts against' items, one was observed: coverage falls over the season in both passes. By conversation it falls 0.908 -> 0.867 (within the allowed 0.05, but the last-20 CI is wide, [0.767,0.938]). In plain it falls 0.904 -> 0.846, beyond 0.05, so plain fails P2. Under Ben's literal 6.4 wording ("no less often at the end than at the beginning") coverage fell in both passes.
+
+Two rivals beat the policy on some measures. Plain majority loses fewer good changes' rate (lost 0.032 vs 0.058) and catches more bad changes (8.0 vs 7.0 per season), but is less accurate (0.779 vs 0.819). Full replay is more accurate (0.906) and loses less (0.021), but it judges all 269990 evidence cases per season, about 253x the policy's 1068 verdicts.
+
+Limits:
+- Decisions are scored, not applied: the next version's history does not depend on what the agent kept.
+- Only the current declaration's report pair is in the KB.
+- 19 of the 20 conversation seeds (701-719) were used before in WP7. That was a different experiment and the policy was not tuned on it, but they are not new seeds as PREREG claimed.
 
 ## Policy (as in PREREG.md, library outputs only)
 Tv = library truth of (Implication (Being v) in-view), Tp = the same for v-1. d = mean(Tv) - mean(Tp), u = 1.64*sqrt(dev(Tv)^2+dev(Tp)^2).
@@ -105,15 +117,31 @@ Policy decisions, 12 seasons x 40 changes = 480 per pass (counts from rows_*.jso
 | - of which the take-back was right to keep | 46/55 | 46/55 |
 | changes where the policy asked 10 more | 256/480 | 256/480 |
 make_tables' 'bad without' denominator is 77 = all bad changes minus wrong-declared ones (it includes 1 bad change with a correct declaration); the table above uses 76 (no declaration at all).
-Against-check 'wrong declarations more often kept than undeclared bad ones': not triggered (by conversation 8/36=0.222 vs 21/77=0.273; plain 0.222 vs 0.286).
+Against item 'wrong-declared bad changes kept more often than undeclared bad ones': not observed (by conversation 8/36 = 0.222 vs 20/76 = 0.263, or 21/77 = 0.273 with the one correctly declared bad change; plain 0.222 vs 0.286 by make_tables' 77). Another against item, coverage falling over the season, IS observed (see Corrections).
+
+## Corrections after review 1 and limits
+- `used` column: for full replay in the by-conversation table, `used` is `st['replay'][1]` (e4_decisions.py:153), which is the by-conversation effective count, not the number of verdicts. The real verdict count is in the plain table, 269990 [263756,277364] per season, about 253x the policy's 1068. Result 1 said "63x (67731)", which was wrong. For new record 25/50, `used` is 25/50 verdicts in both passes. For one record it is 5 per step.
+- Seeds: PREREG says the conversation seeds 700..719 were "new (not used in any earlier run)". That does not hold. WP7 ran conversation seeds 701-724 through the same generator (results/wp7/lives/fork_701..724), so 19 of the 20 (701-719) were used before; only 700 is new. The use was in a different experiment, and none of the WP5 policy, rivals, thresholds or pass lines were set by looking at WP7 outputs: the PREREG text was committed before any WP5 run and unchanged since, except for the Deviations block. So I do not think the reuse biases the comparison. Still, the claim was false, and the order's 'new seeds' item is only partly met.
+- Against items: PREREG lists four (coverage < 0.85; coverage falling over the season; worse than rival 3 or always-keep; wrong-declared bad changes kept more often). make_tables checked only two. All four, by conversation / plain:
+  - coverage >= 0.85: 0.888 / 0.875, not against.
+  - coverage falling: OBSERVED in both passes, 0.908->0.867 / 0.904->0.846. The plain drop exceeds the pre-registered 0.05; the last-20 CI is wide, [0.767,0.938] by conversation.
+  - worse than rival 3 or always-keep: no (accuracy 0.819 vs 0.637 and 0.765).
+  - wrong-declared bad changes kept more often: no (8/36 = 0.222 vs 20/76 = 0.263 for bad changes with no declaration; 21/77 when the one correctly declared bad change is included).
+  The 'AGAINST ... False' lines in the results sections are make_tables output and cover only the two items checked.
+- Against Ben's 6.4 wording, coverage at the end of the season was lower than at the beginning in both passes. P2's 0.05 allowance is my pre-registered relaxation of that wording.
+- Plain majority beats the policy on rate lost (0.032 vs 0.058) and bad changes caught (8.0 vs 7.0 per season), but loses on accuracy (0.779 vs 0.819) and uses 592 vs 1068 verdicts.
+- Decisions are scored, not applied (a PREREG design choice, for cost). The version chain is fixed in advance, so the history does not depend on what the agent believed, unlike Ben's 6.4.
+- Deviation 1: the KB holds only the current declaration's Reports pair, with earlier declarations summarized as a count (Counted r n). This departs from 6.4's "all that was collected so far stays in the knowledge base".
+- Policy fallback not in PREREG: when the 200 cases hold no more than 10 changed ones (n_more = 0), the uncertain band resolves without asking, keeping iff d >= -0.01 (e4_decisions.py:148).
+- The 'one record' rival is counted with plain sums in both passes (base['one'] and the 5-test sums are raw counts), so its rows are identical across passes. It is not a by-conversation count. Its verdict is unaffected in kind (it pools everything), but the primary table's 'one record' row is a plain count.
 
 ## Self-check (one row per order item)
 | Item | Done? | Evidence |
 |---|---|---|
 | A1 extend e4_season with keep / take back / ask 10 more, library outputs only | yes | experiments/wp5/e4_decisions.py imports e4_season (SPACE, FIRST, TURNS, S) and uses selfpln_wmtm.library only; the policy is stated in the Policy section |
 | A2 wrong declarations and later take-backs included | yes | 124 wrong declarations, 82 take-back steps per pass (rows_*.jsonl); caught/missed table above |
-| A3 rivals = 6.4 rivals + always keep + plain majority | yes | rows in both results tables: one record, new record 25/50, full replay, plain majority, always keep |
-| A4 PREREG committed before any run (>=10 seasons x 40, new seeds, scoring, pass line, against) | yes | 3433091 at 09:00:59Z; first run file 09:33 (wp5_runs); deviations logged at 5655a98 09:20:23Z, before the WMTM run data existed |
+| A3 rivals = 6.4 rivals + always keep + plain majority | yes | rows in both results tables: one record, new record 25/50, full replay, plain majority, always keep. One record is counted plain in both passes (disclosed); full replay used = 269990 verdicts per season (plain table), corrected |
+| A4 PREREG committed before any run (>=10 seasons x 40, new seeds, scoring, pass line, against) | partly: new seeds not met | 3433091 at 09:00:59Z; first run file 09:33 (wp5_runs); deviations logged at 5655a98 09:20:23Z, before the WMTM run data existed. Seeds 701-719 were reused from WP7 (see Corrections); the PREREG now records this in a dated post-review note |
 | A5 by conversation (primary) + plain, per season + pooled with bootstrap 95% CI | yes | 12 seasons x 40; by conversation ALL PASS (P1 0.888, P2 -0.041, P3 0.819 vs 0.637); plain FAIL on P2 (0.846 vs 0.904) |
 | U1 lib_selfpln.metta unchanged | yes | git diff 1d9d82a..HEAD on the lib is empty; sha256 a67060efd71f7b1b.. |
 | U2 fresh worktree from wmtm main, commit, never push | yes | worktree wmtm-wp5 based on 1d9d82a (origin main; local main e59ab57 was stale); local commits only, nothing pushed |
