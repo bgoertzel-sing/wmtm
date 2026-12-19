@@ -26,6 +26,7 @@
 | 2d | wp1_collect_real.check() on E0 s-20261124 | DONE line, no assertion | DONE 22878 s; base 120, asked 30, pairs 20, running 14, labels 138, empty_turns 0; check() on the reloaded json.gz passes after int-key restore (note C) | 2026-12-18 12:42 |
 | 2e | wp1_collect_real.check() on E0 s-20261112 | DONE line, no assertion | DONE 16297 s; base 120, asked 30, pairs 20, running 14, labels 100, empty_turns 8 (empty-reply turns, labels on them excluded by check()); check() on the reloaded json.gz passes after int-key restore (note C) | 2026-12-18 14:18 |
 | 2f | wp1_collect_real.check() on E0 s-20261118 | DONE line, no assertion | DONE 11867 s; base 120, asked 30, pairs 20, running 14, labels 104, empty_turns 0; check() on the reloaded json.gz passes after int-key restore (note C) | 2026-12-18 17:08 |
+| 3a | E1 rule A only (Amendment 1), wp1_e1_real.py --rule A, stratum all, PeTTa 76ae601, ../library/lib_selfpln.metta, 25 cases from 5 stretches (1028/1112/1117/1118/1122), 2 evidence / 3 outcome, 100 draws, seed 20261218 | runs to the end, 0 None, both counting ways reported; thin baseline only, not a verdict on the library (Amendment 1) | 11200 questions, 0 None; PRIMARY by_stretch: cover 0.671, worst recall-budget-5 0.530, width ratio 1.012, passes False; SECONDARY script: cover 0.472, worst spread-seeds-all 0.070, width ratio 0.313, passes False; output results/wp1/e1_A_all.json | 2026-12-18 17:13 |
 
 
 Note on running the library: run.sh calls `swipl` from PATH; on this host it must be
