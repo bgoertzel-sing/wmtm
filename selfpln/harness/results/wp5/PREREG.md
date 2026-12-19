@@ -69,4 +69,9 @@ give d≈0 and be kept; a planted version with rate set to 0 on changed cases mu
 (41 versions, 20 conversations, no NaN) and refused otherwise.
 
 ## Deviations
-(none yet)
+- 2026-12-19 09:16, before any WMTM season data existed (only a synthetic canary): the KB for version v carries only the
+  declaration of change v (its Reports pair, with the record of the earlier declarations as a count), not the Reports pairs
+  of all earlier changes. Reason: with all of them a question at v20 took 26 s instead of 3 s with the same answer
+  (scratch profile), which made 12 seasons x 160 questions infeasible. The record still enters, as the Counted sentence, as in e3_replays.py.
+- 2026-12-19 09:20: the canary ran on seasons 0 and 1 with synthetic cases (0 wrong decisions: PASS). Its coverage was low
+  (0.20 and 0.45); the canary was about decisions, so coverage there is reported and not gated.
