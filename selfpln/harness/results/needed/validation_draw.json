@@ -1,0 +1,5793 @@
+{
+ "seed": 20261219,
+ "k": 40,
+ "sampler": "random.Random(seed).sample(range(N),k), Python 3.10.12",
+ "population_size": 1108,
+ "population_sha256": "f3c47b7dceef9fff4c7750fcee240b95a6408338ca3cb16451971a427d682c24",
+ "population": [
+  {
+   "stretch": "s-20261028",
+   "i": 0,
+   "record_id": "74631345-ce4b-445f-bd2c-83b675d8fd06"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 4,
+   "record_id": "5a57972a-f69b-4edf-ab44-42cbbba4ab33"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 5,
+   "record_id": "fd677ff5-ebe5-4ca2-bd87-6af38c35b5b2"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 6,
+   "record_id": "6ac721d1-486f-4ed0-8170-2a872717e6e0"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 7,
+   "record_id": "ae68768f-82ca-43e9-bcd3-dd0aa436096a"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 9,
+   "record_id": "a5755eec-684a-4fe3-9348-d35de57849ac"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 10,
+   "record_id": "7beb37da-08e2-43de-8998-b2321dc511b6"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 11,
+   "record_id": "2c24af21-5b0d-4485-bb18-dae0b7d5a9d5"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 12,
+   "record_id": "fedec276-71b4-413f-808b-2162084c8078"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 14,
+   "record_id": "d57024c4-c28c-4971-a811-a34a67d94414"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 15,
+   "record_id": "ff7db783-b614-4a46-95d0-bb7a12a6613b"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 16,
+   "record_id": "6c35dd02-1fdf-4c7a-a03b-658e6925e0ed"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 17,
+   "record_id": "7e815ead-c960-4cf7-865c-5d74920fdcfa"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 18,
+   "record_id": "cf126ae5-876e-4fc0-be2f-ff5046f2bdc9"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 19,
+   "record_id": "b827a997-d6dd-4df9-addf-994156ce39b5"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 20,
+   "record_id": "3c65e560-35db-41e3-a578-c6f9a53abfed"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 21,
+   "record_id": "c92d5ec5-b8e3-4c26-8864-f7826b47bc70"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 22,
+   "record_id": "67f6751e-0b38-4771-9f74-2669dcbbcb0d"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 24,
+   "record_id": "300306a5-8c7f-455c-b7ed-d188222b87dd"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 40,
+   "record_id": "9e402a04-9f70-4d42-a20b-431416712cdf"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 42,
+   "record_id": "880791b4-eaa2-4f71-a86e-a3d3ed27e09c"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 44,
+   "record_id": "e3d98c4a-867a-4e25-b44d-210457075169"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 45,
+   "record_id": "5f3cee1b-a074-400d-b72e-1661554daa0d"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 46,
+   "record_id": "97dba359-6677-4a51-8d8d-925925502b5e"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 47,
+   "record_id": "77bbed85-f294-4fb1-80f0-ee301d7f6070"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 48,
+   "record_id": "c9d9ab4b-b2d8-42ac-b134-26174eaa779f"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 49,
+   "record_id": "dd29baf1-b1b2-4833-9c10-74e39c3988ad"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 50,
+   "record_id": "8f82baeb-5e3a-4cb2-8ee1-8cff0771b288"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 51,
+   "record_id": "276ff74d-5717-4d09-8ee0-8b906b78f376"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 52,
+   "record_id": "fc3a5914-d0a3-48f6-a543-674d8e96aac6"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 53,
+   "record_id": "eab99181-c196-4f31-9f7d-7823e6b630bc"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 54,
+   "record_id": "96a54f44-399f-4651-8847-9583737e989f"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 55,
+   "record_id": "7a3c760b-c38e-46ff-888d-3b63231360a4"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 56,
+   "record_id": "3257bdc3-26f5-4e42-ade7-bdb34e0013ab"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 57,
+   "record_id": "fd298566-d43a-4003-93f9-f03f770b3d58"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 58,
+   "record_id": "3ea96be1-dbf8-426a-823b-c68b5c81beb5"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 59,
+   "record_id": "83625180-5e56-4b06-a777-539ec80966b2"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 60,
+   "record_id": "53ae851a-7384-41a8-8267-3bad0e4aa235"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 61,
+   "record_id": "1a30c33d-afc0-4242-9b27-34726e2ad6b9"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 62,
+   "record_id": "9d2d41c1-4473-47e0-8911-db0f68dfd606"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 63,
+   "record_id": "4107c674-b981-469f-b049-3918aea71cc2"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 64,
+   "record_id": "d38aff85-f253-4ba1-b971-82f5f569fa89"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 65,
+   "record_id": "397f2e94-d9c7-4090-996b-401766bd1c0a"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 66,
+   "record_id": "2e5ba2b2-5c3a-4200-90dd-f4537dd7d044"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 67,
+   "record_id": "1791594f-8d56-45e7-b2e4-715154bc7e9b"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 68,
+   "record_id": "165e27e0-8bd7-4b69-81cb-0f1568558d04"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 69,
+   "record_id": "11aace12-6f20-4583-894f-d7ff3a227945"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 70,
+   "record_id": "886411df-4118-4951-9173-5a9b589e8be7"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 71,
+   "record_id": "0436c3c0-2936-4e9a-90be-dc2f21239251"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 72,
+   "record_id": "71c04eb6-8831-4f7a-b98d-9509b395d91b"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 73,
+   "record_id": "63a06017-ac52-4953-b933-531c9fe6bc44"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 74,
+   "record_id": "72cef524-37aa-4d07-a33d-33bb225d0c25"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 75,
+   "record_id": "beebac85-09b6-4017-b251-949dc5164886"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 76,
+   "record_id": "e37ab4c2-b103-475f-81e4-bb071ea1add5"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 77,
+   "record_id": "b755f7d2-525d-4d73-97b7-b783253f3197"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 78,
+   "record_id": "7b344f75-c4f1-464e-ad3f-a268448786ff"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 79,
+   "record_id": "c7f03335-d430-4465-a890-3323533e7b70"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 80,
+   "record_id": "201535c2-2fda-4bb3-9853-d7b0c618b83a"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 81,
+   "record_id": "8f2c776a-c0af-4092-9b06-d85edae11325"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 83,
+   "record_id": "6088afab-a707-498b-97e4-118400698c3e"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 85,
+   "record_id": "0005f5c0-882c-45bf-8595-d9d919555b15"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 88,
+   "record_id": "cefb1377-31ab-4846-9a0d-8d2cfb6d5cc9"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 90,
+   "record_id": "e60c14c4-ef01-48b5-a52e-64569d8bcb85"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 92,
+   "record_id": "414f7253-d0e0-4c41-a6ba-826450934bc9"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 93,
+   "record_id": "18b4b231-3e2b-46f7-8437-147e78c1f9e2"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 94,
+   "record_id": "d9e91bda-1a6d-42d9-80a6-f094dd3ef5c0"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 95,
+   "record_id": "b0561a38-40e5-4cd7-bc71-8e52bc3f3e22"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 97,
+   "record_id": "71d9da1a-e326-4f5b-b16e-0364b9ad1c00"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 100,
+   "record_id": "05e209cc-0c15-44ab-9175-2fe5e3d6e6ac"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 101,
+   "record_id": "a2d0b521-f33f-4b78-b2b1-3d53e9b21bf0"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 104,
+   "record_id": "4c27383f-88e3-4a4a-8255-d6072ab0133c"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 107,
+   "record_id": "32b89900-0bac-4541-b733-03a5a0db0754"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 108,
+   "record_id": "b8383252-7349-41a1-a565-0e2801199ce0"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 110,
+   "record_id": "635a812b-cfa4-424e-aa9d-7ee727d8187e"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 111,
+   "record_id": "e87595f1-108e-48da-81e6-219b20c9c28e"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 112,
+   "record_id": "960cdcad-e230-4dac-a383-ac98666f15e4"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 114,
+   "record_id": "0686d6cb-671a-42fa-8a32-b2d6d628a12c"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 116,
+   "record_id": "fc464b2e-2008-4857-87f5-02b6593958dd"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 117,
+   "record_id": "207aac6b-8576-412a-a2a5-8468f5340c56"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 118,
+   "record_id": "2ac777a4-ad5d-4f5e-b1c1-c6aa91f5e02f"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 119,
+   "record_id": "2437a448-6d82-4280-bbfa-a9ac2b37c97f"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 1,
+   "record_id": "1fc367f1-e327-4cf8-8567-6ec171f3f2fc"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 2,
+   "record_id": "f3fa1d0e-e558-4f51-9fd4-05204e73509b"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 5,
+   "record_id": "c6efb516-08ac-4a7d-a58e-78abf656956b"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 7,
+   "record_id": "de07a09e-67e7-42f1-9900-da32121b83c8"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 8,
+   "record_id": "1ad80cf8-162a-47ba-9b27-420d3d66ed29"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 9,
+   "record_id": "b2cb62e4-8a1f-4d2a-a659-b9437d6688a6"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 10,
+   "record_id": "b782cd12-c566-4faf-aa63-75a0fa9b6932"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 11,
+   "record_id": "40b7a469-49cb-4718-abea-91853dce8423"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 12,
+   "record_id": "6de8e55f-2377-43cf-a640-f6d19a273a49"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 14,
+   "record_id": "d62faaf4-b31d-495a-9b79-c88af571b3dc"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 15,
+   "record_id": "f9dcdaa2-2457-4a9b-a8c6-9cf249c5757d"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 16,
+   "record_id": "3ef9ad05-1e75-4212-a409-98c76c4febd5"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 17,
+   "record_id": "6a43baf8-52ab-4081-8401-251f6a38efd4"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 18,
+   "record_id": "ed23f1d6-bc70-42ba-ac0c-a0b214c21b18"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 19,
+   "record_id": "bf8b7b8e-2250-4fbb-a1a6-e76cce8ab4ab"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 20,
+   "record_id": "48e37914-c70e-4686-99f8-39684a06c40c"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 22,
+   "record_id": "f242d020-5c95-4b0d-b174-64651c3951cc"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 23,
+   "record_id": "c0e6e670-395d-4b68-8a9c-e2c62cd71aa4"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 24,
+   "record_id": "3d03529f-da83-438f-8e11-a08919b92f16"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 30,
+   "record_id": "4ad6249b-7a21-42fd-92e6-57238b18e6c6"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 31,
+   "record_id": "303331d5-aaa5-4499-baa3-ecfc338b1968"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 32,
+   "record_id": "9edfbb09-14b4-4cfe-8a14-01f1edb4c676"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 34,
+   "record_id": "5a1888a6-538e-44b7-ad6a-e724019c1c0c"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 35,
+   "record_id": "5b1812fd-776e-4c91-b616-9e26b003dba1"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 36,
+   "record_id": "5e2cb5e4-3316-43da-b6fa-b0b9b6cd6d2c"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 37,
+   "record_id": "2203cefb-bb6e-44c2-b315-a98eacca6a82"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 38,
+   "record_id": "6ea141a8-0449-4dec-a443-5ecf63499980"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 40,
+   "record_id": "b47b904e-dee9-4e03-8d3b-173184175d3b"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 41,
+   "record_id": "d8ba3bfa-a2e2-4333-9219-7df05052cf2c"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 42,
+   "record_id": "b655d901-70b0-4148-828a-4c8819d48944"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 43,
+   "record_id": "c7b45637-fc6f-4d29-a9bd-8ac40b443046"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 44,
+   "record_id": "7c4ee173-1f31-40a5-93d5-366d4c907436"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 47,
+   "record_id": "9ff0bce7-f7f7-460b-bf81-cb610ecfddbf"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 48,
+   "record_id": "d83631eb-dc81-4949-a677-397e3a42663e"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 50,
+   "record_id": "fedfb751-bb92-4abb-bb6a-13a0d1f9497f"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 52,
+   "record_id": "97592bea-dd07-4c41-a175-8f30ba392d7d"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 53,
+   "record_id": "d657258c-529f-49a5-9103-c49a394fd079"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 54,
+   "record_id": "92857251-5395-4329-baf4-1ce1158d8d7f"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 62,
+   "record_id": "8bbd6b1c-d9ed-4bfd-b914-5e920567ad46"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 63,
+   "record_id": "5bb3a4ca-bd1d-4813-8b9f-d8b2c48db868"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 64,
+   "record_id": "2db62a9d-4a40-46c8-9c80-5f68abc8eb11"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 65,
+   "record_id": "925853a6-f9f6-438c-bf49-89be02b2a62d"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 66,
+   "record_id": "41972182-7df2-4a7d-824f-a2af8aa45aeb"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 67,
+   "record_id": "e0bf3369-0b1c-4daa-a286-d13c4ab1ad26"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 68,
+   "record_id": "b5c8edba-9864-41be-8da5-b9a17abd4792"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 69,
+   "record_id": "f0cfa037-172f-41e9-bf99-0013be78a73d"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 70,
+   "record_id": "2ca14956-9fd5-4b33-b4c8-b0ff194e99f7"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 71,
+   "record_id": "c8b6836e-e7c1-4794-a8c3-185d913b0dbf"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 72,
+   "record_id": "205ec813-f606-4d6d-a428-d16b56bb81d5"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 73,
+   "record_id": "4ccf57df-5f48-427e-b7d1-a82b52c88a08"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 74,
+   "record_id": "bd4b9b63-8ab3-4d46-838f-361b2e0ff562"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 75,
+   "record_id": "ee286a55-6fd2-4995-87a8-96d11ef52e5c"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 76,
+   "record_id": "21e7b02c-8823-496b-a367-fb0895b1c5eb"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 77,
+   "record_id": "95917c8f-638b-43cd-91f5-5df122da4140"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 78,
+   "record_id": "c57a2d18-bf96-42a7-8d78-571957a8ad52"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 81,
+   "record_id": "11db09f2-7ad2-4d9c-98a0-8c3cd9904c4e"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 82,
+   "record_id": "15bb2969-27fc-4322-9905-08245ecad6c7"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 83,
+   "record_id": "2527697f-b18e-47cf-9c4f-39e94441ebcc"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 84,
+   "record_id": "3dab1713-e272-473f-8242-effbcd87105b"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 86,
+   "record_id": "d1b2f712-c5d2-423d-9227-fac84a74fd4c"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 87,
+   "record_id": "20d669b9-c73c-486b-8f2b-6ce76c7310cf"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 88,
+   "record_id": "b739d2ce-dbb4-4d6b-9c91-21cd832d3218"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 89,
+   "record_id": "110857ca-4709-4c40-bf2c-244e003a5ee3"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 90,
+   "record_id": "3c1e3fcf-9485-4525-bd4e-b75544a7aaa5"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 91,
+   "record_id": "aec1e9f7-024a-40a2-b059-c4d95282e4a5"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 92,
+   "record_id": "5f62cbf1-0182-4404-b1a5-93901b3f974d"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 97,
+   "record_id": "cf06c139-56b7-4cf8-94bb-abb0f58210c2"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 99,
+   "record_id": "786f2ea2-424a-4910-bb8b-000e7fa5cada"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 100,
+   "record_id": "d837cf4a-30ee-494d-a6e6-bee0e4f86fbf"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 101,
+   "record_id": "ecf8bf69-817a-4781-a36c-f4d00475edf7"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 104,
+   "record_id": "b81c6e33-ffdc-40fb-8cf3-14e303c06aae"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 105,
+   "record_id": "4442b5ec-e909-4868-bf9b-b6bd2c7f58a0"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 106,
+   "record_id": "69d47175-0408-4524-911f-fab4b33a7dcb"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 108,
+   "record_id": "490efbff-8219-4448-ae9c-216d5eac5097"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 111,
+   "record_id": "70ed346d-28ed-4fcd-8c01-386bd320f5e3"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 112,
+   "record_id": "0c59215a-74ea-4020-838b-e51cfad3f3fb"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 113,
+   "record_id": "096d7e47-29e1-4b3a-8b3d-53727cdc9760"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 114,
+   "record_id": "04b59038-580b-47b4-820c-b2b5246161e5"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 118,
+   "record_id": "a341f418-176d-49e4-9d4f-91d7f82a9ab1"
+  },
+  {
+   "stretch": "s-20261103",
+   "i": 119,
+   "record_id": "f393a152-6638-4cd8-9882-9d6ea820a3d1"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 1,
+   "record_id": "c3eea9f6-b4b6-48ac-bea5-66e6b5df7900"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 3,
+   "record_id": "af2c43e5-7cd4-40fe-8bcf-255980027ec9"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 4,
+   "record_id": "fbb9838a-7311-44c3-9d6b-3635f2298fbe"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 6,
+   "record_id": "3c95822e-d4f4-46df-a5da-fb527f21191c"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 7,
+   "record_id": "7b5cb2e0-ef92-4696-adcb-238561cd6c31"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 9,
+   "record_id": "b664c80e-547a-45a1-a62e-d5fb5bd6ce8c"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 10,
+   "record_id": "347f8a37-cbba-4a65-b251-a17db916d0f0"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 11,
+   "record_id": "0b1bc4bd-d8ad-4756-9bf9-2f9ae35fa77a"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 12,
+   "record_id": "4a58dc42-da1d-4b98-96b2-a7b4fee15aa9"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 13,
+   "record_id": "24113825-bc13-4a1f-b310-51c770f2fd4e"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 14,
+   "record_id": "7ad3fa5b-1652-45c0-bddd-c361f29d9062"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 15,
+   "record_id": "2afc84e6-09d0-4ec3-b8ec-4c17647cb07a"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 16,
+   "record_id": "2e8c29c9-7e5e-4cae-a940-569184736504"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 19,
+   "record_id": "c178cb36-9945-40d5-b04a-3cca0ad9da41"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 22,
+   "record_id": "1243410b-1e9b-433c-a56a-556b42fc0d66"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 23,
+   "record_id": "51310270-5813-4a9e-880b-4701b3d917f9"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 24,
+   "record_id": "e112736e-1a0e-4c0c-a214-28ed1d7a669e"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 26,
+   "record_id": "19ef2265-79fc-4603-a215-67d92a09179f"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 28,
+   "record_id": "2525dcaf-a10b-48ff-8414-2622b8be3d9b"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 29,
+   "record_id": "2c519a09-97b3-4728-8843-056fd447662b"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 30,
+   "record_id": "258ffa72-c34d-482f-a39e-b988c879bc3a"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 33,
+   "record_id": "5d87a5b0-c980-4ff7-b3bd-fdc197945589"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 34,
+   "record_id": "c846127a-edaa-4668-8492-9f05e16f81ae"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 35,
+   "record_id": "aa9a7530-26d9-476e-b4ed-f8b6e77e9b0b"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 38,
+   "record_id": "27f186bf-4192-4afd-9c82-bd5fa1603ab6"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 39,
+   "record_id": "11635e9d-37a8-414b-a9bb-45fa1fdaecc6"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 40,
+   "record_id": "0d65c72e-2b02-4bbd-9a27-b931bcfdd3e0"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 42,
+   "record_id": "e2de5235-629e-44f8-8922-b81d6d38a2c2"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 43,
+   "record_id": "6cdf223f-e6c1-4726-8956-39b238e271d1"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 45,
+   "record_id": "177d0f1a-3980-4c4a-a97a-0d373847a3b2"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 46,
+   "record_id": "5a8b1636-1dcf-44f1-9725-fd4074acdfca"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 49,
+   "record_id": "f67e8301-18c7-49c4-9479-237dd496aec5"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 50,
+   "record_id": "ae702724-83eb-42e3-9901-9381f6143b84"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 51,
+   "record_id": "21434b95-4f10-4ebf-a742-da16156018ba"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 54,
+   "record_id": "3f0134df-5daf-46b3-8c9a-ccea6296b5e8"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 55,
+   "record_id": "e354b5e7-3534-47b9-87e5-25f70442a90a"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 57,
+   "record_id": "98e5db8b-8d72-438c-94cc-f7f2f3632e40"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 58,
+   "record_id": "1444608b-6b32-4996-bbc0-336c602bbda1"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 59,
+   "record_id": "67d908cd-ee78-4247-b97d-6cd10101c290"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 60,
+   "record_id": "5cafc500-0e06-4159-9483-85bc93769a1d"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 62,
+   "record_id": "38e9a1a2-e19c-4a51-9514-7a4cd98641be"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 63,
+   "record_id": "075c5cf8-c5fe-4caf-ac57-d12415626d85"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 64,
+   "record_id": "7853978d-37f3-4ba6-902c-eccb079b7764"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 67,
+   "record_id": "e07fea21-8bba-4ada-a427-9d238a0d7294"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 71,
+   "record_id": "9c3563f8-e455-47c6-8698-70711ecf4b32"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 72,
+   "record_id": "20f2835c-0292-47b7-9fc9-131a2d142f2b"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 73,
+   "record_id": "97cc1c90-f923-4214-a9c6-2376acb7048f"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 74,
+   "record_id": "e19120f0-605c-485e-b48f-0fac0b1cf3ef"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 76,
+   "record_id": "e44bf74f-16a6-4b13-9ada-cc8a4774f911"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 77,
+   "record_id": "77fd05da-ff92-4b47-b697-a59ac3d18396"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 80,
+   "record_id": "f3ecfbfa-20c3-4167-9036-4a6c8bfd7041"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 81,
+   "record_id": "4b1645f8-dee9-40fb-82f3-fe747a43c475"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 82,
+   "record_id": "e75626fd-f9fa-46f1-99e3-9efc89b18805"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 85,
+   "record_id": "c8e429fc-3a6d-408e-bd7a-8cfd5a62978f"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 86,
+   "record_id": "506f34e6-4633-49e2-bc23-bebde32b08f7"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 88,
+   "record_id": "731e9842-2cb5-46bd-8a27-e7f501dfafed"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 89,
+   "record_id": "cd87704d-7b7a-4927-87d0-160e36593d15"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 91,
+   "record_id": "be667fab-968a-4265-a037-c4a1d1211fef"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 94,
+   "record_id": "43d4d117-1bfd-4aed-900c-83cd73377580"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 95,
+   "record_id": "3e60c26a-f87f-4e43-9c31-c5335bbd1913"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 96,
+   "record_id": "df24210d-b516-4fb7-b4d3-95d213c05a7b"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 97,
+   "record_id": "76fd407a-b9b5-4fb0-83cf-78deb5cf3904"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 98,
+   "record_id": "6a4c84e1-55d1-48ab-b669-83ed9632b4c5"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 99,
+   "record_id": "0cfdfad6-cfd5-48ba-9d65-66a03c926acc"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 100,
+   "record_id": "ebd0ad81-6eae-44cd-94c3-6b4ce8d86da1"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 101,
+   "record_id": "8770e335-5d8c-4890-9117-0767b2c30c30"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 102,
+   "record_id": "9d4fb7c4-b803-4a42-adb9-463c0f42960c"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 103,
+   "record_id": "7465a016-77d5-4411-8040-5a8b4bb27254"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 104,
+   "record_id": "11e69cbe-a4d3-47f3-a376-1aa09a6b4f25"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 105,
+   "record_id": "e6e71553-f000-494d-b87e-b0fe865165a5"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 106,
+   "record_id": "cf285da4-1918-4a70-89ed-104e88826f2c"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 107,
+   "record_id": "f18441d1-b72e-4f00-8752-897d77ebead4"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 108,
+   "record_id": "44454135-88f5-4eb2-9167-1d57155eb598"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 109,
+   "record_id": "2115dea9-9fc8-4b4e-b577-26ed9e10eb6e"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 110,
+   "record_id": "9ba8f761-bae6-4ad4-a4fd-c0266c20200b"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 112,
+   "record_id": "aed89f75-53cc-4478-a4ff-81bb8dfc1b12"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 113,
+   "record_id": "f37262b1-8fb2-422d-81ed-6a94f8522d75"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 114,
+   "record_id": "fefe3649-b9d2-4096-9076-abe3881105a3"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 116,
+   "record_id": "fa2255ed-d43d-424c-b1dc-7fd98422f21b"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 117,
+   "record_id": "0ae7db42-c0d5-48e8-965e-cdb795e9d0c6"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 118,
+   "record_id": "9cef3df6-4695-4fc3-a7d9-161522bfd6ad"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 119,
+   "record_id": "6a98ae1f-6578-4d6c-a190-dc408806f9db"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 0,
+   "record_id": "c7137603-ceaa-41da-a5c7-58ab416b5d48"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 3,
+   "record_id": "9454d409-7808-4db3-9cc9-b8502e20460e"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 6,
+   "record_id": "a6b0ee3c-fe5e-47c7-bbae-2237041c33e0"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 8,
+   "record_id": "4b514b2a-9a95-48a8-ae57-eb4b7a0a643b"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 11,
+   "record_id": "44e52666-d03d-4f17-8b2d-63bbfb8bf339"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 12,
+   "record_id": "e242431a-e713-43ad-89e5-390f116a6821"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 13,
+   "record_id": "f2cf5bac-944b-4b2e-8cfe-7fa3d5931053"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 15,
+   "record_id": "45474e2c-7cc4-4792-ad62-a36e4ff64344"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 17,
+   "record_id": "d6d65643-45f6-4edc-9a10-4c1ab8736808"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 18,
+   "record_id": "6ad364c2-7096-4c0a-9ca4-7b5889f9a8af"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 20,
+   "record_id": "516676f8-7d1b-406f-af7b-356169c02dc2"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 22,
+   "record_id": "96e43070-1a75-4b71-bda4-d48618a6af88"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 26,
+   "record_id": "5394e20c-a527-4b36-8c1b-379faedbe378"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 27,
+   "record_id": "0a782a8d-b6a2-4b3e-93c3-806f8ea29804"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 29,
+   "record_id": "17865b5d-88c0-4ee8-99e5-b0aa8da2cf35"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 31,
+   "record_id": "8bee4572-c9a0-43c0-b2f2-0473fdb7d88a"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 33,
+   "record_id": "027b4ab7-f37b-49f0-9922-ab202a63c364"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 35,
+   "record_id": "7b7fa2b0-f464-4f7b-b1e0-1662d9199fef"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 37,
+   "record_id": "daebffdb-0c34-4fcc-9fdd-3cee706beb0f"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 39,
+   "record_id": "2d788018-a331-4ee7-a6a2-aefb16af5606"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 40,
+   "record_id": "fbd1c1af-0fa8-4712-9c97-3377669466ef"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 41,
+   "record_id": "61568157-53a1-47cf-b38b-780c0e2f4114"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 43,
+   "record_id": "bbdc5879-321f-4aef-8f66-7e3bca4a5468"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 45,
+   "record_id": "ceac926f-7071-4d7b-bb3d-e8dba45536fb"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 46,
+   "record_id": "ade5344d-3c28-4dae-a833-37a23517816f"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 48,
+   "record_id": "ca4fd98f-6610-4504-a8db-ba07327f3e89"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 49,
+   "record_id": "8ec2fb24-2ad4-4210-b877-31458fa4fab6"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 50,
+   "record_id": "025bc7e0-95db-4968-9ce8-5aa5b53d936b"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 51,
+   "record_id": "bdd9394c-897b-43dc-8195-e36cebe512e2"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 52,
+   "record_id": "752204e7-8e06-4f02-8925-977c63e5f453"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 54,
+   "record_id": "2a6a3e9d-8d7c-4666-a2d1-82b4c11c08b2"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 56,
+   "record_id": "f61b82ad-298b-40c3-b5ef-348177713d94"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 61,
+   "record_id": "e73e843e-6380-4f5d-b745-56c125d4c84e"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 62,
+   "record_id": "913d672f-1233-439a-9530-21b680300835"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 64,
+   "record_id": "4d9267b2-8b25-41ae-a548-73d5f3c88333"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 65,
+   "record_id": "0efc7d53-f1c9-4fcd-9d61-4b6dbf8dbc0a"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 67,
+   "record_id": "7f824bd8-84d2-4753-a189-c4a06e583121"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 68,
+   "record_id": "b521aa2b-cc1e-4a85-b2be-f40b940ffe98"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 69,
+   "record_id": "af650242-f2f2-4087-98d2-52382f9ec9ac"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 72,
+   "record_id": "79ada5a3-f44f-4d16-b936-a0e4d20ca6b1"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 75,
+   "record_id": "f5be5e62-8ef6-4be6-9c43-2e3ed6457252"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 77,
+   "record_id": "6961a399-d589-42f3-b6f1-98718f27509f"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 78,
+   "record_id": "9e014c3b-6117-4bc2-9390-0839b814d871"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 79,
+   "record_id": "088bb2fc-f522-4d6c-8b84-36991ba572b5"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 80,
+   "record_id": "4b166cad-7906-4644-9631-1f63345515b6"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 85,
+   "record_id": "21615785-be00-4bd1-b2b0-8ba85e52e1b6"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 86,
+   "record_id": "556c7b87-9b78-456d-9685-58361b7e5f32"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 88,
+   "record_id": "102493d5-8f8b-4f81-88dd-d0433aa7acac"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 89,
+   "record_id": "3ae64501-a6d5-4889-99dc-27b57a8223a5"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 92,
+   "record_id": "ed20b6a8-4deb-4083-b7d5-69ece9f3c966"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 95,
+   "record_id": "888f0242-f02c-4eaa-8b07-b52a30d7badf"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 97,
+   "record_id": "dc256d3f-1ac8-426e-a83f-eb4cb3e51030"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 98,
+   "record_id": "082372fc-42be-4ebe-aa32-ead35cc87335"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 100,
+   "record_id": "69d457a3-461c-4697-8b66-6e9434a87ff4"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 102,
+   "record_id": "d960996d-8165-40b3-bf46-9d4a2441444f"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 105,
+   "record_id": "d432861b-ef10-46f5-835f-caa309da590f"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 109,
+   "record_id": "56976302-ff52-42a9-ad49-221840406437"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 110,
+   "record_id": "5a374a5c-751d-4cd1-9a40-e7ca2061f8f8"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 111,
+   "record_id": "c8622c79-24d1-426b-a76a-10eab0fa7352"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 113,
+   "record_id": "1b1c12f3-6a43-4f1a-9922-e691a0469eb4"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 116,
+   "record_id": "96fa9350-1394-4e7a-abde-c27bf2b7b4d2"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 117,
+   "record_id": "93f06b6d-75c8-43af-bd32-7beb87adfa48"
+  },
+  {
+   "stretch": "s-20261106",
+   "i": 119,
+   "record_id": "64faacb6-2bb4-4f78-883a-c5b472a0bae9"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 0,
+   "record_id": "d2e4d127-aef9-4477-a938-dfe0b280c1c6"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 3,
+   "record_id": "0c4a9c8a-1822-4b5f-8129-7e965e8933a9"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 4,
+   "record_id": "4130f5a6-4b06-4a8d-b4f4-31f6d88783d7"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 7,
+   "record_id": "1f5fafa8-c145-4412-8e8b-4cb80b19e0dd"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 8,
+   "record_id": "154798b0-624d-4a8d-9d6b-f1d2ea564bb5"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 9,
+   "record_id": "4dca77b1-5682-4c0b-b495-f32c92372684"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 10,
+   "record_id": "42cad5b7-5c4f-46f0-b414-62285591ed1e"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 12,
+   "record_id": "df549877-df4e-4836-894d-aa114ed39514"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 13,
+   "record_id": "190a4249-931c-4db0-bedf-34ddb37ba8d0"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 15,
+   "record_id": "dfa30f35-d5f4-4fbd-927a-421ccbb00b3b"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 16,
+   "record_id": "06caa59a-2aac-4689-bc03-772ab2a3fe19"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 17,
+   "record_id": "c683003f-10fd-4b85-8906-eab8276a9f2a"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 18,
+   "record_id": "5ea9879b-1f25-4641-89d5-63ee3cddfe87"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 19,
+   "record_id": "fd4da38f-8b61-4164-9ba8-364ba5788468"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 21,
+   "record_id": "8b80e0ab-d6e2-4e96-927e-06941074f968"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 23,
+   "record_id": "89094704-1be2-4400-8fc3-b596fb163976"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 24,
+   "record_id": "6f98313e-8405-4b63-9bdc-e4e9b9e4453d"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 26,
+   "record_id": "ff3dff4f-6e79-4955-872f-4aa095691bee"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 27,
+   "record_id": "11fa3a22-c095-4f42-89c8-d26f956395f8"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 28,
+   "record_id": "89676060-1088-41bc-b6e9-b610e7f93902"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 30,
+   "record_id": "a8587de3-3949-4099-932f-28f3dcda9f32"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 31,
+   "record_id": "ce79be75-fd20-4633-b845-635e2ba6561d"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 35,
+   "record_id": "add84c75-feac-4a2e-a215-8ab2088961c7"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 37,
+   "record_id": "61c919c4-23bc-4648-8ad2-10f7beaa0abc"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 38,
+   "record_id": "0a3fafed-e708-4b01-9a7a-64edc09b9b23"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 39,
+   "record_id": "5f01fc4f-6b24-4d61-84cc-178c335db818"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 40,
+   "record_id": "b2856da9-afc8-4724-9513-f779787728f7"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 41,
+   "record_id": "19154608-529f-4abf-a7e5-5d90467cf99e"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 42,
+   "record_id": "d3aefe1d-60de-437a-9deb-d6b84e2858da"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 43,
+   "record_id": "e270e67e-7e18-44ca-b505-e26a59288994"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 44,
+   "record_id": "d95f6402-b3dc-4b87-b235-621c5b861620"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 46,
+   "record_id": "bc979bc5-aee7-408e-936a-109a254507a3"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 47,
+   "record_id": "5428bd45-8fea-40d7-9b7e-b2777f9dabf2"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 48,
+   "record_id": "7cac63fe-b0a0-4591-8c3a-835b26efc136"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 49,
+   "record_id": "a597677e-989a-4c74-a1a0-dc0b94166c7d"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 50,
+   "record_id": "1ea9d996-dad5-489e-b731-419ab3b59239"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 51,
+   "record_id": "623724ee-54f0-44ca-9b63-ff8ce5599eb2"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 52,
+   "record_id": "57172b71-24d1-47d5-b092-edf0055f03c0"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 53,
+   "record_id": "16620b65-80ed-462f-8db7-a90fe7da6689"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 54,
+   "record_id": "c5a40e71-98d4-48c8-bc01-1871283c3ab0"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 55,
+   "record_id": "cedf9867-eb62-4175-8732-33920f1faca7"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 56,
+   "record_id": "e9f8a7b1-b42a-4d82-8a33-71ce188b0a16"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 57,
+   "record_id": "212cc9a9-e4f1-4b1d-9942-2acec5ff186b"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 58,
+   "record_id": "e9fcc60e-32ad-4648-bcfa-94d5a828bd62"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 59,
+   "record_id": "02f30e0f-a37e-4aa2-91fa-820c90fba34a"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 60,
+   "record_id": "3640ff35-6262-4dc0-a941-baeae685da49"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 61,
+   "record_id": "15b217ef-bc4e-4725-a24d-8ce8630cba2d"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 62,
+   "record_id": "2fa38771-3546-495b-b7c5-445411bf0991"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 63,
+   "record_id": "38d34795-96f2-4b5a-998b-cb882f0ce95c"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 64,
+   "record_id": "1ea34e74-145e-4df9-bdd7-4c95226898a6"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 65,
+   "record_id": "473748c0-e7de-45e4-a1e1-5722dfad4f43"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 66,
+   "record_id": "132b5860-81d8-4834-b555-2bf7f137505f"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 67,
+   "record_id": "d48f6016-ffd5-41c5-baa2-b7c909e9ae6f"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 68,
+   "record_id": "c468afd2-552f-4649-a87f-fcb30a00aae7"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 69,
+   "record_id": "fcaa0181-a223-4729-8394-b9a70b424a0e"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 70,
+   "record_id": "568f823a-241a-4cc5-87c7-8311a9cad68e"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 71,
+   "record_id": "d31092bb-d032-4050-8ac8-e84cef269202"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 72,
+   "record_id": "5924ec48-e5d4-40e6-b76d-6f4dc6f1e102"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 73,
+   "record_id": "adb215ea-258b-4793-83e6-ae1ba7391edb"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 74,
+   "record_id": "5c19df97-38d9-4369-aa90-b5718e66225a"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 75,
+   "record_id": "f807eb15-70c3-4fda-bb39-c6ce38b82b4b"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 76,
+   "record_id": "25ef098e-5281-4579-a74e-17b7f997d86e"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 77,
+   "record_id": "e2c16b89-c17b-41f4-ac74-42ed9f44f426"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 78,
+   "record_id": "2807e33b-37c5-42df-bb78-9c16659b5487"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 79,
+   "record_id": "1312de27-0188-4a97-9faf-cae78429f14b"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 80,
+   "record_id": "f685c34d-c248-406c-9950-38e06936024d"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 81,
+   "record_id": "e3a26243-7bcf-4dc3-b8d1-6cc604d91aa4"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 82,
+   "record_id": "89c53f30-9a24-4763-931e-503ef0676232"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 83,
+   "record_id": "93018c8b-f052-4278-ac6e-9b702677b2c9"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 84,
+   "record_id": "9cf5c04a-25fe-4967-9064-51d680a0c782"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 85,
+   "record_id": "59b225d4-4503-4334-81ef-5bc84ef8c511"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 86,
+   "record_id": "9ca1c73f-17e9-435f-a960-f57d8644a4e6"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 87,
+   "record_id": "97b6aa3a-ed99-4bf7-8362-f175afba60a2"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 88,
+   "record_id": "dd484448-ca17-4d5c-b7c8-54980e3db69b"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 89,
+   "record_id": "18ab05f3-673d-442a-aa18-d80546aa01f9"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 91,
+   "record_id": "3b9600b1-0cf8-4aa5-9ee9-617c85d3fba3"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 92,
+   "record_id": "4f04e7d7-874e-4aea-848e-55c5a2cf6f64"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 93,
+   "record_id": "4d825e17-9a4a-4ebd-bb0e-136b6716f9a0"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 95,
+   "record_id": "c7c70e1b-52c4-4def-a4ac-c2f469062ee1"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 96,
+   "record_id": "d7217a11-8b39-4d3f-907d-f0a71b1188b4"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 97,
+   "record_id": "2fce3589-53fe-47c0-9f2b-ecba229ad7ca"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 98,
+   "record_id": "8d933041-bd1b-4e65-be2d-133cea54e72f"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 100,
+   "record_id": "dcf21017-d717-4712-913e-c29fbab47cfa"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 101,
+   "record_id": "960d86db-34af-408d-9b5f-3c1a3f32ab0c"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 102,
+   "record_id": "e26ec123-5695-4e25-968d-3d210762a21a"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 103,
+   "record_id": "63ccac34-6397-4f80-bc6c-8e561ce0f110"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 104,
+   "record_id": "57a27233-7bb1-4fb8-8af1-758160b11f4b"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 105,
+   "record_id": "96cda459-96be-42f1-ac6b-23ea46270b68"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 106,
+   "record_id": "43e961cc-58ab-4506-92a1-675c4b36108d"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 107,
+   "record_id": "aa0a7a7d-0d6c-4b6e-887e-3f5c56d8f683"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 108,
+   "record_id": "33904d33-a002-4599-91a8-f7eb4e2e180f"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 109,
+   "record_id": "27395d57-c645-4d61-a9ea-cf8becaa8238"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 110,
+   "record_id": "49cc07e9-5720-4463-9800-dfce8f51c7fc"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 111,
+   "record_id": "1a557f96-0551-4f5d-8d9b-0176e7fbc9cd"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 112,
+   "record_id": "e0cafa1d-c8a7-43b6-aaa2-5eccfa6693e3"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 113,
+   "record_id": "45539c44-f81c-4781-81f3-59979690a36f"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 114,
+   "record_id": "fb8ae3d8-eaad-449c-9c77-bcc6e4bf46ce"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 115,
+   "record_id": "f541f61e-a4d4-4608-b38e-70dd0f0c2cc1"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 116,
+   "record_id": "817257bf-218c-4b8d-a675-fcf5dae4f341"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 117,
+   "record_id": "1cbb0d1d-baf1-408a-bc6d-77e39ada0afa"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 118,
+   "record_id": "f3df5ea6-d852-4b1d-8bbc-c357c506c11a"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 119,
+   "record_id": "1843c55f-9fc7-43a1-aba5-066a08634a17"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 0,
+   "record_id": "25ac7d90-d1e7-4ca8-b8c3-8703367a3fd7"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 2,
+   "record_id": "47737c51-7ef8-4e45-87ec-a64fa04c4285"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 3,
+   "record_id": "3e9beee2-d739-4a94-af68-2c5775ab5c22"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 4,
+   "record_id": "514c683e-434f-4b1a-9df7-e8e7a6fb1b27"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 6,
+   "record_id": "a29615cb-a437-4304-a5e3-9f20312b0f61"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 7,
+   "record_id": "550b9bf3-ab48-48af-a867-5e5852013f0f"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 8,
+   "record_id": "1b5da41d-3cf2-4036-a811-ba9b72dab030"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 9,
+   "record_id": "57f8ee94-b58f-4c2f-9620-5299ae31c709"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 10,
+   "record_id": "01a78559-6e07-4262-ab36-99a460a919b9"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 11,
+   "record_id": "ed2dc0b0-d7b2-44d8-84ca-e3e55e904df8"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 12,
+   "record_id": "1687f77d-fc3b-4dcb-83b1-4cfb13a9c1f5"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 13,
+   "record_id": "f5c594a4-6969-4d25-8056-26999eb2d91a"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 14,
+   "record_id": "7e7f87c4-03cb-417c-b5ad-0e6048e0d844"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 15,
+   "record_id": "4741d814-be15-4112-b220-d383c972a6bd"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 16,
+   "record_id": "d10abd97-4f70-417c-9360-a9a3352baafe"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 17,
+   "record_id": "3f1e0bca-c58c-4b1b-bfc7-1a7d70732f02"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 18,
+   "record_id": "38a748ec-e80d-4436-98bb-bbc633f0fc0d"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 19,
+   "record_id": "d6f6855b-fc3c-4f23-a484-abbb1ba7ecd6"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 20,
+   "record_id": "8ac70a4c-a547-4a42-8dd1-70d7d2680fb1"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 21,
+   "record_id": "a6416eef-2580-4a2f-8481-4bc7b0678b77"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 22,
+   "record_id": "8ebff79d-31fa-44c7-b052-5c87fec9a891"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 24,
+   "record_id": "9e397dc0-b276-40cd-bd62-1a35b55bc0e3"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 26,
+   "record_id": "dbc6b781-c953-42fd-904e-32031e8a45ee"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 27,
+   "record_id": "585fe91a-7d33-4f8d-b918-c07b1f99523b"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 28,
+   "record_id": "54a32541-07e4-4738-910d-a2fce426d13d"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 29,
+   "record_id": "4acefb72-6bf5-489c-a2a2-ff9af589666b"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 30,
+   "record_id": "690d26ad-4ce5-4602-bfbd-828f32b73e22"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 31,
+   "record_id": "83bba985-f35d-4432-9b47-89aac400bdd5"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 32,
+   "record_id": "35a8e11f-3a42-4593-8002-b77e22dd7354"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 33,
+   "record_id": "7ea20461-7fce-418b-ad3c-a79e5fd17521"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 34,
+   "record_id": "f45287bf-ad8c-4df4-aeb0-905bb66145e1"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 35,
+   "record_id": "998fbf8b-8b46-42a4-b09b-eac3bb127c43"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 36,
+   "record_id": "8989dbcb-0413-4f1f-99f0-115bad088b31"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 37,
+   "record_id": "1be0d12e-2218-4010-b967-6a328e8144f5"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 38,
+   "record_id": "732d2aa9-f7c9-4dcb-8476-5d77efab4261"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 39,
+   "record_id": "d20b2465-f63b-43bb-b54f-4d775e95728e"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 40,
+   "record_id": "e55ac959-0551-4ac2-aabb-4483f283e4a3"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 41,
+   "record_id": "b04d9e79-7c10-4104-8d27-267b967a8cfa"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 42,
+   "record_id": "a6949c9c-3eb1-483c-9976-4e8ed6742a68"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 45,
+   "record_id": "39245c8f-7923-4bcc-bd09-4cb3cf6d32e8"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 46,
+   "record_id": "e2967e55-2ce1-488c-bb85-f1dbbbfc16ad"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 47,
+   "record_id": "1584687d-8f9a-4b33-98fd-17ee7f53a352"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 49,
+   "record_id": "dcfcf8f6-74ee-4cad-b864-379f9b966f42"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 50,
+   "record_id": "8a998846-9c62-462b-9773-90ebb4e5d65a"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 51,
+   "record_id": "7852aa03-7d7c-47f9-9fb9-f64d9bc2860c"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 52,
+   "record_id": "9536cec1-e672-4850-b924-8f3a5498c7b3"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 53,
+   "record_id": "aab4dd6a-eb07-40ca-aa18-7cb2ffbc95cb"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 54,
+   "record_id": "6a5c428e-61f4-4ca8-9bc8-ee410187c779"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 55,
+   "record_id": "fe3e51a6-db27-4ec4-8dfe-fd69547c799e"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 56,
+   "record_id": "145a506e-684a-4c48-836a-8f545781ee0e"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 58,
+   "record_id": "994a6977-3220-4c5c-a34e-dec1ebc92fc6"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 61,
+   "record_id": "c28c28fe-1f67-41b5-9438-23aa9856d9e9"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 65,
+   "record_id": "b0ae06a8-33a7-4f65-9330-b3055f848f79"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 66,
+   "record_id": "89accc8f-2479-438e-918e-a5f6799569e0"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 67,
+   "record_id": "b20f8240-f89d-404e-abac-92853768173e"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 68,
+   "record_id": "b18782db-5f29-4f60-bb98-cb274ba00e27"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 69,
+   "record_id": "21ef35aa-2316-48fe-b3c7-e6da2a5e1de6"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 70,
+   "record_id": "ec7f9adb-3ee7-45a9-8b4b-2c419038a67b"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 71,
+   "record_id": "f6fd32d8-7bad-4b9d-aed4-2486cd35565b"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 72,
+   "record_id": "9bffba3e-1cf5-48d7-bea4-9cf6932320d0"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 73,
+   "record_id": "d94bda2f-dd6a-42a2-8371-02f5752ab68c"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 74,
+   "record_id": "7c84c24f-b9dd-4b89-b035-d5acc0803e4d"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 75,
+   "record_id": "db811b0e-3233-417b-8dac-9673c1108116"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 77,
+   "record_id": "7acb5b96-b886-4f85-8137-4892563bdfbd"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 78,
+   "record_id": "5bce7ce3-7db3-4c8c-a7f8-873cfe7a4253"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 81,
+   "record_id": "11575e0f-4664-429a-aea0-cd34fe264004"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 87,
+   "record_id": "0a4e704e-30d4-445f-aa1f-c745e459a8ab"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 89,
+   "record_id": "8695ad0b-efe7-4eb0-85de-a291061c41ed"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 90,
+   "record_id": "22ba872d-6bfa-415d-be31-61921a0218d4"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 91,
+   "record_id": "07607aa4-3b61-4aab-8f3b-c27d7fbdbfb8"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 92,
+   "record_id": "70014a51-8799-492b-8c9a-720e677ad6fb"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 93,
+   "record_id": "b3b8dddd-4a14-465a-8120-369f39cef004"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 94,
+   "record_id": "f6e0560b-4ff4-48e8-87f3-3437dd3eb687"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 95,
+   "record_id": "b7872f83-fba7-4c2b-84bf-edf710782c12"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 96,
+   "record_id": "1de93800-edfc-4aac-943d-af6572f8de07"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 97,
+   "record_id": "94c9d732-acce-44f0-b7a6-a48c955d8f9b"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 98,
+   "record_id": "7292236a-3f95-4964-93d6-9c0e1f915671"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 99,
+   "record_id": "061aeb2a-b2b5-4075-a653-8ea76d570327"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 100,
+   "record_id": "bfc68f56-818b-4710-a815-92c1337895a6"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 102,
+   "record_id": "7b805df6-da51-418a-850e-54081d854a1f"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 104,
+   "record_id": "bcfbd9af-598d-427a-b2fb-3822331cb181"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 105,
+   "record_id": "765531b1-7bc3-4314-922f-4737f24e5ab7"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 106,
+   "record_id": "2cc9cb90-4113-40be-ab8a-829fb49e88aa"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 108,
+   "record_id": "6cc0d759-c04a-407e-948a-339259040d73"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 110,
+   "record_id": "17c3a9cb-6ab8-4386-bcbf-b03a3cef0026"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 112,
+   "record_id": "4fb9f6a7-46f9-41ec-97de-c4dd66613de2"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 113,
+   "record_id": "dec3ae15-5a32-4139-836b-f439f190142e"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 118,
+   "record_id": "746d1467-be9b-48c7-8457-971fdea12812"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 0,
+   "record_id": "3f8e9378-849b-480f-9707-44e415338922"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 1,
+   "record_id": "02cc57c9-7f0d-441e-8106-bd9b72b032f8"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 2,
+   "record_id": "c5265705-b160-4f63-aa5f-4ce14e864355"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 3,
+   "record_id": "1d8e2c55-587f-4c09-bb10-2e4baca77003"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 4,
+   "record_id": "189ce3d3-8665-43d1-a61c-aff3fc980a07"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 5,
+   "record_id": "8e6f6131-3d31-4da4-b01b-2ae96e8b2705"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 6,
+   "record_id": "f2fa17ad-d797-4ba1-862e-33f9dcf4f197"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 7,
+   "record_id": "a2995c70-e5ff-4fb2-8efb-a32960642272"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 8,
+   "record_id": "523f6b5b-1aa8-4028-8876-e4ba9b9632ad"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 9,
+   "record_id": "6657ba1d-4f66-401a-a01e-7e887f88e6a9"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 10,
+   "record_id": "24e922de-117b-4dfa-975f-55af0b680ead"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 11,
+   "record_id": "076fbccf-2eb8-4c62-98d5-e7d08c443c36"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 12,
+   "record_id": "5d1ccc59-b33f-4186-a6a0-73e56e6d3cf2"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 13,
+   "record_id": "91af3781-d3d8-4e86-a628-599b445e308e"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 14,
+   "record_id": "c1a8d09d-d46d-44f5-9d11-356c52760ede"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 15,
+   "record_id": "1ab443cb-2b3f-427d-b3cf-1a38c2793968"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 16,
+   "record_id": "5b4f111c-ae09-4289-9e55-d96c08136e55"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 17,
+   "record_id": "6bfe8296-6ac2-4406-bd7f-b5c53edbe78a"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 18,
+   "record_id": "1d78c49e-4745-4056-8d4c-34e88975e44c"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 19,
+   "record_id": "ded3c161-28d7-4f60-8925-6cac6f5c37c2"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 20,
+   "record_id": "a0347194-3c72-4c6e-a524-7e05d3787667"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 21,
+   "record_id": "b9556347-d91d-4a8c-b10a-885b38c772f1"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 22,
+   "record_id": "dd0af268-895a-4add-ab62-d0f9530e4db8"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 23,
+   "record_id": "f1d6b137-34af-4097-9d9c-3ee8fc756863"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 24,
+   "record_id": "225c74f9-5165-4d8d-b787-503bbbad6c26"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 25,
+   "record_id": "9a93eb63-890d-4630-9c9c-36841f25c53a"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 26,
+   "record_id": "6993d8ef-545e-4c54-a648-ebc463a00380"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 27,
+   "record_id": "31d19467-53e8-40cc-b77c-48c5566dadb1"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 28,
+   "record_id": "7433cc22-5cec-45a6-b49c-a4b64b4e3c2d"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 29,
+   "record_id": "f6c04edb-19eb-4b3b-bbe8-94f2f1165b7f"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 30,
+   "record_id": "08e31c3b-42a8-4d73-b9b1-667588aafdcc"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 31,
+   "record_id": "c6cb94dc-c30a-4006-bbbf-ed581abf2a02"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 32,
+   "record_id": "44465d4f-9a10-463c-82fa-199acacfb4cd"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 33,
+   "record_id": "f0b31e02-736b-47ea-a8db-fc86a4c93cc9"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 34,
+   "record_id": "6f6a5e54-c184-4871-8a7d-458a620d8dd2"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 35,
+   "record_id": "27484ebd-6424-4de7-bb0c-dfc001700438"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 36,
+   "record_id": "1d1e6349-760b-4eb3-ab0f-c71f807eb650"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 37,
+   "record_id": "c09f82c9-d1a8-4548-9b13-eaea1af79d37"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 38,
+   "record_id": "9dd64102-accc-4e6a-80b2-e06f3a5522cd"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 39,
+   "record_id": "238f4f27-cd9f-4f92-9372-be8a273cb071"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 40,
+   "record_id": "c4c4a8a7-af40-46bb-a557-fb8890360b09"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 41,
+   "record_id": "8b5d67ff-6361-4c9b-bd93-987a61cb68cc"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 42,
+   "record_id": "0c4ae220-7aed-404d-b8a0-c3d3d65b7168"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 43,
+   "record_id": "0c4778e4-7c93-49a6-8ace-963b3d215833"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 44,
+   "record_id": "36d9d840-b4cf-44c8-a149-765ec0aacaf2"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 45,
+   "record_id": "858579df-54cd-4e08-9e87-f05169d9d8bd"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 46,
+   "record_id": "18de0771-cbd9-4b2d-bbe2-7348078885c3"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 47,
+   "record_id": "c8ed7d31-6ba8-47c7-a68c-ccdb66ee70c7"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 48,
+   "record_id": "b527ea16-32be-4224-a38d-083371ce3b1f"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 49,
+   "record_id": "0da852d9-a560-4d34-81dd-89106e0c2c0a"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 50,
+   "record_id": "32b711b5-e90b-4976-abbe-c107b5e86b48"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 51,
+   "record_id": "2719cb45-d1e3-4b52-a08e-25bafb6b9124"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 52,
+   "record_id": "1645a4d2-327d-4a19-be29-e571583b8fdb"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 53,
+   "record_id": "3c294122-8531-48d4-b4f5-8bf2f6976e06"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 54,
+   "record_id": "9b93f9cb-bcd5-4c88-a73d-0ef7c43dd91e"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 55,
+   "record_id": "f46b4f5a-5d2b-4bcb-9cf2-fd412444b239"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 56,
+   "record_id": "886e57ce-27d2-4e32-98f1-0274dfb57db1"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 57,
+   "record_id": "6aed6aa4-6201-4d6d-8a7b-edb87dbbb837"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 58,
+   "record_id": "661bb503-52cb-4095-8653-18f6f6a0d0cc"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 59,
+   "record_id": "9411c7f9-9215-4eb5-ad7b-c85d4da0a32c"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 60,
+   "record_id": "77ecfd24-700f-41d6-856d-51e135fa5912"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 61,
+   "record_id": "4c606efa-1175-492d-8e33-f437ad4e665c"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 62,
+   "record_id": "60943222-0c69-443d-acbb-aa435758e5b0"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 63,
+   "record_id": "7eb10660-3ba4-45e8-a6b0-1d900f21b689"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 64,
+   "record_id": "08690771-b255-4372-a32c-be94cbf687a5"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 65,
+   "record_id": "31858fd6-c91e-4dec-9998-2a88445591e9"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 66,
+   "record_id": "ef1cbe50-6772-4878-81c9-9b753b97c855"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 67,
+   "record_id": "71ea7ec7-712e-4477-91f0-ece45fe78de1"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 70,
+   "record_id": "8e8694dc-d5ba-4cf7-a64f-9c3b7807ac33"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 73,
+   "record_id": "3c939919-6786-4cbc-947c-fa877eb4ad4d"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 74,
+   "record_id": "f75e030c-2097-4daa-b9b3-4959b4900285"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 75,
+   "record_id": "08cf4c1e-6bc1-4f23-9427-26ac352a782c"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 77,
+   "record_id": "929355a3-f73a-4214-9faf-d14f56ac246e"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 81,
+   "record_id": "3cfbb807-ed02-4132-a301-6b69da48ef97"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 83,
+   "record_id": "4a6d9d93-45bd-4447-9b12-967a6e7e4ace"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 84,
+   "record_id": "88f9552f-c0c3-4b8d-bd3b-a98fe14488ad"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 85,
+   "record_id": "2e3636f6-46a2-42a6-84f7-04439f57f9d1"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 86,
+   "record_id": "ac1ba33f-6e3f-40a4-9f17-81830a532e30"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 87,
+   "record_id": "9237dee0-cb35-4bc8-a020-ea1173b9c148"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 89,
+   "record_id": "58978d0c-ec55-45a8-9370-7e6c56235371"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 90,
+   "record_id": "e37e9246-a0b8-4a40-afbc-69033faa6663"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 91,
+   "record_id": "225fc39c-74c4-4b1d-b4ef-0d639667dd54"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 92,
+   "record_id": "23378eb9-03f1-426b-a0df-a8595bda04b4"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 93,
+   "record_id": "0a03ae55-fa1d-4f68-8bbc-45d60919eea0"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 94,
+   "record_id": "b770e661-1fe6-4fbf-bb11-53209abf1596"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 96,
+   "record_id": "6e839d76-c994-4425-ae3b-803ebe6c2d42"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 97,
+   "record_id": "86619506-264d-4a6f-abb1-e9533fcc2658"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 98,
+   "record_id": "ff0b382e-9bff-4264-afcd-8de1c240c36a"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 99,
+   "record_id": "8dfb7762-e35f-4f84-a7d9-d1474053e41e"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 100,
+   "record_id": "4d4aa083-3090-4573-ac34-8904c3c9f36b"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 101,
+   "record_id": "d9a7a38c-97bc-4a7d-8ac3-c9757337e1df"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 105,
+   "record_id": "bf57575c-fc22-46bf-b503-4d440e79526e"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 106,
+   "record_id": "7a1ae5f1-10df-4e04-a67f-0287147c88a7"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 107,
+   "record_id": "929f60e4-094a-4ec7-a303-e4f34f533879"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 110,
+   "record_id": "2f755380-b0ee-4808-95de-014ae4ad2d40"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 111,
+   "record_id": "264e349d-cccc-4bcd-83b9-2d697cbf54fc"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 112,
+   "record_id": "42936da3-cd24-4c8c-9a36-6f40c13ddbd4"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 113,
+   "record_id": "f089821a-61c9-41e5-b28c-226da0f94d55"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 114,
+   "record_id": "ec054d31-564c-43af-88a7-fd53c9a6dd25"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 115,
+   "record_id": "abbb9f9b-57a2-47ee-9f8e-61541d525aed"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 116,
+   "record_id": "e3c39176-2112-442d-baa8-b72fe77670ee"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 117,
+   "record_id": "99545b58-2d66-4982-8014-21028a81881f"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 118,
+   "record_id": "8bafbc57-d5b3-4ac1-ba99-2ae194bafdc9"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 119,
+   "record_id": "5bf0a52c-94f8-4680-858a-3e09579826a9"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 1,
+   "record_id": "9aaaf186-6c91-4cf0-a7a6-83847b754645"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 2,
+   "record_id": "c05e960d-0dbb-49b6-9c27-555c17d296a6"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 3,
+   "record_id": "0cd799f4-2924-44c7-8a45-2f21b242f63b"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 5,
+   "record_id": "489498c9-7f66-44d7-a663-de1598661c25"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 6,
+   "record_id": "fb2837cc-1c25-4775-9c8d-5b078315c6d1"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 7,
+   "record_id": "3f415fbf-2503-4b6e-9d21-03980e211316"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 8,
+   "record_id": "fc202bcd-5d58-4f6a-92db-7a49c1516084"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 9,
+   "record_id": "501c0f2a-f1b2-4831-9547-1a87ba7ed9d8"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 10,
+   "record_id": "a257b9be-e8aa-4334-b619-a80cd6ade913"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 11,
+   "record_id": "ae8e9f80-20c8-4fa1-a4c3-0be2758fa219"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 12,
+   "record_id": "893e4409-201a-4667-8e9a-3be14c332df6"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 13,
+   "record_id": "3b8fda3c-c94e-45f7-bc05-f92122a09801"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 14,
+   "record_id": "aded8e16-00d6-47ee-acb3-c6c6ff0c8876"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 15,
+   "record_id": "a7632fb0-1e1c-4b15-b818-bd20af6a32ba"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 16,
+   "record_id": "55e2c34b-2982-479b-b258-82d184641fb7"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 17,
+   "record_id": "7cca7314-8fbc-44b3-bef5-2d9a6086e31f"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 18,
+   "record_id": "0d5594ce-6579-4849-8db5-8be2f175a42a"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 19,
+   "record_id": "2bfa7e4e-5bff-42aa-b300-25f034f096b1"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 20,
+   "record_id": "96bbbf24-aee4-4bf1-a25e-33fc65a84c01"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 21,
+   "record_id": "73f3f978-6264-4418-af49-3819ecc1da3d"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 22,
+   "record_id": "64ecdc66-5815-4625-b0bd-52494b1c71d2"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 23,
+   "record_id": "5e2f0fbb-3b14-4842-9eef-f29bc779961f"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 24,
+   "record_id": "9daa8aed-48db-4cad-a03f-675a78d1256c"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 25,
+   "record_id": "59338a6d-ea49-4ac7-acd8-44a560a2f639"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 26,
+   "record_id": "a97cc96a-209f-42d2-bfcf-b2881e4a2644"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 27,
+   "record_id": "1af30564-b24b-404f-9241-a71d2cc9d753"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 28,
+   "record_id": "82717764-4202-45aa-9aad-e86254dd761b"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 29,
+   "record_id": "ca85a006-fb11-44f1-a110-ed548be4937a"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 30,
+   "record_id": "6c6a8305-eab7-46d3-a685-23269db291fe"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 31,
+   "record_id": "82ca7013-1825-46f6-9f35-5cafa3e25eac"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 33,
+   "record_id": "fd9106b2-b498-4f13-b9e7-27c39ad198f9"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 34,
+   "record_id": "d7eaefeb-ecdd-48fd-965a-15e56a29edc5"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 35,
+   "record_id": "d2bbf401-8f30-4fc5-a8bc-29d5c6c8323c"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 36,
+   "record_id": "f59ff52f-8afa-4d3d-8f2c-62eee21a6eac"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 37,
+   "record_id": "fb6d787a-3367-4d41-a03f-bbda9c009ede"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 38,
+   "record_id": "32feec52-3e7f-4f1d-b62a-a6d98965679d"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 39,
+   "record_id": "1e4879ba-2e79-412b-a5bb-7d5f2bd555b5"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 40,
+   "record_id": "54c8bac0-8025-4072-92cc-039298ffe1a4"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 41,
+   "record_id": "07b5ad9c-50fd-409d-a74c-c0c43243f434"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 42,
+   "record_id": "6bef1537-4db4-4abf-b0e1-c5388fa692cc"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 43,
+   "record_id": "14121cd1-2370-4b44-a1a1-cee172a9fedd"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 44,
+   "record_id": "94cbc992-e3c9-468d-b1cd-09e5e041515a"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 45,
+   "record_id": "c5f86ef1-a451-4aee-9027-1ac030ef9df6"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 46,
+   "record_id": "6293a876-286b-4f92-a55c-a73aae7b7f78"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 50,
+   "record_id": "57a4fe6b-9e9e-42e2-a11c-bcec1db40b53"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 51,
+   "record_id": "a2966b0b-c64f-45cc-90e9-7e71fa91f318"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 52,
+   "record_id": "28ab2e3c-80ce-4201-bd8e-ce6745428ed3"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 53,
+   "record_id": "3bc2be5b-602a-4edc-8a36-dd67cdaa96ac"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 54,
+   "record_id": "3e5f0615-4e01-49e5-ae41-ba29ba5c119d"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 55,
+   "record_id": "2dfb2e0c-58d6-41cd-857b-d18d1a667376"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 56,
+   "record_id": "de7ecf76-01b7-44ad-bc35-3945d165c975"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 57,
+   "record_id": "2481cf9a-6a3f-4cb1-8e79-37095a3edad1"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 58,
+   "record_id": "80873373-32ab-43e6-be65-68949bc67b3e"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 59,
+   "record_id": "e9c526fb-c515-4aaf-a408-e7552e17aacd"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 60,
+   "record_id": "02355b3c-c871-4882-ad46-244986bcf82c"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 61,
+   "record_id": "996bafe0-b74b-4a5a-adf3-43476de430b4"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 62,
+   "record_id": "23a751e2-3fe6-4e76-850f-74510c2a36e0"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 63,
+   "record_id": "403b2e59-6314-493d-b3a6-f206182c50b3"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 64,
+   "record_id": "f49640a3-55fb-4abd-8665-d65880e92278"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 65,
+   "record_id": "fd597d7b-b033-4ce2-a8de-f4a18bf0ccc0"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 66,
+   "record_id": "6e91036b-7c79-4e71-a5d6-b1c7904bf053"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 67,
+   "record_id": "8fbee983-36e4-4c25-820d-e52348b2b2b0"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 68,
+   "record_id": "d7f9e506-099a-4a30-9062-516eef4642fb"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 69,
+   "record_id": "860545bd-be63-4648-9f83-6d06a4d6420c"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 70,
+   "record_id": "409843ea-ab3f-4ace-8297-275640aaf94b"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 71,
+   "record_id": "fef69eb3-cf41-4bad-a78c-420a9c666597"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 72,
+   "record_id": "81ac347d-c42d-4032-928a-c7e229c084d5"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 73,
+   "record_id": "0f1ecb09-68d8-41f8-955b-c1e2a9728726"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 74,
+   "record_id": "a6428a11-1d1a-45ac-988d-0f4b284c9b0e"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 75,
+   "record_id": "5d5162e6-7b36-4e64-b6d1-a93373f0ac49"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 76,
+   "record_id": "aabfb047-9f93-4756-98e4-508cea984b38"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 77,
+   "record_id": "cee39c2c-05e3-4f99-b926-5d9c133570cc"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 78,
+   "record_id": "2c4b82f6-564f-4242-bdcc-2c096458824e"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 79,
+   "record_id": "17d4a0a2-8ca1-4982-be58-318115d29d66"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 80,
+   "record_id": "8b0c9cd5-c731-4600-9948-43c29d35c84e"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 81,
+   "record_id": "e8826f31-141b-4a87-afc8-b07d8ceb853f"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 82,
+   "record_id": "8b1f9ca4-6214-4315-98e5-7d84215c6740"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 83,
+   "record_id": "fade403d-df40-4161-aea6-5823ba7f0f2c"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 84,
+   "record_id": "4be5f0ef-337c-4cec-8afc-0c5544a21297"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 85,
+   "record_id": "f4770aba-b3e1-4e14-908f-d456d38171d1"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 86,
+   "record_id": "27c12811-274a-414c-97cf-28c1517d0dea"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 87,
+   "record_id": "6809b9b3-8bb9-40e1-a1d0-bcd36987b18f"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 88,
+   "record_id": "17815f73-a86a-41a6-81d0-74a6ec3c7c1c"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 89,
+   "record_id": "62bcf815-c32a-41ad-9b0f-25a0690beae8"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 90,
+   "record_id": "8cbe96dd-63d4-4dd6-b4a0-23035ecc71df"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 91,
+   "record_id": "98a8c5d3-fa54-4db3-9326-3d99803b64b4"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 92,
+   "record_id": "b6e1d07b-24a1-4231-8150-d370c5db4210"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 93,
+   "record_id": "45781c19-79b6-4c94-b6bc-e4561ac6de71"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 94,
+   "record_id": "1007751d-cd07-410e-9c1f-01054040b370"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 95,
+   "record_id": "fe0a51be-5604-48bf-af83-04749e91580d"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 96,
+   "record_id": "9491ea88-d935-42c1-a42d-4be531ea85b5"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 97,
+   "record_id": "9beaedca-47bb-4780-a702-446d1a05f32c"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 98,
+   "record_id": "45584ab3-de58-4dfe-90da-525378b175fc"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 99,
+   "record_id": "c346c403-a222-4d33-8af6-4b92bc39c975"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 100,
+   "record_id": "05913bb9-3182-4d23-8906-a0ccdc030adc"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 101,
+   "record_id": "4a407d9a-5ab5-457e-899f-29f4d1295a82"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 102,
+   "record_id": "03f5752c-89ba-4b1c-ab83-11bd57b5658c"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 103,
+   "record_id": "69a48959-2acd-4490-9298-4be50fe47f26"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 104,
+   "record_id": "7db2c051-41db-42ea-8a28-09f68f4bc36b"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 105,
+   "record_id": "fa104bbc-d40b-449b-bcc7-9111fe8b4c2d"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 106,
+   "record_id": "7dd27770-9784-486b-9491-f772f89c9852"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 107,
+   "record_id": "7ed38467-345a-4496-b074-adfcb0d85354"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 108,
+   "record_id": "fd24c2b8-a6b3-4e47-aafa-88d697526303"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 109,
+   "record_id": "25c9e4e1-244d-4802-9109-fb3d71c388a6"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 110,
+   "record_id": "9a2fefce-564b-47dd-a453-0c8fb78658e7"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 111,
+   "record_id": "74a47f5b-95df-4bd8-8ad7-b2ae5423330d"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 112,
+   "record_id": "61df9762-2662-4803-8dfb-70b7ca8126c9"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 113,
+   "record_id": "9d14e9cd-939a-4f7c-88ab-b61f30bb4802"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 114,
+   "record_id": "afe1a9ee-2264-47c3-a710-9c1083e23714"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 115,
+   "record_id": "d7bee3a1-936f-4c8b-b88c-7bfd12961aa6"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 116,
+   "record_id": "20254227-0ba4-4cf4-8dd2-0c666d505ac4"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 117,
+   "record_id": "54bfe6dc-f5a1-4946-ac29-af9346a7ff63"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 118,
+   "record_id": "7825309f-e18b-49e3-815a-3feb410431a7"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 119,
+   "record_id": "dad40380-1706-45f7-902c-9120c508c3d8"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 0,
+   "record_id": "7843ca64-2685-4bd2-974d-a93560ecdb5b"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 1,
+   "record_id": "3fb1943e-8e44-4de4-b8ee-8f183a655d9e"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 2,
+   "record_id": "36ac4319-7474-472b-a6b7-2a20f9737d06"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 3,
+   "record_id": "4d77b08b-63d7-4a90-b0a2-4bb574598af6"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 4,
+   "record_id": "2cc45a22-7a95-4da5-b852-a5e2153efb52"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 5,
+   "record_id": "be384c86-f279-486d-b94e-a4ba9998b3a3"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 6,
+   "record_id": "9c5fb0b4-a11e-4005-88bb-ec3a321fcce5"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 7,
+   "record_id": "9d3b3778-543a-4bbd-8f63-e8ba5b75fc41"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 8,
+   "record_id": "71e36dc6-c36d-4b29-9f3e-278848f5381f"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 9,
+   "record_id": "cf22f28e-d70a-4b68-a5eb-e4b2025d4f33"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 10,
+   "record_id": "601123d3-a045-488b-928c-7b8ec7e7b925"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 11,
+   "record_id": "e1ecc9a6-904c-4421-9392-888d0812ef53"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 12,
+   "record_id": "9419f193-5086-423f-8ac1-5a03726887c4"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 13,
+   "record_id": "ed8129bc-ac28-4972-88ce-b0afc260c389"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 14,
+   "record_id": "d673cf2e-4d65-48eb-8985-f1178c456a51"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 15,
+   "record_id": "b9aae1dc-5675-4957-9f25-63730c0b16e5"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 16,
+   "record_id": "518f5c67-480f-4e38-8c72-c84765e90829"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 17,
+   "record_id": "0733ccbd-6a2b-4a61-b422-5ff48aea5be0"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 18,
+   "record_id": "0a9abd20-0bdd-4d0b-be39-1c8328338b61"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 19,
+   "record_id": "55967bdf-2aee-482e-b8d9-70d4432fea51"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 20,
+   "record_id": "6a5d6a89-a71d-4dac-94c1-b893351ad401"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 21,
+   "record_id": "00fe9c98-6b06-4b9e-87e9-73d2edf6b03b"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 22,
+   "record_id": "fbb13075-e8ea-409a-883c-ba877f03992b"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 23,
+   "record_id": "c62a21f1-b523-42aa-81f9-86e71865a7dd"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 24,
+   "record_id": "fd4efa57-d006-4cda-bac2-606c78916907"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 25,
+   "record_id": "76b20e6a-8104-4cc6-95d0-1d41af32ffab"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 26,
+   "record_id": "c8f0b8f6-dd99-4432-8eed-633a2c4a364d"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 27,
+   "record_id": "29c7a8b9-04c0-4719-9843-475f58805ef1"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 28,
+   "record_id": "1ecc13d6-ea6c-4020-be38-5ad2163e8b7f"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 30,
+   "record_id": "0374045d-e5e1-4cd5-934f-47128ac35a75"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 31,
+   "record_id": "f8767ac6-d4e7-4766-91f6-a90efc522897"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 32,
+   "record_id": "e5b6cf63-acb3-4b3b-a701-fa7a702b67ce"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 33,
+   "record_id": "76481498-9b4e-4a31-8b98-ab337f041e4e"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 34,
+   "record_id": "3d96939b-dbb0-4289-8505-196709cab608"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 35,
+   "record_id": "9358e3de-e4bf-459d-ae7f-4ed0680adc32"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 36,
+   "record_id": "ba328ded-3ec3-4b45-8843-6688f682af3d"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 37,
+   "record_id": "8f90f708-4514-458e-867e-23580ad0022e"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 38,
+   "record_id": "9af53033-5ae5-4a44-bc1a-9007a1f93648"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 39,
+   "record_id": "05039650-a08d-4764-8599-7cea7612b390"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 40,
+   "record_id": "079ed78a-e875-4b1d-9713-5b42bdabb7d3"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 41,
+   "record_id": "078e3aed-e478-4055-802b-8ea1f50490f7"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 42,
+   "record_id": "1c513b39-cd10-4314-a72e-3e5ffeed044f"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 43,
+   "record_id": "feb04f69-3e64-4591-bec3-50567047bd3a"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 44,
+   "record_id": "8e5a1b93-f21f-400b-af90-65e9da8c8a50"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 45,
+   "record_id": "651d17f2-59c1-4cfc-8a60-c822fed6df58"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 50,
+   "record_id": "a87e6d30-553e-4f62-aee4-9393529d1b69"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 51,
+   "record_id": "83c7485c-b0c0-47e5-82c4-727cffce6219"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 52,
+   "record_id": "9ab8628c-e64f-4723-96c2-e990d04faca7"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 53,
+   "record_id": "f67b63ca-42d4-4ce2-8c5e-aacb54980149"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 54,
+   "record_id": "e369a3d6-8d49-42e4-96a1-44a5d05af7ef"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 55,
+   "record_id": "a9d894a5-d5cf-4a64-80b3-49569c8b2f6d"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 56,
+   "record_id": "b2484039-8d90-4a06-ac8b-9f9b22bf8563"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 57,
+   "record_id": "ceded0ad-1a91-4179-971d-5a5e09b94d7c"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 58,
+   "record_id": "b8fff8a9-b840-4b6b-b621-fdb748fb0d5b"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 59,
+   "record_id": "bd8397e5-e0c4-42b3-8141-58243ffdb835"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 60,
+   "record_id": "da2e1bec-1367-4f91-b791-717acfc213b5"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 61,
+   "record_id": "2cb15faa-4948-42c0-a0c0-336e7ee03709"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 62,
+   "record_id": "2bdb3578-bfbc-4a7b-84ee-1cf3212ebc0d"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 63,
+   "record_id": "8dacabde-68aa-4845-883b-7e05e500409d"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 64,
+   "record_id": "e787e942-87e7-4939-a2bb-ce63c005a702"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 65,
+   "record_id": "9d9f1d67-ee1d-4178-91a4-eaf57b2e3f26"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 66,
+   "record_id": "7b4fae49-f54a-40b0-97c0-ff5ab3df9e61"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 67,
+   "record_id": "33fc9157-6b8b-4722-b0d5-dbf4ab982501"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 68,
+   "record_id": "f4774420-9c08-4005-a0c2-e06de5a31326"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 69,
+   "record_id": "c1f58174-dcc6-4275-af54-ab7bb92ab837"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 70,
+   "record_id": "2a090cfb-0f8b-427e-a2cb-40126043804e"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 71,
+   "record_id": "8be9a9ca-b238-424d-a154-b72cd98e8da0"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 72,
+   "record_id": "16ff770b-64c9-44e3-92ad-263187723fa0"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 73,
+   "record_id": "012774d5-a6d3-4f8d-9453-576353b403a3"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 74,
+   "record_id": "2fca948e-145c-4d68-a8e0-ee7406d17770"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 75,
+   "record_id": "47f45e2f-ccbd-4615-919b-ee1438ddbedb"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 86,
+   "record_id": "f9063497-11e0-491d-ad85-909303a57d98"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 87,
+   "record_id": "4da37e98-2573-43c2-b992-41149fc3d2ff"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 88,
+   "record_id": "1e7cd0ca-fda0-4425-9729-020d565a6a80"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 89,
+   "record_id": "a7cf56b2-d3a4-4686-94e2-588e8a9afe0e"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 90,
+   "record_id": "6ed08ab4-e11d-47d6-8960-0df84185cfd0"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 91,
+   "record_id": "6b2b3b80-9590-4bf5-a88a-3ae9470e1eec"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 92,
+   "record_id": "477544e0-6e6e-41d3-822f-c54234e5ae82"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 93,
+   "record_id": "5af27ced-0a33-4ed5-aa9b-3ebe5822b659"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 94,
+   "record_id": "20aab47a-278b-4467-9c2c-9b92aaa815eb"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 96,
+   "record_id": "24a95035-100d-44f0-889a-a04ec77b0ba1"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 97,
+   "record_id": "dda2758d-3c3c-4fbd-88eb-3c73d81d9716"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 98,
+   "record_id": "c82d747d-b0b6-41ab-bfc8-01168b034ce9"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 100,
+   "record_id": "b16653ae-647f-42cb-be3d-c2d308c1c51c"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 101,
+   "record_id": "5d4772f0-ff91-437b-9590-69267ad5d912"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 102,
+   "record_id": "a6796907-878c-4bb5-94e8-f2a863df27d2"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 103,
+   "record_id": "696aa2bc-6b74-4fd5-825f-aedcecd68cdf"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 104,
+   "record_id": "e1ac3b51-ea34-43c2-b545-2ebfe46331b5"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 105,
+   "record_id": "4a720655-990f-4dfa-835e-68863db7bb4b"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 106,
+   "record_id": "ee31615a-bf80-4d92-8067-266bfdd4f33a"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 107,
+   "record_id": "59fe3602-5eb2-43a3-9e9e-5f7d7382cf7a"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 108,
+   "record_id": "81603aa4-d582-4419-a3b8-724c66225e4e"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 109,
+   "record_id": "d059b36a-d2dc-4de1-b020-3bd65ac7ded6"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 110,
+   "record_id": "c71fdfcf-e9d1-4c28-8f4e-e2c7d7e52a7d"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 111,
+   "record_id": "0ce216b2-3a57-4b72-926a-52371981113d"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 113,
+   "record_id": "9c204a8d-7fe8-4967-81a0-7b1e330e9a37"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 114,
+   "record_id": "81678f15-dd0f-4f61-a978-5f0cb8d39ee7"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 115,
+   "record_id": "ac603336-652a-4aae-9b76-4095b2723c59"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 116,
+   "record_id": "51f6ecaa-ebc4-4f2d-9891-5cc07b0edd26"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 117,
+   "record_id": "21d80186-3798-407e-aae9-23db8ac2cbbf"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 118,
+   "record_id": "37257250-adc2-4697-b6b2-537495ad8516"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 119,
+   "record_id": "0bf10576-4c05-4899-97b8-e363ce0b609e"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 0,
+   "record_id": "3ebe46d4-e563-4e86-8768-14bc60d0e799"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 1,
+   "record_id": "43b8e914-1372-423b-9266-1f0db8ae8653"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 2,
+   "record_id": "c2930229-3f8b-43ea-9d62-ea7fdcac4581"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 3,
+   "record_id": "82ad1405-9cf3-4ff3-828c-3226c97fbf64"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 5,
+   "record_id": "83df02b5-d1f9-4f76-a76e-592464c47159"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 6,
+   "record_id": "1671d47b-344e-4a9d-89bd-b92c7f109fd1"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 8,
+   "record_id": "eb037148-559f-4c8c-bdc8-d0bf7da38597"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 9,
+   "record_id": "89c648bc-d6e9-4cb4-8a61-4aecccea547d"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 10,
+   "record_id": "5a492fe5-ff06-4bf5-b221-db194a18ab4e"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 12,
+   "record_id": "06cc66aa-fcd6-4bbb-84e3-23257d10c9a1"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 13,
+   "record_id": "90e10c71-7103-4266-887d-41cae275fbb0"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 14,
+   "record_id": "11bea071-a991-463f-bf4d-9dee0e7362e4"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 16,
+   "record_id": "0634e1e5-f6e1-47a4-bdc3-000c84d02e09"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 17,
+   "record_id": "4a8f9c95-24b9-4223-b093-5eae556c0ced"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 18,
+   "record_id": "f3784f0f-10fc-4b34-bfc9-8b2319f8dd75"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 19,
+   "record_id": "1d387a9b-c726-4867-9f8c-a4e036c0eb43"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 20,
+   "record_id": "d35b8faa-46a8-4034-a522-1418d47335b3"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 21,
+   "record_id": "4895793a-b411-4fa4-af15-2fe8e47d6a94"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 22,
+   "record_id": "f3033717-e1d0-4274-acad-e30799d33518"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 23,
+   "record_id": "f17dd93a-0903-4497-8429-2c776b4adf6f"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 24,
+   "record_id": "bfc74642-bd5a-4a42-81f2-d8f88f4ef3ba"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 25,
+   "record_id": "bab9609d-df94-45c6-9a3b-245d52089e84"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 27,
+   "record_id": "54f6870b-f198-458a-9f52-acd66f113b9b"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 28,
+   "record_id": "52e7892a-cfa9-4988-98f2-bd5e632f97ba"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 29,
+   "record_id": "058dac92-c90b-4d91-be69-8bb35578be5d"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 30,
+   "record_id": "855918ea-ac03-4c84-9499-0a867c2ce9f4"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 31,
+   "record_id": "0595237c-d6d0-43d0-8996-48e8614af52b"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 32,
+   "record_id": "8191a85d-6366-43b0-940f-1a901d309e00"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 33,
+   "record_id": "04e806d5-88e7-4e78-aab2-0a577aa8a67b"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 34,
+   "record_id": "ed0ca2d1-8973-4b5f-aa05-cceb39ac1c48"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 35,
+   "record_id": "d6aaac92-d83e-47f7-bca3-e725993a8287"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 36,
+   "record_id": "747e49bd-95b4-43ab-ae5e-422447311079"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 37,
+   "record_id": "82dcc013-7c96-46c3-893d-75f6412382e2"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 38,
+   "record_id": "5fa0f30a-965c-4154-a90d-90def2896602"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 39,
+   "record_id": "ca921695-863c-4262-99d5-3a7e59115ce3"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 40,
+   "record_id": "c9a712a2-fc15-476e-8562-89d2c113ba98"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 41,
+   "record_id": "0a638f84-8d73-432e-93e6-fd4c0c51940e"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 42,
+   "record_id": "949fbc83-9565-40b9-b77b-e0ec26febfeb"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 43,
+   "record_id": "b1e81a6b-474b-4398-a14c-ec3b7b0461aa"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 44,
+   "record_id": "1681d995-cd6a-49fa-8629-b54486782849"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 46,
+   "record_id": "15d652ac-f9bb-4757-a561-3019552816d4"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 48,
+   "record_id": "4793ebb2-bc3a-49a2-9cfb-3239f5732dd6"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 49,
+   "record_id": "135f5abe-9b18-4b8f-819d-e9b53f3ae8d8"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 50,
+   "record_id": "501faa36-132b-455b-b71c-2d2cdc6151be"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 51,
+   "record_id": "f54b501e-4bd6-4b87-bb36-9c78e2f589b1"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 52,
+   "record_id": "02a1f845-194e-4f03-b988-be628cf6c41c"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 53,
+   "record_id": "ff3dbcd2-6116-467c-8879-5d11143da630"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 54,
+   "record_id": "401e62cc-d631-464d-845d-e2994cbd2e9a"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 55,
+   "record_id": "77573f31-7e8b-41aa-9b60-316bf099abfe"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 56,
+   "record_id": "e6799a1d-60e4-44d3-a55a-1cbb790d6ccd"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 57,
+   "record_id": "76957760-8acc-492f-af37-34b4f8b9193e"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 58,
+   "record_id": "8c836555-0b89-44d5-b22e-c3c461df8258"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 59,
+   "record_id": "b0ae56f4-cb5e-4f54-943e-cc298cc2ea95"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 60,
+   "record_id": "152fc790-3382-487f-849d-f0a2c09e59a5"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 61,
+   "record_id": "cc13bc63-5a0f-4202-afd8-72ce19e122fe"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 62,
+   "record_id": "b16a6e5b-7a4f-4f8b-bec5-4f0377bdeed8"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 63,
+   "record_id": "3ae5344e-8956-4ba0-aaba-2a36a6f99258"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 64,
+   "record_id": "9128a508-7869-40d5-9422-5bd2e2e08cbb"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 65,
+   "record_id": "1c362772-3fd3-474a-8de4-4d95395a2efa"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 66,
+   "record_id": "4141d21e-a9b7-472c-a4ad-edb9c2c6e5f4"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 67,
+   "record_id": "cf2d31e6-cf80-4453-8e96-6193d9f57854"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 68,
+   "record_id": "5e1b6d0b-3269-4f4f-9bb1-b3c53fa57d31"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 69,
+   "record_id": "09e564eb-edb1-485a-beee-cf03401509c8"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 70,
+   "record_id": "2f6dfd8a-93c3-4fe5-80b2-6779a4c93c16"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 71,
+   "record_id": "18f64b2a-374a-4b49-a76f-dce79e88cfbd"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 72,
+   "record_id": "f4af6d7d-298c-428f-bfb7-07788e048949"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 73,
+   "record_id": "a94f655b-0690-4c3c-9573-ec78660bad88"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 74,
+   "record_id": "0985b288-7858-41e2-84c8-81fecf32a7f4"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 75,
+   "record_id": "1b127374-fc76-4e30-9442-1ac4f6a27f65"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 76,
+   "record_id": "b1974b00-2d07-4a80-9906-1685a18f7d5f"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 77,
+   "record_id": "c8747af7-3293-472a-a64a-82ff6737e4c9"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 78,
+   "record_id": "b586ed29-8a68-4e0f-932e-7a0c26ec3a0c"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 79,
+   "record_id": "99a1fea2-2b83-43b3-946c-f4157f05a804"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 80,
+   "record_id": "186b52f9-7396-4c4a-b23a-d03c1bb6811e"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 81,
+   "record_id": "acea8f2d-9b14-44ff-9579-860154bf0c47"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 82,
+   "record_id": "6f9a194f-a95b-4fee-90db-9361fb5f420f"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 83,
+   "record_id": "0a051283-7c09-4e7f-8e36-bbf13d7e69ab"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 84,
+   "record_id": "2d5fb208-8bee-43c0-b754-737d9875694a"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 85,
+   "record_id": "7c3bf354-b64d-4f6a-b572-61be4d44e519"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 90,
+   "record_id": "63237bed-18e7-4139-b8e8-313db4f11ed5"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 91,
+   "record_id": "173d0dca-1c7c-4fc9-b3af-833973ebd3df"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 92,
+   "record_id": "19a5ec27-1e16-4f62-a832-caedde441e69"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 93,
+   "record_id": "4bf16a54-4ff5-4d3c-bad6-f796e6ed5204"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 94,
+   "record_id": "6929b572-f946-4050-9080-9235743481a2"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 95,
+   "record_id": "bd229847-b823-4a15-8673-7e35adef1861"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 96,
+   "record_id": "d9c5b95f-21b6-47fc-be0b-2b4fd46c6207"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 98,
+   "record_id": "82dde6db-4492-4565-98c7-a95520f6ba23"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 99,
+   "record_id": "6cda6951-2ac6-4784-8928-9610e8929ccb"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 100,
+   "record_id": "32685213-de31-4d40-86da-7697fd4d3547"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 101,
+   "record_id": "ed6ab558-d757-40f4-83c2-96165476f350"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 102,
+   "record_id": "1458050c-b458-4173-9e7f-dcb89265fc49"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 103,
+   "record_id": "4d8c3824-354f-401a-8531-aef4aa2d1106"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 104,
+   "record_id": "7190912f-815d-45e0-bd86-dcfc8ac13d6f"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 105,
+   "record_id": "56ed7041-7b5e-4792-a2e3-4558f629243a"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 106,
+   "record_id": "831b1429-88bc-4124-97d9-2b6de33409d2"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 107,
+   "record_id": "03849e59-72d6-4513-92bc-ae57a95f2b01"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 108,
+   "record_id": "bfb3e1cd-ef6b-456c-9b3b-a77c99719b45"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 109,
+   "record_id": "44b37e21-a68d-4294-9d03-8debd8acba4b"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 110,
+   "record_id": "03179c2c-8b23-4229-8fd6-51043a54f8dc"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 111,
+   "record_id": "af82bc88-1156-4890-9bfb-1ec20efc4416"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 112,
+   "record_id": "bb99ad83-3f2d-4be6-b6fe-af0d45912d7c"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 113,
+   "record_id": "5f3cba31-c65a-40e5-b9f3-f1d978970fc5"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 114,
+   "record_id": "05184e54-1407-440f-bbc4-2f7ce1ce38cc"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 115,
+   "record_id": "03c52fe4-dc5f-4c2c-999e-4de0a63207cd"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 116,
+   "record_id": "73d7287e-5f21-4805-b3ab-d41f18489de4"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 117,
+   "record_id": "109fae3c-5bfe-4bdc-b947-1a27b9416cbe"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 118,
+   "record_id": "5023e25c-0893-4ea2-bcca-bd5fa86c5ee2"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 119,
+   "record_id": "d2ad4f4a-bad3-42fa-9fa4-5112c76af25e"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 0,
+   "record_id": "40411b03-67b0-40a3-96c8-6c5080d3c9fa"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 1,
+   "record_id": "f0c85ea2-763b-42e1-b034-d839d822dea5"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 2,
+   "record_id": "d0f129d8-e929-4286-9e3b-ebac60b84915"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 3,
+   "record_id": "bb1126a1-7a92-44a6-a8fd-5c3f7d17af1c"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 4,
+   "record_id": "6012049b-5bac-4eef-8989-7f95c4ae026a"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 5,
+   "record_id": "533d5c43-6bb3-4c55-b428-bb2a74cc6052"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 6,
+   "record_id": "bbd193f0-6651-419b-bb53-70828a186f62"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 7,
+   "record_id": "0ae0ab3a-93de-41ef-b01e-73676ccffece"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 8,
+   "record_id": "bc2f0fe8-1dd6-4c3a-9438-fe324914505b"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 9,
+   "record_id": "7704e49e-1baa-4f64-89c1-b84ca88c4697"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 10,
+   "record_id": "ad198fec-8f34-4190-b60d-aed7bfa45dc6"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 11,
+   "record_id": "80ce958f-977f-41a9-889b-909a1f2911a4"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 12,
+   "record_id": "d328d697-8f90-4fb7-b3ec-727390acf27b"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 13,
+   "record_id": "9ac32ef4-5966-4254-a9ac-8e5de33ae42b"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 14,
+   "record_id": "a05d0427-ef93-4cb8-8860-3971ffcba178"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 15,
+   "record_id": "07dab991-f6e4-414b-bc23-9f7abd1934b6"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 16,
+   "record_id": "26aa8481-95b4-4681-9ce9-07243686d479"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 17,
+   "record_id": "a99e5690-ec3f-4bea-8441-b3f4f353efda"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 19,
+   "record_id": "9244d369-666b-420a-8ab8-7c63b5bead6c"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 20,
+   "record_id": "a34c0669-cc9b-4d00-a327-32959eb6ff22"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 21,
+   "record_id": "6654e25a-2358-47d0-93dd-cd5caf114fb7"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 22,
+   "record_id": "493c51d7-1a9c-4325-9339-21f5cc216a66"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 23,
+   "record_id": "e047685d-1c34-4ddb-bd01-88630a3ea30e"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 25,
+   "record_id": "a0cf5c41-21cb-4c97-8920-64bbfaf533bc"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 26,
+   "record_id": "239152c0-bb1f-46de-b8a8-658a0b93559a"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 27,
+   "record_id": "e5fa5657-d5b2-490a-8abf-5922fc113737"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 28,
+   "record_id": "bd83e800-eb8c-4d43-8b16-c00e95bbf8d9"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 29,
+   "record_id": "058dd128-4d88-4fb3-89c6-da05c9ef1159"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 30,
+   "record_id": "e7509762-6a50-42b8-94b4-162c6663abf3"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 31,
+   "record_id": "b27aa983-1921-4617-8a53-4bf5aed267f7"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 33,
+   "record_id": "44963571-b7c2-4929-94ec-00c5f59810bb"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 35,
+   "record_id": "1982a95b-bf75-4e17-aaba-e82d05811bf9"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 37,
+   "record_id": "ff0475e3-7be9-4bfb-966b-36466f3362da"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 38,
+   "record_id": "b4de35a6-2fcb-4449-8577-d91aed2d37ff"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 39,
+   "record_id": "d941da99-0833-4a6d-a0b2-90e8f66e0733"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 40,
+   "record_id": "a9f32712-e36c-4503-a5a4-80ae98015b1d"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 41,
+   "record_id": "0bcce605-aa6f-4854-ae49-b341be24a428"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 42,
+   "record_id": "1dd1f897-a718-4626-be99-5ace80cedede"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 43,
+   "record_id": "3c92b8e0-8215-499f-a827-fa944e9acbf2"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 44,
+   "record_id": "23be3807-1ac0-4744-8fcd-0b0944d05b81"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 45,
+   "record_id": "c3495bf5-0350-4014-9aaa-222f6ade1116"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 46,
+   "record_id": "b883e76c-0226-48a7-a02f-22b7eb66a966"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 47,
+   "record_id": "133339ce-6411-433c-85ad-a374a39e52b5"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 48,
+   "record_id": "6bc1fe41-1ee9-46df-97d6-8dacf0716f62"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 49,
+   "record_id": "043f1c91-8a3f-4013-ab05-7396427899d0"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 50,
+   "record_id": "7477da63-16a4-483c-934b-11a8c5c54a13"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 51,
+   "record_id": "3239055f-01a3-4318-a935-817ec7ae4ce2"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 52,
+   "record_id": "fef40d98-0420-4fcb-87f8-8a031bac7395"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 53,
+   "record_id": "9d84fea4-a6df-4276-b687-3067d37228cb"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 54,
+   "record_id": "77bfc9d8-4f45-4a4d-828e-93503b7b8db6"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 55,
+   "record_id": "eedd2793-ecd7-4cdb-9246-0c8fb7feabc2"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 56,
+   "record_id": "aa5628e8-68a1-4602-8c70-0eb8cb95da7c"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 57,
+   "record_id": "bd7066d6-edd7-4eee-93d9-b881595fc880"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 59,
+   "record_id": "f281a99d-a5a6-412f-ac6c-42f2e64f85d0"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 60,
+   "record_id": "96211187-5a60-4ee5-b87e-93b2d9657170"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 62,
+   "record_id": "aefdb00a-6f14-4f9c-944d-4a72bc8e31ab"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 63,
+   "record_id": "ab91fd7c-1baa-4f05-88fb-559e5b2f0b99"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 64,
+   "record_id": "79f58429-12b2-49e8-9047-2c8d258ac2a0"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 65,
+   "record_id": "8bb37086-0a37-455e-9bdf-aa345592ab4b"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 66,
+   "record_id": "09d34228-a361-46a3-b106-c0fa06b870b5"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 67,
+   "record_id": "6152d95f-796a-4f19-b8c9-fbab501da851"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 68,
+   "record_id": "006a67af-5577-4b36-8e90-e819783c1911"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 69,
+   "record_id": "f2d5b953-7e06-43d0-90b2-e247243c76e3"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 70,
+   "record_id": "ecd3dd55-8eb8-4b3e-ae35-367282c7fb47"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 71,
+   "record_id": "8e2f72ca-9e67-4e98-91f9-0679e72accf6"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 72,
+   "record_id": "a62685d7-168d-4a70-ad90-89475da8447d"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 73,
+   "record_id": "2a6731c7-c428-4516-ac02-bd4778306564"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 74,
+   "record_id": "e62334e3-a84f-47e3-8ca8-adf02c10f08b"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 75,
+   "record_id": "c4ffc8a9-3c86-457e-a1cb-34c410b462b2"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 76,
+   "record_id": "6d2292c7-8501-4976-9f8d-4314ac4afe17"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 77,
+   "record_id": "4604f3df-af9d-489a-b927-2aeb21990953"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 78,
+   "record_id": "e71b6471-b9e9-4d09-9aaa-4af3f09181fc"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 79,
+   "record_id": "ef98a7f8-13b5-4946-95d9-91dc88518f97"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 80,
+   "record_id": "d9740a6a-f265-4980-a34f-a3a962468cb7"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 81,
+   "record_id": "f234d846-c44d-4066-b8cb-866836995abb"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 83,
+   "record_id": "03a65571-0c0b-43ef-8c86-f68c09ed47ee"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 85,
+   "record_id": "cf288cad-2309-4997-8979-05fc212efe6a"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 86,
+   "record_id": "f167a5ed-b0fd-46b4-b351-3da50b6742a5"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 88,
+   "record_id": "63dd0c8a-2893-44e6-bce1-41c4aac02f45"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 89,
+   "record_id": "c9f892de-d775-4354-95cc-f576f70586a0"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 90,
+   "record_id": "833f83ac-fa65-4aa1-a2f7-084eebd39845"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 91,
+   "record_id": "3d8a82a4-bcad-4b74-89d3-f6571e42d455"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 92,
+   "record_id": "d412dce6-679f-4c4e-9351-2db03321bc27"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 93,
+   "record_id": "ba94ca89-90b3-4897-b2a0-c7b3301c6a97"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 94,
+   "record_id": "868e0ea1-b6bf-46bd-98ae-cd4266e4c4e2"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 95,
+   "record_id": "1d2bc1f8-1cbc-478c-8410-4a0cfab79515"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 96,
+   "record_id": "fd106d84-a9a1-4700-9dc4-af67e7e674f5"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 97,
+   "record_id": "0fbe2974-50e3-4218-996e-592dad066f6d"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 98,
+   "record_id": "c5a3d45e-4d14-4c36-9e46-9c9ea3ff80f8"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 99,
+   "record_id": "42c7626d-897b-4364-a5f5-0210cfe4e006"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 100,
+   "record_id": "be513dbf-d1ca-4a10-8089-88d9ce3ee6b6"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 101,
+   "record_id": "4e3628c1-afca-4660-a709-b259d42d11dd"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 102,
+   "record_id": "3139b396-6051-42fa-87f2-c217609fa295"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 103,
+   "record_id": "8ce95807-e41a-47ba-a200-393aab63eb70"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 104,
+   "record_id": "09277124-a0e3-4089-8c37-3f70d2cc6bfe"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 105,
+   "record_id": "529de0ba-56bc-4ae2-b6bb-0eea7d3fae38"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 106,
+   "record_id": "95cd8eda-3b37-4669-9a61-558949436095"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 107,
+   "record_id": "149a354c-153b-4625-8a46-7375899680f1"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 108,
+   "record_id": "5b4ded3a-0858-43d4-87d7-c22e38c54298"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 109,
+   "record_id": "09362c93-9ca4-4f4c-a349-9f90587a506f"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 110,
+   "record_id": "5ed0326b-58a1-4b3a-b415-0a703b474cd9"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 111,
+   "record_id": "f17cfc56-ffe7-4198-b6f7-d9a7c3ddbe28"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 112,
+   "record_id": "e6ee53f8-f2ac-4ed0-a11b-927001733899"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 113,
+   "record_id": "fe0ed263-bd83-400e-a240-c9f193cea083"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 114,
+   "record_id": "c2d35b02-8a8a-4626-8fcd-26fa4127e752"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 115,
+   "record_id": "15d75e64-49a3-4b5d-9328-8bfbb1b30df6"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 116,
+   "record_id": "b144d836-6770-49fb-b005-0e2a58dac9df"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 117,
+   "record_id": "e8eb118e-2f7c-42c3-b31e-30ad6d673d89"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 118,
+   "record_id": "5bcaa283-a612-49a7-bca1-e187c48f86c6"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 119,
+   "record_id": "ff8c6cd2-049a-4642-9a8d-518e081d6538"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 1,
+   "record_id": "4685479d-4d29-4ebd-84c6-0ba0372ac678"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 2,
+   "record_id": "52a68376-e65c-4ae9-9627-ed074f910ff3"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 3,
+   "record_id": "4321c4f0-9327-4aa8-a4c1-a1934eed37d1"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 5,
+   "record_id": "48031fa5-85d6-4255-aeed-6e4494a516c9"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 6,
+   "record_id": "29695aa1-1295-4108-9672-4ec04f73894c"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 7,
+   "record_id": "cbc79dab-e399-4797-99c5-89978a47cab9"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 8,
+   "record_id": "74044fa8-439e-4039-aac6-21e214614ee2"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 9,
+   "record_id": "09b14262-892f-4777-83fe-163a49f69231"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 10,
+   "record_id": "af3e9067-b3f5-4a28-9be1-2890938b5fd7"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 11,
+   "record_id": "ace095eb-ef4e-460a-bdb8-77efcea386cd"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 12,
+   "record_id": "7fc482f9-fd94-4954-a5d4-6191e904e708"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 15,
+   "record_id": "da03bf67-6a44-44a0-8212-5c30946f7f13"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 17,
+   "record_id": "938c91cc-6251-47f4-af1b-8eca94902b51"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 18,
+   "record_id": "45fb432a-4fe4-496f-af15-accd64db0514"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 20,
+   "record_id": "2b5667fd-55c7-47ac-bb61-791965b2e23a"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 21,
+   "record_id": "759ae793-06b8-43ad-9d4d-07981aca8688"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 22,
+   "record_id": "f9806c21-6ea9-44a5-a8b7-cfea55bb72fb"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 23,
+   "record_id": "c372c08d-0a34-431e-9f56-8d6cd2e4b964"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 25,
+   "record_id": "9d4c66e2-daf0-4714-8598-616875e8ff4f"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 26,
+   "record_id": "1f1176d1-2720-4d0a-89d1-c6540be02718"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 28,
+   "record_id": "6728b1ce-c3a0-432d-aaf1-dca1d5e494dc"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 29,
+   "record_id": "6692c58c-a8c9-4d0d-ab15-e3102483ce97"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 30,
+   "record_id": "dcfc7807-35c7-4bcd-a2eb-ed93a39d7fb1"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 31,
+   "record_id": "0acfae60-a9c4-4e8d-87e2-4f96eb52e6c4"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 32,
+   "record_id": "f58bb38d-d7da-4df5-b4b2-b7fe63e480a6"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 33,
+   "record_id": "91c0da8e-f4a5-4137-92bc-36abf168b4b6"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 35,
+   "record_id": "f078be74-cd41-47f4-8c28-6a9e633500a5"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 36,
+   "record_id": "53c67183-1709-4f63-8124-49b3dc67d111"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 37,
+   "record_id": "74283034-127c-492b-865f-f969c2754a19"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 38,
+   "record_id": "ab0895fe-c404-4ab7-89ec-af0e312eb0f7"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 39,
+   "record_id": "c458a673-bc16-42a1-9d4a-45f3af3e2577"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 40,
+   "record_id": "be756d4e-986b-47a0-be0f-0d38a7a9fe6e"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 41,
+   "record_id": "337681ef-dd0d-4eb1-b33e-8283b7ae303b"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 42,
+   "record_id": "72c23eb6-99d9-4fc9-a225-5dae79e31f9f"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 43,
+   "record_id": "7134e888-5b4a-45e3-a0e4-9c4bf7c7faf7"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 44,
+   "record_id": "3363f257-34eb-40df-8453-b9cd2a84785c"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 45,
+   "record_id": "ed6db456-6bbd-4037-b16f-31dd479b0d98"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 46,
+   "record_id": "067a5dd7-5cec-4c27-8fb0-ce4ba594612b"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 47,
+   "record_id": "817e24f5-fa97-41ca-92bb-c90e3127521f"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 48,
+   "record_id": "857bb63f-706a-4567-bd64-e577af0268ff"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 49,
+   "record_id": "1f32d1aa-dd31-4746-8b5c-841aa892ad4a"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 51,
+   "record_id": "56fe83be-56bc-410d-b099-a84f3e5cdb2f"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 53,
+   "record_id": "3693fe35-ae6a-4892-b3fa-dd81a43c8fea"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 88,
+   "record_id": "bd002e54-1155-48aa-80d8-da3726697023"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 89,
+   "record_id": "b8a5f954-7755-4638-a56a-298107f7c862"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 90,
+   "record_id": "bfbcc175-7ceb-4b1d-91da-f221c59fd16d"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 91,
+   "record_id": "f7433684-b019-4e98-a3ee-827d15d5a6c3"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 92,
+   "record_id": "b73fe790-1c0a-493d-8942-7890f62cb9a1"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 93,
+   "record_id": "0c04c6a6-efa0-4c48-8594-3d5413d6e06b"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 94,
+   "record_id": "0fbe1c17-1b52-4d28-8e95-18f7bed25bca"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 95,
+   "record_id": "c9bbe955-6064-4eff-bc7e-887538531634"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 97,
+   "record_id": "bfa702e2-4dea-4e2f-a325-4c3c7622a99f"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 98,
+   "record_id": "255781ab-b5ca-4f0b-b064-a2821a7cf8db"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 99,
+   "record_id": "84882d46-cf1c-4363-b514-8d898e8c5afc"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 100,
+   "record_id": "f1fa7205-ec4a-409c-ac54-9dcaa4b77cab"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 101,
+   "record_id": "a47b00e2-3918-4502-a229-ed730b508292"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 102,
+   "record_id": "3d758fe2-1d22-4bc7-b377-f71176d6603f"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 103,
+   "record_id": "3e730d1b-ce61-4709-9240-a5082f454bba"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 104,
+   "record_id": "fb067bd6-ba7c-4e84-97c7-818a0e169c2e"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 105,
+   "record_id": "102742ac-8fb2-43ae-b79f-9330d242b0e9"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 106,
+   "record_id": "fdf417da-ad68-4db8-b0e1-a2c192943bc7"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 107,
+   "record_id": "d9e6ec1b-dbb7-4071-92f7-9c972655b688"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 108,
+   "record_id": "a1345e8b-58c4-4227-8569-92bbb0ed1bd5"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 109,
+   "record_id": "0b264dd6-944b-43bf-ab40-09422337915b"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 110,
+   "record_id": "3394ea21-c91f-4aed-8251-a94ca694e8ef"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 111,
+   "record_id": "74717993-8b1f-4549-b580-5aaa5019cb01"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 112,
+   "record_id": "03f197a9-6232-4d6c-ae59-a8e68c7eb3a8"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 113,
+   "record_id": "4ddb8b4e-0455-4ace-88af-1f89b50d7fb6"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 114,
+   "record_id": "58bfb27f-0264-46e3-9092-aa10041e5587"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 115,
+   "record_id": "92c7b52c-3993-4d9b-a8aa-b8f2f5d4693f"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 116,
+   "record_id": "4c8a8844-a333-4f77-b36d-defd9375741e"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 117,
+   "record_id": "9afcc535-f3d7-4852-bec6-70841b2ed685"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 118,
+   "record_id": "33e8b745-267f-4a6b-b556-2e402c8c3c95"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 119,
+   "record_id": "b7ad9508-7317-4c6f-b6e4-1e29d17bd95e"
+  }
+ ],
+ "drawn_index": [
+  11,
+  43,
+  162,
+  168,
+  193,
+  220,
+  225,
+  242,
+  320,
+  362,
+  380,
+  396,
+  419,
+  458,
+  472,
+  473,
+  557,
+  563,
+  631,
+  648,
+  650,
+  653,
+  671,
+  706,
+  738,
+  763,
+  793,
+  818,
+  868,
+  910,
+  935,
+  936,
+  950,
+  965,
+  972,
+  995,
+  1022,
+  1046,
+  1059,
+  1079
+ ],
+ "drawn": [
+  {
+   "stretch": "s-20261028",
+   "i": 16,
+   "record_id": "6c35dd02-1fdf-4c7a-a03b-658e6925e0ed"
+  },
+  {
+   "stretch": "s-20261028",
+   "i": 66,
+   "record_id": "2e5ba2b2-5c3a-4200-90dd-f4537dd7d044"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 3,
+   "record_id": "af2c43e5-7cd4-40fe-8bcf-255980027ec9"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 11,
+   "record_id": "0b1bc4bd-d8ad-4756-9bf9-2f9ae35fa77a"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 50,
+   "record_id": "ae702724-83eb-42e3-9901-9381f6143b84"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 95,
+   "record_id": "3e60c26a-f87f-4e43-9c31-c5335bbd1913"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 100,
+   "record_id": "ebd0ad81-6eae-44cd-94c3-6b4ce8d86da1"
+  },
+  {
+   "stretch": "s-20261105",
+   "i": 119,
+   "record_id": "6a98ae1f-6578-4d6c-a190-dc408806f9db"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 21,
+   "record_id": "8b80e0ab-d6e2-4e96-927e-06941074f968"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 71,
+   "record_id": "d31092bb-d032-4050-8ac8-e84cef269202"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 89,
+   "record_id": "18ab05f3-673d-442a-aa18-d80546aa01f9"
+  },
+  {
+   "stretch": "s-20261109",
+   "i": 108,
+   "record_id": "33904d33-a002-4599-91a8-f7eb4e2e180f"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 13,
+   "record_id": "f5c594a4-6969-4d25-8056-26999eb2d91a"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 58,
+   "record_id": "994a6977-3220-4c5c-a34e-dec1ebc92fc6"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 78,
+   "record_id": "5bce7ce3-7db3-4c8c-a7f8-873cfe7a4253"
+  },
+  {
+   "stretch": "s-20261110",
+   "i": 81,
+   "record_id": "11575e0f-4664-429a-aea0-cd34fe264004"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 61,
+   "record_id": "4c606efa-1175-492d-8e33-f437ad4e665c"
+  },
+  {
+   "stretch": "s-20261112",
+   "i": 67,
+   "record_id": "71ea7ec7-712e-4477-91f0-ece45fe78de1"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 34,
+   "record_id": "d7eaefeb-ecdd-48fd-965a-15e56a29edc5"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 54,
+   "record_id": "3e5f0615-4e01-49e5-ae41-ba29ba5c119d"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 56,
+   "record_id": "de7ecf76-01b7-44ad-bc35-3945d165c975"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 59,
+   "record_id": "e9c526fb-c515-4aaf-a408-e7552e17aacd"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 77,
+   "record_id": "cee39c2c-05e3-4f99-b926-5d9c133570cc"
+  },
+  {
+   "stretch": "s-20261117",
+   "i": 112,
+   "record_id": "61df9762-2662-4803-8dfb-70b7ca8126c9"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 24,
+   "record_id": "fd4efa57-d006-4cda-bac2-606c78916907"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 54,
+   "record_id": "e369a3d6-8d49-42e4-96a1-44a5d05af7ef"
+  },
+  {
+   "stretch": "s-20261118",
+   "i": 94,
+   "record_id": "20aab47a-278b-4467-9c2c-9b92aaa815eb"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 2,
+   "record_id": "c2930229-3f8b-43ea-9d62-ea7fdcac4581"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 59,
+   "record_id": "b0ae56f4-cb5e-4f54-943e-cc298cc2ea95"
+  },
+  {
+   "stretch": "s-20261119",
+   "i": 106,
+   "record_id": "831b1429-88bc-4124-97d9-2b6de33409d2"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 11,
+   "record_id": "80ce958f-977f-41a9-889b-909a1f2911a4"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 12,
+   "record_id": "d328d697-8f90-4fb7-b3ec-727390acf27b"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 28,
+   "record_id": "bd83e800-eb8c-4d43-8b16-c00e95bbf8d9"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 46,
+   "record_id": "b883e76c-0226-48a7-a02f-22b7eb66a966"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 53,
+   "record_id": "9d84fea4-a6df-4276-b687-3067d37228cb"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 78,
+   "record_id": "e71b6471-b9e9-4d09-9aaa-4af3f09181fc"
+  },
+  {
+   "stretch": "s-20261122",
+   "i": 108,
+   "record_id": "5b4ded3a-0858-43d4-87d7-c22e38c54298"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 17,
+   "record_id": "938c91cc-6251-47f4-af1b-8eca94902b51"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 33,
+   "record_id": "91c0da8e-f4a5-4137-92bc-36abf168b4b6"
+  },
+  {
+   "stretch": "s-20261124",
+   "i": 90,
+   "record_id": "bfbcc175-7ceb-4b1d-91da-f221c59fd16d"
+  }
+ ]
+}
