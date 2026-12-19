@@ -37,7 +37,7 @@ def main():
     p.add_argument('--stratum', default='all'); p.add_argument('--splits', type=int, default=100); o = p.parse_args()
     X, Z, names = load(o.collect, o.stratum); G = len(X)
     later = lambda d, yes, J: np.concatenate([X[j][d:][X[j][:-d] == yes] for j in J])
-    rng, todo = np.random.default_rng(20261218), []
+    rng, todo = np.random.default_rng(20261218), []; skipped = {}
     for s in range(o.splits):
         mix = rng.permutation(G); A, B = mix[:G // 2], mix[G // 2:]
         for lag in LAGS:
@@ -46,6 +46,7 @@ def main():
                 a, b = later(d, yes, A), later(d, yes, B)
                 (ka, na), (kb, nb) = by_unit([later(d, yes, [j]) for j in A]), by_unit([later(d, yes, [j]) for j in B])
                 M = 'came-up' if yes else '(Not came-up)'; law = being('v0', f'(Implication {M} later-{lag})')
+                if not a.size or not na: skipped[f'{lag}-{"yes" if yes else "no"}'] = skipped.get(f'{lag}-{"yes" if yes else "no"}', 0) + 1; continue   # no learning cases in half A: stv(.,0), entered as cannot say (as E1, rework 1)
                 todo.append((lag, yes, a, b, (kb, nb), [([sentence(law, int(a.sum()), a.size, f'asked-{s}')], law), ([sentence(law, ka, na, f'asked-{s}')], law)]))
     ans = iter(Library(o.petta, o.library).ask([q for *_, Q in todo for q in Q])); R = {}
     for lag, yes, a, b, (kb, nb), _ in todo:
@@ -64,14 +65,14 @@ def main():
         now, after, had = (np.concatenate([f(j).ravel() for j in B]) for f in (lambda j: X[j][:-d], lambda j: X[j][d:], lambda j: Z[j][:-d]))
         base = np.concatenate([X[j].ravel() for j in A]).mean()
         g = lambda m: (lambda v: v.mean() if v.size else base)(np.concatenate([X[j][d:][Z[j][:-d] == m] for j in A]))
-        y, n = later(d, True, A).mean(), later(d, False, A).mean()
+        y, n = ((lambda v: v.mean() if v.size else base)(later(d, m, A)) for m in (True, False))   # empty half: base rate, as g()
         for k, pr in zip(S, (np.full(now.size, base), np.where(had, g(True), g(False)), np.where(now, y, n), np.where(now, step**d, n))):
             pr = np.clip(pr, 1e-6, 1 - 1e-6); S[k].append(float(np.log(np.where(after, pr, 1 - pr)).mean()))
     single = names_r[2]; margin = {k: dict(mean=float(np.mean(np.array(S[single]) - S[k])), p5=float(np.percentile(np.array(S[single]) - S[k], 5)))
                                    for k in names_r if k != single}
     held = np.mean([v['held_by_stretch'] for v in laws.values()])
     res = dict(stratum=o.stratum, stretches=names, splits=o.splits, laws=laws, log_score={k: float(np.mean(v)) for k, v in S.items()},
-               margin_vs_rivals=margin, laws_held_by_stretch=float(held),
+               margin_vs_rivals=margin, laws_held_by_stretch=float(held), cannot_say_splits=skipped,
                passes=bool(held >= .85 and all(m['p5'] > 0 for m in margin.values())))
     json.dump(res, open(o.out, 'w'), indent=1); print(json.dumps({k: res[k] for k in ('laws_held_by_stretch', 'margin_vs_rivals', 'passes')}))
 
