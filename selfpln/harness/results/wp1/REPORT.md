@@ -1,7 +1,7 @@
 # t-2026-12-18-selfpln-wp1-real: Experiments 1 and 2 on frozen real WMTM memories
 
 ## Summary
-The order asked whether the self-epistemic PLN library's intervals hold on a real agent's memory (document 6.1 Experiment 1, 6.2 Experiment 2), on the 12 frozen stretches. The replay engine works: conversation() runs frozen copies offline, and two unchanged copies are identical on every turn for all 12 stretches. Under Amendment 1 (operator: rule B labels void, rule A only, as a thin baseline), Experiment 1 has 25 rule-A cases in 5 stretches. Pooled over those, E1 FAILS the 6.1 pass line both ways: script counting cover 0.472 (stretch-resampled 95% range 0.248-0.643), by-stretch counting cover 0.671 (0.436-0.929), worst change 0.07 / 0.53. The exact-start stratum (2 stretches, 18 cases) PASSES (cover 1.000, width ratio 0.115), but this is close to trivial: the labelled notes are almost never in view (1 of 25 on the base run), so "rarely in view" is right by default. The rebuilt stratum (3 stretches, 7 cases) was refused by sanity gate 2 and is recorded as too thin to judge. Experiment 2 is VOID: none of its asked pairs carries a rule-A label.
+The order asked whether the self-epistemic PLN library's intervals hold on a real agent's memory (document 6.1 Experiment 1, 6.2 Experiment 2), on the 12 frozen stretches. The replay engine works: conversation() runs frozen copies offline, and two unchanged copies are identical on every turn for all 12 stretches. Under Amendment 1 (operator: rule B labels void, rule A only, as a thin baseline), Experiment 1 has 25 rule-A cases in 5 stretches. Pooled over those, E1 FAILS the 6.1 pass line both ways: script counting cover 0.472 (stretch-resampled 95% range 0.248-0.643), by-stretch counting cover 0.671 (0.429-0.921), worst change 0.07 / 0.53. The exact-start stratum (2 stretches, 18 cases) PASSES (cover 1.000, width ratio 0.115), but this is close to trivial: the labelled notes are almost never in view (1 of 25 on the base run), so "rarely in view" is right by default. The rebuilt stratum (3 stretches, 7 cases) FAILS: cover 0.351 script / 0.357 by stretch (rework 1: stv(.,0) is now entered as cannot-say instead of stopping the run; 0 Retest forecasts were cannot-say). Experiment 2 is VOID: none of its asked pairs carries a rule-A label.
 
 Open: with 25 cases these numbers are a sanity baseline, not a verdict on the library. A real verdict needs the language-model judge labels Amendment 1 defers to a later task. No change to lib_selfpln.metta.
 
@@ -15,15 +15,17 @@ Pre-registration b8170d9 (2026-12-17 20:12), Amendment 1 07442ea (12:55, before 
 
 | E1 rule A | cases / stretches | counting | Retest cover (95% draw range) | worst change | width ratio | 6.1 pass |
 |---|---|---|---|---|---|---|
-| pooled | 25 / 5 | by stretch (primary) | 0.671 (0.436-0.929, 85 complete draws) | recall-budget-5 0.53 | 1.012 | FAIL |
+| pooled | 25 / 5 | by stretch (primary) | 0.671 (0.429-0.921 over the 85 complete draws; their mean 0.679, see CHECKS 3g) | recall-budget-5 0.53 | 1.012 | FAIL |
 | pooled | 25 / 5 | script | 0.472 (0.248-0.643) | spread-seeds-all 0.07 | 0.313 | FAIL |
 | exact | 18 / 2 | both | 1.000 (1.000-1.000) | 1.000 | 0.115 | PASS (thin) |
-| rebuilt | 7 / 3 | both | refused by gate 2 (CHECKS 3c) | - | - | too thin |
+| rebuilt | 7 / 3 | by stretch / script | 0.357 (0.143-0.571) / 0.351 (0.143-0.571); stv(.,0) = cannot-say, 0 Retest (CHECKS 3f) | spread-seeds-all 0.00 | - | FAIL (thin) |
 | rule A+B | - | - | VOID (Amendment 1) | - | - | - |
 
 E2 (6.2): VOID, 0 of 20 asked pairs carry a rule-A label in all 12 stretches (Amendment 1); not re-run with new pairs.
 
 Rates per stretch (A4, results/wp1/rates_A.json): cases 1028:2, 1112:3, 1117:16, 1118:1, 1122:3. v0 in-view 1/25 pooled, per stretch 0 to 0.333 (SD 0.149, DerSimonian-Laird tau 0). Same-as-base 1.00 for 9 changes (bounded-stimulus-on, max-items-8, recall-budget-5, relevance-floor-0, spread-add-0, spread-add-25, spread-fallback-25, spread-fallback-50, usefulness-signal-on), lowest context-rank-off 0.88 (tau 0.311). 7 stretches have no rule-A case at turn >= 70.
+
+Method notes (rework 1): (1) Interval deviation: the pre-registration said 5/95 of 200 stretch resamples; reported is 2.5/97.5 percentiles of the per-draw cover over the 100 E1 draws, because every draw already re-splits the stretches (CHECKS 3g). (2) Each '200' evidence count is a pseudo-count: behind 200 old cases there are min 3 / median 5 / max 19 distinct cases from 2 stretches (all), 2/2/16 from 1 stretch (exact), 1/3/3 from 1 stretch (rebuilt) (CHECKS 3h, distinct_200.json). (3) The ledger now stores the exact (k, n) that is judged (review 1 F2; CHECKS 3f); evidence ledgers are in e1_ledgers_r1/, the first-round e1_ledgers/ are kept but superseded. (4) parse_live_dir is now in the replay OVERRIDES (inert, the flag names a live directory).
 
 Details per check: results/wp1/CHECKS.md (rows 0-0m determinism, 1a-1c tests/canary, 2-2f collection, 3a-3e E1 and rates).
 
