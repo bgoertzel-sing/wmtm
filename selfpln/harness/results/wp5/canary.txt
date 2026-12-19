@@ -1,0 +1,3 @@
+season 0 bad changes 2 kept good 38 coverage 0.2
+season 1 bad changes 3 kept good 37 coverage 0.45
+CANARY PASS
