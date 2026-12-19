@@ -60,3 +60,13 @@ Rates per stretch (v0 in-view rate, per change rate, holds rates) and their spre
     stretches have no rule-A case at turn >= 70 and are not collected.
   - E2: none of the 20 asked pairs of any stretch carries a rule-A label (0/20 on all 12), so E2 has no rule-A result.
     E2 is reported as VOID (pairs chosen from the A+B population) and is not re-run with new pairs here.
+
+## Amendment 2 (2026-12-18 19:00, rework 1 after review 1 F1; written before any rule-A E2 collection or analysis)
+- E2 is run on rule-A pairs as a new round reported beside the first (the "new round" rule above); the first round stays VOID.
+- Pairs: ALL unique rule-A (turn, note) pairs per stretch, empty-reply turns excluded, pid order (from label counts only:
+  s-20261117 28, s-20261118 4, s-20261112 3, s-20261122 3, s-20261028 2, s-20261119 1 = 41 in 6 stretches).
+- Collection: asked phase of E0 only (experiments/wp1_e2_asked_real.py): same start states, same 120 frozen messages on
+  default flags, same asked turns 30, 33, .., 117; the 14 running changes are not run (E2 does not use them).
+- Analysis: wp1_e2_real.py unchanged (same lags, rivals, seed 20261218, 100 splits, split = half of the 6 stretches).
+- Pass line: 6.2's, unchanged. Rule A is a thin baseline (Amendment 1); with 6 stretches and 41 pairs the result is
+  reported as such, not as a verdict on the library.
