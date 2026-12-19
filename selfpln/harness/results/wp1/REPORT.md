@@ -38,9 +38,9 @@ Details per check: results/wp1/CHECKS.md (rows 0-0m determinism, 1a-1c tests/can
 - U3 done: pass lines are 6.1/6.2's, fixed in b8170d9; Amendment 1 changed labels from label counts only, before outcomes; nothing re-run with changed lines or cases.
 
 Standing checks:
-- Everything committed: yes, git status clean (pushing: hive repos are committed on branch hive/t-..., merge after review).
+- Everything committed: yes, git status clean on branch hive/t-2026-12-18-selfpln-wp1-real (hive repos are committed, not pushed by the worker; `git push` from this host has no credentials; merge after review).
 - Checksums pass: yes, evidence SHA256SUMS 48/48 OK.
 - Credit: yes, Ben Goertzel's library and harness (selfpln/), WP2 counting.py (98a7ad1) used only for the equivalence check 1c, the frozen data from t-2026-12-18-selfpln-wp1-freeze.
 - No note or chat text in a repository: yes (U1).
-- Full test suite run: yes, 2026-12-18 18:14: test_by_unit 4/4, test_harness ledger/functions/questions/copies passed (vs wmtm 8a6c45a), test_real 4 checks.
+- Full test suite run: yes, 2026-12-18 18:14: test_by_unit 4/4, test_harness ledger/functions/questions/copies passed (vs wmtm 8a6c45a); 18:24: tests/test_real.py "real: 4 checks passed on s-20261028" (results/wp1/test_real.log).
 - Numbers from final runs only: yes, every number above is from the committed final runs 3a-3e.
