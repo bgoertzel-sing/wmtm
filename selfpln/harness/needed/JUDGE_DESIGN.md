@@ -37,7 +37,7 @@ Return JSON: {"labels": {"n01": true|false, ..., "n25": true|false}}
 wrong keys is retried once with the same input; a second failure is recorded as cannot-say for that case.
 
 ## Stage-2 pass bar (fixed now)
-On Ben's 100 validation cases (all case x candidate pairs he labels yes/no):
+On Ben's 40 validation cases (cut from 100 by cos answer 1, 2026-12-19; same seed rule, seed 20261219) (all case x candidate pairs he labels yes/no):
 - Cohen's kappa(judge, Ben) >= 0.6, AND
 - precision of judge "needed" against Ben >= 0.8.
 Both are reported with a 95% bootstrap interval over cases (1000 resamples, seed 20261219); the pass uses the
