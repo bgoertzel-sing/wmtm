@@ -1,0 +1,272 @@
+{
+ "kind": "real",
+ "thin": true,
+ "conversations": [
+  "s-20261028",
+  "s-20261112",
+  "s-20261117",
+  "s-20261118",
+  "s-20261119",
+  "s-20261122"
+ ],
+ "splits": 100,
+ "questions": 1576,
+ "cannot_say": {
+  "eff": 6
+ },
+ "holds": {
+  "3-yes": {
+   "by_conversation": 0.6774193548387096,
+   "every_case": 0.3333333333333333,
+   "splits": [
+    93,
+    93
+   ]
+  },
+  "3-no": {
+   "by_conversation": 0.84,
+   "every_case": 0.43,
+   "splits": [
+    100,
+    100
+   ]
+  },
+  "15-yes": {
+   "by_conversation": 0.6774193548387096,
+   "every_case": 0.6774193548387096,
+   "splits": [
+    93,
+    93
+   ]
+  },
+  "15-no": {
+   "by_conversation": 0.93,
+   "every_case": 0.43,
+   "splits": [
+    100,
+    100
+   ]
+  },
+  "30-yes": {
+   "by_conversation": 0.6774193548387096,
+   "every_case": 0.6774193548387096,
+   "splits": [
+    93,
+    93
+   ]
+  },
+  "30-no": {
+   "by_conversation": 0.93,
+   "every_case": 0.43,
+   "splits": [
+    100,
+    100
+   ]
+  },
+  "60-yes": {
+   "by_conversation": 0.6774193548387096,
+   "every_case": 0.6774193548387096,
+   "splits": [
+    93,
+    93
+   ]
+  },
+  "60-no": {
+   "by_conversation": 0.68,
+   "every_case": 0.43,
+   "splits": [
+    100,
+    100
+   ]
+  }
+ },
+ "held_by_conversation": 0.7642487046632125,
+ "single_note_60": {
+  "score": {
+   "law (library)": {
+    "by_conversation": -0.31151979463860235,
+    "plain": -0.16614126495287795
+   },
+   "law (plain rates, Ben)": {
+    "by_conversation": -0.6285368997153741,
+    "plain": -0.30766329315247504
+   },
+   "base rate": {
+    "by_conversation": -0.630599736234203,
+    "plain": -0.42031614808830076
+   },
+   "in store now": {
+    "by_conversation": -0.9335678864647473,
+    "plain": -0.5104377585562008
+   },
+   "3-turn chain": {
+    "by_conversation": -0.7634343815453125,
+    "plain": -0.37876189536038074
+   }
+  },
+  "margins": {
+   "law (plain rates, Ben)": {
+    "by_conversation": 0.3170171050767716,
+    "by_conversation_ci": [
+     -0.02255257688830847,
+     0.7701257113712394
+    ],
+    "plain": 0.14152202819959706,
+    "plain_ci": [
+     -0.017895163370583448,
+     0.8457414123300727
+    ]
+   },
+   "base rate": {
+    "by_conversation": 0.31907994159560055,
+    "by_conversation_ci": [
+     0.030135140661174443,
+     0.6721011523736204
+    ],
+    "plain": 0.2541748831354227,
+    "plain_ci": [
+     0.09701073805865093,
+     0.7076250107182094
+    ]
+   },
+   "in store now": {
+    "by_conversation": 0.6220480918261448,
+    "by_conversation_ci": [
+     0.017119912742528796,
+     1.5377605110801593
+    ],
+    "plain": 0.3442964936033229,
+    "plain_ci": [
+     0.061581372854416346,
+     1.637178383139963
+    ]
+   },
+   "3-turn chain": {
+    "by_conversation": 0.4519145869067101,
+    "by_conversation_ci": [
+     -0.09590426055169926,
+     1.0618478886139884
+    ],
+    "plain": 0.21262063040750287,
+    "plain_ci": [
+     -0.05434686873242406,
+     1.2289301644205977
+    ]
+   }
+  }
+ },
+ "logistic_fits": null,
+ "change": {},
+ "still_sure": {
+  "calibration": {
+   "claims": 862,
+   "said": 0.8478981424103988,
+   "said_by_conversation": 0.8481305565704544,
+   "plain": 0.7494199535962877,
+   "by_conversation": 0.425,
+   "conversations": 2,
+   "splits_sure": 34
+  },
+  "score": {
+   "sure forecast (library)": -0.08653473245137135,
+   "base rate of sure": -0.15686596038543507,
+   "in store now": -0.15752703665159914
+  },
+  "margins": {
+   "base rate of sure": {
+    "by_conversation": 0.07033122793406371,
+    "by_conversation_ci": [
+     0.015609532782480291,
+     0.14281634048539643
+    ],
+    "plain": 0.08399717543789507,
+    "plain_ci": [
+     0.009196625666206352,
+     0.1321918759660744
+    ]
+   },
+   "in store now": {
+    "by_conversation": 0.07099230420022783,
+    "by_conversation_ci": [
+     0.013903626538706753,
+     0.16781695145193998
+    ],
+    "plain": 0.04960621753858137,
+    "plain_ci": [
+     0.017646614601232805,
+     0.17239841304267656
+    ]
+   }
+  }
+ },
+ "lookup": {
+  "not known (library law-3)": {
+   "lookups": 59950,
+   "found": 56810,
+   "missed": 57057,
+   "found_per_lookup_plain": 0.9476230191826522,
+   "found_per_lookup_plain_ci": [
+    0.7118841745425296,
+    0.9983499222559524
+   ],
+   "found_per_lookup_by_conversation": 0.8766725983891476,
+   "found_per_lookup_by_conversation_ci": [
+    0.7221918223244482,
+    0.994179538840385
+   ],
+   "share_of_missed_found": 0.9956709956709957
+  },
+  "always": {
+   "lookups": 60900,
+   "found": 57057,
+   "missed": 57057,
+   "found_per_lookup_plain": 0.9368965517241379,
+   "found_per_lookup_plain_ci": [
+    0.6618650828827232,
+    0.9983509165098627
+   ],
+   "found_per_lookup_by_conversation": 0.8668582375478927,
+   "found_per_lookup_by_conversation_ci": [
+    0.6925287356321839,
+    0.9942528735632185
+   ],
+   "share_of_missed_found": 1.0
+  },
+  "a needed note not in store": {
+   "lookups": 51726,
+   "found": 50613,
+   "missed": 57057,
+   "found_per_lookup_plain": 0.9784827746201137,
+   "found_per_lookup_plain_ci": [
+    0.7378091872791519,
+    1.0
+   ],
+   "found_per_lookup_by_conversation": 0.9102564102564102,
+   "found_per_lookup_by_conversation_ci": [
+    0.7307692307692308,
+    1.0
+   ],
+   "share_of_missed_found": 0.8870603081129397
+  },
+  "never": {
+   "lookups": 0,
+   "found": 0,
+   "missed": 57057,
+   "found_per_lookup_plain": 0.0,
+   "found_per_lookup_plain_ci": [
+    0.0,
+    0.0
+   ],
+   "found_per_lookup_by_conversation": null,
+   "found_per_lookup_by_conversation_ci": null,
+   "share_of_missed_found": 0.0
+  }
+ },
+ "passes": {
+  "beats_every_rival": false,
+  "holds_085": false,
+  "still_sure_within_10": false,
+  "passes_6_2": false
+ },
+ "seconds": 16
+}
