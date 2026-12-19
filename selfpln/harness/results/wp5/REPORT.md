@@ -136,4 +136,7 @@ Against-check 'wrong declarations more often kept than undeclared bad ones': not
 - make_tables' 'bad without declaration' count uses 77, which includes 1 bad change that had a correct declaration. The caught/missed table uses 76 (no declaration at all).
 
 ## Range, tests, checksums
-<base..head, tests run, SHA256SUMS>
+Range: 1d9d82a..HEAD (3433091 PREREG, 217d02c code+canary, 5655a98 PREREG deviations, c90862c results, plus this report commit). Local commits only, not pushed.
+Tests: library 112 passed, 0 failed; harness rc=0; by_unit 4 checks passed; canary PASS. All were run with env -u PYTHONPATH and the scratch env.
+Checksums: results/wp5/SHA256SUMS covers every file under results/wp5 except itself. Check with: cd selfpln/harness/results/wp5 && sha256sum -c SHA256SUMS
+Rerun: python3 experiments/wp5/e4_decisions.py decide <runs> <PeTTa> ../library/lib_selfpln.metta --out <out> [--plain] (see logs/after_run.sh).
