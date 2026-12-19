@@ -1,0 +1,16 @@
+real (THIN baseline): 6 conversations, 100 halvings, 1576 library questions
+laws: 90% intervals hold, counted by conversation: 0.764
+single notes, 60 turns: mean log score (by conversation / plain); margin law - rival, 95% conversation-resampled
+   law (library)                -0.312 / -0.166   
+   law (plain rates, Ben)       -0.629 / -0.308   +0.317 [-0.023, +0.770]   plain +0.142 [-0.018, +0.846]
+   base rate                    -0.631 / -0.420   +0.319 [+0.030, +0.672]   plain +0.254 [+0.097, +0.708]
+   in store now                 -0.934 / -0.510   +0.622 [+0.017, +1.538]   plain +0.344 [+0.062, +1.637]
+   3-turn chain                 -0.763 / -0.379   +0.452 [-0.096, +1.062]   plain +0.213 [-0.054, +1.229]
+   (c) still sure in 15 turns: {'claims': 862, 'said': 0.8478981424103988, 'said_by_conversation': 0.8481305565704544, 'plain': 0.7494199535962877, 'by_conversation': 0.425, 'conversations': 2, 'splits_sure': 34}
+       vs base rate of sure: +0.070 [+0.016, +0.143]   plain +0.084 [+0.009, +0.132]
+       vs in store now: +0.071 [+0.014, +0.168]   plain +0.050 [+0.018, +0.172]
+   (d) not known (library law-3)    lookups 59950 found 56810 of 57057 missed; per lookup 0.8766725983891476 (by conv) 0.948 (plain)
+   (d) always                       lookups 60900 found 57057 of 57057 missed; per lookup 0.8668582375478927 (by conv) 0.937 (plain)
+   (d) a needed note not in store   lookups 51726 found 50613 of 57057 missed; per lookup 0.9102564102564102 (by conv) 0.978 (plain)
+   (d) never                        lookups 0 found 0 of 57057 missed; per lookup None (by conv) 0.000 (plain)
+passes: {'beats_every_rival': False, 'holds_085': False, 'beats_incl_ben_plain': False, 'still_sure_within_10': False, 'passes_6_2': False} took 10 s
