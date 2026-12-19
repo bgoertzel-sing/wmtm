@@ -9,7 +9,8 @@ import calendar, datetime as _dt, json, os, shutil, tempfile, types
 from . import agent as ag
 
 OVERRIDES = dict(reasoner='off', goalchainer=False, pc_shadow=False, semparse_feed=False, speaker_link=False,
-                 llm_env_file='', goal_requests_dir='', goal_v2_python='', swipl_bin='', parse_role='task')
+                 llm_env_file='', goal_requests_dir='', goal_v2_python='', swipl_bin='', parse_role='task',
+                 parse_live_dir='')   # review 1: frozen flag names a live directory (1117-1124); inert here, now overridden
 
 
 def _epoch(ts): return float(calendar.timegm(_dt.datetime.strptime(ts[:19], '%Y-%m-%dT%H:%M:%S').timetuple()))

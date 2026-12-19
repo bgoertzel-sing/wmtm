@@ -23,7 +23,7 @@ Pre-registration b8170d9 (2026-12-17 20:12), Amendment 1 07442ea (12:55, before 
 
 E2 (6.2): VOID, 0 of 20 asked pairs carry a rule-A label in all 12 stretches (Amendment 1); not re-run with new pairs.
 
-Rates per stretch (A4, results/wp1/rates_A.json): cases 1028:2, 1112:3, 1117:16, 1118:1, 1122:3. v0 in-view 1/25 pooled, per stretch 0 to 0.333 (SD 0.149, DerSimonian-Laird tau 0). Same-as-base 1.00 for 8 changes, lowest context-rank-off 0.88 (tau 0.311). 7 stretches have no rule-A case at turn >= 70.
+Rates per stretch (A4, results/wp1/rates_A.json): cases 1028:2, 1112:3, 1117:16, 1118:1, 1122:3. v0 in-view 1/25 pooled, per stretch 0 to 0.333 (SD 0.149, DerSimonian-Laird tau 0). Same-as-base 1.00 for 9 changes (bounded-stimulus-on, max-items-8, recall-budget-5, relevance-floor-0, spread-add-0, spread-add-25, spread-fallback-25, spread-fallback-50, usefulness-signal-on), lowest context-rank-off 0.88 (tau 0.311). 7 stretches have no rule-A case at turn >= 70.
 
 Details per check: results/wp1/CHECKS.md (rows 0-0m determinism, 1a-1c tests/canary, 2-2f collection, 3a-3e E1 and rates).
 

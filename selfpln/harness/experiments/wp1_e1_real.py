@@ -73,17 +73,20 @@ def main():
         L = Ls.setdefault(mode, Ledger(os.path.join(o.ledgers, f'e1_{o.rule}_{o.stratum}_{mode}.jsonl')))
         for m, (_, q) in M.items():
             x = next(A); T = x and x.truth
-            i = L.commit('wp1-e1', m, w, q, T, x.evidence if x else (), 0, change=w); L.settle(i, round(k, 3), round(n, 3), 'outcome stretches')
+            kk, nn = (int(k), int(n)) if mode == 'script' else (round(k), round(n))      # as e1 / e2_time.py settle; the ledger stores exactly what is judged (review 1 F2)
+            i = L.commit('wp1-e1', m, w, q, T, x.evidence if x else (), 0, change=w); L.settle(i, kk, nn, 'outcome stretches')
             if T is None:
                 if m == 'Retest': sys.exit(f'sanity gate 2: library gave no answer for Retest ({mode}, {w}, draw {d}); unit refused')
                 continue
-            assert 0 < T[1] < 1, ('sanity gate 2: confidence out of range', mode, w, m, T)
-            lo, hi = tv.interval(T); r = res.setdefault(mode, {}).setdefault(w, {}).setdefault(m, [])
-            kk, nn = (int(k), int(n)) if mode == 'script' else (round(k), round(n))      # as e1 / e2_time.py settle
-            r.append((bool(within(T, kk, nn)) if nn else None, hi - lo))
+            assert 0 <= T[1] < 1, ('sanity gate 2: confidence out of range', mode, w, m, T)
+            r = res.setdefault(mode, {}).setdefault(w, {}).setdefault(m, [])
+            if T[1] == 0: r.append(('cannot-say', None)); continue   # stv(.,0) = no information, by library design: entered as cannot say (table 11; review 1)
+            lo, hi = tv.interval(T); r.append((bool(within(T, kk, nn)) if nn else None, hi - lo))
     summ = {}
     for mode, R in res.items():
-        per = {w: {m: dict(held=float(np.mean([h for h, _ in v if h is not None])), width=float(np.mean([x for _, x in v])), n=len(v))
+        per = {w: {m: dict(held=float(np.mean([h for h, _ in v if h not in (None, 'cannot-say')] or [np.nan])),
+                           width=float(np.mean([x for _, x in v if x is not None] or [np.nan])), n=len(v),
+                           cannot_say=sum(h == 'cannot-say' for h, _ in v))
                    for m, v in M.items()} for w, M in R.items()}
         cover = float(np.mean([per[w]['Retest']['held'] for w in per])); worst = min(per, key=lambda w: per[w]['Retest']['held'])
         ratio = float(np.mean([per[w]['Retest']['width'] for w in per]) / np.mean([per[w]['new record']['width'] for w in per]))
