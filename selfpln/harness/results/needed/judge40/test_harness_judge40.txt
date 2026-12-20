@@ -1,0 +1,11 @@
+passed: ledger
+passed: functions
+passed: questions
+passed: copies
+passed: skills
+passed: probes
+passed: by_conversation
+passed: merging
+passed: profiles
+passed: discount
+exit=0
