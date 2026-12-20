@@ -41,3 +41,9 @@ It shows each case with the judge's y/n per note: a = agree, d = disagree, b = b
 - No note or chat text in the repository: yes (grep above).
 - Full test suite: yes. tests/test_harness.py vs wmtm 8a6c45a: 10 passed, exit 0 (test_harness_judge40.txt); library/run_tests.py: 112 passed, 0 failed, exit 0 (libtests_judge40.txt).
 - Numbers from the final runs only: yes, judge40_stats.json written 19:50:58 from the final merged file.
+
+## Review 1 follow-up (needs_information)
+- A3/A2 evidence: results/needed/judge40/handoff_listing_judge40.txt (ls -la, getfacl, sha256 of the handoff files, repo viewer.py sha, presence check of labels_ben.jsonl / review_ben.jsonl; perms/ids/hashes only). viewer.py sha 7fa6404f3848 in both places; judge40.jsonl sha 942bac8290ab; user:ben effective r-x viewer.py, r-- judge40.jsonl and cases.jsonl, rwx dir (default ACL ben rwx, so review_ben.jsonl he creates is his); both label files absent.
+- Evidence folder now has SHA256SUMS (10 files, sha256sum -c all OK).
+- Limitation for the later kappa: review-mode marks are anchored on the judge's answer (as the order asked). When kappa is computed from review_ben.jsonl the report must say the labels came from review mode; anchoring tends to inflate agreement compared with blind labelling.
+- Known behaviour: in judge40_stats.py ben_labels, a review_ben.jsonl mark overrides a labels_ben.jsonl label for the same pair regardless of timestamps. Not an issue today (both absent); to be stated if Ben uses both modes.
