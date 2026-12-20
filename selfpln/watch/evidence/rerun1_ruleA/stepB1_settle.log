@@ -1,0 +1,1 @@
+{"switch": "stepB1", "seconds": 291, "n_outdated": 0, "outcomes": [{"id": 1, "skill": "some-shown", "k": 23, "n": 23}, {"id": 2, "skill": "fresh-shown", "k": 22, "n": 23}, {"id": 3, "skill": "same-block", "k": 23, "n": 23}, {"id": 4, "skill": "top-kept", "k": 23, "n": 23}, {"id": 5, "skill": "no-outdated", "k": 23, "n": 23}], "peak_mb_self": 329, "peak_mb_children": 0}

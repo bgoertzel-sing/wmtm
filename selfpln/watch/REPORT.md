@@ -1,9 +1,9 @@
 # WP10 watch: forecast/settle watcher on real switches
 
 ## Summary
-The task was to build a watcher that predicts, before a config switch goes live, whether it changes what the agent shows (the "shown block"), and later checks that prediction. The watcher (watch.py: forecast, settle, hash-chained ledger) works. The canary passed, and a constructed positive control shows it reports differences when a change reaches the copy. On the three real switches it predicts **no change**: s1, stepB1 and e07v3 each gave same=20/20 on all 5 skills.
+The task was to build a watcher that predicts, before a config switch goes live, whether it changes what the agent shows (the "shown block"), and then checks that prediction afterwards. The watcher (watch.py: forecast, settle, hash-chained ledger) works. The canary passed, and a constructed positive control shows that it reports differences when a change reaches the copy. Review 1 asked for these changes: copies cut at the switch time, the order's labelled skills, and rule-A labels only (cos answer 1, 12-20). With those in place, the three real switches still forecast **no change** (same=20/20 on all 5 label-free skills), and every settle confirms that the new flags show the same block as the old flags (same-block 40/40, 23/23, 60/60; n_outdated=0).
 
-Only the e07v3 null tells us something, and only about its `statement_corrections_v3` flag, which makes 0 corrections on this journal. The s1 and stepB1 nulls are null by construction, because the harness OVERRIDES set pc_shadow=False and reasoner=off. That leaves shadow_budget_s and the four Step-B keys inert on copies. These results therefore say nothing about those switches live. Watching pc_shadow paths needs a harness that keeps pc_shadow on, and that decision is open.
+The s1 and stepB1 nulls are null by construction. The harness OVERRIDES pin pc_shadow=False and reasoner=off, so their keys are inert on copies. Only e07v3 is informative, and only about statement_corrections_v3, which makes 0 corrections here. Two things are still open. (1) The labelled skills in-view and some-needed have **no cases** in any forecast window, because rule A labels only 3 needed notes in s1-before (messages 14 and 19, outside the newest 20) and 0 in the other before-windows. So they could not be forecast, and they stay open with that reason. (2) Watching pc_shadow paths needs a harness that keeps pc_shadow on. That decision is outside this order.
 
 ## Evidence (text-free: counts, flags, hashes only)
 | run | switch / flags | n | result |
@@ -13,6 +13,30 @@ Only the e07v3 null tells us something, and only about its `statement_correction
 | real_forecasts/s1 | shadow_budget_s=45 | 20 | same=20/20 on all 5 skills (inert under OVERRIDES) |
 | real_forecasts/stepB1 | 4 Step-B keys | 20 | same=20/20 on all 5 skills (inert under OVERRIDES) |
 | real_forecasts/e07v3 | statement_corrections_v3 + Step-B keys | 20 | same=20/20 on all 5 skills, n_outdated=0, 368 s |
+
+## Review-1 re-run: cut-journal copies, rule-A labels (evidence/rerun1_ruleA/)
+Exact commands: evidence/rerun1_ruleA/forecasts.sh and settles.sh. Copies are work/cutsnap_<switch>: the journal is cut at the switch time (sha equals copies/pre_<switch>.metta: s1 d183976a, stepB1 5bdcdd53, e07v3 690c9cbd) and the state is chain_full/snap_<switch>. Labels come from label_watch_ruleA.py (rule A only: the reply quotes the note id as a whole token), with output in labelsA/. Each ledger holds 10 lines (5 forecasts, 5 outcomes), and the hash chain is intact.
+
+Forecasts (n=20, newest 20 before-messages):
+| switch | some-shown | fresh-shown | same-block | top-kept | no-outdated | n_outdated | labelled skills | seconds | peak MB |
+|---|---|---|---|---|---|---|---|---|---|
+| s1 | old 20, same 20 | old 19, same 20 | 20, 20 | 20, 20 | 20, 20 | 0 | no cases | 267 | 243 |
+| stepB1 | 20, 20 | 20, 20 | 20, 20 | 20, 20 | 20, 20 | 0 | no cases | 293 | 251 |
+| e07v3 | 20, 20 | old 11, same 20 | 20, 20 | 20, 20 | 20, 20 | 0 | no cases | 350 | 270 |
+
+Settles (k/m on the new arm over the observation period):
+| switch | m | some-shown | fresh-shown | same-block | top-kept | no-outdated | n_outdated | seconds | peak MB |
+|---|---|---|---|---|---|---|---|---|---|
+| s1 | 40 | 40/40 | 40/40 | 40/40 | 40/40 | 40/40 | 0 | 360 | 315 |
+| stepB1 | 23 | 23/23 | 22/23 | 23/23 | 23/23 | 23/23 | 0 | 291 | 329 |
+| e07v3 | 60 | 60/60 | 6/60 | 60/60 | 60/60 | 60/60 | 0 | 579 | 365 |
+
+Reading:
+- **The switch effect matches the forecast in all 15 cases.** same-block is m/m everywhere, so the new flags never changed the block.
+- **fresh-shown on e07v3 is a base-rate miss, not a switch effect.** The forecast gave the new arm truth 0.55 (old_k 11/20), but the settle found 6/60. The observation period runs 12-15 06:53 to 12-16 21:04, so most of its messages are more than 24 h past the copy's newest notes. Because same-block=60/60, the old arm has the same 6/60. The forecast carries the before-window base rate over to a later window. That is a limit of the "new holds" question for time-dependent skills, and I list it under Limits.
+- **Labelled skills (in-view, some-needed).** Rule-A needed notes: s1-before has 3 (messages 14 and 19 of 40), e07v3-after has 6 note cases over 5 messages, and every other window has 0. The forecast uses the newest 20 before-messages, which hold 0 cases, so watch.py writes no_cases and makes no forecast. The settle therefore has nothing to settle. Both skills stay open: "no labelled cases in the forecast window under rule A".
+- Peak MB comes from getrusage (peak_mb_self). The three forecasts ran at the same time, and so did the three settles. Run times include that contention.
+- The earlier A/B-label run was stopped and moved aside unused (work/rerun1_ruleAB_discarded/, not evidence).
 
 ## Real settles (A1/A2): observation period replayed on copies
 | switch | m | some-shown | fresh-shown | same-block | top-kept | no-outdated | n_outdated | seconds | peak MB |
@@ -79,6 +103,8 @@ evidence/paths/path_classes_rw.txt counts every open, openat, creat, unlink and 
 - **Which 12-06 switch:** the order names "the guard/Man Hin switch (12-06)". There were two that day: guard step 2 (03:47:13Z) and Step B apply #1 (10:02:05Z), which was rolled back at 20:17:33Z (evidence/inputs/switch_timeline.txt). I used Step B apply #1, because it is the one with a known live outcome (a real rollback trigger at cycle 25159). Its flag keys are inert on copies, though, so on reflection guard step 2 may be the better 12-06 case. A re-run on it will be listed alongside, if the re-runs allow.
 
 ## Limits
+- Forecasts ask whether the new arm holds the skill. For time-dependent skills (fresh-shown), the before-window base rate need not carry over to the observation period (e07v3: 11/20 before, 6/60 after, the same in both arms).
+- Under rule A, the labelled skills have no cases in any forecast window (see Review-1 re-run).
 - n=20 messages per forecast. fresh-shown old_k=0 on the real copies, so it can't discriminate there.
 - same-block and top-kept are trivially old_k=n on old flags, so they detect only changes, not quality.
 - Constructed control: earlier attempts (seeded, seeded2, seeded3 / e07v3b) showed no difference because the seeded turns did not query the corrected subjects. seeded4 used probe queries.
