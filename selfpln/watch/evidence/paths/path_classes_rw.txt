@@ -1,0 +1,14 @@
+# strace -f of a watch.py settle (canary-noop2, m=3); counts of path accesses by class
+READ (open/openat read-only)
+  771 ~/.local/lib/python3.10 (python packages)
+  187 /usr (python, libs)
+  87 /dev/shm/wmtm* (temp copies)
+  60 $WP10/wt (code: watch, harness, wmtm)
+  14 /lib
+  10 /etc
+  9 $W (work copies, ledger)
+  4 /sys
+  1 petta-memory (PeTTa code)
+WRITE/CREATE/UNLINK/RENAME
+  32 /dev/shm/wmtm* (temp copies)
+lines matching live paths (watch.py LIVE=iter-port/repos/memory, plus .openclaw, iter-agents): 0

@@ -66,6 +66,18 @@ All hashes are in evidence/inputs/input_sha256.txt, and the journal cut times ar
 - **Messages:** before/after files, built from the same merged turn index (sqlite transcript). Their hashes are in input_sha256.txt and their time windows are in the Input timing table.
 - Sources outside the WP1 freeze and WP4: the live agent's journal file (one read-only copy) and its sqlite transcript and session archives (read-only). Only the input-building scripts read them. The watcher itself never did.
 
+## Paths read and written (review 1, A1 note)
+evidence/paths/path_classes_rw.txt counts every open, openat, creat, unlink and rename in the strace of a watch.py settle (canary-noop2, m=3), grouped by path class. It covers reads as well as writes.
+- **Reads:** python packages (~/.local, /usr), the code in $WP10/wt (watch, harness, wmtm), PeTTa in petta-memory, the work copies and ledger in $W, and the /dev/shm/wmtm* temporary copies.
+- **Writes:** only the /dev/shm/wmtm* temporary copies.
+- **Live memory folder:** the live folder is protocosmo2/iter-port/repos/memory, which is watch.py's LIVE constant. The grep for that path, and for .openclaw and iter-agents, finds 0 lines.
+- **Limit:** this trace is of a canary settle. The real settles use the same code path (`watch.py detach settle`) on other input files.
+
+## Settle method and which 12-06 switch (review 1 notes)
+- **Settle method:** the order asks to settle against what the canary and the observation period recorded (WP4's table). WP4's histories_switch.json excludes all three switches as live_path_switch, so no recorded per-turn outcome exists for these skills. Instead, I replay the observation-period messages on copies under the old flags and under the new flags, and compare the two.
+- **s1 and stepB1:** in both arms, OVERRIDES pin pc_shadow=False and reasoner=off. The keys these switches change are read only by pc_shadow, master_loader and pc_admit, so both arms run identical code. Their settles cannot fail, by construction.
+- **Which 12-06 switch:** the order names "the guard/Man Hin switch (12-06)". There were two that day: guard step 2 (03:47:13Z) and Step B apply #1 (10:02:05Z), which was rolled back at 20:17:33Z (evidence/inputs/switch_timeline.txt). I used Step B apply #1, because it is the one with a known live outcome (a real rollback trigger at cycle 25159). Its flag keys are inert on copies, though, so on reflection guard step 2 may be the better 12-06 case. A re-run on it will be listed alongside, if the re-runs allow.
+
 ## Limits
 - n=20 messages per forecast. fresh-shown old_k=0 on the real copies, so it can't discriminate there.
 - same-block and top-kept are trivially old_k=n on old flags, so they detect only changes, not quality.
