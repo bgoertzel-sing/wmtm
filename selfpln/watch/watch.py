@@ -37,6 +37,20 @@ SKILLS = {                                                # the fixed list (labe
     'top-kept':    lambda b, o, t: not o or o[0] in b,    # the first note of the old block is still shown (trivially n on old)
     'no-outdated': lambda b, o, t: _no_outdated(b),       # no statement that the new flags correct is in the shown text
 }
+# The order's list (Do 1) as far as it is computable on real turns.  Needed notes per message come from a labels file
+# (label_watch.py, WP1 freeze label.py rule A/B on the agent's reply).  Cases as in harness skills.py:
+#   in-view      one case per (message, needed note): the note is in the block
+#   some-needed  one case per message with needed notes: at least one of them is in the block
+# half-on-subject (no topic labels for real notes) and remembering at 60 turns (needs 60 settled turns) are not computable.
+LABELLED = {
+    'in-view':     lambda b, nd: [x in b for x in nd],
+    'some-needed': lambda b, nd: [any(x in b for x in nd)] if nd else [],
+}
+def needed(path, idx):
+    if not path: return None
+    L = json.load(open(path))['needed']; return [L[i] for i in idx]
+
+
 class Block(list):
     """note ids shown on a turn, with the shown text kept in memory only (never written out)."""
     def __init__(self, ids, text): super().__init__(ids); self.text = text
@@ -105,6 +119,10 @@ def msgs(path, k, newest):
     return M[-k:] if newest else M[:k]
 
 
+def msg_idx(path, k, newest):
+    n = sum(1 for l in open(path) if l.strip()); return list(range(max(0, n - k), n)) if newest else list(range(min(k, n)))
+
+
 def agent(repo, copy):
     from selfpln_wmtm import agent as ag, real
     real.setup(repo); flags = json.load(open(copy + '/_wmtm_flags.json'))
@@ -136,13 +154,20 @@ def forecast(o):
         Q.append(([holds('old', s, ko, n, 'old-1'), link('new', 'old', s, same, n, 'side-1')], being('new', s)))
         kn = sum(f(x, x, t) for x, t in zip(nw, T))           # new holds (check only: direction of the change)
         rows.append(dict(skill=s, old_k=ko, same=same, n=n, new_k=kn))
+    ND = needed(o.labels, msg_idx(o.messages, o.n, True)); skipped = []
+    for s, f in (LABELLED.items() if ND is not None else []):
+        co = [c for b, nd in zip(old, ND) for c in f(b, nd)]; cn = [c for b, nd in zip(nw, ND) for c in f(b, nd)]; n = len(co)
+        if not n: skipped.append(s); continue                # no cases: nothing to forecast
+        ko, same, kn = sum(co), sum(x == y for x, y in zip(cn, co)), sum(cn)
+        Q.append(([holds('old', s, ko, n, 'old-1'), link('new', 'old', s, same, n, 'side-1')], being('new', s)))
+        rows.append(dict(skill=s, old_k=ko, same=same, n=n, new_k=kn))
     A = Library(o.petta, o.library).ask(Q); L = Ledger(o.ledger); res = []
     for r, x in zip(rows, A):
         T = x and x.truth
         i = L.commit('wp10-watch', 'Crossing', o.name, r['skill'], T, evidence=['old-1', 'side-1'], switch=o.name,
                      new_flags=sorted(new), **{k: r[k] for k in ('old_k', 'same', 'n')})
         res.append(dict(r, id=i, truth=T))
-    print(json.dumps(dict(switch=o.name, seconds=round(time.perf_counter() - t0), n_outdated=len(OUTDATED), forecasts=res, **peak_mb())))
+    print(json.dumps(dict(switch=o.name, seconds=round(time.perf_counter() - t0), n_outdated=len(OUTDATED), forecasts=res, no_cases=skipped, **peak_mb())))
 
 
 def settle(o):
@@ -151,11 +176,17 @@ def settle(o):
     a, real = agent(o.repo, o.copy); t0 = time.perf_counter(); global OUTDATED; OUTDATED = outdated(a, real, new, M[0]); b = a.copy(new); old, nw, T = [], [], []
     for m in M:                                           # both lives go on through the observation period
         t = real._epoch(m['ts']); T.append(t); old.append(step(a, m['text'], t)); nw.append(step(b, m['text'], t))
-    a.close(); b.close(); L = Ledger(o.ledger); res = []
+    a.close(); b.close(); L = Ledger(o.ledger); res = []; ND = needed(o.labels, msg_idx(o.after, o.m, False))
     for i, f in L.forecasts.items():
         if f.get('switch') != o.name or i in L.outcomes: continue
-        k = sum(SKILLS[f['question']](x, y, t) for x, y, t in zip(nw, old, T))
-        L.settle(i, k, len(M), 'replay of the observation period on a copy'); res.append(dict(id=i, skill=f['question'], k=k, n=len(M)))
+        q = f['question']
+        if q in LABELLED:
+            if ND is None: continue                          # no labels given: leave open
+            c = [x for bl, nd in zip(nw, ND) for x in LABELLED[q](bl, nd)]; k, n = sum(c), len(c)
+            if not n: res.append(dict(id=i, skill=q, k=0, n=0, open='no cases in the observation period')); continue
+        else:
+            k, n = sum(SKILLS[q](x, y, t) for x, y, t in zip(nw, old, T)), len(M)
+        L.settle(i, k, n, 'replay of the observation period on a copy'); res.append(dict(id=i, skill=q, k=k, n=n))
     print(json.dumps(dict(switch=o.name, seconds=round(time.perf_counter() - t0), n_outdated=len(OUTDATED), outcomes=res, **peak_mb())))
 
 
@@ -173,9 +204,9 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == 'detach': return detach(sys.argv[2:])
     p = argparse.ArgumentParser(); sub = p.add_subparsers(dest='cmd', required=True)
     f = sub.add_parser('forecast'); [f.add_argument(x) for x in ('repo', 'petta', 'library', 'copy', 'new_flags', 'messages', 'ledger')]
-    f.add_argument('--name', default='switch'); f.add_argument('--n', type=int, default=40)
+    f.add_argument('--name', default='switch'); f.add_argument('--n', type=int, default=40); f.add_argument('--labels')
     s = sub.add_parser('settle'); [s.add_argument(x) for x in ('repo', 'copy', 'new_flags', 'after', 'ledger')]
-    s.add_argument('--name', required=True); s.add_argument('--m', type=int, default=60)
+    s.add_argument('--name', required=True); s.add_argument('--m', type=int, default=60); s.add_argument('--labels')
     o = p.parse_args(); (forecast if o.cmd == 'forecast' else settle)(o)
 
 
