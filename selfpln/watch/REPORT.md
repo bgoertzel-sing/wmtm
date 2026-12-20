@@ -58,6 +58,14 @@ The state copies are work/chain_full/snap_<switch>, the pre-switch snapshots. Fo
 ## Stage 1 pass line
 Stage 1 needs 20 switches with 80% held. Here 3 switches were watched, and 3/3 held (15/15 forecasts). That is 3 of the 20 switches. Two of the three (s1, stepB1) are inert on copies, so only e07v3 counts as an informative switch: 1/20.
 
+## Input copies: what they are and where they come from (review 1, F3)
+All hashes are in evidence/inputs/input_sha256.txt, and the journal cut times are in evidence/inputs/cuts.txt. The switch times and their sources are in evidence/inputs/switch_timeline.txt, and the replay positions of the snapshots are in evidence/inputs/snap_points.jsonl.
+- **State (`chain_full/snap_<switch>/_wmtm_state.json`):** NOT a frozen pre-switch copy. It is rebuilt. chain_replay.py starts from WP1's frozen stretch s-20261124 (/srv/hive-evidence/t-2026-12-18-selfpln-wp1-freeze) and replays the user turns of the gap through WMTM with OVERRIDES on. The gap turns are taken read-only from the agent's zst session archives and sqlite transcript (index/extract_gap.py, 0 hash mismatches against the merged turn index). At each switch time it snapshots the state. Between switches the flags are approximate, because they come from the pre-switch flag backups plus OVERRIDES.
+- **Journal (`snap_*/_journal/journal.metta`):** byte-identical in all three snapshots (sha e2b6833d...). It is the WP1 s-20261124 journal (sha 275afd82..., an exact byte prefix) plus 350 clusters that the replay appended, timestamped 2026-11-17 to 2026-11-19. It holds nothing after 2026-11-24T04:09:32Z. So it is pre-switch for every switch, but for stepB1 and e07v3 it is NOT the journal as it was just before the switch. The journal copies cut at the switch times (work/copies/pre_*.metta, made by cut_journal.py by ClusterOpenedAt from a read-only copy of the live journal taken 2026-12-19T10:33Z) exist and are hashed in cuts.txt, but these runs did not use them.
+- **Flags:** for the old arm, the snapshot's _wmtm_flags.json. For the new arm, the *_effective.json files (the switch's flags after OVERRIDES), hashed in input_sha256.txt.
+- **Messages:** before/after files, built from the same merged turn index (sqlite transcript). Their hashes are in input_sha256.txt and their time windows are in the Input timing table.
+- Sources outside the WP1 freeze and WP4: the live agent's journal file (one read-only copy) and its sqlite transcript and session archives (read-only). Only the input-building scripts read them. The watcher itself never did.
+
 ## Limits
 - n=20 messages per forecast. fresh-shown old_k=0 on the real copies, so it can't discriminate there.
 - same-block and top-kept are trivially old_k=n on old flags, so they detect only changes, not quality.

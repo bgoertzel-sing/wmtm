@@ -1,0 +1,9 @@
+# WP10 switch timeline (all UTC; host clock is MST -0700). Sources in brackets.
+S1 step-1 fd48815           2026-12-01T03:12:06Z  [ClusterOpenedAt/backup wmtm-s1-switch-20261130T2237Z]
+Guard/MH step 2 (ea005032)  2026-12-06T03:47:13Z  [T_SW watch_stepb canary; flags.pre-mh-ea005032-20261206T034713Z]
+Guard/MH step B apply #1    2026-12-06T10:02:05Z  [stepb_apply_out.txt APPLIED_STEPB 1796551325]
+Guard/MH step B ROLLBACK    2026-12-06T20:17:33Z  [watch_stepb.txt TRIGGER SKIPPED_BUDGET:25159, ROLLED_BACK_STEPB 1796588253]
+Guard/MH step B apply #2    2026-12-06T20:41:49Z  [watch_stepb_run2.txt T_SW=1796589709; flags.pre-stepb-20261206T204149Z] 24h clean (WATCHDONE24H n=86)
+Pinfix (12-07) applied/rolled back/re-applied -- separate; not a WP10 candidate unless needed
+E-07 v3 re-switch           2026-12-15T06:08:27Z  [_changed 20261215T060827Z in live flags]
+# Note: step B apply #1 had a real rollback trigger -> a useful case for the watcher (known outcome: trigger at cycle 25159).
