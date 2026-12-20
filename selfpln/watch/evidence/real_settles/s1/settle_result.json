@@ -1,0 +1,1 @@
+{"switch": "s1", "seconds": 1057, "n_outdated": 0, "outcomes": [{"id": 1, "skill": "some-shown", "k": 40, "n": 40}, {"id": 2, "skill": "fresh-shown", "k": 0, "n": 40}, {"id": 3, "skill": "same-block", "k": 40, "n": 40}, {"id": 4, "skill": "top-kept", "k": 40, "n": 40}, {"id": 5, "skill": "no-outdated", "k": 40, "n": 40}], "peak_mb_self": 679, "peak_mb_children": 0}

@@ -14,6 +14,38 @@ Only the e07v3 null tells us something, and only about its `statement_correction
 | real_forecasts/stepB1 | 4 Step-B keys | 20 | same=20/20 on all 5 skills (inert under OVERRIDES) |
 | real_forecasts/e07v3 | statement_corrections_v3 + Step-B keys | 20 | same=20/20 on all 5 skills, n_outdated=0, 368 s |
 
+## Real settles (A1/A2): observation period replayed on copies
+| switch | m | some-shown | fresh-shown | same-block | top-kept | no-outdated | n_outdated | seconds | peak MB |
+|---|---|---|---|---|---|---|---|---|---|
+| stepB1 | 23 | 23/23 | 0/23 | 23/23 | 23/23 | 23/23 | 0 | 374 | 681 |
+| e07v3 | 60 | 60/60 | 0/60 | 60/60 | 60/60 | 60/60 | 0 | 901 | 698 |
+| s1 | 40 | 40/40 | 0/40 | 40/40 | 40/40 | 40/40 | 0 | 1057 | 679 |
+
+Every settle matches its forecast of no change. The evidence is in evidence/real_settles/<switch>/ (settle_result.json plus the settled ledger: 5 forecasts and 5 outcomes, hash chain intact).
+
+## Paths (A1/U2): strace canary
+evidence/paths/run_strace.sh traces a settle (canary-noop2, m=3: 69 s, 525 MB peak) with strace -f over open/openat/creat/unlink/rename. Result (evidence/paths/path_classes.txt): 0 lines mention .openclaw or iter-agents. All writes and unlinks go to the /dev/shm/wmtm* temporary copies and the task ledger.
+
+## Cost per switch (A4)
+$WP10 = projects/omegaclaw/wp10, $W = $WP10/work. Every run goes through `watch.py detach`, which applies nice 19, ionice -c3, RLIMIT_AS 6000 MB and a 6 h timeout.
+| run | command (abridged) | seconds | peak MB |
+|---|---|---|---|
+| forecast s1 | `watch.py detach forecast <repo> <PeTTa> lib_selfpln.metta $W/chain_full/snap_s1 $W/watch_s1/new_s1.json $W/watch_s1/before.jsonl ledger.jsonl --name s1 --n 20` | 598 | not recorded* |
+| forecast stepB1 | same form, snap_stepB1, new_stepB_effective.json, --name stepB1 --n 20 (the exact line was not kept; the launch log holds only the pid) | 447 | not recorded* |
+| forecast e07v3 | `watch.py detach forecast $WP10/wt <PeTTa> .../lib_selfpln.metta $W/chain_full/snap_e07v3 new_e07v3_effective.json $W/watch_in/before_e07v3.jsonl ledger.jsonl --name e07v3 --n 20` (launch3) | 368 | not recorded* |
+| settle s1 | `watch.py detach settle $WP10/wt $W/chain_full/snap_s1 new_s1_effective.json $W/watch_s1/after.jsonl ledger.jsonl --name s1 --m 40` | 1057 | 679 |
+| settle stepB1 | same form, --name stepB1 --m 23 (exact line not kept) | 374 | 681 |
+| settle e07v3 | `watch.py detach settle $WP10/wt $W/chain_full/snap_e07v3 new_e07v3_effective.json $W/watch_in/after_e07v3.jsonl ledger.jsonl --name e07v3 --m 60` | 901 | 698 |
+
+*watch.py now prints peak_mb_self and peak_mb_children (from getrusage) for both forecast and settle. That change came after the forecasts ran, so peak memory exists only for the settles. peak_mb_children=0 because swipl runs inside the process, so peak_mb_self covers all of it. The three settles ran at the same time; their run times include that contention.
+
+## Contract rule (A3)
+I could not find the A3 wording in the hive record, so I answer against the paper's Contract rule (self_epistemic_wmtm.txt §6): "the first change that touches one of these pairs ends what is known about it, and the canary has to be run again". This applies to E-07 v3, which has no margin at 15/30 natural and 18/30 constructed.
+- The watcher does not evaluate the Contract rule. It forecasts and settles shown-block skills, not the E-07 pass-line pairs.
+- e07v3 is the switch that set the zero-margin line. On the copies, statement_corrections_v3 made 0 corrections (n_outdated=0 in forecast and settle). So this observation saw it touch none of the shown blocks, but it says nothing about the 30+30 pairs.
+- s1 and stepB1 are inert on copies (see Summary), so the watch cannot say whether they touch the pairs.
+- Consequence: by the Contract rule, the next change that touches the E-07 pairs needs a canary re-run. That is decided outside this watcher. Adding a "touches E-07 pairs?" check to the forecast is open, and I propose it as follow-up.
+
 ## Limits
 - n=20 messages per forecast. fresh-shown old_k=0 on the real copies, so it can't discriminate there.
 - same-block and top-kept are trivially old_k=n on old flags, so they detect only changes, not quality.

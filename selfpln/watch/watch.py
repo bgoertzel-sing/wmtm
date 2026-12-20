@@ -88,6 +88,11 @@ if os.path.isdir(SWIPL) and SWIPL not in os.environ.get('PATH', ''): os.environ[
 MEM_MB, TIME_S = 6000, 6 * 3600
 
 
+def peak_mb():
+    """peak resident memory (MB) of this process and of its children (swipl), as the kernel counted it."""
+    r = resource.getrusage; return dict(peak_mb_self=r(resource.RUSAGE_SELF).ru_maxrss >> 10, peak_mb_children=r(resource.RUSAGE_CHILDREN).ru_maxrss >> 10)
+
+
 def refuse_live(path):
     p = os.path.realpath(path)
     if any(x in p for x in LIVE): sys.exit(f'refused: {p} is a live folder; give a copy')
@@ -137,13 +142,13 @@ def forecast(o):
         i = L.commit('wp10-watch', 'Crossing', o.name, r['skill'], T, evidence=['old-1', 'side-1'], switch=o.name,
                      new_flags=sorted(new), **{k: r[k] for k in ('old_k', 'same', 'n')})
         res.append(dict(r, id=i, truth=T))
-    print(json.dumps(dict(switch=o.name, seconds=round(time.perf_counter() - t0), n_outdated=len(OUTDATED), forecasts=res)))
+    print(json.dumps(dict(switch=o.name, seconds=round(time.perf_counter() - t0), n_outdated=len(OUTDATED), forecasts=res, **peak_mb())))
 
 
 def settle(o):
     from selfpln_wmtm.ledger import Ledger
     refuse_live(o.copy); new = json.load(open(o.new_flags)); M = msgs(o.after, o.m, False)
-    a, real = agent(o.repo, o.copy); global OUTDATED; OUTDATED = outdated(a, real, new, M[0]); b = a.copy(new); old, nw, T = [], [], []
+    a, real = agent(o.repo, o.copy); t0 = time.perf_counter(); global OUTDATED; OUTDATED = outdated(a, real, new, M[0]); b = a.copy(new); old, nw, T = [], [], []
     for m in M:                                           # both lives go on through the observation period
         t = real._epoch(m['ts']); T.append(t); old.append(step(a, m['text'], t)); nw.append(step(b, m['text'], t))
     a.close(); b.close(); L = Ledger(o.ledger); res = []
@@ -151,7 +156,7 @@ def settle(o):
         if f.get('switch') != o.name or i in L.outcomes: continue
         k = sum(SKILLS[f['question']](x, y, t) for x, y, t in zip(nw, old, T))
         L.settle(i, k, len(M), 'replay of the observation period on a copy'); res.append(dict(id=i, skill=f['question'], k=k, n=len(M)))
-    print(json.dumps(dict(switch=o.name, outcomes=res)))
+    print(json.dumps(dict(switch=o.name, seconds=round(time.perf_counter() - t0), n_outdated=len(OUTDATED), outcomes=res, **peak_mb())))
 
 
 def detach(argv):
