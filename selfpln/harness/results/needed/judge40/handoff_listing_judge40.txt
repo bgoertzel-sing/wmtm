@@ -1,0 +1,70 @@
+# handoff dir listing, 2026-12-19T21:02:42-07:00, host pop-os, user openclaw
+## ls -la
+total 948
+drwxrws---+ 2 openclaw openclaw-handoff   4096 Dec 19 19:47 .
+drwxrws---+ 4 root     openclaw-handoff   4096 Dec 18 22:55 ..
+-rw-r-----+ 1 openclaw openclaw-handoff 904447 Dec 18 23:02 cases.jsonl
+-rw-r-----+ 1 openclaw openclaw-handoff  39460 Dec 19 19:50 judge40.jsonl
+-rwxr-x---+ 1 openclaw openclaw-handoff   6305 Dec 19 19:47 viewer.py
+## getfacl
+# file: /srv/openclaw/handoff/to-human/needed-judge-20261219
+# owner: openclaw
+# group: openclaw-handoff
+# flags: -s-
+user::rwx
+user:ben:rwx
+user:openclaw:rwx
+group::rwx
+group:openclaw-handoff:rwx
+mask::rwx
+other::---
+default:user::rwx
+default:user:ben:rwx
+default:user:openclaw:rwx
+default:group::rwx
+default:group:openclaw-handoff:rwx
+default:mask::rwx
+default:other::---
+
+# file: /srv/openclaw/handoff/to-human/needed-judge-20261219/cases.jsonl
+# owner: openclaw
+# group: openclaw-handoff
+user::rw-
+user:ben:rwx	#effective:r--
+user:openclaw:rwx	#effective:r--
+group::rwx	#effective:r--
+group:openclaw-handoff:rwx	#effective:r--
+mask::r--
+other::---
+
+# file: /srv/openclaw/handoff/to-human/needed-judge-20261219/judge40.jsonl
+# owner: openclaw
+# group: openclaw-handoff
+user::rw-
+user:ben:rwx	#effective:r--
+user:openclaw:rwx	#effective:r--
+group::rwx	#effective:r--
+group:openclaw-handoff:rwx	#effective:r--
+mask::r--
+other::---
+
+# file: /srv/openclaw/handoff/to-human/needed-judge-20261219/viewer.py
+# owner: openclaw
+# group: openclaw-handoff
+user::rwx
+user:ben:rwx	#effective:r-x
+user:openclaw:rwx	#effective:r-x
+group::rwx	#effective:r-x
+group:openclaw-handoff:rwx	#effective:r-x
+mask::r-x
+other::---
+
+## sha256
+6bc814f5b46b491f834e1fe84dc6c3949fcf208cc0eb606f24f50c8029c366a8  /srv/openclaw/handoff/to-human/needed-judge-20261219/cases.jsonl
+942bac8290ab1156902ff6442c5f239e20085c487cc994057db8e36acc4cdc8d  /srv/openclaw/handoff/to-human/needed-judge-20261219/judge40.jsonl
+7fa6404f384819e3a6329364955b5024ec2536faf6709a34cfe1b7134975e398  /srv/openclaw/handoff/to-human/needed-judge-20261219/viewer.py
+## repo viewer.py
+7fa6404f384819e3a6329364955b5024ec2536faf6709a34cfe1b7134975e398  needed/viewer.py
+## label files
+labels_ben.jsonl absent
+review_ben.jsonl absent
