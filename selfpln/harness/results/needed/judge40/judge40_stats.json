@@ -1,0 +1,47 @@
+{
+ "ben_cases": 0,
+ "ben_pairs": 0,
+ "calls": 63,
+ "cost_usd": 2.8893,
+ "http_errors": 0,
+ "jobs": 63,
+ "needed_per_case": {
+  "cases_with_0": 5,
+  "hist": {
+   "0": 5,
+   "1": 10,
+   "2": 10,
+   "3": 3,
+   "4": 3,
+   "5": 2,
+   "7": 1,
+   "8": 2,
+   "9": 1
+  },
+  "max": 9,
+  "mean": 2.51,
+  "median": 2,
+  "min": 0
+ },
+ "needed_rate_overall": 0.1005,
+ "needed_run1": 93,
+ "pairs_run1": 925,
+ "parse_retries": 0,
+ "refusals": 0,
+ "repeat_cases": 26,
+ "repeat_kappa": 0.8846,
+ "repeat_pair_agreement": 0.9815,
+ "repeat_pairs": 650,
+ "ruleA_marked_needed": 0,
+ "ruleA_pairs_in_judged": 0,
+ "run1_cases_ok": 37,
+ "status": {
+  "ok": 63
+ },
+ "stop_reasons": {
+  "end_turn": 63
+ },
+ "thinking_tokens": 1860,
+ "tokens_in": 659274,
+ "tokens_out": 12612
+}
