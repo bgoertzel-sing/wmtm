@@ -46,6 +46,18 @@ I could not find the A3 wording in the hive record, so I answer against the pape
 - s1 and stepB1 are inert on copies (see Summary), so the watch cannot say whether they touch the pairs.
 - Consequence: by the Contract rule, the next change that touches the E-07 pairs needs a canary re-run. That is decided outside this watcher. Adding a "touches E-07 pairs?" check to the forecast is open, and I propose it as follow-up.
 
+## Input timing (A2/U1): no post-switch data in forecast inputs
+Message timestamps (UTC). Each forecast input ends before the first settle message:
+| switch | forecast input | n | first ts | last ts | settle input first ts |
+|---|---|---|---|---|---|
+| s1 | watch_s1/before.jsonl | 40 (newest 20 used) | 2026-12-01T02:06:45 | 2026-12-01T03:10:45 | 2026-12-01T03:14:00 |
+| stepB1 | watch_in/before_stepB1.jsonl | 40 (newest 20 used) | 2026-12-06T03:11:37 | 2026-12-06T10:02:01 | 2026-12-06T10:06:18 |
+| e07v3 | watch_in/before_e07v3.jsonl | 40 (newest 20 used) | 2026-12-15T04:43:44 | 2026-12-15T06:02:44 | 2026-12-15T06:53:41 |
+The state copies are work/chain_full/snap_<switch>, the pre-switch snapshots. Forecast ledger lines record time and are hash-chained before any settle line (evidence/real_settles/*/ledger.jsonl).
+
+## Stage 1 pass line
+Stage 1 needs 20 switches with 80% held. Here 3 switches were watched, and 3/3 held (15/15 forecasts). That is 3 of the 20 switches. Two of the three (s1, stepB1) are inert on copies, so only e07v3 counts as an informative switch: 1/20.
+
 ## Limits
 - n=20 messages per forecast. fresh-shown old_k=0 on the real copies, so it can't discriminate there.
 - same-block and top-kept are trivially old_k=n on old flags, so they detect only changes, not quality.
