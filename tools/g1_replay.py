@@ -1,7 +1,7 @@
 """G1 replay driver (t-2026-12-21-omega-collapse-g1-replay-falsifier). $0: there are no LLM calls.
 
 It replays one recorded omega-collapse run (transcript.jsonl) through omega-collapse's own WMTMMemory provider,
-importing wmtm from the run's pinned commit 007ca48. It reads the five g1_sensors deficits for each agent just
+importing wmtm main eb34fb6 from a fresh worktree as the order says (the runs pinned 007ca48). It reads the five g1_sensors deficits for each agent just
 before its own context_for and just after its own turn is written.
 Cycle map (omega_harness/shared.py): decide_next = context_for(agent, mv.task, or last text / topic), then record
 = observe(every agent). decide_reaction rows (move None, 2nd row of an agent-round) are recorded only.
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-WMTM_RUN = Path("/home/omegarunner2/work/wmtm_007ca48")
+WMTM_RUN = Path("/home/omegarunner2/work/wmtm_eb34fb6")  # order: wmtm main eb34fb6, fresh worktree (runs pinned 007ca48)
 OC = Path("/home/omegarunner2/work/omega-collapse")
 sys.path[:0] = [str(WMTM_RUN), str(OC), str(HERE.parent)]
 from omega_collapse.memgoal.wmtm_memory import WMTMMemory, PINNED_WMTM  # noqa: E402
@@ -55,7 +55,7 @@ def main(run_dir, out_path, scratch, max_round=10**9):
     meta = json.loads((run_dir / "omega_run.json").read_text())
     topic = meta.get("topic") or json.loads((run_dir / "flags.json").read_text()).get("topic")
     names = list(dict.fromkeys(t["speaker"] for t in T))
-    mem = Probe(Path(scratch), names, path=WMTM_RUN, check_pin=True)
+    mem = Probe(Path(scratch), names, path=WMTM_RUN, check_pin=False)  # pin is 007ca48; the order fixes eb34fb6
     mem.gains = {}
     dn = decide_next_rows(T)
     cyc, first_seen, last_text = {a: 0 for a in names}, {a: {} for a in names}, None
