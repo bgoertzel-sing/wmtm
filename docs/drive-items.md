@@ -80,3 +80,11 @@ reward for being used (that is `_reinforce`, which is unchanged).
 
 Who is credited after a move: the move's target item(s) and the memory items
 shown in that turn's context.
+
+## Progress
+
+- DAY 1 (2026-12-21): interface above committed (d23d02f); code + tests (2fd066b);
+  replay on omega-collapse 43b0b76 `results/s1_oa_arms/runs/Dthin_s0`, `Dthin_s1` (c3f290c):
+  `tools/t3_agenda_replay.py`, `tools/t3_agenda_compare.py`, outputs in `results/t3_agenda_replay/`.
+  Replay note: only the Dthin arms carry structured moves; the tool pins wall-clock time so flag-off
+  snapshots hash identically on this branch and on main eb34fb6.
