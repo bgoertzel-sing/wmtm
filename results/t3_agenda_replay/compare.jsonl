@@ -1,0 +1,2 @@
+{"run": "Dthin_s0", "pairs": 34, "sti_r5_credited_mean": 2.345, "sti_r5_uncredited_mean": 0.0749, "sti_r5_credited_higher": 34, "life_credited_mean": 29.06, "life_uncredited_mean": 3.5, "life_credited_longer": 34, "sti_max": 15.8632, "sti_all_finite": true, "paid": 239, "missed": 357}
+{"run": "Dthin_s1", "pairs": 87, "sti_r5_credited_mean": 2.4613, "sti_r5_uncredited_mean": 0.0575, "sti_r5_credited_higher": 87, "life_credited_mean": 20.77, "life_uncredited_mean": 3.55, "life_credited_longer": 87, "sti_max": 9.6933, "sti_all_finite": true, "paid": 184, "missed": 412}
