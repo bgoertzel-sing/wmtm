@@ -19,7 +19,9 @@ WMTM_RUN = Path("/home/omegarunner2/work/wmtm_eb34fb6")  # order: wmtm main eb34
 OC = Path("/home/omegarunner2/work/omega-collapse")
 sys.path[:0] = [str(WMTM_RUN), str(OC), str(HERE.parent)]
 from omega_collapse.memgoal.wmtm_memory import WMTMMemory, PINNED_WMTM  # noqa: E402
-from tools import g1_sensors as g  # noqa: E402
+import importlib.util as _ilu  # noqa: E402  (omega-collapse also has a 'tools' package: load ours by path)
+_spec = _ilu.spec_from_file_location("g1_sensors", HERE / "g1_sensors.py")
+g = _ilu.module_from_spec(_spec); sys.modules["g1_sensors"] = g; _spec.loader.exec_module(g)
 
 
 class Probe(WMTMMemory):
