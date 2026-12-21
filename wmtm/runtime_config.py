@@ -314,6 +314,10 @@ SPEC = {
     # M-04 value supersession: a newer statement with the same subject and functional slot and a different value
     # retires the older one (wmtm/supersession.py).
     "value_supersession": ("WMTM_VALUE_SUPERSESSION", bool, False, None),
+    # t-2026-12-22-omega-collapse-t3: agenda atoms as typed WMTM items + WMTM.credit() wages (docs/drive-items.md), off.
+    "agenda_items": ("WMTM_AGENDA_ITEMS", bool, False, None),
+    "agenda_credit_cap": ("WMTM_AGENDA_CREDIT_CAP", float, 5.0, None),       # max STI credit per item per round
+    "agenda_sti_ceiling": ("WMTM_AGENDA_STI_CEILING", float, 100.0, None),   # credit never lifts STI above this
 }
 
 

@@ -478,6 +478,40 @@ class WMTM:
             pass
         return None
 
+    # ── agenda items + credit (t-2026-12-22-omega-collapse-t3, flag agenda_items, off) ──
+
+    def _agenda_state(self):
+        """-> (AgendaIndex, Creditor) or None when the flag is off.  Created once per orchestrator."""
+        fl = self._flags()
+        if not fl.get("agenda_items"):
+            return None
+        self._ensure_store_ready()
+        orch = self._orchestrator
+        st = getattr(orch, "_agenda_state", None)
+        if st is None:
+            from .agenda_items import AgendaIndex, Creditor
+            st = (AgendaIndex(orch.store),
+                  Creditor(orch.store, orch.utility, cap=fl.get("agenda_credit_cap", 5.0),
+                           ceiling=fl.get("agenda_sti_ceiling", 100.0)))
+            orch._agenda_state = st
+        return st
+
+    @property
+    def agenda(self):
+        """AgendaIndex of this WMTM (None with the flag off).  See docs/drive-items.md."""
+        st = self._agenda_state()
+        return st[0] if st else None
+
+    def credit(self, item_ids, amount, round=None):
+        """Wage: bounded STI boost + record_use (amount > 0) or record_miss (amount <= 0).
+
+        Cap per item per round and an STI ceiling (flags agenda_credit_cap / agenda_sti_ceiling).
+        With the flag off: does nothing, returns {"disabled": True}."""
+        st = self._agenda_state()
+        if st is None:
+            return {"disabled": True}
+        return st[1].credit(list(item_ids), amount, round=round)
+
     def _flags(self):
         """Resolved flags file (Track P switches).  Never raises; {} means SPEC defaults."""
         try:
