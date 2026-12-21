@@ -141,9 +141,10 @@ def blocks(a, real, M, flags):
 
 
 def forecast(o):
+    refuse_live(o.copy)                                   # before any import that could open files
     from selfpln_wmtm.library import Library, being, holds, link
     from selfpln_wmtm.ledger import Ledger
-    refuse_live(o.copy); new = json.load(open(o.new_flags)); M = msgs(o.messages, o.n, True)
+    new = json.load(open(o.new_flags)); M = msgs(o.messages, o.n, True)
     a, real = agent(o.repo, o.copy); t0 = time.perf_counter()
     global OUTDATED; OUTDATED = outdated(a, real, new, M[-1])
     old = blocks(a, real, M, {}); nw = blocks(a, real, M, new); a.close()
@@ -171,8 +172,9 @@ def forecast(o):
 
 
 def settle(o):
+    refuse_live(o.copy)                                   # before any import that could open files
     from selfpln_wmtm.ledger import Ledger
-    refuse_live(o.copy); new = json.load(open(o.new_flags)); M = msgs(o.after, o.m, False)
+    new = json.load(open(o.new_flags)); M = msgs(o.after, o.m, False)
     a, real = agent(o.repo, o.copy); t0 = time.perf_counter(); global OUTDATED; OUTDATED = outdated(a, real, new, M[0]); b = a.copy(new); old, nw, T = [], [], []
     for m in M:                                           # both lives go on through the observation period
         t = real._epoch(m['ts']); T.append(t); old.append(step(a, m['text'], t)); nw.append(step(b, m['text'], t))

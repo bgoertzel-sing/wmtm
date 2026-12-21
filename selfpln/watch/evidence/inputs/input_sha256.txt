@@ -1,4 +1,4 @@
-# sha256 of every input copy used by the WP10 watch runs (paths relative to $W=projects/omegaclaw/wp10/work)
+# sha256 of every input copy used by the WP10 watch runs, first runs and the review-1 re-run (paths relative to $W=projects/omegaclaw/wp10/work)
 109b618017390e20190902d35faa12a0e056d89e3cd06025893ff2c09eca6e18  chain_full/snap_s1/_wmtm_state.json
 a308386c60e83ca2bde120a22434776a7de38b3acfe435b0cc6b7859a17b32f6  chain_full/snap_s1/_wmtm_flags.json
 e2b6833d00823405edb6b1ba168d13b19d73d84451ec8823fcd719f9d71d6272  chain_full/snap_s1/_journal/journal.metta
@@ -24,3 +24,16 @@ fe9a1c4bef97cae54cfd558422db15145c94e30bda7440a052ff5141b4c887a9  watch_in/after
 0f11bf4b8c8535ff7a440d368162774e11c70675a36fd69c44798e542762fd13  chain_replay.py
 af90e5901ff2e6ad4bd704082e7f114374617fc648d8b6978b305d0b47fb8e16  cut_journal.py
 62692dc509f19bda300213e22d9c44bfcd3f49e13d164a5a7931370c9ca5a4b5  index/extract_gap.py
+# review-2: the re-run (evidence/rerun1_ruleA) used work/cutsnap_<switch>: journal = copies/pre_<switch>.metta, state+flags = chain_full/snap_<switch> (equal hashes below)
+d183976a7727e88e72e904922abdad626db183e276146157ce20b38364233466  cutsnap_s1/_journal/journal.metta
+109b618017390e20190902d35faa12a0e056d89e3cd06025893ff2c09eca6e18  cutsnap_s1/_wmtm_state.json
+a308386c60e83ca2bde120a22434776a7de38b3acfe435b0cc6b7859a17b32f6  cutsnap_s1/_wmtm_flags.json
+d183976a7727e88e72e904922abdad626db183e276146157ce20b38364233466  copies/pre_s1.metta
+5bdcdd53771a67dc13f97999de11be7805cfd78063ba3e5ba8e811c4a4ad47c1  cutsnap_stepB1/_journal/journal.metta
+e05ba071c752b3c8d3211e9ae764e43c0be45b9ab7afe266a67f752c307de2c1  cutsnap_stepB1/_wmtm_state.json
+51850b5e9fc33d7f08b536c855a2c6db6ab6a0732d260c9a51450e6824528858  cutsnap_stepB1/_wmtm_flags.json
+5bdcdd53771a67dc13f97999de11be7805cfd78063ba3e5ba8e811c4a4ad47c1  copies/pre_stepB1.metta
+690c9cbd8c5c67d374d815aab6c1118ac41c6eab3d76293a42eb400b53ea02f9  cutsnap_e07v3/_journal/journal.metta
+50393533742952c35a4c0a2a844962fcdef234fd85b316835fb8c36dbab666f2  cutsnap_e07v3/_wmtm_state.json
+f6d84afcba4663c2cb11a9b0cb1231e290e80a0f01bf4b6bfd8addf309247fc4  cutsnap_e07v3/_wmtm_flags.json
+690c9cbd8c5c67d374d815aab6c1118ac41c6eab3d76293a42eb400b53ea02f9  copies/pre_e07v3.metta

@@ -42,17 +42,6 @@ assert L['in-view'](b, ['a', 'c']) == [True, False] and L['in-view'](b, []) == [
 assert L['some-needed'](b, ['c', 'b']) == [True] and L['some-needed'](b, ['c']) == [False] and L['some-needed'](b, []) == []
 g = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump({'needed': [['x'], [], ['y', 'z']]}, g); g.close()
 assert w.needed(g.name, [0, 2]) == [['x'], ['y', 'z']] and w.needed(None, [0]) is None
-assert w.msg_idx(f.name, 2, True) == [3, 4] and w.msg_idx(f.name, 2, False) == [0, 1]
+assert w.msg_idx(f.name, 2, True) == [3, 4] and w.msg_idx(f.name, 2, False) == [0, 1] and w.msg_idx(f.name, 9, False) == [0, 1, 2, 3, 4]
 print('watch: 7 checks passed')
 
-# labelled skills (order Do 1, rule-A baseline): cases per (message, needed note) and per message with needed notes
-L = w.LABELLED
-assert L['in-view'](w.Block(['a', 'b'], ''), ['a', 'c']) == [True, False]
-assert L['in-view'](w.Block(['a'], ''), []) == []
-assert L['some-needed'](w.Block(['a'], ''), ['c', 'a']) == [True] and L['some-needed'](w.Block(['a'], ''), ['c']) == [False]
-assert L['some-needed'](w.Block(['a'], ''), []) == []
-f2 = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump({'needed': [['a'], [], ['b', 'c']]}, f2); f2.close()
-assert w.needed(f2.name, [0, 2]) == [['a'], ['b', 'c']] and w.needed(None, [0]) is None
-f3 = tempfile.NamedTemporaryFile('w', suffix='.jsonl', delete=False); f3.write('\n'.join(json.dumps({'ts': str(i), 'text': str(i)}) for i in range(5)) + '\n'); f3.close()
-assert w.msg_idx(f3.name, 2, True) == [3, 4] and w.msg_idx(f3.name, 2, False) == [0, 1] and w.msg_idx(f3.name, 9, False) == [0, 1, 2, 3, 4]
-print('labelled skills OK')
