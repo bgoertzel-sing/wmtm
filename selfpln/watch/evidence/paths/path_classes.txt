@@ -1,0 +1,12 @@
+strace lines: 1195
+lines mentioning .openclaw or iter-agents: 0
+write/create opens by directory:
+     19 /dev/shm/wmtmr_<tmp>
+      9 /dev/shm/wmtmw_<tmp>
+      3 /dev/shm/wmtmr_<tmp>/_journal
+      1 /dev/shm/wmtmw_<tmp>/_journal
+unlink/rename targets by directory:
+      4 _wmtm_state.json
+      4 _wmtm_flags.json
+      4 journal.metta
+      4 _journal

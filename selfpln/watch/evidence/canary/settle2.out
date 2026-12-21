@@ -1,0 +1,1 @@
+{"switch": "canary-noop2", "outcomes": [{"id": 1, "skill": "some-shown", "k": 5, "n": 5}, {"id": 2, "skill": "fresh-shown", "k": 4, "n": 5}, {"id": 3, "skill": "same-block", "k": 5, "n": 5}, {"id": 4, "skill": "top-kept", "k": 5, "n": 5}]}

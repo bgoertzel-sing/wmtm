@@ -1,0 +1,4 @@
+#!/bin/bash
+cd /home/openclaw/research-agent/projects/omegaclaw/wp10/wt/selfpln/watch
+cp /home/openclaw/research-agent/projects/omegaclaw/wp10/work/watch_canary/ledger2.jsonl /home/openclaw/research-agent/projects/omegaclaw/wp10/work/watch_paths/ledger.jsonl
+exec timeout 1800 strace -f -qq -e trace=open,openat,creat,unlink,unlinkat,rename,renameat,renameat2 -o /home/openclaw/research-agent/projects/omegaclaw/wp10/work/watch_paths/strace_settle.txt nice -n 19 python3 watch.py settle /home/openclaw/research-agent/projects/omegaclaw/wp10/wt /home/openclaw/research-agent/projects/omegaclaw/wp10/work/pilot_chain/snap_test /home/openclaw/research-agent/projects/omegaclaw/wp10/work/watch_canary/noflags.json /home/openclaw/research-agent/projects/omegaclaw/wp10/work/watch_canary/after.jsonl /home/openclaw/research-agent/projects/omegaclaw/wp10/work/watch_paths/ledger.jsonl --name canary-noop2 --m 3
