@@ -1,0 +1,187 @@
+{
+ "meta": {
+  "code": "wmtm eb34fb6 + tools/g1_*",
+  "missing": [
+   "D2g_s1 (not replayed in full; partial output not used)"
+  ],
+  "row2_pass_rule": "every kind must reach mean <= -2*SE",
+  "runs": [
+   "R_s0",
+   "R_s1",
+   "D2g_s0"
+  ],
+  "source": "final_3.json from tools/g1_analyze.py (sha256 dc3f83cb4a07d65e354643ff24ea8f38d5c31ab22f888cceca3e2a901c7624f3)",
+  "verdict_runs": [
+   "R_s0",
+   "R_s1"
+  ]
+ },
+ "overall": false,
+ "row1": {
+  "eta2": {
+   "closure": 0.008924864024708695,
+   "coverage": 0.05474976553282027,
+   "novelty": 0.004230197595476487,
+   "relatedness": 0.011535812158739684,
+   "uptake": 0.008391442309566094
+  },
+  "n_deltas_R": 1198,
+  "pass": false
+ },
+ "row2": {
+  "by_kind_R": {
+   "ConnectClusters": {
+    "mean": 0.0011437908496732025,
+    "n": 204,
+    "need": "relatedness",
+    "pass": false,
+    "se": 0.0027616800882035285
+   },
+   "DevelopNeglected": {
+    "mean": 0.00431727460021911,
+    "n": 210,
+    "need": "novelty",
+    "pass": false,
+    "se": 0.0020805462483304915
+   },
+   "FarRecall": {
+    "mean": 0.006787501332995866,
+    "n": 229,
+    "need": "novelty",
+    "pass": false,
+    "se": 0.0036333988373790705
+   },
+   "Objection": {
+    "mean": 0.0010594467500716755,
+    "n": 215,
+    "need": "closure",
+    "pass": false,
+    "se": 0.001118891794436491
+   },
+   "Predict": {
+    "mean": -0.007131410256410257,
+    "n": 208,
+    "need": "uptake",
+    "pass": false,
+    "se": 0.01742049825427499
+   },
+   "ReviveStale": {
+    "mean": 0.0023693712065102645,
+    "n": 132,
+    "need": "closure",
+    "pass": false,
+    "se": 0.0010333256270138244
+   }
+  },
+  "kinds_seen": [
+   "ConnectClusters",
+   "DevelopNeglected",
+   "FarRecall",
+   "Objection",
+   "Predict",
+   "ReviveStale"
+  ],
+  "pass": false,
+  "secondary_all_runs": {
+   "ConnectClusters": {
+    "mean": 0.0007246376811594201,
+    "n": 322,
+    "need": "relatedness",
+    "pass": false,
+    "se": 0.0017483293542425045
+   },
+   "DevelopNeglected": {
+    "mean": 0.006884770653523539,
+    "n": 235,
+    "need": "novelty",
+    "pass": false,
+    "se": 0.0027470587484558088
+   },
+   "FarRecall": {
+    "mean": 0.00552912638813093,
+    "n": 331,
+    "need": "novelty",
+    "pass": false,
+    "se": 0.0025599717964486456
+   },
+   "Objection": {
+    "mean": 0.0015412271874556353,
+    "n": 294,
+    "need": "closure",
+    "pass": false,
+    "se": 0.000919891526311541
+   },
+   "Predict": {
+    "mean": -0.034017713365539444,
+    "n": 414,
+    "need": "uptake",
+    "pass": true,
+    "se": 0.01085792990497005
+   },
+   "ReviveStale": {
+    "mean": 0.0015927308737840478,
+    "n": 201,
+    "need": "closure",
+    "pass": false,
+    "se": 0.0006872530918324683
+   }
+  }
+ },
+ "row3": {
+  "mean_last20_at200": 1.8888888888888888,
+  "pass": false,
+  "per_run": {
+   "D2g_s0": {
+    "FDDCU": {
+     "cycles": 200,
+     "n_last20_at200": 2,
+     "wm_items": 60
+    },
+    "KXBZM": {
+     "cycles": 200,
+     "n_last20_at200": 4,
+     "wm_items": 60
+    },
+    "XVZJX": {
+     "cycles": 200,
+     "n_last20_at200": 2,
+     "wm_items": 60
+    }
+   },
+   "R_s0": {
+    "FDDCU": {
+     "cycles": 200,
+     "n_last20_at200": 3,
+     "wm_items": 60
+    },
+    "KXBZM": {
+     "cycles": 200,
+     "n_last20_at200": 2,
+     "wm_items": 60
+    },
+    "XVZJX": {
+     "cycles": 200,
+     "n_last20_at200": 1,
+     "wm_items": 60
+    }
+   },
+   "R_s1": {
+    "KPTSG": {
+     "cycles": 200,
+     "n_last20_at200": 1,
+     "wm_items": 25
+    },
+    "MJFMX": {
+     "cycles": 200,
+     "n_last20_at200": 1,
+     "wm_items": 25
+    },
+    "OUBDT": {
+     "cycles": 200,
+     "n_last20_at200": 1,
+     "wm_items": 25
+    }
+   }
+  }
+ }
+}
