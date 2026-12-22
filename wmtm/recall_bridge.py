@@ -140,7 +140,50 @@ def _extract_cluster_scoped_int(cluster: LTMCluster, stripped: str, regex, attr:
             setattr(cluster, attr, int(m.group(2)))
 
 
-def parse_journal(lines: list[str]) -> list[LTMCluster]:
+_RE_EVENT_NOTE_ML = re.compile(r'\(EventNote (\S+) "(.*)"\)', re.S)
+
+
+def _note_closed(text: str) -> bool:
+    """True if an EventNote text ends with an unescaped closing quote + paren."""
+    t = text.rstrip()
+    if not t.endswith('")'):
+        return False
+    k, i = 0, len(t) - 3
+    while i >= 0 and t[i] == "\\":
+        k += 1
+        i -= 1
+    return k % 2 == 0
+
+
+def _join_multiline_notes(lines: list[str]) -> list[str]:
+    """F4 (wm_turnover on): PettaJournal.append writes a note's newlines raw, so a multi-line EventNote spans
+    several journal lines and the line regex sees only '(EventNote ev "first line' -> event_note ''. Join the
+    continuation lines (up to the line ending in an unescaped '")') back into one logical line. Unclosed at a
+    cluster END or end of file -> left as it was."""
+    out: list[str] = []
+    i, n = 0, len(lines)
+    while i < n:
+        line = lines[i]
+        st = line.strip()
+        if st.startswith("(EventNote ") and not _note_closed(st):
+            j, buf = i + 1, [line.rstrip("\n")]
+            while j < n and not lines[j].strip().startswith(";;; END MemoryCluster"):
+                buf.append(lines[j].rstrip("\n"))
+                if _note_closed(lines[j]):
+                    out.append("\n".join(buf))
+                    i = j + 1
+                    break
+                j += 1
+            else:
+                out.append(line)
+                i += 1
+            continue
+        out.append(line)
+        i += 1
+    return out
+
+
+def parse_journal(lines: list[str], multiline_notes: bool = False) -> list[LTMCluster]:
     """Parse journal lines into LTMCluster objects, skipping superseded.
 
     Two-pass parser:
@@ -154,6 +197,8 @@ def parse_journal(lines: list[str]) -> list[LTMCluster]:
     current: Optional[LTMCluster] = None
     current_lines: list[str] = []
 
+    if multiline_notes:
+        lines = _join_multiline_notes(lines)
     for line in lines:
         stripped = line.strip()
         begin_m = _RE_CLUSTER_BEGIN.match(stripped)
@@ -176,6 +221,10 @@ def parse_journal(lines: list[str]) -> list[LTMCluster]:
         if current is not None:
             current_lines.append(line)
             _populate_cluster_fields(current, stripped)
+            if multiline_notes and "\n" in stripped and stripped.startswith("(EventNote "):
+                m_ml = _RE_EVENT_NOTE_ML.search(stripped)
+                if m_ml:
+                    current.event_note = m_ml.group(2)
 
     return clusters
 
@@ -319,6 +368,19 @@ class RecallBridge:
             if fused is not None:
                 return fused
         return candidates[:top_k]
+
+    def newest_clusters(self, store: WMTMStore, k: int) -> list[LTMCluster]:
+        """F4 (wm_turnover): the k newest journal clusters (journal order, newest first) not in the active set."""
+        if k <= 0:
+            return []
+        active = {item.id for item in store.get_active_set()}
+        out: list[LTMCluster] = []
+        for c in reversed(self._clusters):
+            if c.id not in active:
+                out.append(c)
+                if len(out) >= k:
+                    break
+        return out
 
     def _semantic_fuse(self, query, keyword, active_ids, floor, top_k, min_sim):
         """M-09: rrf(keyword ranking, embedding ranking); None = keyword-only (no model or ranker failure)."""

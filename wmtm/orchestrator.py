@@ -767,6 +767,11 @@ class WMTMOrchestrator:
             self.writeback.persist_lti = bool(_coerce(bool, (cfg or {}).get("writeback_lti", False)))
         except Exception:
             self.writeback.persist_lti = False
+        try:     # F4 (wm_turnover): same per-turn config read; off -> False, nothing else changes
+            from .runtime_config import _coerce as _c4
+            self._wm_turnover = bool(_c4(bool, (cfg or {}).get("wm_turnover", False)))
+        except Exception:
+            self._wm_turnover = False
         try:     # M-02: the usefulness_signal settings ride on the same per-turn config read (None = flag off)
             from .utility import usefulness_cfg
             self.utility.cfg = usefulness_cfg(cfg if cfg is not None else {})
@@ -780,8 +785,10 @@ class WMTMOrchestrator:
         recorded in the forgetting log (and its utility record dropped).  -> evicted items.
         cfg (M-05): resolved runtime config for the composite_eviction flag; None -> resolved here."""
         self._sync_eviction_cfg(cfg)
-        if self._wb_cfg is not None:
-            self._log_capacity_evictions()     # M-03 (ii): capacity overflow left by direct admits is judged too
+        if self._wb_cfg is not None or getattr(self, "_wm_turnover", False):
+            # M-03 (ii): capacity overflow left by direct admits is judged too.  F4 (wm_turnover on): always drained,
+            # so recall/newest-turn capacity evictions reach the forgetting log; off -> condition unchanged.
+            self._log_capacity_evictions()
         evicted = []
         for ev in self.store.tick():
             self.forget_log.record(ev, self._cycle)
