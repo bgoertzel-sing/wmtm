@@ -1,5 +1,7 @@
 # G1c rule (committed before the first replay)
 
+**Superseded: the rerun is on hold and will have a new rule file.**
+
 Task t-2026-12-22-omega-collapse-g1c-rerun-fixed-memory. One rerun of the G1b gate with T2's turnover flag on. $0, offline.
 
 ## Pin and flags

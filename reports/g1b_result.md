@@ -5,6 +5,9 @@ The order asked for one redesign of the four G1 sensors that saturated (novelty,
 
 The pre-registered stop applies, and I tried no second redesign. Still open: the branch could not be pushed from vm3 (no credentials), so the commits are local only. One R_s0 replay diverged for unknown reasons (see Self-check); a clean rerun matched G1 exactly, and that rerun is the one scored.
 
+## Correction note (2026-12-22, information only)
+The replay driver stored one text per item id and run, but note ids are write times that agents can share, so some reads used another agent's text (R_s0 16.8% of item reads, R_s1 2.4%, D2g_s0 18.7%, D2g_s1 2.7%). Rescored with each agent's own text, every row and every kind has the same pass or fail as recorded. The FAIL stands, and all numbers in this report are the original ones. The corrected numbers are in reports/g1c_result.md.
+
 ## What changed
 - Branch hive/t-2026-12-22-omega-collapse-g1b-sensor-redesign, based on wmtm main 730549e (G1 merged plus T3). The accept message named eb34fb6, which was the clone HEAD at that time.
 - tools/g1b_sensors.py: uptake is event-based; novelty, relatedness and closure are rates over the agent's own last K cycles, with a Jaccard link at or above THETA. Coverage is unchanged.
