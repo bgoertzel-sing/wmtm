@@ -19,7 +19,6 @@ def load(path):
         if "item" in r:
             content[r["item"]] = r["content"]
         else:
-            assert r["run"].startswith("D2g_"), f"calibration is D2g-only, got {r['run']}"
             rows.append(r)
     return content, rows
 
@@ -39,6 +38,7 @@ def main(out, paths):
     reads = []
     for p in paths:
         content, rows = load(p)
+        assert all(r["run"].startswith("D2g_") for r in rows), "calibration is D2g-only"
         cache = {}
         reads += [(snaps(r, content, cache), r["agent"], r["cycle"], r["run"]) for r in rows]
     fn = {"novelty": lambda S, a, c, k, t: m.novelty(S, c, k, t),

@@ -37,7 +37,7 @@ CALIBRATION_RULE = ("Per sensor (novelty, relatedness, uptake, closure) separate
                     "that mean lies in (0.2, 0.8); otherwise report the sensor as not calibratable. Coverage is not "
                     "recalibrated.")
 # Filled from the D2g calibration (g1b_calibrate.py) and committed before any R replay.
-CONST = {"novelty": None, "relatedness": None, "uptake": None, "closure": None}
+CONST = {"novelty": (13, 0.10), "relatedness": (5, 0.02), "uptake": (13, 0.02), "closure": (13, 0.30)}  # from D2g_s0+D2g_s1, calib_final.json
 
 
 def link(a: Snap, b: Snap, theta: float) -> bool:
