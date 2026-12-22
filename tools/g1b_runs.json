@@ -1,0 +1,71 @@
+{
+ "D2g_s0": {
+  "snap": {
+   "file": "snap_D2g_s0.jsonl",
+   "lines": 2156,
+   "sha256": "4ac9b10ff403771b44775bcc18bdbe121c08ec34c01fc10c37ae67d977e81af5"
+  },
+  "needs": {
+   "file": "needs_D2g_s0.jsonl",
+   "lines": 1200,
+   "sha256": "deeab2b10202156d5d2d9efcf79a71238f3c789cfa4a856ff2ea26c3c1be0d2d"
+  },
+  "agents": [
+   "FDDCU",
+   "KXBZM",
+   "XVZJX"
+  ]
+ },
+ "D2g_s1": {
+  "snap": {
+   "file": "snap_D2g_s1.jsonl",
+   "lines": 1908,
+   "sha256": "76ff2f708dc4050a5f5807cd8f325de73900504adc5942eb03b379c12c29e379"
+  },
+  "needs": {
+   "file": "needs_D2g_s1.jsonl",
+   "lines": 1200,
+   "sha256": "1f03fecf15af9d7178b107af834bf0e63c70d3a60d0860e565b6b2bbf676e2ca"
+  },
+  "agents": [
+   "KPTSG",
+   "MJFMX",
+   "OUBDT"
+  ]
+ },
+ "R_s0": {
+  "snap": {
+   "file": "snap_R_s0.jsonl",
+   "lines": 2019,
+   "sha256": "3a5437dc720b40f0e310faf0435b759dc4a000bdf749324341c8e09c05c8a888"
+  },
+  "needs": {
+   "file": "needs_R_s0.jsonl",
+   "lines": 1200,
+   "sha256": "e7637d4a215e4a60972386cff7f56242d82f43bc2f8abf4a9637a0fd8b37c8b6"
+  },
+  "agents": [
+   "FDDCU",
+   "KXBZM",
+   "XVZJX"
+  ],
+  "note": "scored file is run 3 (snap3_R_s0, same sha); run 1 kept off-repo, sha256 of snap_R_s0_run1.jsonl: af6b5f18e5daaeea4a62872568b4319114625dffb2354705e5838677b9d80659"
+ },
+ "R_s1": {
+  "snap": {
+   "file": "snap_R_s1.jsonl",
+   "lines": 1728,
+   "sha256": "1e1c842e3b9ebe45c220c1271dc1428277028388962cdd345e16ab73e5ecfc77"
+  },
+  "needs": {
+   "file": "needs_R_s1.jsonl",
+   "lines": 1200,
+   "sha256": "99b314005cc99a8558cae15b40e2695aa3e5dc143cdbf637216f67b14cace987"
+  },
+  "agents": [
+   "KPTSG",
+   "MJFMX",
+   "OUBDT"
+  ]
+ }
+}
