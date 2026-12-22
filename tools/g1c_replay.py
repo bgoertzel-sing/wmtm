@@ -1,7 +1,7 @@
 """G1c driver (t-2026-12-22-omega-collapse-g1c-rerun-fixed-memory): runs G1b's own tools/g1b_replay.py, $0, no LLM calls.
 
-It executes the committed g1b_replay.py source with ONE substitution, the hardcoded wmtm folder (eb34fb6 -> the pin that
-cos named), and passes T2's flag through the environment. It adds only checks and a record: the pin is exact and clean,
+It executes the committed g1b_replay.py source with two substitutions: the hardcoded wmtm folder (eb34fb6 -> the pin
+that cos named), and the agent's name in front of each stored item id (ID_FIX). It passes T2's flag through the environment. It adds only checks and a record: the pin is exact and clean,
 WMTM_WM_TURNOVER is the only WMTM_* variable, and every runtime_config.resolve() call of the replay is counted by the
 wm_turnover value it returned (the flag as the replay read it).
 Usage: WMTM_WM_TURNOVER=1 g1c_replay.py RUN_DIR OUT_JSONL SCRATCH_DIR [MAX_ROUND]
@@ -21,6 +21,26 @@ OLD_DIR = "/home/omegarunner2/work/wmtm_eb34fb6"
 DRIVER = Path(__file__).resolve().parent / "g1b_replay.py"
 
 
+# Stored ids only: "<agent>|<id>". Ids are write times in seconds, so two agents can hold different texts under one id.
+# The live ids, the live needs and ids_sha are not touched.
+ID_FIX = [
+    ("            if s.iid not in content_seen:\n                content_seen.add(s.iid)\n",
+     "            if (a, s.iid) not in content_seen:\n                content_seen.add((a, s.iid))\n"),
+    ('json.dumps({"item": s.iid, "content": s.content})', 'json.dumps({"item": f"{a}|{s.iid}", "content": s.content})'),
+    ('rec["snap"] = [[s.iid, ', 'rec["snap"] = [[f"{a}|{s.iid}", '),
+    ('rec["gain"] = {k: round(v, 6)', 'rec["gain"] = {f"{a}|{k}": round(v, 6)'),
+]
+
+
+def driver_source():
+    """g1b_replay.py's committed source with the wmtm folder and the stored item ids substituted, nothing else."""
+    src = DRIVER.read_text()
+    for old, new in [(f'"{OLD_DIR}"', f'"{PIN_DIR}"'), *ID_FIX]:
+        assert src.count(old) == 1, old
+        src = src.replace(old, new)
+    return src
+
+
 def git(*a):
     return subprocess.run(["git", "-C", PIN_DIR, *a], capture_output=True, text=True, check=True).stdout.strip()
 
@@ -32,10 +52,8 @@ def main(argv):
     env = {k: v for k, v in os.environ.items() if k.startswith("WMTM_")}
     assert env == ({"WMTM_WM_TURNOVER": "1"} if want else {}), f"unexpected WMTM_* environment: {env}"
     assert git("rev-parse", "HEAD") == PIN and git("status", "--porcelain") == "", "pin wrong or dirty"
-    src = DRIVER.read_text()
-    assert src.count(f'"{OLD_DIR}"') == 1
     ns = {"__name__": "g1b_replay_pinned", "__file__": str(DRIVER)}
-    exec(compile(src.replace(f'"{OLD_DIR}"', f'"{PIN_DIR}"'), str(DRIVER), "exec"), ns)
+    exec(compile(driver_source(), str(DRIVER), "exec"), ns)
     import wmtm
     from wmtm import runtime_config as rc
     assert Path(wmtm.__file__).resolve().parent == Path(PIN_DIR) / "wmtm", wmtm.__file__
