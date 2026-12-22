@@ -9,7 +9,11 @@ created, nothing is called, and WMTM output is unchanged.
 An agenda item is an ordinary `WMTMItem` in the agent's own WMTM store (same
 STI, decay and eviction as every other item). Its agenda data lives next to it
 in `WMTM.agenda` (an `AgendaIndex`, module `wmtm/agenda_items.py`). The
-`WMTMItem` dataclass itself is not changed.
+`WMTMItem` dataclass itself is not changed. The index (types, links, open/closed
+state) and the current per-round credit totals are saved in the WMTM snapshot
+under the key `agenda` and reloaded on restart, so a WMTM built per turn (live
+adapters, `python -m wmtm`) keeps its agenda. The key is written only with the
+flag on (or when a saved agenda was restored), so flag-off snapshots are unchanged.
 
 | type           | meaning                                        | mirrors omega-collapse `agenda.py` |
 |----------------|------------------------------------------------|------------------------------------|
@@ -34,7 +38,7 @@ e.g. `P144`); the WMTM store id is `agenda:<item_id>`.
 | `about`     | any -> item it refers to        | none (reference only)                   |
 | `objects`   | Objection -> its target         | none                                    |
 | `predicts`  | Prediction -> its source item   | none                                    |
-| `connects`  | any <-> any (stored both ways)  | none (omega `Link t1 t2`)               |
+| `connects`  | any <-> any (stored both ways, also when the target is added later) | none (omega `Link t1 t2`)               |
 | `answers`   | any -> OpenQuestion             | closes the question                     |
 | `meets`     | any -> Objection                | closes the objection                    |
 | `abandons`  | DeadEnd -> Proposal             | closes the proposal                     |

@@ -134,6 +134,11 @@ class WMTMOrchestrator:
             rel = dict(self.context_rel)
             rel["scores"] = {k: v for k, v in (rel.get("scores") or {}).items() if k in live}
             snap["context_rel"] = rel                          # Track P: read by the automated fast path
+        ag = getattr(self, "_agenda_state", None)
+        if ag is not None:                                     # T3 agenda_items: types, links, closure, round caps survive restart
+            snap["agenda"] = {"items": ag[0].to_dict(), "given": ag[1].to_list()}
+        elif isinstance(getattr(self, "_agenda_snapshot", None), dict):
+            snap["agenda"] = self._agenda_snapshot              # restored but not touched this turn: keep it
         return snap
 
     def restore_state(self, snapshot: dict) -> None:
@@ -164,6 +169,9 @@ class WMTMOrchestrator:
         if isinstance(snapshot.get("writeback"), dict):
             self.writeback.load_dict(snapshot["writeback"])      # writeback-once: ids already written stay written
             self._wb_restored = True
+        if isinstance(snapshot.get("agenda"), dict):
+            self._agenda_snapshot = snapshot["agenda"]          # T3: loaded by WMTM._agenda_state (flag agenda_items)
+            self._agenda_state = None
         ru = snapshot.get("recall_used")
         if isinstance(ru, (list, tuple)) and len(ru) == 2:
             try:

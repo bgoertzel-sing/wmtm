@@ -493,6 +493,10 @@ class WMTM:
             st = (AgendaIndex(orch.store),
                   Creditor(orch.store, orch.utility, cap=fl.get("agenda_credit_cap", 5.0),
                            ceiling=fl.get("agenda_sti_ceiling", 100.0)))
+            saved = getattr(orch, "_agenda_snapshot", None)
+            if isinstance(saved, dict):                        # restart: reload types/links/closure + this round's caps
+                st[0].load(saved.get("items"))
+                st[1].load_list(saved.get("given"))
             orch._agenda_state = st
         return st
 

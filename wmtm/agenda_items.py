@@ -74,6 +74,8 @@ class AgendaIndex:
             for kind, tgt in other.links:
                 if tgt == item_id and kind in CLOSES:
                     self._maybe_close(other.item_id, kind, item_id, other.round)
+                if tgt == item_id and kind == "connects" and ("connects", other.item_id) not in it.links:
+                    it.links.append(("connects", other.item_id))   # connects is stored both ways, also when added first
         return it
 
     def link(self, src, kind, tgt, round=0):
@@ -124,6 +126,17 @@ class Creditor:
         self.store, self.utility = store, utility
         self.cap, self.ceiling = float(cap), float(ceiling)
         self._given: dict[tuple, float] = {}
+
+    def to_list(self):
+        return [[k[0], k[1], v] for k, v in self._given.items()]
+
+    def load_list(self, rows):
+        self._given = {}
+        for r in rows or ():
+            try:
+                self._given[(r[0], r[1])] = float(r[2])
+            except (TypeError, ValueError, IndexError):
+                pass
 
     def credit(self, item_ids, amount, round=None) -> dict:
         amount = float(amount)
