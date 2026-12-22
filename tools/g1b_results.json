@@ -1,0 +1,187 @@
+{
+ "row1": {
+  "eta2": {
+   "novelty": 0.16539306329827122,
+   "relatedness": 0.004861070354957133,
+   "uptake": 0.0016536149739597296,
+   "closure": 0.008056972390279341,
+   "coverage": 0.05474977072422266
+  },
+  "pass": false,
+  "n_deltas_R": 1198
+ },
+ "row2": {
+  "kinds_seen": [
+   "ConnectClusters",
+   "DevelopNeglected",
+   "FarRecall",
+   "Objection",
+   "Predict",
+   "ReviveStale"
+  ],
+  "by_kind_R": {
+   "DevelopNeglected": {
+    "need": "novelty",
+    "n": 210,
+    "mean": -0.08214566051660549,
+    "se": 0.01845484976085527,
+    "pass": true
+   },
+   "ConnectClusters": {
+    "need": "relatedness",
+    "n": 204,
+    "mean": -0.0020424836601307195,
+    "se": 0.02008177636704929,
+    "pass": false
+   },
+   "Predict": {
+    "need": "uptake",
+    "n": 208,
+    "mean": -0.0011505855255855258,
+    "se": 0.009585682926614617,
+    "pass": false
+   },
+   "Objection": {
+    "need": "closure",
+    "n": 215,
+    "mean": 0.023255813953488372,
+    "se": 0.015380221218927733,
+    "pass": false
+   },
+   "ReviveStale": {
+    "need": "closure",
+    "n": 132,
+    "mean": 0.007575757575757576,
+    "se": 0.022804249315914307,
+    "pass": false
+   },
+   "FarRecall": {
+    "need": "novelty",
+    "n": 229,
+    "mean": 0.2639357145778029,
+    "se": 0.024933633017583678,
+    "pass": false
+   }
+  },
+  "secondary_all_runs": {
+   "DevelopNeglected": {
+    "need": "novelty",
+    "n": 295,
+    "mean": -0.069207975052428,
+    "se": 0.01404029794921284,
+    "pass": true
+   },
+   "ConnectClusters": {
+    "need": "relatedness",
+    "n": 476,
+    "mean": 0.015931372549019607,
+    "se": 0.015608061058792758,
+    "pass": false
+   },
+   "Predict": {
+    "need": "uptake",
+    "n": 496,
+    "mean": 0.004174594446771866,
+    "se": 0.009974502686264276,
+    "pass": false
+   },
+   "Objection": {
+    "need": "closure",
+    "n": 446,
+    "mean": 0.03139013452914798,
+    "se": 0.011348476468533547,
+    "pass": false
+   },
+   "ReviveStale": {
+    "need": "closure",
+    "n": 293,
+    "mean": 0.007091060248056835,
+    "se": 0.012807275761507116,
+    "pass": false
+   },
+   "FarRecall": {
+    "need": "novelty",
+    "n": 390,
+    "mean": 0.18110031195748053,
+    "se": 0.01623223187264099,
+    "pass": false
+   }
+  },
+  "pass": false
+ },
+ "row3": {
+  "per_run": {
+   "/home/omegarunner2/work/scratch/g1b/needs_R_s0.jsonl": {
+    "XVZJX": [
+     200,
+     1,
+     60
+    ],
+    "KXBZM": [
+     200,
+     2,
+     60
+    ],
+    "FDDCU": [
+     200,
+     3,
+     60
+    ]
+   },
+   "/home/omegarunner2/work/scratch/g1b/needs_R_s1.jsonl": {
+    "MJFMX": [
+     200,
+     1,
+     25
+    ],
+    "KPTSG": [
+     200,
+     1,
+     25
+    ],
+    "OUBDT": [
+     200,
+     1,
+     25
+    ]
+   },
+   "/home/omegarunner2/work/scratch/g1b/needs_D2g_s0.jsonl": {
+    "XVZJX": [
+     200,
+     2,
+     60
+    ],
+    "KXBZM": [
+     200,
+     4,
+     60
+    ],
+    "FDDCU": [
+     200,
+     2,
+     60
+    ]
+   },
+   "/home/omegarunner2/work/scratch/g1b/needs_D2g_s1.jsonl": {
+    "MJFMX": [
+     200,
+     4,
+     60
+    ],
+    "KPTSG": [
+     200,
+     5,
+     60
+    ],
+    "OUBDT": [
+     200,
+     3,
+     60
+    ]
+   }
+  },
+  "mean_last20_at200": 2.4166666666666665,
+  "pass": false
+ },
+ "overall": false
+}
