@@ -1,0 +1,34 @@
+{
+ "source": "replay of do3 runs via tools/g1_replay.py (wmtm eb34fb6); D2g_s1 not replayed (OmegaRunner clash, cutoff 04:00Z)",
+ "runs": {
+  "R_s0": {
+   "rows": 1200,
+   "sha256_replay_jsonl": "e01a579ba3b58319e285e0822123acac0638d709a26141c99f7533d7603373a2",
+   "rows_per_agent_before_plus_after": {
+    "XVZJX": 400,
+    "KXBZM": 400,
+    "FDDCU": 400
+   }
+  },
+  "R_s1": {
+   "rows": 1200,
+   "sha256_replay_jsonl": "95c2f3138da9552002aa744f88266c146a2c430fedfc782d51ca8b5b6175de47",
+   "rows_per_agent_before_plus_after": {
+    "MJFMX": 400,
+    "KPTSG": 400,
+    "OUBDT": 400
+   }
+  },
+  "D2g_s0": {
+   "rows": 1200,
+   "sha256_replay_jsonl": "c457265a30556383421888fb9c5bd80a699640b350f49869acad5e07883ccd83",
+   "rows_per_agent_before_plus_after": {
+    "XVZJX": 400,
+    "KXBZM": 400,
+    "FDDCU": 400
+   }
+  }
+ },
+ "final_json_sha256": "dc3f83cb4a07d65e354643ff24ea8f38d5c31ab22f888cceca3e2a901c7624f3",
+ "note": "each cycle gives 2 rows (before, after): 200 cycles per agent"
+}
