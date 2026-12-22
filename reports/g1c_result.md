@@ -75,15 +75,35 @@ D2g_s0, rounds 1-5, 30 reads, wmtm 65cb77a, turnover flag off on all 150 checks.
 - The branch is local on vm3 and not pushed, as ordered.
 
 ## Self-check
-| row | status |
-|---|---|
-| A1-A7 | superseded by answer 1 |
-| B1 | Met. Fix in 978ebf7. The diff from c00ff91 on g1b_replay, g1b_sensors (with CONST), g1b_needs, g1b_calibrate, g1b_calibration.json, g1_sensors and g1_analyze (map and marks) is empty. |
-| B2 | Met. tests/test_g1c_replay.py: each agent gets its own text with the new driver; the old driver gives agent B agent A's text. |
-| B3 | Met. Section above. |
-| B4 | Met. Section above. |
-| B5 | Met. Tables above; also tools/g1b_corrected_results.json and tools/g1b_corrected_counts.json. Note added to reports/g1b_result.md, original numbers kept. |
-| B6 | Met. No flag-on gate replay or pilot was run. Spend $0. |
-| Useless if | Nothing was tuned and no rerun verdict is claimed. |
+Answer 1 replaced the order's Acceptance with B1-B6, so A1-A7 are answered as it asked.
 
-Full test suite: 1931 passed, 98 skipped, 7 expected failures. reports/g1c_rule.md is marked superseded.
+| row | status | evidence |
+|---|---|---|
+| A1 | superseded by answer 1 | Rule file committed in e4e3a2f, now marked superseded; no gate replay followed it. |
+| A2 | superseded by answer 1 | See B1. |
+| A3 | superseded by answer 1 | No flag-on rows 1 and 2. The correction is under B5. |
+| A4 | superseded by answer 1 | No flag-on row 3. |
+| A5 | superseded by answer 1 | No rerun verdict is given. |
+| A6 | superseded by answer 1 | D2g resting values are under B5. |
+| A7 | superseded by answer 1 | No rerun outputs exist. Spend $0. |
+| B1 | done | Fix in 978ebf7. `git diff --name-only c00ff91 HEAD` on g1b_replay, g1b_sensors (with CONST), g1b_needs, g1b_calibrate, g1b_calibration.json, g1_sensors and g1_analyze (map and marks) printed nothing. |
+| B2 | done | tests/test_g1c_replay.py: each agent gets its own text with the new driver; the old driver gives agent B agent A's text. |
+| B3 | done | Section "Why the two D2g rescoring scripts differed". |
+| B4 | done | Section "Flag-off canary with the fixed driver". |
+| B5 | done | Tables above, tools/g1b_corrected_results.json, tools/g1b_corrected_counts.json. Note added to reports/g1b_result.md, original numbers kept. |
+| B6 | done | No flag-on gate replay or pilot was run. Spend $0. |
+| U1 | avoided | The B1 diff is empty, and nothing was fitted on R. |
+| U2 | avoided | No rerun was made. G1b's FAIL stands, and the failing rows are reported as failing. |
+| U3 | superseded by answer 1 | It asks for a flag-on replay, which is on hold. The only replay kept here is the flag-off canary, whose log shows the flag read as False 150 times. |
+| Answer 1, "Useless if" | avoided | Nothing was tuned and no rerun verdict is claimed. |
+
+Standing checks:
+
+| check | answer | how I know |
+|---|---|---|
+| Committed and pushed | committed yes, pushed no | `git status --short` is empty. Not pushed because the order says never to push to GitHub. |
+| Checksums pass | n/a | This task adds no checksum file and changes no file outside reports/, tests/ and tools/. |
+| Credit given | yes | The code reused is G1b's driver, sensors and analysis and wmtm's `parse_journal`, all named above. The data are G1b's stored snapshots and the agents' journals of the omega-collapse runs. |
+| No note or chat text in the repository | yes | The two JSON files hold only names, counts and numbers. The test uses a hand-built case. |
+| Full test suite run | yes | 1931 passed, 98 skipped, 7 expected failures. Run on 7fa41ec plus the two JSON files and the rule edit; only reports changed after it. |
+| Numbers from the final runs only | yes | The correction tables come from the final rescore, with R scored once. The withdrawn script's values appear only in the B3 table. |
