@@ -37,6 +37,10 @@ def snapshot(mem, agent, rnd, window=20):
             "forget_last50_max_final_sti": (max(float(r.final_sti) for r in list(recs)[-50:]) if recs else None),
             "forget_last50_sources": ({s: sum(1 for r in list(recs)[-50:] if r.source_type == s)
                                        for s in sorted({r.source_type for r in list(recs)[-50:]})} if recs else {}),
+            # review-1 F1 check: forget records evicted at age 0 with final STI <= 10 (admit evicted same call)
+            "forget_age0_sti_le10": (sum(1 for r in recs if r.age_at_eviction == 0 and float(r.final_sti) <= 10.0)
+                                     if recs is not None else None),
+            "forget_retained": (len(recs) if recs is not None else None),
             "ids_sha256": hashlib.sha256("\n".join(sorted(it.id for it in items)).encode()).hexdigest()}
 
 
@@ -200,6 +204,9 @@ def main():
             mem.observe(ag, rec)
         last_text = rec["text"]
     rows += [dict(snapshot(mem, ag, last_round), agent=ag) for ag in agents]
+    if stats is not None:                          # review-1 note: final-round rows carry counts too
+        for r in rows[-len(agents):]:
+            r["counts"] = _take(stats, mem, r["agent"])
     env = {k: v for k, v in os.environ.items() if k.startswith("WMTM_") and k != "WMTM_PATH"}
     out = {"transcript_sha256": hashlib.sha256(tpath.read_bytes()).hexdigest(), "n_records": len(recs),
            "agents": agents, "wmtm_env": env, "rows": rows}

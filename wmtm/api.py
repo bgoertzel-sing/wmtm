@@ -55,6 +55,21 @@ class WMTMConfig:
     pending_filename: str = "_wmtm_pending_derives.jsonl"
 
 
+def _wm_turnover_recall_sti(store, v, smx):
+    """F4 (wm_turnover on) review-1 F1: initial STI of a semantic recall admit on the resident scale.
+
+    v is the clamped recall value in [1, smx].  Result is the resident lower quartile q25 (or v if larger), so
+    the admit is not the lowest-STI item (not evicted by the next admit of the same call) yet stays below the
+    newest-turn admits, which enter at the resident max (fix 7; median before); a first try that scaled up to the median let semantic
+    admits tie the newest turns and evict them (A0_s1 r200 recent 17/23/19).  Above the resident max only when v is.
+    Empty store: v itself.  smx is kept for the call signature.
+    """
+    res = sorted(x.attention.sti for x in store.get_active_set())
+    if not res:
+        return v
+    return max(v, res[len(res) // 4])
+
+
 def _recall_floor(cfg):
     """recall_relevance_floor (design s8.2) from the resolved flags, SPEC default when absent.  Never raises."""
     try:
@@ -358,12 +373,13 @@ class WMTM:
                             orch.wm_turnover_refused = getattr(orch, "wm_turnover_refused", 0) + 1
                             break
                         # F4 fix 5: a fixed 10 sits far below residents' steady STI (median ~50 on R_s1), so the newest
-                        # turn is the next capacity victim; enter at the resident median (floor 10). Not clamped by
-                        # stimulus_max (default 10 made this a no-op); the median never exceeds the resident max, so
-                        # admission cannot raise the max STI.
+                        # turn is the next capacity victim; enter on the resident scale. Not clamped by stimulus_max
+                        # (default 10 made this a no-op).
                         _res = sorted(x.attention.sti for x in store.get_active_set())
-                        _med = _res[len(_res) // 2] if _res else 10.0
-                        _sti0 = max(_med, 10.0)
+                        # T2 fix 7 (A0_s1 q25 run, KPTSG 16/60): at the median the newest turn sat inside the resident
+                        # band (~202-215) and was the next victim at age 1-2; enter at the resident max (floor 10) so it
+                        # is not the lowest until it has decayed unmatched.  Above the resident max only if that is below 10.
+                        _sti0 = max(_res[-1] if _res else 10.0, 10.0)
                         it = store.admit(cl.id, cl.event_note or cl.text, source_type='recalled',
                                          initial_sti=_sti0, origin_timestamp=rb.get_cluster_timestamp(cl.id),
                                          bounded_readmit=True)
@@ -387,7 +403,12 @@ class WMTM:
                             source_type='recalled',
                             # F4 (wm_turnover on): the keyword score is an unbounded IDF sum (a long multi-line turn
                             # scores hundreds), so score*10 could admit far above the stimulus scale; clamp to stimulus_max.
-                            initial_sti=(min(max(c.score * 10, 1.0), float(_ctx.setting(pcfg, "stimulus_max")))
+                            # Review-1 F1: the clamped value alone (<= stimulus_max, 10) sat below every resident
+                            # (~200), so each recall admit was evicted by the next admit in the same call.  Map it onto
+                            # the resident scale: enter at the resident lower quartile, below the newest-turn admits (resident max).
+                            initial_sti=(_wm_turnover_recall_sti(store, min(max(c.score * 10, 1.0),
+                                                                            float(_ctx.setting(pcfg, "stimulus_max"))),
+                                                                 float(_ctx.setting(pcfg, "stimulus_max")))
                                          if pcfg.get("wm_turnover") else max(c.score * 10, 1.0)),
                             origin_timestamp=origin_ts,
                             bounded_readmit=bool(pcfg.get("wm_turnover")),

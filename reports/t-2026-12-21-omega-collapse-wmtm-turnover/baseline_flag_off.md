@@ -41,27 +41,6 @@ A0_s0 (1671 records, 200 rounds) and A0_s1 (1791 records, 200 rounds) are replay
 | 200 | KXBZM | 16 | 0 | 15.9 | True | 5 |
 | 200 | XVZJX | 14 | 0 | 17.3 | True | 0 |
 
-### s1oa_on_A0_s0
-
-- transcript sha256: 05f23742cb3fd942f9ce5da14849393d7cb576fbdf80c50df54b0aba35ff402e, records: 1671
-- result json sha256: 1df0c20f2996ca828eb373d531222033cc49fbfb196b511ef733a86c048c7e5b
-- wall 44:52.25, max RSS 1034728 kB, exit 0
-
-| round | agent | items | recent (last 20 rounds) | max STI | finite | forget records |
-|---|---|---|---|---|---|---|
-| 50 | FDDCU | 60 | 23 | 190.3 | True | 419 |
-| 50 | KXBZM | 60 | 25 | 173.0 | True | 419 |
-| 50 | XVZJX | 60 | 23 | 169.1 | True | 419 |
-| 100 | FDDCU | 60 | 24 | 215.7 | True | 909 |
-| 100 | KXBZM | 60 | 29 | 182.4 | True | 919 |
-| 100 | XVZJX | 60 | 25 | 188.8 | True | 919 |
-| 150 | FDDCU | 60 | 33 | 197.0 | True | 1409 |
-| 150 | KXBZM | 60 | 29 | 196.5 | True | 1419 |
-| 150 | XVZJX | 60 | 30 | 191.0 | True | 1419 |
-| 200 | FDDCU | 60 | 24 | 211.4 | True | 1909 |
-| 200 | KXBZM | 60 | 26 | 208.2 | True | 1909 |
-| 200 | XVZJX | 60 | 21 | 212.7 | True | 1919 |
-
 ### s1oa_off_A0_s1
 
 - transcript sha256: 2115798a3bbe8eec6a5bb86a4f4d350a648972ff96ad6df65de310be44aeb802, records: 1791
@@ -83,24 +62,4 @@ A0_s0 (1671 records, 200 rounds) and A0_s1 (1791 records, 200 rounds) are replay
 | 200 | MJFMX | 4 | 0 | 269.4 | True | 22 |
 | 200 | OUBDT | 4 | 0 | 264.2 | True | 21 |
 
-### s1oa_on_A0_s1
-
-- transcript sha256: 2115798a3bbe8eec6a5bb86a4f4d350a648972ff96ad6df65de310be44aeb802, records: 1791
-- result json sha256: 1573192c00546a5541a635a74f2d6182e378bdc71229871253526ef3afdb55f1
-- wall 27:03.13, max RSS 935384 kB, exit 0
-
-| round | agent | items | recent (last 20 rounds) | max STI | finite | forget records |
-|---|---|---|---|---|---|---|
-| 50 | KPTSG | 60 | 28 | 208.0 | True | 424 |
-| 50 | MJFMX | 60 | 25 | 222.8 | True | 424 |
-| 50 | OUBDT | 60 | 31 | 227.5 | True | 424 |
-| 100 | KPTSG | 60 | 29 | 225.7 | True | 924 |
-| 100 | MJFMX | 60 | 31 | 239.2 | True | 924 |
-| 100 | OUBDT | 60 | 29 | 233.3 | True | 924 |
-| 150 | KPTSG | 60 | 26 | 224.8 | True | 1424 |
-| 150 | MJFMX | 60 | 26 | 241.4 | True | 1424 |
-| 150 | OUBDT | 60 | 25 | 239.3 | True | 1424 |
-| 200 | KPTSG | 60 | 25 | 232.1 | True | 1924 |
-| 200 | MJFMX | 60 | 23 | 226.7 | True | 1924 |
-| 200 | OUBDT | 60 | 26 | 222.5 | True | 1924 |
-
+Flag-on replays of A0_s0 and A0_s1 on the final code are in flag_on.md. Earlier flag-on tables from superseded code were removed from this file.

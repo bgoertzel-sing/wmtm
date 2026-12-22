@@ -1,10 +1,10 @@
-import math
 """t-2026-12-21-omega-collapse-wmtm-turnover (F4): wm_turnover (default off).
 
 Off = eb34fb6 behaviour: a displayed item is recorded as used (so _reinforce boosts it +2 every cycle) and
 re-admitting a resident boosts it again, so residents' STI grows past what any new turn is admitted at (<= 10) and
 new turns are evicted first.  On: display is not use, and re-admit only lifts STI to the admit value.
 """
+import math
 import json
 import os
 
@@ -216,9 +216,10 @@ def test_forget_log_capacity_eviction_on_logged():
     assert "old" in _capacity_overflow_logged({"wm_turnover": True})
 
 
-def test_newest_turn_admit_enters_at_resident_median_sti(tmp_path, monkeypatch):
-    # F4 fix 5: with wm_turnover on, a newest-turn admit enters at the residents' median STI (floor 10); a fixed 10
-    # made it the lowest-STI resident and the next capacity victim. Runs at the DEFAULT stimulus_max (10, as omega):
+def test_newest_turn_admit_enters_at_resident_max_sti(tmp_path, monkeypatch):
+    # F4 fix 5/7: with wm_turnover on, a newest-turn admit enters at the residents' max STI (floor 10); a fixed 10
+    # made it the lowest-STI resident and the next capacity victim, and the median (fix 5) left it inside the resident
+    # band, evicted at age 1-2 (A0_s1 KPTSG 16/60). Runs at the DEFAULT stimulus_max (10, as omega):
     # an earlier version clamped by stimulus_max, a no-op there, and passed only because this test raised it to 100.
     seen = []
     orig_admit = WMTMStore.admit
@@ -235,7 +236,7 @@ def test_newest_turn_admit_enters_at_resident_median_sti(tmp_path, monkeypatch):
     m._ensure_store_ready()
     orch = m.orchestrator
     for j in range(5):    # steady residents well above 10, as on the omega replays (median ~50)
-        orch.store.admit(f"res{j}", f"resident note {j}", source_type="recalled", initial_sti=40.0)
+        orch.store.admit(f"res{j}", f"resident note {j}", source_type="recalled", initial_sti=40.0 + 5.0 * j)
     monkeypatch.setattr(WMTMStore, "admit", spy)
     from wmtm import recall_bridge as rbm
     newest_ids = set()
@@ -252,8 +253,8 @@ def test_newest_turn_admit_enters_at_resident_median_sti(tmp_path, monkeypatch):
     smax = float(rc.resolve(tmp_path)["stimulus_max"])
     assert seen, "no newest-turn admit happened (test would be vacuous)"
     for _id, sti0, med, mx in seen:
-        assert med > 10.0                       # non-vacuous: median differs from the old fixed 10
-        assert sti0 == max(med, 10.0)
+        assert 10.0 < med < mx                  # non-vacuous: max differs from the median (fix 5) and the old fixed 10
+        assert sti0 == max(mx, 10.0)
         assert sti0 > smax                      # default config: entry STI really above the old clamp
         assert sti0 <= mx                       # at admit time: never above the resident max
 
@@ -289,3 +290,36 @@ def test_newest_turns_reserved_before_semantic_recall(tmp_path, monkeypatch):
     assert admitted, "nothing recalled at all (test would be vacuous)"
     assert admitted[0] in newest_ids
     assert getattr(m.orchestrator, "wm_turnover_refused", 0) == 0
+
+
+def _store_with_stis(stis):
+    st = WMTMStore(capacity=len(stis) + 1)
+    for n, v in enumerate(stis):
+        st.admit("r%d" % n, "resident %d" % n, initial_sti=float(v))
+    return st
+
+
+def test_recall_admit_sti_on_resident_scale_not_lowest():
+    # Review-1 F1: clamped recall value (<= 10) under residents ~200 must not enter as the lowest-STI item.
+    from wmtm.api import _wm_turnover_recall_sti
+    st = _store_with_stis([11.6] + [180.0 + n for n in range(59)])
+    res = sorted(x.attention.sti for x in st.get_active_set())
+    q25, med = res[len(res) // 4], res[len(res) // 2]
+    lo, hi = _wm_turnover_recall_sti(st, 1.0, 10.0), _wm_turnover_recall_sti(st, 10.0, 10.0)
+    assert lo == hi == q25 > min(res)
+    assert hi < med <= max(res)            # below the newest-turn admit (resident max), so it cannot evict newest turns
+
+
+def test_recall_admit_sti_survives_next_admit_at_capacity():
+    from wmtm.api import _wm_turnover_recall_sti
+    st = _store_with_stis([11.6] + [180.0 + n for n in range(59)])
+    st.capacity = 60
+    st.admit("new1", "recall one", initial_sti=_wm_turnover_recall_sti(st, 10.0, 10.0))
+    st.admit("new2", "recall two", initial_sti=_wm_turnover_recall_sti(st, 10.0, 10.0))
+    assert "new1" in st and "new2" in st
+
+
+def test_recall_admit_sti_low_residents_keep_value():
+    from wmtm.api import _wm_turnover_recall_sti
+    assert _wm_turnover_recall_sti(_store_with_stis([2.0, 3.0, 4.0]), 8.0, 10.0) == 8.0   # v above q25 keeps v
+    assert _wm_turnover_recall_sti(WMTMStore(capacity=5), 8.0, 10.0) == 8.0
