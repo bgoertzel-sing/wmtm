@@ -220,6 +220,12 @@ SPEC = {
     "derived_grace_cycles": ("WMTM_DERIVED_GRACE_CYCLES", int, 0, None),     # derived: grace = max(this, eviction_grace_cycles)
     "derived_start_utility": ("WMTM_DERIVED_START_UTILITY", float, 0.0, None),  # derived: utility credit at admission
     # M-02 (S2 design part a; design s3.5/s12.1): utility measures use (echo, reasoned from), not display; off by default
+    # t-2026-12-21-omega-collapse-wmtm-turnover (F4): off by default (off = eb34fb6 behaviour).  On: a displayed item
+    # is not counted as used (no record_use, so no _reinforce +2), and re-admitting a resident only lifts its STI to
+    # the admit value (max), with no boost/consolidation, so residents cannot outbid new turns without bound.
+    "wm_turnover":         ("WMTM_WM_TURNOVER", bool, False, None),
+    "wm_turnover_recent":  ("WMTM_WM_TURNOVER_RECENT", int, 3, None),
+    "wm_turnover_grace":   ("WMTM_WM_TURNOVER_GRACE", int, 30, None),
     "usefulness_signal":   ("WMTM_USEFULNESS_SIGNAL", bool, False, None),
     "utility_display_weight": ("WMTM_UTILITY_DISPLAY_WEIGHT", float, 0.0, None),   # per display (shown_count)
     "utility_half_life":   ("WMTM_UTILITY_HALF_LIFE", float, 20.0, None),         # ticks; recency decay of uses

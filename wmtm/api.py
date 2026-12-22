@@ -191,8 +191,10 @@ class WMTM:
                 return
             from .recall_bridge import parse_journal, RecallBridge
             lines = self.journal.read_lines()
-            clusters = parse_journal(resolve_supersedes(lines))
             _fl = self._flags()
+            # F4 (wm_turnover on): multi-line EventNotes keep their text; off -> call unchanged
+            clusters = (parse_journal(resolve_supersedes(lines), multiline_notes=True) if _fl.get("wm_turnover")
+                        else parse_journal(resolve_supersedes(lines)))
             self.correction_log, self.supersession_log = [], []
             if _fl.get("statement_corrections"):     # E-07 (off by default): newer statement supersedes older
                 from .corrections import apply as _corr
@@ -342,6 +344,32 @@ class WMTM:
                 candidates = rb.recall(user_msg, store, top_k=top_k, floor=_recall_floor(pcfg), **skw) if top_k > 0 else []
                 admitted_snippets = []
                 skip_noise = bool(_ctx.setting(pcfg, "recall_skip_noise"))   # S2X-4
+                if pcfg.get("wm_turnover"):
+                    # F4 fix 6: runs BEFORE the semantic loop so the newest turns get their slots first; after
+                    # it, the semantic loop used the whole recall budget and newest turns were refused (on6 forget log).
+                    # F4 (wm_turnover on): recall ranks by keyword/spread and wall-clock recency, so in a dialogue the
+                    # newest turns compete evenly with every older journal cluster and rarely get in.  Admit up to
+                    # wm_turnover_recent newest journal clusters not resident, newest first, inside the same budget.
+                    k_new = max(0, int(_ctx.setting(pcfg, "wm_turnover_recent")))
+                    for cl in rb.newest_clusters(store, k_new):
+                        if cl.id in store or (skip_noise and _ctx.is_operational_noise(cl.event_note or cl.text or "")):
+                            continue
+                        if not orch.take_recall_slot(budget):
+                            orch.wm_turnover_refused = getattr(orch, "wm_turnover_refused", 0) + 1
+                            break
+                        # F4 fix 5: a fixed 10 sits far below residents' steady STI (median ~50 on R_s1), so the newest
+                        # turn is the next capacity victim; enter at the resident median (floor 10). Not clamped by
+                        # stimulus_max (default 10 made this a no-op); the median never exceeds the resident max, so
+                        # admission cannot raise the max STI.
+                        _res = sorted(x.attention.sti for x in store.get_active_set())
+                        _med = _res[len(_res) // 2] if _res else 10.0
+                        _sti0 = max(_med, 10.0)
+                        it = store.admit(cl.id, cl.event_note or cl.text, source_type='recalled',
+                                         initial_sti=_sti0, origin_timestamp=rb.get_cluster_timestamp(cl.id),
+                                         bounded_readmit=True)
+                        if protect:
+                            it.mark_recalled(orch.cycle_count)
+                        recall_scores.setdefault(cl.id, 1.0)
                 for c in candidates:
                     if c.cluster_id not in store:
                         if _ctx.is_duplicate_topic(c.content, admitted_snippets):
@@ -357,8 +385,12 @@ class WMTM:
                         it = store.admit(
                             c.cluster_id, c.content,
                             source_type='recalled',
-                            initial_sti=max(c.score * 10, 1.0),
+                            # F4 (wm_turnover on): the keyword score is an unbounded IDF sum (a long multi-line turn
+                            # scores hundreds), so score*10 could admit far above the stimulus scale; clamp to stimulus_max.
+                            initial_sti=(min(max(c.score * 10, 1.0), float(_ctx.setting(pcfg, "stimulus_max")))
+                                         if pcfg.get("wm_turnover") else max(c.score * 10, 1.0)),
                             origin_timestamp=origin_ts,
+                            bounded_readmit=bool(pcfg.get("wm_turnover")),
                         )
                         if protect:
                             it.mark_recalled(orch.cycle_count)
@@ -373,6 +405,8 @@ class WMTM:
                     smx = float(_ctx.setting(pcfg, "stimulus_max"))
                     _ctx.rescale_attention(store, smx, float(_ctx.setting(pcfg, "attention_rescale_limit")))
                     stim_kw = {"stimulus_max": smx}
+                if pcfg.get("wm_turnover"):    # F4: rent grace for new items; off -> call unchanged
+                    stim_kw["rent_grace"] = max(0, int(_ctx.setting(pcfg, "wm_turnover_grace")))
                 stim_scores = _ctx.relevance_stimulus(store, rb, user_msg, orch, **stim_kw) or {}
                 for iid, sc in stim_scores.items():   # Track P: residents matching this request count as recalled now
                     it = store.get(iid)
@@ -448,7 +482,8 @@ class WMTM:
                 if orch.utility.cfg is not None:
                     for iid in shown:
                         orch.utility.record_shown(iid, orch._cycle)
-                else:
+                elif not pcfg.get("wm_turnover"):
+                    # F4 (wm_turnover on): display is not use, so shown items get no _reinforce boost.
                     for iid in shown:
                         orch.utility.record_use(iid, orch._cycle)
 

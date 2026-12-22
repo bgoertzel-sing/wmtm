@@ -53,6 +53,7 @@ class WMTMStore:
         initial_sti: float = 1.0,
         origin_timestamp: float = 0.0,
         provenance: Optional[dict] = None,
+        bounded_readmit: bool = False,
     ) -> WMTMItem:
         """Add an item. If at/over capacity, evict lowest-STI first.
 
@@ -62,7 +63,12 @@ class WMTMStore:
         """
         if item_id in self._items:
             existing = self._items[item_id]
-            existing.attention.boost(initial_sti)
+            if bounded_readmit:
+                # F4 (wm_turnover on): re-admit lifts STI to the admit value only; no boost, no consolidation.
+                if existing.attention.sti < initial_sti:
+                    existing.attention.sti = initial_sti
+            else:
+                existing.attention.boost(initial_sti)
             existing.last_used = self._tick
             # F25: Preserve the oldest known origin timestamp on re-admission
             if origin_timestamp > 0 and (existing.origin_timestamp <= 0 or origin_timestamp < existing.origin_timestamp):

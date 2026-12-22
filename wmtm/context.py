@@ -392,7 +392,7 @@ def extract_distinctive_phrases(content):
         yield m.group(1)
 
 
-def relevance_stimulus(store, bridge, user_msg, orch=None, rent=0.5, stimulus_max=None):
+def relevance_stimulus(store, bridge, user_msg, orch=None, rent=0.5, stimulus_max=None, rent_grace=0):
     """F33b: ECAN-style stimulus for items already in working memory.
 
     recall() skips clusters already active, so resident items never saw the
@@ -431,6 +431,9 @@ def relevance_stimulus(store, bridge, user_msg, orch=None, rent=0.5, stimulus_ma
                 # bounded_stimulus on, the top match gets a fixed design amount (s10 sti_boost_on_use) instead.
                 scale = stimulus_max if (stimulus_max is not None and stimulus_max > 0) else (top_sti + 1.0)
                 it.attention.boost((s / smax) * scale)
+            elif rent_grace and it.age < rent_grace:
+                # F4 (wm_turnover on): a newly admitted item pays no rent for its first rent_grace ticks.
+                continue
             else:
                 it.attention.penalty(it.attention.sti * rent)
         return scores
