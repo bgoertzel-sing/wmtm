@@ -70,7 +70,7 @@ D2g_s0, rounds 1-5, 30 reads, wmtm 65cb77a, turnover flag off on all 150 checks.
 
 ## Disclosures
 - While diagnosing G1b's R_s0 divergence I compared needs between its run 1 and run 3. No gate row was computed from that and nothing was tuned.
-- The first start of the D2g rescore was killed by my own cleanup command before it ran; the restart is the one reported.
+- The D2g rescore took three starts: the first was cut off by a 5-second tool timeout, the second was killed by my own cleanup command before it ran, and the third ran to the end in a fresh folder and is the one reported. R was scored once.
 - The new driver has run only on the hand-built test and the 5-round canary, not on a full replay.
 - The branch is local on vm3 and not pushed, as ordered.
 
