@@ -6,6 +6,9 @@ before its own context_for and just after its own turn is written.
 Cycle map (omega_harness/shared.py): decide_next = context_for(agent, mv.task, or last text / topic), then record
 = observe(every agent). decide_reaction rows (move None, 2nd row of an agent-round) are recorded only.
 Usage: g1_replay.py RUN_DIR OUT_JSONL SCRATCH_DIR [MAX_ROUND]
+Paths: WMTM_RUN and OC below are hardcoded vm3 folders (/home/omegarunner2/work/...) where this replay was run;
+edit them when running elsewhere. Known fidelity gap: a redone move in production calls context_for twice (original then redo
+query); the transcript keeps only the redo move, so this driver calls it once.
 """
 from __future__ import annotations
 
