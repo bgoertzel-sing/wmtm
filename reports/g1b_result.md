@@ -53,3 +53,21 @@ Overall: FAIL -> pre-registered stop applies; no further redesign attempted.
 - Investigation: run 1 kept as snap_R_s0_run1.jsonl (sha256 af6b5f18...). In run 1, KXBZM item STI values were about 1.10x those in G1 and run 3. The factor was not uniform, so a near-tie in WM admission flipped at c33. The sensors only read snapshots and do not drive the replay, so this is not caused by the sensors. Suspected cause: the time.time() recency boost in wmtm recall_bridge (x1.3 <24h, x1.1 <168h). Not proven: run 3 at 08:40 matches G1 at 00:47. Cause left open.
 - R_s0 rerun (run 3) 08:40:30, OR idle: matches G1 full_R_s0 for KXBZM row for row (cmp3.py, 0 diffs). struct_check on run 3: PASS (1200/1200, 0 bad, ids_sha only). Scoring uses run 3 as R_s0.
 - Row 3 note: g1_analyze.py (unchanged from G1) pools row 3 over all four runs (json mean_last20_at200 = 2.42). R-only mean = 1.5/20 needed (R_s0 1,2,3; R_s1 1,1,1). FAIL either way. The 3rd tuple value is WM size n_items (R_s1 = 25), not a denominator.
+
+## Self-check
+- A1 done: 5ba16e1 (04:53:49, sensors, grid, rule) and a78ffb2 (07:17:08, CONST) come before the first R replay at 07:22 (`git log --format='%h %ci'`).
+- A2 done: D2g-only calibration (g1b_calibrate.py:41 asserts D2g); deficits .429/.501/.492/.468, all in (0.2,0.8); tools/g1b_calibration.json.
+- A3 done: tools/g1b_results.json gives row1 eta2 (nov .165, others <=.055) FAIL; row2 per kind n/mean/SE, 1 of 6 PASS, so FAIL.
+- A4 done: "pending T2". I know of no reviewed T2 flag. Row 3 is WM residency and does not depend on the sensors: R mean 1.5 of 20, FAIL.
+- A5 done: overall FAIL (`overall: false`). The pre-registered stop applies.
+- A6 done: tests/test_g1b_sensors.py (6 tests); per-run ids, counts and sha256 in tools/g1b_runs.json (250e009); spend $0, no paid call.
+- U1 not triggered: CONST was committed before the R replays and not changed afterwards; `git diff 730549e..HEAD -- tools/g1_analyze.py tools/g1_sensors.py` is empty, so the map and pass marks are unchanged.
+- U2 not triggered: one redesign. The grid was widened once, before calibration, on canary D2g data (disclosed). The FAIL is stated plainly.
+Standing checks:
+- Committed: yes; git status clean. Pushed: NO, https push has no credentials on vm3 (07:18, 09:20). The commits are local only.
+- Checksums: yes. The sha256 values in g1b_runs.json come from the final files; snap_R_s0 = snap3 (3a5437dc).
+- Credit: n/a. All code is mine (G1 tools) or wmtm's own.
+- No note or chat text in the repo: yes (code, json, this report).
+- Full test suite: yes, 1909 passed, 98 skipped, 7 xfailed.
+- Numbers from final runs only: yes. R_s0 is run 3; run 1 is kept off-repo (sha af6b5f18).
+- Stop-line "no new runs": no omega-collapse harness runs. Only offline WMTM replays of existing transcripts, as the order's method requires.
