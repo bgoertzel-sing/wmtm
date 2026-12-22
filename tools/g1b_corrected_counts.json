@@ -1,0 +1,67 @@
+{
+ "label": "correction, information only",
+ "text_counts": [
+  {
+   "src": "snap_D2g_s0.jsonl",
+   "reads": 1200,
+   "reads_with_a_corrected_text": 1189,
+   "item_reads": 68442,
+   "text_corrected": 12796,
+   "from_hash_id": 1197,
+   "from_own_journal": 67245,
+   "approximate": 0
+  },
+  {
+   "src": "snap_D2g_s1.jsonl",
+   "reads": 1200,
+   "reads_with_a_corrected_text": 777,
+   "item_reads": 44444,
+   "text_corrected": 1208,
+   "from_hash_id": 1197,
+   "from_own_journal": 43247,
+   "approximate": 0
+  },
+  {
+   "src": "snap_R_s0.jsonl",
+   "reads": 1200,
+   "reads_with_a_corrected_text": 1183,
+   "item_reads": 68242,
+   "text_corrected": 11483,
+   "from_hash_id": 1197,
+   "from_own_journal": 67045,
+   "approximate": 0
+  },
+  {
+   "src": "snap_R_s1.jsonl",
+   "reads": 1200,
+   "reads_with_a_corrected_text": 473,
+   "item_reads": 21843,
+   "text_corrected": 533,
+   "from_hash_id": 1197,
+   "from_own_journal": 20646,
+   "approximate": 0
+  }
+ ],
+ "d2g_resting": {
+  "novelty": {
+   "n": 2400,
+   "mean": 0.42597083326622537
+  },
+  "relatedness": {
+   "n": 2400,
+   "mean": 0.503015873015873
+  },
+  "uptake": {
+   "n": 2400,
+   "mean": 0.5097553118178118
+  },
+  "closure": {
+   "n": 2400,
+   "mean": 0.4782797619047619
+  },
+  "coverage": {
+   "n": 2400,
+   "mean": 0.5273865723944823
+  }
+ }
+}

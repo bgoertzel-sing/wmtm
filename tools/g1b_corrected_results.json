@@ -1,0 +1,187 @@
+{
+ "row1": {
+  "eta2": {
+   "novelty": 0.16908133117999466,
+   "relatedness": 0.00407141716838146,
+   "uptake": 0.001024057711282161,
+   "closure": 0.007889568135069988,
+   "coverage": 0.05474977072422266
+  },
+  "pass": false,
+  "n_deltas_R": 1198
+ },
+ "row2": {
+  "kinds_seen": [
+   "ConnectClusters",
+   "DevelopNeglected",
+   "FarRecall",
+   "Objection",
+   "Predict",
+   "ReviveStale"
+  ],
+  "by_kind_R": {
+   "DevelopNeglected": {
+    "need": "novelty",
+    "n": 210,
+    "mean": -0.08635655002781333,
+    "se": 0.018268508349381825,
+    "pass": true
+   },
+   "ConnectClusters": {
+    "need": "relatedness",
+    "n": 204,
+    "mean": -0.002859477124183007,
+    "se": 0.019245530922304802,
+    "pass": false
+   },
+   "Predict": {
+    "need": "uptake",
+    "n": 208,
+    "mean": 0.0012707778332778342,
+    "se": 0.009780812961526861,
+    "pass": false
+   },
+   "Objection": {
+    "need": "closure",
+    "n": 215,
+    "mean": 0.023255813953488372,
+    "se": 0.015380221218927733,
+    "pass": false
+   },
+   "ReviveStale": {
+    "need": "closure",
+    "n": 132,
+    "mean": 0.015151515151515152,
+    "se": 0.0214683314068527,
+    "pass": false
+   },
+   "FarRecall": {
+    "need": "novelty",
+    "n": 229,
+    "mean": 0.26761075895918396,
+    "se": 0.02504599767658867,
+    "pass": false
+   }
+  },
+  "secondary_all_runs": {
+   "DevelopNeglected": {
+    "need": "novelty",
+    "n": 295,
+    "mean": -0.07075570243326752,
+    "se": 0.01382506042885721,
+    "pass": true
+   },
+   "ConnectClusters": {
+    "need": "relatedness",
+    "n": 476,
+    "mean": 0.015581232492997199,
+    "se": 0.015125118305650881,
+    "pass": false
+   },
+   "Predict": {
+    "need": "uptake",
+    "n": 496,
+    "mean": -0.000835717821604918,
+    "se": 0.01022716242285263,
+    "pass": false
+   },
+   "Objection": {
+    "need": "closure",
+    "n": 446,
+    "mean": 0.02914798206278027,
+    "se": 0.01113797096895592,
+    "pass": false
+   },
+   "ReviveStale": {
+    "need": "closure",
+    "n": 293,
+    "mean": 0.0003291077523159434,
+    "se": 0.012824287431798484,
+    "pass": false
+   },
+   "FarRecall": {
+    "need": "novelty",
+    "n": 390,
+    "mean": 0.18307476562648056,
+    "se": 0.0165645080846092,
+    "pass": false
+   }
+  },
+  "pass": false
+ },
+ "row3": {
+  "per_run": {
+   "../scratch/g1c/rescore_own/needs_R_s0.jsonl": {
+    "XVZJX": [
+     200,
+     1,
+     60
+    ],
+    "KXBZM": [
+     200,
+     2,
+     60
+    ],
+    "FDDCU": [
+     200,
+     3,
+     60
+    ]
+   },
+   "../scratch/g1c/rescore_own/needs_R_s1.jsonl": {
+    "MJFMX": [
+     200,
+     1,
+     25
+    ],
+    "KPTSG": [
+     200,
+     1,
+     25
+    ],
+    "OUBDT": [
+     200,
+     1,
+     25
+    ]
+   },
+   "../scratch/g1c/rescore_own/needs_D2g_s0.jsonl": {
+    "XVZJX": [
+     200,
+     2,
+     60
+    ],
+    "KXBZM": [
+     200,
+     4,
+     60
+    ],
+    "FDDCU": [
+     200,
+     2,
+     60
+    ]
+   },
+   "../scratch/g1c/rescore_own/needs_D2g_s1.jsonl": {
+    "MJFMX": [
+     200,
+     4,
+     60
+    ],
+    "KPTSG": [
+     200,
+     5,
+     60
+    ],
+    "OUBDT": [
+     200,
+     3,
+     60
+    ]
+   }
+  },
+  "mean_last20_at200": 2.4166666666666665,
+  "pass": false
+ },
+ "overall": false
+}
