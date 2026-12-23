@@ -241,3 +241,20 @@ item with the best sentence of the question message):
 | longer half (28) | 2187-2589 | 0.089 | 0.175 | 1 |
 So the floor cuts 2 of 55 from the keyword ranking; the embedding ranking can still find them. These items show no
 clear effect of length, but dev6 has few short messages, so the floor stays an open point for the practice set.
+
+## Second design for the practice set: recalled items shown by place within their cue (D11; written before D11 was built or scored)
+Why a second design: part A has 3 agents and long messages only, and D10 passes (b) by one case per group. D9 is no
+alternative, its read logs equal D10's. The practice set should choose between two display orders.
+Known when writing: the offline bench in the D9 section (this order is H there: 71 of 110 against 78 for D10's order with
+7 lines, 33 against 56 with 4 lines), and D10's full dev6 runs: used 57 of 110, D2g_s1 alone 15 of 36, with 12 of its
+misses held but not shown at t1. So D11 is expected to be worse than D10 on dev6, most of all when few lines are free.
+Rule: items in their recall stay are ordered by their place in the ranking of the single cue that recalled them (first
+of its cue before second of its cue, keyword and embedding rankings alike). Ties: latest recall, then place in the
+turn-taking order. Everything else is D10.
+Why it could be more general than D10: it compares places, never cosines, so it needs no common scale between long and
+short messages or between keyword and embedding matches.
+Weak point: every cue has a first place, also a cue that matches nothing well. With more speakers there are more cues per
+turn, so more first places compete for the same lines. The practice set can show which effect is larger.
+No new number: the flag's own numbers stay wm_turnover_share 0.5 and wm_turnover_show_share 0.5.
+Choice in part B: D10 and D11 are scored on the same practice runs with the same marks. dev6 scores of D11 are logged
+but don't choose between them.
