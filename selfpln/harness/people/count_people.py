@@ -1,4 +1,4 @@
-"""Step 1/3/5 counts with the committed rule v2 (people_rule.classify_v2). Writes ids, classes, hashes and counts only.
+"""Step 1/3/5 counts with the committed rule v3 (people_rule.classify_v3). Writes ids, classes, hashes and counts only.
 Read-only inputs: WP1 freeze, session archive (*.zst), agent sqlite transcript_events, request store (sender ids).
 Usage: python3 count_people.py <out_dir> [--draw validation_draw.json] [--wp1-filter filter_counts.json]"""
 import json, glob, collections, subprocess, os, re, sys, sqlite3, hashlib, datetime, argparse
@@ -13,12 +13,14 @@ H = re.compile(r"\[message_id=(\d+) user_id=(\d+) sender_is_bot=(true|false)")
 def text_of(c):
     return c if isinstance(c, str) else "".join(x.get("text", "") for x in (c or []) if isinstance(x, dict))
 
+REQS = []
 def sources():
     src = {}
     for s in ("completed", "late_pending", "quarantine"):
         for f in glob.glob(f"{IC}/{s}/*.json"):
-            try: x = json.load(open(f)).get("source") or {}
+            try: d0 = json.load(open(f)); x = d0.get("source") or {}
             except Exception: continue
+            if x.get("message_id"): REQS.append((int(x["chat_id"]), int(x["message_id"]), d0.get("prompt", "")))
             if x.get("message_id"): src[(int(x["chat_id"]), int(x["message_id"]))] = {"user_id": x.get("user_id"), "sender_is_bot": None}
     return src
 
@@ -60,6 +62,8 @@ def main():
             if b == "true": bots.add(int(uid))
         turns.append(t)
     bots = frozenset(bots)
+    src = R.attribute_sources(src, bots); RIDX = R.request_index(REQS, src, bots)
+    known = {k for k, v in src.items() if v["user_id"]}
     # 1) frozen 1,440
     fz, seen = [], set()
     for f in sorted(glob.glob(f"{E}/s-*/messages.jsonl")):
@@ -68,8 +72,8 @@ def main():
             r = json.loads(l)
             lines = subprocess.run(["zstd", "-dc", os.path.join(S, r["session_file"])], capture_output=True).stdout.decode("utf-8", "replace").splitlines()
             t = text_of(json.loads(lines[r["line"]])["message"]["content"])
-            fz.append(dict(stretch=st, i=r["i"], record_id=r["record_id"], cls=R.classify_v2(t, src, bots, seen),
-                           person_msgs=[[c, m] for c, m, u in R.person_lines(t, src, bots)],
+            fz.append(dict(stretch=st, i=r["i"], record_id=r["record_id"], cls=R.classify_v3(t, src, bots, seen, RIDX),
+                           person_msgs=[[c, m] for c, m, u in R.person_lines_v3(t, src, bots, RIDX)],
                            sha16_current=hashlib.sha256(R.current_message(t).encode()).hexdigest()[:16]))
     json.dump(fz, open(f"{o.out}/frozen_1440_classes.json", "w"), indent=0)
     key = {(x["stretch"], x["i"]): x["cls"] for x in fz}
@@ -86,10 +90,13 @@ def main():
     # 3) all turns, archive + sqlite; dedup person messages by (chat,msg), dated by first appearance
     seen2, first, cls = set(), {}, collections.Counter()
     for srcname, a, b, ts, t in turns:
-        k = R.classify_v2(t, src, bots, seen2); cls[(srcname, k)] += 1
-        for c, m, u in R.person_lines(t, src, bots):
+        k = R.classify_v3(t, src, bots, seen2, RIDX); cls[(srcname, k)] += 1
+        for c, m, u in R.person_lines_v3(t, src, bots, RIDX):
             if (c, m) not in first or ts < first[(c, m)][0]: first[(c, m)] = (ts, srcname, u)
-    users = sorted({v["user_id"] for v in src.values() if v["user_id"]}, key=lambda u: min(m for (c, m), v in src.items() if v["user_id"] == u))
+    # person numbers by first appearance in the transcripts (stable, date-ordered); senders never found go last
+    fs = {}
+    for (c, m), (ts, s_, u) in first.items(): fs[u] = min(fs.get(u, ts), ts)
+    users = sorted({v["user_id"] for v in src.values() if v["user_id"]}, key=lambda u: (fs.get(u, "9999"), u))
     pnum = {u: f"person {i + 1}" for i, u in enumerate(users)}
     chats = {c: f"chat {chr(65 + i)} ({'group' if c < 0 else 'direct'})" for i, c in enumerate(sorted({c for c, m in src}))}
     per_day = collections.Counter((ts[:10], s, chats.get(c, "chat ?"), pnum.get(u, "person ?")) for (c, m), (ts, s, u) in first.items())
@@ -99,7 +106,7 @@ def main():
     summ["frozen_stretch_people"] = sorted({tuple(pm) for x in fz for pm in x["person_msgs"]}).__len__()
     summ["request_store"] = dict(requests_with_source=len(src), with_person_sender=len(known), found_in_transcripts=len(known & set(first)),
                                  not_found=dict(collections.Counter(f"{pnum[src[k]['user_id']]}, {chats[k[0]]}" for k in known - set(first))))
-    summ["bot_ids_n"] = len(bots); summ["read_problems"] = dict(bad); summ["rule"] = "people_rule.classify_v2"
+    summ["bot_ids_n"] = len(bots); summ["read_problems"] = dict(bad); summ["rule"] = "people_rule.classify_v3"
     json.dump(summ, open(f"{o.out}/counts.json", "w"), indent=1); print(json.dumps(summ, indent=1))
 
 if __name__ == "__main__": main()
