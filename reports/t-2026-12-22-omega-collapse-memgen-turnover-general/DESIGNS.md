@@ -86,3 +86,15 @@ Each replay loads the frozen checkout of its own commit (WMTM_PATH in rep.sh).
 Recency min 0.9979, used 13 of 26 (0.500, exactly the mark), held at t1 20 of 26, recalled 15 of 26. Max STI 101.0.
 The 13 missed cases: 5 not held at t1, 6 held but not shown at t1, 2 held but not shown at t2.
 R_s0 and R_s1 pooled: used 25 of 48 (0.521); the mark needs 24. The recency window alone: 0 of 48.
+
+## Full runs: D10 (6458a6b) on D2g_s0 and D2g_s1
+D2g_s0: recency min 0.9976, used 17 of 26 (0.654), held at t1 22 of 26. Misses: 4 not held at t1, 5 held but not shown at t1.
+D2g_s1: recency min 0.9963, used 15 of 36 (0.417, below 0.50 on its own), held at t1 28 of 36.
+Misses: 8 not held at t1, 12 held but not shown at t1, 1 held but not shown at t2.
+D2g pooled: used 32 of 62 (0.516); the mark needs 31. All four dev6 runs: 57 of 110 (0.518).
+
+## D0 (6d984f7, flag on) so far
+R_s0: recency min 0.8503, used 0 of 22. R_s1: recency min 0.814, used 0 of 26. D2g runs not finished.
+
+## Flag-off check
+6458a6b with the flag off is identical to 6d984f7 with the flag off on the full R_s0. Other transcripts not compared.
