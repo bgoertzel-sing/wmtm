@@ -92,3 +92,58 @@ def classify_v2(text, sources=None, bot_ids=BOT_IDS_DEFAULT, seen=None):
         return "person" if new else "person_repeat"
     k = classify(text, sources, bot_ids)
     return "unresolved" if k == "person" else k   # v1 person without a v2 line cannot happen; guard anyway
+
+
+# ---------------------------------------------------------------------------
+# v3 (12-23 13:08). Reason: v2 undercounts. Before cite markers began
+# (first on 2026-10-29), a person's message arrived as an uncited line,
+# "Step <ts>: [<channel>] <body>". 43 unique uncited bodies exist in the
+# archive, and 42 of them match a request-store prompt from a direct chat.
+# v3 also attributes direct-chat requests: in a Telegram direct chat,
+# chat_id == the sender's user id. Still default-deny: a direct chat counts
+# only if its id is already a known non-bot sender id. An uncited line counts
+# only if its body (normalised, first 120 chars, >= 15 chars) is found in an
+# attributable request's prompt. Hive lines and bracketed lines are never matched.
+ULINE = re.compile(r"(?m)^(?:User:\s*)?(?:\[reply to your message \d+\]\s*)?Step [\d\-]+ [\d:]+:\s*\[([\w\-]+)\]\s+(?!\(cite as telegram)(?!\[)(.+)$")
+
+def _norm(s): return re.sub(r"\s+", " ", s or "").strip()
+
+def attribute_sources(sources, bot_ids=BOT_IDS_DEFAULT):
+    """Copy of sources in which direct-chat entries without a user_id get user_id = chat_id when that id is a known non-bot sender."""
+    human = {v.get("user_id") for v in sources.values() if v.get("user_id") and v.get("sender_is_bot") is not True} - set(bot_ids)
+    out = {}
+    for (c, m), v in sources.items():
+        v = dict(v)
+        if not v.get("user_id") and c > 0 and c in human: v["user_id"] = c
+        out[(c, m)] = v
+    return out
+
+def request_index(requests, sources, bot_ids=BOT_IDS_DEFAULT):
+    """requests: iterable of (chat, msg, prompt). Returns [(prompt_tail_norm, chat, msg, user_id)] for person-attributable requests."""
+    idx = []
+    for c, m, p in requests:
+        v = sources.get((c, m)) or {}
+        u = v.get("user_id")
+        if u and v.get("sender_is_bot") is not True and u not in bot_ids:
+            idx.append((_norm((p or "")[-3000:]), c, m, u))
+    return idx
+
+def person_lines_v3(text, sources=None, bot_ids=BOT_IDS_DEFAULT, rindex=()):
+    out = person_lines(text, sources, bot_ids)
+    t = OTHER.sub("", text or "")
+    for ch, body in ULINE.findall(t):
+        if ch == "hive": continue
+        k = _norm(body)[:120]
+        if len(k) < 15: continue
+        for tail, c, m, u in rindex:
+            if k in tail: out.append((c, m, u)); break
+    return out
+
+def classify_v3(text, sources=None, bot_ids=BOT_IDS_DEFAULT, seen=None, rindex=()):
+    pl = person_lines_v3(text, sources, bot_ids, rindex)
+    if pl:
+        new = [p for p in pl if seen is None or (p[0], p[1]) not in seen]
+        if seen is not None: seen.update((p[0], p[1]) for p in pl)
+        return "person" if new else "person_repeat"
+    k = classify(text, sources, bot_ids)
+    return "unresolved" if k == "person" else k
