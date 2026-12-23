@@ -230,3 +230,14 @@ Rule: a new message's display relevance is its keyword match with the current me
 Why general: it removes a constant whose weight depends on message length. No new constant.
 Not expected to raise (b): items in their recall stay are ordered separately (R6). D10 = D9 + this. If its scores are
 equal to or better than D9's, the simpler rule (D10) is kept; if they are worse, D9 stays and the 1.0 is reported.
+
+## Update to the list of numbers, at D10 (6458a6b)
+The 1.0 for new messages is gone. The flag's own numbers are now wm_turnover_share 0.5 and wm_turnover_show_share 0.5.
+recall_relevance_floor 0.1, checked offline on the 55 planted pairs of the four dev6 runs (keyword cosine of the planted
+item with the best sentence of the question message):
+| planted items | characters | lowest cosine | median | at or below 0.1 |
+|---|---|---|---|---|
+| shorter half (27) | 655-2153 | 0.079 | 0.197 | 1 |
+| longer half (28) | 2187-2589 | 0.089 | 0.175 | 1 |
+So the floor cuts 2 of 55 from the keyword ranking; the embedding ranking can still find them. These items show no
+clear effect of length, but dev6 has few short messages, so the floor stays an open point for the practice set.
