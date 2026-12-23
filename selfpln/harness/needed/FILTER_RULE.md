@@ -1,5 +1,7 @@
 # Real-user filter rule (t-2026-12-19-selfpln-needed-judge, Do 1)
 
+> **Correction 2026-12-23 (t-2026-12-23-selfpln-people-audit, branch hive/t-2026-12-23-selfpln-people-audit, rule selfpln/harness/people/people_rule.py classify_v2, counts results/people/counts.json).** This rule does not keep only real-user messages. Of the 1,108 messages it keeps, 1,085 are parser prompts, 17 are ingress requests, 4 are canary probes and 2 are copies of one note. None was written by a person. Superseded by the people-only rule. The figures below are left as written and are marked **[machine turns, see correction 2026-12-23]**.
+
 Fixed 2026-12-18 22:31 PT, before reading any message content. Written only from metadata (record keys, roles)
 and the known injection formats of iter.py / the hive channel / OpenClaw (from code, not from the frozen data).
 

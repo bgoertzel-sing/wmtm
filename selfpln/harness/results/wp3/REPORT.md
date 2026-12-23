@@ -1,5 +1,7 @@
 # WP3 Remembering (Experiment 2, document 6.2): report
 
+> **Correction 2026-12-23 (t-2026-12-23-selfpln-people-audit, branch hive/t-2026-12-23-selfpln-people-audit, rule selfpln/harness/people/people_rule.py classify_v2, counts results/people/counts.json).** The real rule-A baseline (41 pairs, 6 stretches) consists entirely of parser prompts. Without them, 0 pairs are left, so the real table gives no result. The synthetic results are unaffected. The figures below are left as written and are marked **[machine turns, see correction 2026-12-23]**.
+
 ## Summary
 The question was which rivals the library's remembering law holds up against, on log score, with intervals from
 resampling conversations. I ran 24 new synthetic conversations (seeds 201-224), pre-registered in 361dbbc before any
@@ -12,7 +14,7 @@ under the change" for context-rank-off (4 of 4 rows). The look-up policy (d) fin
 against 7.60 for "not in store" and 7.52 for "always", but the intervals overlap.
 
 Against 6.2: NOT PASSED, narrowly. The laws' 90% intervals hold 0.849 counted by conversation,
-just under the 0.85 line. The other two criteria pass. On the thin real rule-A baseline (6 stretches, 41 pairs) 6.2
+just under the 0.85 line. The other two criteria pass. On the thin real rule-A baseline (6 stretches, 41 pairs) **[machine turns, see correction 2026-12-23]** 6.2
 fails clearly: holds 0.764, and "still sure" is said 0.85 but
 observed 0.42 (2 stretches only). Still open: the real-memory table waits for the LLM-judge labels.
 
