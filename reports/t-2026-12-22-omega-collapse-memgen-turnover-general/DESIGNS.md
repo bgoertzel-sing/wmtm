@@ -71,7 +71,7 @@ Both pairs of read logs are byte-identical on R_s0, first 200 records (183 reads
 with 1a6cffc. Not tested: the other transcripts, or records after 200.
 
 ## First full run: D9 (328b01f) on R_s0
-Recency min 0.9997, used 12 of 22 (0.545), held at t1 18 of 22, recalled 17 of 22.
+Recency min 0.9997, used 12 of 22 (0.545), held at t1 and t2 18 of 22, recalled 17 of 22.
 The 10 missed cases: 4 not held at t1, 1 held but not shown at t1, 5 held but not shown at t2.
 This is one transcript, and the rules were picked on its first 200 records.
 The mark (0.50 pooled over a group) is passed here by one case only.
@@ -83,13 +83,13 @@ relevance 1.0 for a new message); on these two transcripts that line changed not
 Each replay loads the frozen checkout of its own commit (WMTM_PATH in rep.sh).
 
 ## Full run: D10 (6458a6b) on R_s1
-Recency min 0.9979, used 13 of 26 (0.500, exactly the mark), held at t1 20 of 26, recalled 15 of 26. Max STI 101.0.
+Recency min 0.9979, used 13 of 26 (0.500, exactly the mark), held at t1 and t2 20 of 26, recalled 15 of 26. Max STI 101.0.
 The 13 missed cases: 5 not held at t1, 6 held but not shown at t1, 2 held but not shown at t2.
 R_s0 and R_s1 pooled: used 25 of 48 (0.521); the mark needs 24. The recency window alone: 0 of 48.
 
 ## Full runs: D10 (6458a6b) on D2g_s0 and D2g_s1
-D2g_s0: recency min 0.9976, used 17 of 26 (0.654), held at t1 22 of 26. Misses: 4 not held at t1, 5 held but not shown at t1.
-D2g_s1: recency min 0.9963, used 15 of 36 (0.417, below 0.50 on its own), held at t1 28 of 36.
+D2g_s0: recency min 0.9976, used 17 of 26 (0.654), held at t1 and t2 22 of 26. Misses: 4 not held at t1, 5 held but not shown at t1.
+D2g_s1: recency min 0.9963, used 15 of 36 (0.417, below 0.50 on its own), held at t1 and t2 28 of 36.
 Misses: 8 not held at t1, 12 held but not shown at t1, 1 held but not shown at t2.
 D2g pooled: used 32 of 62 (0.516); the mark needs 31. All four dev6 runs: 57 of 110 (0.518).
 
@@ -100,26 +100,39 @@ R_s0: recency min 0.8503, used 0 of 22. R_s1: recency min 0.814, used 0 of 26. D
 6458a6b with the flag off is identical to 6d984f7 with the flag off on the full R_s0. Other transcripts not compared.
 
 ## Full run: D0 (6d984f7, flag on) on D2g_s0
-Recency min 0.8455, used 0 of 26, held at t1 5 of 26. Misses: 21 not held at t1, 5 held but not shown at t1.
+Recency min 0.8455, used 0 of 26, held at t1 and t2 5 of 26. Misses: 21 not held at t1, 5 held but not shown at t1.
 D0 over R_s0, R_s1 and D2g_s0: used 0 of 74. D2g_s1 not finished.
 
 ## Full run: D0 (6d984f7, flag on) on D2g_s1
-Recency min 0.6683, used 2 of 36, recalled 5 of 36, held at t1 5 of 36. Misses: 29 not held at t1, 1 lost by t2,
+Recency min 0.6683, used 2 of 36, recalled 5 of 36, held at t1 and t2 5 of 36. Misses: 29 not held at t1, 1 lost by t2,
 2 held but not shown at t1, 2 held but not shown at t2.
 D0 over all four dev6 runs: used 2 of 110 (D10: 57 of 110). D2g pooled: D0 2 of 62, D10 32 of 62.
 
 ## Full run: flag off (6d984f7) on R_s0
-Recency min 0.108, used 0 of 22, held at t1 2 of 22. Misses: 20 not held at t1, 2 held but not shown at t1.
+Recency min 0.108, used 0 of 22, held at t1 and t2 2 of 22. Misses: 20 not held at t1, 2 held but not shown at t1.
 
 ## Two replays side by side
 D10 on the full R_s0, run beside D0 on D2g_s1, is byte-identical to the same run done in the serial queue (read log and
 STI log). Checked on this one run.
 
 ## Full run: D11 (dc5236b) on R_s0
-Recency min 0.9997, used 13 of 22, recalled 16 of 22, held at t1 18 of 22 (D10: 12, 17 and 18 of 22).
+Recency min 0.9997, used 13 of 22, recalled 16 of 22, held at t1 and t2 18 of 22 (D10: 12, 17 and 18 of 22).
 Misses: 4 not held at t1, 2 held but not shown at t1, 3 held but not shown at t2.
 Logged only: dev6 scores of D11 do not choose between D10 and D11.
 
 ## Sensitivity: D10 with share 0.25 on R_s0
-Recency min 0.8074 (fails the 0.90 mark), used 13 of 22, recalled 13 of 22, held at t1 16 of 22.
+Recency min 0.8074 (fails the 0.90 mark), used 13 of 22, recalled 13 of 22, held at t1 and t2 16 of 22.
 Misses: 6 not held at t1, 3 held but not shown at t1.
+
+## Sensitivity: D10 with share 1.0 on R_s0
+Recency min 0.9552 (passes), used 0 of 22 (fails), recalled 0 of 22, held at t1 and t2 0 of 22.
+Misses: 21 not held at t1, 1 held but not shown at t1 (and gone by t2).
+
+## Full run: D11 (dc5236b) on R_s1
+Recency min 0.9979, used 7 of 26, recalled 16 of 26, held at t1 and t2 20 of 26 (D10: 13, 15 and 20 of 26).
+Misses: 5 not held at t1, 5 held but not shown at t1, 9 held but not shown at t2 (D10: 5, 6 and 2).
+R pooled: D11 20 of 48 (0.417, below the 0.50 mark), D10 25 of 48. Logged only, as for D11 on R_s0.
+
+## Wording correction
+The scorer's held count means held at t1 AND t2. Entries above first said "held at t1"; corrected, no number changed.
+The miss lists are from a separate diagnostic script and test t1 first, so the two counts can differ.
