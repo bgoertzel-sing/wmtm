@@ -99,3 +99,15 @@ R5 no longer fuses rankings, so "fused recall rank" is now the item's place in t
 recalled. Items in their stay are ordered by that place, ties by the latest recall. They get half of the shown lines,
 rounded down (7 of 15); lines one side can't fill go to the other. The 1/2 is a choice, like R2's: two jobs, no reason
 to favour one. It gets the same halve/double check.
+
+## Change to R1, R2 and recall: WMTM's own notes are not messages (D5; written before D5 was built or scored)
+Known when writing: pilot scores of D0, D1 and D2 on the first 200 records of R_s0 (4 planted cases). Recency 0.84-0.90
+for D0 and 1.00 for D1 and D2; recalled 0 of 4 for all three.
+Found by looking at the unmapped items of the D1 pilot: 20-22 of about 220 journal clusters per agent were not messages
+but notes WMTM wrote back itself. D1-D4 count them as new messages, so they take recall slots and protected places.
+Rule: a journal note that WMTM's writeback wrote is no message. R1 does not admit it as new and R2 does not count it.
+An enrichment note is also no recall candidate: it is a copy of an item whose own cluster is in the journal. A derived
+note holds something new and stays a candidate. The test is the header writeback.py gives its notes ("(MemoryCluster
+wmtm-enrich-" or "(MemoryCluster wmtm-derived-"), which says who wrote the note and nothing about topic, agents or data.
+No new constant. D5 = D4 + this. D1-D4 stay in the list with the scores they get.
+Also: R6's 1/2 becomes a setting (wm_turnover_show_share, default 0.5) so that it can be halved and doubled.
