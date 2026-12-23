@@ -239,6 +239,9 @@ class RecallCandidate:
     about_tags: list[str] = field(default_factory=list)
 
 
+_SENTENCE_END_RE = re.compile(r"(?<=[.!?])\s+|\n+")       # wm_turnover R7
+
+
 class RecallBridge:
     """Bridges LTM archive -> WMTM via keyword match + spreading activation."""
 
@@ -298,8 +301,6 @@ class RecallBridge:
         semantic_min_sim: float = 0.6,
         lti_weight: float = 0.0,
         lti_cap: float = 8.0,
-        exclude: frozenset = frozenset(),
-        include_held: bool = False,
     ) -> list[RecallCandidate]:
         """Recall items from LTM matching query_context, or linked to the active set (design s3.3, s8.1).
 
@@ -350,10 +351,8 @@ class RecallBridge:
             seeds = self.spread_seed_ids(spread_seeds, query_terms, store, request_id, **pk)
             own = {"exclude_seed_self": True}   # a keyword hit seeding the spread is not "connected" to itself
 
-        # wm_turnover: exclude (R5) and include_held (held items can be recalled again); defaults: active ids only
-        skip = exclude if include_held else active_ids | exclude
         for cluster in self._clusters:
-            if cluster.id in skip:
+            if cluster.id in active_ids:
                 continue
             score = self._score_cluster(cluster, query_terms, seeds, store, graph=True, **own, **own_lti)
             if score <= 0 or score <= floor:
@@ -368,20 +367,60 @@ class RecallBridge:
 
         candidates.sort(key=lambda c: c.score, reverse=True)
         if semantic:
-            fused = self._semantic_fuse(query_context, candidates, skip, floor, top_k, semantic_min_sim)
+            fused = self._semantic_fuse(query_context, candidates, active_ids, floor, top_k, semantic_min_sim)
             if fused is not None:
                 return fused
         return candidates[:top_k]
 
-    def recall_cues(self, cues: list[str], store: WMTMStore, top_k: int, **kw) -> list[RecallCandidate]:
-        """wm_turnover R5: recall for each cue; the results take turns (each cue's best, then each cue's second, ...),
-        so an item that one message names is not outvoted by items that match every message a little."""
-        ranked = [self.recall(q, store, top_k=top_k, **kw) for q in dict.fromkeys(cues) if q]
+    def recall_cues(self, cues: list[str], store: WMTMStore, top_k: int, floor: float = 0.0,
+                    exclude: frozenset = frozenset(), include_held: bool = False, semantic: bool = False,
+                    semantic_min_sim: float = 0.6) -> list[RecallCandidate]:
+        """wm_turnover R5 + R7: every cue ranks the clusters twice, by its best sentence (tf-idf cosine with the whole
+        cluster) and by embedding.  The rankings take turns: each cue's keyword best, each cue's embedding best, then
+        the seconds, ..., so an item one sentence names is not outvoted by items that match everything a little."""
+        cues = [q for q in dict.fromkeys(cues) if q]
+        skip = set(exclude) | (set() if include_held else {it.id for it in store.get_active_set()})
+        pool = [c for c in self._clusters if c.id not in skip]
+        if not cues or not pool:
+            return []
+        terms = [self._tokenize(c.event_note or c.text) for c in pool]
+        df: dict[str, int] = {}
+        for ts in terms:
+            for w in ts:
+                df[w] = df.get(w, 0) + 1
+        sq = {w: (math.log(len(pool) / n) + 1.0) ** 2 for w, n in df.items()}       # squared idf
+        weight = lambda ts: sum(sq.get(w, 0.0) for w in sorted(ts))      # sorted: same float sum in every process
+        norms = [math.sqrt(weight(ts)) for ts in terms]
+        by_kw = []
+        for cue in cues:
+            best = [0.0] * len(pool)
+            for sentence in _SENTENCE_END_RE.split(cue):
+                q = self._tokenize(sentence)
+                qn = math.sqrt(weight(q))
+                if qn == 0.0:
+                    continue
+                for k, ts in enumerate(terms):
+                    if norms[k] and not q.isdisjoint(ts):
+                        best[k] = max(best[k], weight(q & ts) / (qn * norms[k]))
+            order = sorted((k for k in range(len(pool)) if best[k] > floor), key=lambda k: -best[k])[:top_k]
+            by_kw.append([(pool[k].id, best[k]) for k in order])
+        by_sem = []
+        ranker = (self._semantic_ranker or _default_semantic_ranker()) if semantic else None
+        if ranker is not None:
+            try:
+                by_sem = [[(i, float(s)) for i, s in ranker(cue, pool) if s > semantic_min_sim and s > floor][:top_k]
+                          for cue in cues]
+            except Exception as e:  # noqa: BLE001 - any model failure degrades to keyword-only
+                _log_semantic_fallback(f"semantic ranker failed ({type(e).__name__}); keyword-only recall")
+                by_sem = []
+        ranked = by_kw + by_sem
         out: dict[str, RecallCandidate] = {}
         for r in range(max(map(len, ranked), default=0)):
             for lst in ranked:
-                if r < len(lst):
-                    out.setdefault(lst[r].cluster_id, lst[r])
+                if r < len(lst) and lst[r][0] not in out:
+                    cl = self._by_id[lst[r][0]]
+                    out[cl.id] = RecallCandidate(cluster_id=cl.id, content=cl.event_note or cl.text, score=lst[r][1],
+                                                 source_cluster=cl.id, about_tags=cl.about_tags)
         return list(out.values())[:top_k]
 
     def clusters_since(self, last_id: Optional[str]) -> list[LTMCluster]:

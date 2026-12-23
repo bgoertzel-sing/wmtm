@@ -148,3 +148,11 @@ Weak point: C was chosen from four rankers because it scored best here, and the 
 separate sentences made from one template. So the bench favours C and says nothing about other wordings, or about
 references spread over several sentences. The practice set is the first independent check.
 D7 = D6 + R7.
+
+## R7 as built (before D7 was scored)
+The bench finished after the table above was committed: on D2g_s1 (18 pairs) the planted item came first 1, 1, 13 and
+0 times for A, B, C and D.
+With the flag on, recall now uses only these two rankings. So these parts of the old ranking no longer act there:
+bigrams, evidence count, recency boost, spreading activation and the long-term-importance term. Not tested separately.
+Two existing numbers are reused: recall_relevance_floor (0.1) now cuts a cosine instead of a keyword sum, and an
+embedding match always needs semantic_min_sim (0.6); before, a keyword match was let in below it.

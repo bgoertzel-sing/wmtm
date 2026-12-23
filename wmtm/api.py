@@ -356,11 +356,16 @@ class WMTM:
                     # out of recall (R1 admits them), and so are the held newest ones (R2 protects them).
                     new = rb.clusters_since(orch.wm_turnover_last)
                     fresh = new[:per_turn]
-                    ranked = rb.recall_cues([user_msg] + [cl.event_note or cl.text for cl in fresh], store, top_k,
+                    cues = [cl.event_note or cl.text for cl in fresh]
+                    # The current message comes first; its journal line "<speaker>: <message>" is the same cue.
+                    flat = lambda x: "".join(x.replace("\\", "").split())
+                    same = next((q for q in cues if flat(q).endswith(flat(user_msg))), None)
+                    cues = [same or user_msg] + [q for q in cues if q is not same]
+                    ranked = rb.recall_cues(cues, store, top_k,
                                             floor=_recall_floor(pcfg), include_held=True,
                                             exclude=(rb.enrichment_ids() | {cl.id for cl in fresh}
                                                      | {i for i in newest if i in store}),
-                                            **skw) if top_k > 0 else []
+                                            **_recall_semantic_kw(pcfg)) if top_k > 0 else []
                     # Held and new items share the places the new messages leave, so at most budget stays start per turn.
                     places = top_k - sum(1 for cl in fresh if cl.id not in store and not (
                         skip_own and _ctx.is_operational_noise(cl.event_note or cl.text or "")))

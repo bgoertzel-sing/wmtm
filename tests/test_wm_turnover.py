@@ -476,7 +476,7 @@ def test_held_item_is_a_candidate_only_when_asked():
     rb = _bridge(3)
     st = WMTMStore(capacity=5)
     st.admit("ep-note-c1", "turn 1")
-    ids = lambda **k: {c.cluster_id for c in rb.recall("turn", st, top_k=5, **k)}
+    ids = lambda **k: {c.cluster_id for c in rb.recall_cues(["turn"], st, 5, **k)}
     assert "ep-note-c1" not in ids() and "ep-note-c1" in ids(include_held=True)
 
 
@@ -498,3 +498,42 @@ def test_held_item_named_by_a_new_message_gets_a_new_stay(tmp_path):
     m.context_for("what now?")
     assert old.id in o.store and old.id in o.wm_turnover_recalled
     assert len(o.wm_turnover_recalled) <= 5 - 2          # two new messages leave three of the five places
+
+
+# --- rule R7 ---
+
+def _notes(*notes, ranker=None):
+    from wmtm.recall_bridge import RecallBridge, LTMCluster
+    return RecallBridge([LTMCluster(id=f"n{i}", event_note=x) for i, x in enumerate(notes)], semantic_ranker=ranker)
+
+
+def test_r7_one_sentence_of_a_long_message_is_enough():
+    # n0 is named by one sentence; n1 shares more words with the message as a whole
+    rb = _notes("walrus sleeps in Tromso harbour", "budget plan report meeting agenda invoice travel hotel ticket")
+    cue = "The budget is late. The plan and report wait. Meeting agenda is open. Where does the walrus sleeps harbour?"
+    st = WMTMStore(capacity=5)
+    assert rb.recall_cues([cue], st, 2)[0].cluster_id == "n0"
+    assert rb.recall(cue, st, top_k=2)[0].cluster_id == "n1"        # the whole-message sum prefers the other one
+
+
+def test_r7_keyword_and_embedding_rankings_take_turns():
+    rb = _notes("walrus alpha", "walrus beta gamma", "comet", ranker=lambda q, pool: [("n2", 0.9), ("n0", 0.8), ("n1", 0.1)])
+    got = [c.cluster_id for c in rb.recall_cues(["walrus alpha"], WMTMStore(capacity=5), 3, semantic=True)]
+    assert got == ["n0", "n2", "n1"]
+
+
+def test_r7_ranker_failure_degrades_to_keywords():
+    def broken(q, pool):
+        raise RuntimeError("no model")
+    got = _notes("walrus", ranker=broken).recall_cues(["walrus"], WMTMStore(capacity=5), 3, semantic=True)
+    assert [c.cluster_id for c in got] == ["n0"]
+
+
+def test_r7_current_message_is_one_cue(tmp_path, monkeypatch):
+    from wmtm.journal import PettaJournal
+    from wmtm.recall_bridge import RecallBridge
+    m, seen, orig = _wm(tmp_path, PettaJournal(tmp_path / "j")), [], RecallBridge.recall_cues
+    monkeypatch.setattr(RecallBridge, "recall_cues", lambda self, cues, *a, **k: (seen.append(cues), orig(self, cues, *a, **k))[1])
+    _hear(m, 0); _hear(m, 1)
+    m.context_for("remark number1 about subject1")
+    assert [len(c) for c in seen] == [2] and "number1" in seen[0][0]
