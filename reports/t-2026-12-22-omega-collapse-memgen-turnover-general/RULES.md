@@ -194,3 +194,27 @@ of a match doesn't. No new constant.
 Weak points: F was picked as the best of four on these transcripts, and H beats it on two of the four runs. The bench
 uses keywords only and simplifies the replay. The planted questions share one template, which gives strong matches.
 D9 = D8 + this.
+
+## Numbers in the flag's code path at D9 (328b01f)
+Set by the flag's own code (all seven numbers of T2 listed above are gone from the flag-on path, except 1.0):
+| number | stands for | why it doesn't depend on topic, agent count or message length |
+|---|---|---|
+| wm_turnover_share 0.5 | part of capacity kept for the newest messages (R2); also bounds R1 and sets T (R3) | a choice: two jobs, equal parts; counted in messages. Halve/double check owed |
+| wm_turnover_show_share 0.5 | part of the shown lines for recalled items (R6) | the same choice for the lines. Halve/double check owed |
+| 1.0 | relevance recorded for a newly admitted message | not justified yet: it sits on the keyword-sum scale of the display ranking. To be reviewed |
+
+Derived, not chosen: T = (C - kept) // B = 3 turns with C = 60 and B = 10.
+Already in WMTM and used by the path:
+| number | stands for | note |
+|---|---|---|
+| capacity 60 (harness), recall_budget 10, context_max_items 15 | store, recall per turn, shown lines | capacities |
+| stimulus_max 10 | entry STI (R4), boost of the best match | attention scale |
+| recall_relevance_floor 0.1 | lowest match that counts | now cuts a cosine (R7). A long item has a lower cosine with one sentence, so this can depend on message length |
+| recall_semantic_min_sim 0.6 | lowest embedding match | tied to the embedding model |
+| embedding text cut 2000 characters, 50 best | input and output of the embedding ranking | DEPENDS ON MESSAGE LENGTH: 1394 of 2940 dev6 messages are longer, their ends are not embedded. The keyword ranking reads the whole text |
+| rent 0.5, STI decay 0.90, rescale limit 1000 | attention dynamics | per turn |
+| max_age 50 turns, min_utility 0.5 | age review | ignores R2 and R3; counts turns |
+| 6 h, 48 h, 7 days, 14 days; cleanup_grace 10 turns / 1800 s | wall-clock cleanup | ignores R2 and R3; the replays run on a counter clock, so these are NOT tested here |
+| total_chars 6000, item_chars 600, min_request_items 5, min_score 0.2, recent_focus 2, weights 0.7/0.3 | size and ranking of the shown block | an item line is cut to its share |
+One existing content test is also in the path: is_operational_noise, a fixed list of phrases. A message holding one is
+not admitted. The flag did not add it, but it does look at words.
