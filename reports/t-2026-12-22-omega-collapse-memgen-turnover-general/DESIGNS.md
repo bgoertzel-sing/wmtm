@@ -114,3 +114,12 @@ Recency min 0.108, used 0 of 22, held at t1 2 of 22. Misses: 20 not held at t1, 
 ## Two replays side by side
 D10 on the full R_s0, run beside D0 on D2g_s1, is byte-identical to the same run done in the serial queue (read log and
 STI log). Checked on this one run.
+
+## Full run: D11 (dc5236b) on R_s0
+Recency min 0.9997, used 13 of 22, recalled 16 of 22, held at t1 18 of 22 (D10: 12, 17 and 18 of 22).
+Misses: 4 not held at t1, 2 held but not shown at t1, 3 held but not shown at t2.
+Logged only: dev6 scores of D11 do not choose between D10 and D11.
+
+## Sensitivity: D10 with share 0.25 on R_s0
+Recency min 0.8074 (fails the 0.90 mark), used 13 of 22, recalled 13 of 22, held at t1 16 of 22.
+Misses: 6 not held at t1, 3 held but not shown at t1.
