@@ -45,3 +45,10 @@ any of the 60 scored reads. D9 and D10 gave identical read logs here. Max STI wa
 D10's read logs are identical to D9's on both pilots (R_s0 first 200 records, 183 reads; P5, 100 reads). By the rule
 set before D10 was built, the simpler D10 is kept unless a full run shows it worse. The two are compared in full on
 R_s0 only; D9's other full runs were dropped to save machine time.
+
+## Speed-up: is the output unchanged? (open)
+With the flag on, 13c9cb7 embeds one text per call and shares vectors between agents; 1a6cffc also shares query vectors.
+Flag off keeps the old path. A vector can depend on the batch it was computed in: in a 24-text test the difference was
+up to 2.1e-7. So the output may differ from the old path, and it has not been compared yet. All designs from D2 on
+include 13c9cb7; D6 to D10 also include 1a6cffc. Two pairs of read logs will be compared byte by byte on R_s0, first
+200 records: 278771f with 13c9cb7, and 18073ca with 1a6cffc.
