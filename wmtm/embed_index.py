@@ -21,6 +21,10 @@ _DEFAULT_CACHE = Path(__file__).resolve().parent.parent / "memory" / "_wmtm_embe
 
 _model = None
 _model_failed = False
+# wm_turnover on (set per turn by api.py): encode one text per call, so a vector depends on its text only and not on
+# the batch it came in, and share vectors by text hash between the indexes of one process.  Off: unchanged path.
+share_vectors = False
+_shared: dict = {}
 
 
 def _get_model():
@@ -79,6 +83,14 @@ class EmbedIndex:
             m = _get_model()
             if m is None:
                 return False
+            if share_vectors:
+                for k, t in missing.items():
+                    if k not in _shared:
+                        _shared[k] = m.encode([t[:2000]], batch_size=1, normalize_embeddings=True,
+                                              show_progress_bar=False)[0].astype("float32")
+                    self._vecs[k] = _shared[k]
+                self._dirty = True
+                return True
             ks = list(missing)
             vs = m.encode([missing[k][:2000] for k in ks], batch_size=batch_size,
                           normalize_embeddings=True, show_progress_bar=False)

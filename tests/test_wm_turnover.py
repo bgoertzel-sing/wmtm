@@ -302,3 +302,28 @@ def test_r4_entry_sti_ignores_residents(tmp_path, monkeypatch):
     monkeypatch.setattr(WMTMStore, "admit", spy)
     _hear(m, 0); m.context_for("what now?")
     assert seen and set(seen) == {float(rc.resolve(tmp_path)["stimulus_max"])}
+
+
+# --- embedding speed-up (flag on only) ---
+
+class _CountingModel:
+    def __init__(self):
+        self.batches = []
+
+    def encode(self, texts, **kw):
+        import numpy as np
+        self.batches.append(len(texts))
+        return np.array([[float(len(t)), 1.0] for t in texts])
+
+
+@pytest.mark.parametrize("share,batches", [(False, [3, 3]), (True, [1, 1, 1])])
+def test_embedding_vectors_shared_between_indexes_only_with_flag(tmp_path, monkeypatch, share, batches):
+    from wmtm import embed_index as ei
+    model = _CountingModel()
+    monkeypatch.setattr(ei, "_get_model", lambda: model)
+    monkeypatch.setattr(ei, "share_vectors", share)
+    monkeypatch.setattr(ei, "_shared", {})
+    a, b = ei.EmbedIndex(tmp_path / "a.npz"), ei.EmbedIndex(tmp_path / "b.npz")
+    assert a.ensure(["x", "yy", "zzz"]) and b.ensure(["x", "yy", "zzz"])
+    assert model.batches == batches
+    assert [v.tolist() for v in a._vecs.values()] == [v.tolist() for v in b._vecs.values()]

@@ -339,6 +339,9 @@ class WMTM:
                         v = _ctx.recall_spread_pct(pcfg, f)
                         if v > 0:
                             skw[k] = v
+                if pcfg.get("recall_semantic"):
+                    from . import embed_index as _ei
+                    _ei.share_vectors = bool(pcfg.get("wm_turnover"))
                 skw.update(_recall_semantic_kw(pcfg))     # M-09: {} with recall_semantic off (the default)
                 skw.update(_recall_lti_kw(pcfg))          # M-06: {} with recall_lti_weight 0 (the default)
                 candidates = rb.recall(user_msg, store, top_k=top_k, floor=_recall_floor(pcfg), **skw) if top_k > 0 else []
