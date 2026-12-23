@@ -218,3 +218,15 @@ Already in WMTM and used by the path:
 | total_chars 6000, item_chars 600, min_request_items 5, min_score 0.2, recent_focus 2, weights 0.7/0.3 | size and ranking of the shown block | an item line is cut to its share |
 One existing content test is also in the path: is_operational_noise, a fixed list of phrases. A message holding one is
 not admitted. The flag did not add it, but it does look at words.
+
+## Change to R1: a new message gets no made-up relevance (D10; written before D10 was built or scored)
+Known when writing: the D9 pilot (R_s0, first 200 records): 4 of 4 used, recency 1.00. No full run and no 5-agent run
+had been read.
+Reason, from the code: on admission a new message is recorded with a recall score of 1.0. The display ranking takes the
+larger of that and the message's keyword sum with the current message, then divides by the top score. So the 1.0 acts
+only when the keyword sum is below 1, mostly when no word matches, and it weighs more when the sums are small, as with
+short messages.
+Rule: a new message's display relevance is its keyword match with the current message and nothing else.
+Why general: it removes a constant whose weight depends on message length. No new constant.
+Not expected to raise (b): items in their recall stay are ordered separately (R6). D10 = D9 + this. If its scores are
+equal to or better than D9's, the simpler rule (D10) is kept; if they are worse, D9 stays and the 1.0 is reported.
