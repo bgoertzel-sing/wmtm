@@ -28,3 +28,15 @@ Too few cases to judge recall, and the rules from D5 on were shaped by looking a
 ## Not measured in part A
 Recall with 2 or 5 agents, or with short messages: the 5-agent pilot transcript (140 records) is too short for planted
 cases, so it gives recency only.
+
+## 5-agent pilot transcript P5 (140 records, median message 866 characters): recency only
+The mark for (a) is 0.90 for every agent. "Newest 30 not held" is the most of the newest 30 heard messages missing at
+any of the 60 scored reads. D9 and D10 gave identical read logs here. Max STI was recorded for D9 and D10 only.
+
+| design | commit | recency, lowest agent | newest 30 not held | max STI | valid |
+|---|---|---|---|---|---|
+| D0 | 6d984f7 | 0.71 | 18 | not recorded | True |
+| D5 | 18073ca | 0.99 | 3 | not recorded | True |
+| D8 | cc884cd | 1.00 | 0 | not recorded | True |
+| D9 | 328b01f | 1.00 | 0 | 64.2 | True |
+| D10 | 6458a6b | 1.00 | 0 | 64.2 | True |
