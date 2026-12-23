@@ -327,3 +327,38 @@ def test_embedding_vectors_shared_between_indexes_only_with_flag(tmp_path, monke
     assert a.ensure(["x", "yy", "zzz"]) and b.ensure(["x", "yy", "zzz"])
     assert model.batches == batches
     assert [v.tolist() for v in a._vecs.values()] == [v.tolist() for v in b._vecs.values()]
+
+
+# --- rule R3 ---
+
+def test_r3_stay_window_and_dropped_items():
+    from wmtm.orchestrator import WMTMOrchestrator
+    s = WMTMStore(capacity=5)
+    for k in ("now", "old", "future"):
+        s.admit(k, k)
+    o = WMTMOrchestrator(s, use_pln=False)
+    o._cycle = 10
+    o.wm_turnover_recalled = {"now": 8, "old": 7, "gone": 10, "future": 11}
+    assert set(o.wm_turnover_stays(3)) == {"now"}
+    assert o.wm_turnover_stays(0) == {}
+
+
+def test_r3_recalled_item_is_held_for_its_stay(tmp_path):
+    # capacity 20, share 0.5, budget 5 -> T = 2 turns; the other residents all have far higher STI
+    from wmtm.journal import PettaJournal
+    m = _wm(tmp_path, PettaJournal(tmp_path / "j"), recall_budget=5)
+    for i in range(40):
+        _hear(m, i)
+    m._ensure_store_ready()
+    o = m.orchestrator
+    for j in range(20):
+        o.store.admit(f"res{j}", f"resident {j}", source_type="recalled", initial_sti=400.0)
+    m._ensure_journal_ready()
+    o.wm_turnover_last = m._journal_clusters[-1].id           # nothing new: every slot is recall's
+    m.context_for("remark number3 about subject3")
+    stay = dict(o.wm_turnover_recalled)
+    assert stay and all(k in o.store for k in stay)
+    for i in range(40, 45):
+        _hear(m, i)
+    m.context_for("something else entirely")
+    assert all(k in o.store for k in stay)

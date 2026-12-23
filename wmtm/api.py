@@ -351,7 +351,12 @@ class WMTM:
                     # Rules R1, R2, R4: reports/t-2026-12-22-omega-collapse-memgen-turnover-general/RULES.md
                     # R2: the newest share of capacity, counted in messages, is no capacity victim and pays no rent.
                     share = min(1.0, max(0.0, float(_ctx.setting(pcfg, "wm_turnover_share"))))
-                    store.turnover_protected = rb.newest_ids(int(store.capacity * share))
+                    kept = int(store.capacity * share)
+                    # R3: a recalled older item stays T turns, the longest stay the rest of the store can promise to
+                    # every recalled item (at most budget of them arrive per turn).
+                    per_turn = budget or _ctx.RECALL_TOP_K_UNBUDGETED
+                    stay = orch.wm_turnover_stays((store.capacity - kept) // per_turn)
+                    store.turnover_protected = rb.newest_ids(kept) | set(stay)
                     # R1: admit what was journalled since this agent's last turn, newest first, before recall.
                     new = rb.clusters_since(orch.wm_turnover_last)
                     if rb._clusters:
@@ -393,6 +398,10 @@ class WMTM:
                         if protect:
                             it.mark_recalled(orch.cycle_count)
                         recall_scores[c.cluster_id] = c.score
+                        if pcfg.get("wm_turnover"):      # R3
+                            orch.wm_turnover_recalled[c.cluster_id] = orch.cycle_count
+                            if (store.capacity - kept) // per_turn > 0:
+                                store.turnover_protected.add(c.cluster_id)
                         admitted_snippets.append(c.content)
                 if orch.utility.cfg is not None:      # M-02: recalled for this request = relevant this tick
                     for iid in recall_scores:

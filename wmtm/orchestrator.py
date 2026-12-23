@@ -91,6 +91,7 @@ class WMTMOrchestrator:
         self.context_rel = None            # Track P: relevance of items to the last real request (context.request_relevance)
         self._recall_used = [-1, 0]        # design s8.3: [cycle, new recalled items admitted in that cycle]
         self.wm_turnover_last: Optional[str] = None     # wm_turnover R1: newest cluster seen at the last turn
+        self.wm_turnover_recalled: dict = {}            # wm_turnover R3: item id -> cycle of its recall
         self._wb_cfg = None                # M-03 (ii) / M-11: eviction_writeback thresholds (None = switch off)
         self._wb_restored = False          # writeback-once: the restored snapshot had a "writeback" key (keep writing it)
 
@@ -128,6 +129,8 @@ class WMTMOrchestrator:
             snap["recall_used"] = list(self._recall_used)       # design s8.3: this cycle's recall budget use (absent if none)
         if self.wm_turnover_last is not None:
             snap["wm_turnover_last"] = self.wm_turnover_last    # wm_turnover R1: journal position (absent with the flag off)
+        if self.wm_turnover_recalled:
+            snap["wm_turnover_recalled"] = dict(self.wm_turnover_recalled)    # wm_turnover R3 (absent with the flag off)
         if self._wb_cfg is None and not self.writeback.at_eviction:   # M-03 switch off: writeback-once as on main
             self.writeback.prune(self.store._items)             # writeback-once: only resident ids (bounded by capacity)
         if self.writeback._written_back or self._wb_restored or self._wb_cfg is not None:
@@ -177,6 +180,8 @@ class WMTMOrchestrator:
             self._agenda_state = None
         if isinstance(snapshot.get("wm_turnover_last"), str):
             self.wm_turnover_last = snapshot["wm_turnover_last"]
+        if isinstance(snapshot.get("wm_turnover_recalled"), dict):
+            self.wm_turnover_recalled = {str(k): int(v) for k, v in snapshot["wm_turnover_recalled"].items()}
         ru = snapshot.get("recall_used")
         if isinstance(ru, (list, tuple)) and len(ru) == 2:
             try:
@@ -197,6 +202,12 @@ class WMTMOrchestrator:
             return None
         used = self._recall_used[1] if self._recall_used[0] == self._cycle else 0
         return max(0, int(budget) - used)
+
+    def wm_turnover_stays(self, turns: int) -> dict:
+        """wm_turnover R3: items recalled within the last `turns` cycles and still held (older entries are dropped)."""
+        self.wm_turnover_recalled = {k: c for k, c in self.wm_turnover_recalled.items()
+                                     if k in self.store and 0 <= self._cycle - c < turns}
+        return self.wm_turnover_recalled
 
     def take_recall_slot(self, budget) -> bool:
         """Count one new recalled item against this cycle's budget; False (nothing counted) when it is spent."""
