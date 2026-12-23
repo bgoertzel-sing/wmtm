@@ -136,3 +136,12 @@ R pooled: D11 20 of 48 (0.417, below the 0.50 mark), D10 25 of 48. Logged only, 
 ## Wording correction
 The scorer's held count means held at t1 AND t2. Entries above first said "held at t1"; corrected, no number changed.
 The miss lists are from a separate diagnostic script and test t1 first, so the two counts can differ.
+
+## Sensitivity: D10 with show share 0.25 on R_s0
+Recency min 0.9997 (passes), used 11 of 22 (0.500, exactly the mark), recalled 16 of 22, held at t1 and t2 18 of 22.
+Misses: 4 not held at t1, 2 held but not shown at t1, 5 held but not shown at t2.
+
+## Full run: D11 (dc5236b) on D2g_s0
+Recency min 0.9976, used 13 of 26 (0.500), recalled 22 of 26, held at t1 and t2 22 of 26 (D10: 17, 17 and 22 of 26).
+Misses: 4 not held at t1, 9 held but not shown at t2 (D10: 4 not held at t1, 5 held but not shown at t1).
+Logged only, as for D11 on the R runs.
