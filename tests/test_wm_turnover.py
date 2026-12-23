@@ -540,3 +540,23 @@ def test_r7_current_message_is_one_cue(tmp_path, monkeypatch):
     _hear(m, 0); _hear(m, 1)
     m.context_for("remark number1 about subject1")
     assert [len(c) for c in seen] == [2] and "number1" in seen[0][0]
+
+
+# --- R6 order: strength of match (D9) ---
+
+def test_r6_order_is_match_strength_and_the_two_kinds_take_turns():
+    from wmtm.orchestrator import WMTMOrchestrator
+    s = WMTMStore(capacity=9)
+    for k in ("k_weak", "k_strong", "k_tie_old", "k_tie_new", "e_weak", "e_strong"):
+        s.admit(k, k)
+    o = WMTMOrchestrator(s, use_pln=False)
+    o.wm_turnover_recalled = {"k_weak": [5, 0, 0.2, False], "k_strong": [4, 6, 0.9, False], "gone": [5, 0, 1.0, False],
+                              "k_tie_old": [3, 0, 0.5, False], "k_tie_new": [5, 9, 0.5, False],
+                              "e_weak": [5, 0, 0.7, True], "e_strong": [5, 3, 0.8, True]}
+    assert o.wm_turnover_order() == ["k_strong", "e_strong", "k_tie_new", "e_weak", "k_tie_old", "k_weak"]
+
+
+def test_r6_candidates_say_which_ranking_found_them():
+    rb = _notes("walrus alpha", "comet", ranker=lambda q, pool: [("n1", 0.9), ("n0", 0.8)])
+    got = rb.recall_cues(["walrus alpha"], WMTMStore(capacity=5), 3, semantic=True)
+    assert [(c.cluster_id, c.by_embedding) for c in got] == [("n0", False), ("n1", True)]

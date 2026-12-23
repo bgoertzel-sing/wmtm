@@ -91,7 +91,7 @@ class WMTMOrchestrator:
         self.context_rel = None            # Track P: relevance of items to the last real request (context.request_relevance)
         self._recall_used = [-1, 0]        # design s8.3: [cycle, new recalled items admitted in that cycle]
         self.wm_turnover_last: Optional[str] = None     # wm_turnover R1: newest cluster seen at the last turn
-        self.wm_turnover_recalled: dict = {}            # wm_turnover R3: item id -> [cycle of its recall, rank in it]
+        self.wm_turnover_recalled: dict = {}            # wm_turnover R3: item id -> [cycle of its recall, rank in it, score, by embedding]
         self._wb_cfg = None                # M-03 (ii) / M-11: eviction_writeback thresholds (None = switch off)
         self._wb_restored = False          # writeback-once: the restored snapshot had a "writeback" key (keep writing it)
 
@@ -181,7 +181,8 @@ class WMTMOrchestrator:
         if isinstance(snapshot.get("wm_turnover_last"), str):
             self.wm_turnover_last = snapshot["wm_turnover_last"]
         if isinstance(snapshot.get("wm_turnover_recalled"), dict):
-            self.wm_turnover_recalled = {str(k): [int(v[0]), int(v[1])] for k, v in snapshot["wm_turnover_recalled"].items()}
+            self.wm_turnover_recalled = {str(k): [int(v[0]), int(v[1]), float(v[2]), bool(v[3])]
+                                         for k, v in snapshot["wm_turnover_recalled"].items()}
         ru = snapshot.get("recall_used")
         if isinstance(ru, (list, tuple)) and len(ru) == 2:
             try:
@@ -208,6 +209,15 @@ class WMTMOrchestrator:
         self.wm_turnover_recalled = {k: v for k, v in self.wm_turnover_recalled.items()
                                      if k in self.store and 0 <= self._cycle - v[0] < turns}
         return self.wm_turnover_recalled
+
+    def wm_turnover_order(self) -> list:
+        """wm_turnover R6: held recalled items, strongest match first, ties by the latest recall.  Keyword and embedding
+        cosines are different scales: each kind has its own order and the two take turns, keyword first."""
+        from itertools import zip_longest
+        rec = self.wm_turnover_recalled
+        kinds = [sorted((i for i in rec if i in self.store and rec[i][3] is kind), key=lambda i: (-rec[i][2], -rec[i][0]))
+                 for kind in (False, True)]
+        return [i for pair in zip_longest(*kinds) for i in pair if i is not None]
 
     def take_recall_slot(self, budget) -> bool:
         """Count one new recalled item against this cycle's budget; False (nothing counted) when it is spent."""

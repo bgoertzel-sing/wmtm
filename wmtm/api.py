@@ -387,7 +387,7 @@ class WMTM:
                     turns = (store.capacity - kept) // per_turn
                     for n, c in enumerate(candidates):
                         if c.cluster_id in store:
-                            orch.wm_turnover_recalled[c.cluster_id] = [orch.cycle_count, n]
+                            orch.wm_turnover_recalled[c.cluster_id] = [orch.cycle_count, n, c.score, c.by_embedding]
                             recall_scores[c.cluster_id] = c.score
                             if protect:
                                 store.get(c.cluster_id).mark_recalled(orch.cycle_count)
@@ -430,7 +430,8 @@ class WMTM:
                             it.mark_recalled(orch.cycle_count)
                         recall_scores[c.cluster_id] = c.score
                         if pcfg.get("wm_turnover"):      # R3
-                            orch.wm_turnover_recalled[c.cluster_id] = [orch.cycle_count, candidates.index(c)]
+                            orch.wm_turnover_recalled[c.cluster_id] = [orch.cycle_count, candidates.index(c),
+                                                                         c.score, c.by_embedding]
                             if turns > 0:
                                 store.turnover_protected.add(c.cluster_id)
                         admitted_snippets.append(c.content)
@@ -481,10 +482,8 @@ class WMTM:
             if recalled_now and _ctx.setting(pcfg, "context_rank"):
                 orch.context_rel = _ctx.request_relevance(store, self._recall_bridge, user_msg, recall_scores,
                                                           stim_scores, orch.cycle_count)
-                if pcfg.get("wm_turnover"):     # R6: items in their R3 stay, best recall rank first, then latest recall
-                    rec = orch.wm_turnover_recalled
-                    orch.context_rel["stay"] = sorted((i for i in rec if i in store and i in store.turnover_protected),
-                                                      key=lambda i: (rec[i][1], -rec[i][0]))
+                if pcfg.get("wm_turnover"):     # R6: items in their R3 stay, strongest match first
+                    orch.context_rel["stay"] = [i for i in orch.wm_turnover_order() if i in store.turnover_protected]
             t = lap("derives_cleanup_s", t)
             timing["elapsed_before_cycle_s"] = round(t - t_turn, 4)
 

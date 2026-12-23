@@ -237,6 +237,7 @@ class RecallCandidate:
     score: float
     source_cluster: str
     about_tags: list[str] = field(default_factory=list)
+    by_embedding: bool = False      # wm_turnover R6: score is an embedding cosine, not a keyword cosine
 
 
 _SENTENCE_END_RE = re.compile(r"(?<=[.!?])\s+|\n+")       # wm_turnover R7
@@ -416,11 +417,12 @@ class RecallBridge:
         ranked = by_kw + by_sem
         out: dict[str, RecallCandidate] = {}
         for r in range(max(map(len, ranked), default=0)):
-            for lst in ranked:
+            for n, lst in enumerate(ranked):
                 if r < len(lst) and lst[r][0] not in out:
                     cl = self._by_id[lst[r][0]]
                     out[cl.id] = RecallCandidate(cluster_id=cl.id, content=cl.event_note or cl.text, score=lst[r][1],
-                                                 source_cluster=cl.id, about_tags=cl.about_tags)
+                                                 source_cluster=cl.id, about_tags=cl.about_tags,
+                                                 by_embedding=n >= len(by_kw))
         return list(out.values())[:top_k]
 
     def clusters_since(self, last_id: Optional[str]) -> list[LTMCluster]:
