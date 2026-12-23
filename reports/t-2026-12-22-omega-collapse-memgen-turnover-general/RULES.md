@@ -111,3 +111,16 @@ note holds something new and stays a candidate. The test is the header writeback
 wmtm-enrich-" or "(MemoryCluster wmtm-derived-"), which says who wrote the note and nothing about topic, agents or data.
 No new constant. D5 = D4 + this. D1-D4 stay in the list with the scores they get.
 Also: R6's 1/2 becomes a setting (wm_turnover_show_share, default 0.5) so that it can be halved and doubled.
+
+## Change to R3 and R5: an old item that is already held can be recalled too (D6; written before D6 was built or scored)
+Known when writing: the D3 pilot (R_s0, first 200 records, 4 planted cases): recency 1.00, recalled 0 of 4. D4 and D5
+had no scores yet. In 2 of the 4 cases the item was held at the agent's read before the callback was heard and gone at
+the read that heard it. In 1 it was not held before and was not recalled. In 1 it was held but not shown.
+Reason, from the code: recall leaves out items that are already held, so a held item that a new message names gets no
+stay, and the same turn's admits can evict it. That is the likely cause of the 2 cases; the D6 pilot tests it.
+Rule: older held items compete in the recall ranking with the items that are not held. A held item that is chosen
+starts a new stay (R3) and gets its recall rank (R6). Held and newly recalled items together are cut to the places
+recall has this turn, so at most B stays start per turn and T still holds. The newest C/2 messages (R2) are left out of
+this ranking: they are protected already.
+Why general: whether an old item is needed doesn't depend on whether it happens to be held. No new constant.
+D6 = D5 + this.
