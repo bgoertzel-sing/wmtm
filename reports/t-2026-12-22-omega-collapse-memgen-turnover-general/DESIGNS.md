@@ -46,7 +46,7 @@ D10's read logs are identical to D9's on both pilots (R_s0 first 200 records, 18
 set before D10 was built, the simpler D10 is kept unless a full run shows it worse. The two are compared in full on
 R_s0 only; D9's other full runs were dropped to save machine time.
 
-## Speed-up: is the output unchanged? (open)
+## Speed-up: is the output unchanged? (result below)
 With the flag on, 13c9cb7 embeds one text per call and shares vectors between agents; 1a6cffc also shares query vectors.
 Flag off keeps the old path. A vector can depend on the batch it was computed in: in a 24-text test the difference was
 up to 2.1e-7. So the output may differ from the old path, and it has not been compared yet. All designs from D2 on
@@ -65,3 +65,13 @@ dev6 runs. The pool is every record before the callback except the newest 30.
 So the floor drops 2 of 55 planted items from the keyword ranking. The median share of the pool above the floor is 3%.
 Limits: embedding recall is not included, the planted questions share one template, and dev6 has no short planted items,
 so this says nothing about short messages.
+
+## Speed-up result
+Both pairs of read logs are byte-identical on R_s0, first 200 records (183 reads): 278771f with 13c9cb7, and 18073ca
+with 1a6cffc. Not tested: the other transcripts, or records after 200.
+
+## First full run: D9 (328b01f) on R_s0
+Recency min 0.9997, used 12 of 22 (0.545), held at t1 18 of 22, recalled 17 of 22.
+The 10 missed cases: 4 not held at t1, 1 held but not shown at t1, 5 held but not shown at t2.
+This is one transcript, and the rules were picked on its first 200 records.
+The mark (0.50 pooled over a group) is passed here by one case only.
