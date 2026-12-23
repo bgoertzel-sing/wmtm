@@ -299,6 +299,7 @@ class RecallBridge:
         lti_weight: float = 0.0,
         lti_cap: float = 8.0,
         exclude: frozenset = frozenset(),
+        include_held: bool = False,
     ) -> list[RecallCandidate]:
         """Recall items from LTM matching query_context, or linked to the active set (design s3.3, s8.1).
 
@@ -349,8 +350,10 @@ class RecallBridge:
             seeds = self.spread_seed_ids(spread_seeds, query_terms, store, request_id, **pk)
             own = {"exclude_seed_self": True}   # a keyword hit seeding the spread is not "connected" to itself
 
+        # wm_turnover: exclude (R5) and include_held (held items can be recalled again); defaults: active ids only
+        skip = exclude if include_held else active_ids | exclude
         for cluster in self._clusters:
-            if cluster.id in active_ids or cluster.id in exclude:     # exclude: wm_turnover R5
+            if cluster.id in skip:
                 continue
             score = self._score_cluster(cluster, query_terms, seeds, store, graph=True, **own, **own_lti)
             if score <= 0 or score <= floor:
@@ -365,7 +368,7 @@ class RecallBridge:
 
         candidates.sort(key=lambda c: c.score, reverse=True)
         if semantic:
-            fused = self._semantic_fuse(query_context, candidates, active_ids | exclude, floor, top_k, semantic_min_sim)
+            fused = self._semantic_fuse(query_context, candidates, skip, floor, top_k, semantic_min_sim)
             if fused is not None:
                 return fused
         return candidates[:top_k]

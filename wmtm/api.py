@@ -345,27 +345,50 @@ class WMTM:
                 skw.update(_recall_semantic_kw(pcfg))     # M-09: {} with recall_semantic off (the default)
                 skw.update(_recall_lti_kw(pcfg))          # M-06: {} with recall_lti_weight 0 (the default)
                 if pcfg.get("wm_turnover"):
+                    # Rules R1-R6: reports/t-2026-12-22-omega-collapse-memgen-turnover-general/RULES.md
+                    # R2: the newest share of capacity, counted in messages, is no capacity victim and pays no rent.
+                    share = min(1.0, max(0.0, float(_ctx.setting(pcfg, "wm_turnover_share"))))
+                    kept = int(store.capacity * share)
+                    newest = rb.newest_ids(kept)
+                    per_turn = budget or _ctx.RECALL_TOP_K_UNBUDGETED
+                    skip_own = bool(_ctx.setting(pcfg, "recall_skip_noise"))
                     # R5: the cue is every new message, not only the last one; the new messages themselves are left
-                    # out of recall (R1 admits them), so they cannot fill its places.
+                    # out of recall (R1 admits them), and so are the held newest ones (R2 protects them).
                     new = rb.clusters_since(orch.wm_turnover_last)
-                    fresh = new[:budget or _ctx.RECALL_TOP_K_UNBUDGETED]
-                    candidates = rb.recall_cues([user_msg] + [cl.event_note or cl.text for cl in fresh], store, top_k,
-                                                floor=_recall_floor(pcfg), exclude=rb.enrichment_ids() | {cl.id for cl in fresh},
-                                                **skw) if top_k > 0 else []
+                    fresh = new[:per_turn]
+                    ranked = rb.recall_cues([user_msg] + [cl.event_note or cl.text for cl in fresh], store, top_k,
+                                            floor=_recall_floor(pcfg), include_held=True,
+                                            exclude=(rb.enrichment_ids() | {cl.id for cl in fresh}
+                                                     | {i for i in newest if i in store}),
+                                            **skw) if top_k > 0 else []
+                    # Held and new items share the places the new messages leave, so at most budget stays start per turn.
+                    places = top_k - sum(1 for cl in fresh if cl.id not in store and not (
+                        skip_own and _ctx.is_operational_noise(cl.event_note or cl.text or "")))
+                    candidates, texts = [], []
+                    for c in ranked:
+                        if len(candidates) >= places:
+                            break
+                        if _ctx.is_duplicate_topic(c.content, texts) or (
+                                skip_own and _ctx.is_operational_noise(c.content or "")):
+                            continue
+                        candidates.append(c)
+                        texts.append(c.content)
                 else:
                     candidates = rb.recall(user_msg, store, top_k=top_k, floor=_recall_floor(pcfg), **skw) if top_k > 0 else []
                 admitted_snippets = []
                 skip_noise = bool(_ctx.setting(pcfg, "recall_skip_noise"))   # S2X-4
                 if pcfg.get("wm_turnover"):
-                    # Rules R1, R2, R4: reports/t-2026-12-22-omega-collapse-memgen-turnover-general/RULES.md
-                    # R2: the newest share of capacity, counted in messages, is no capacity victim and pays no rent.
-                    share = min(1.0, max(0.0, float(_ctx.setting(pcfg, "wm_turnover_share"))))
-                    kept = int(store.capacity * share)
                     # R3: a recalled older item stays T turns, the longest stay the rest of the store can promise to
-                    # every recalled item (at most budget of them arrive per turn).
-                    per_turn = budget or _ctx.RECALL_TOP_K_UNBUDGETED
-                    stay = orch.wm_turnover_stays((store.capacity - kept) // per_turn)
-                    store.turnover_protected = rb.newest_ids(kept) | set(stay)
+                    # every recalled item (at most budget of them arrive per turn).  A held item that is recalled again
+                    # starts a new stay here, before this turn's admits could evict it.
+                    turns = (store.capacity - kept) // per_turn
+                    for n, c in enumerate(candidates):
+                        if c.cluster_id in store:
+                            orch.wm_turnover_recalled[c.cluster_id] = [orch.cycle_count, n]
+                            recall_scores[c.cluster_id] = c.score
+                            if protect:
+                                store.get(c.cluster_id).mark_recalled(orch.cycle_count)
+                    store.turnover_protected = newest | set(orch.wm_turnover_stays(turns))
                     # R1: admit what was journalled since this agent's last turn, newest first, before recall.
                     if rb._clusters:
                         orch.wm_turnover_last = rb._clusters[-1].id
@@ -408,7 +431,7 @@ class WMTM:
                         recall_scores[c.cluster_id] = c.score
                         if pcfg.get("wm_turnover"):      # R3
                             orch.wm_turnover_recalled[c.cluster_id] = [orch.cycle_count, candidates.index(c)]
-                            if (store.capacity - kept) // per_turn > 0:
+                            if turns > 0:
                                 store.turnover_protected.add(c.cluster_id)
                         admitted_snippets.append(c.content)
                 if orch.utility.cfg is not None:      # M-02: recalled for this request = relevant this tick

@@ -124,3 +124,5 @@ recall has this turn, so at most B stays start per turn and T still holds. The n
 this ranking: they are protected already.
 Why general: whether an old item is needed doesn't depend on whether it happens to be held. No new constant.
 D6 = D5 + this.
+Correction while building D6 (not scored yet): only the newest C/2 messages that are HELD are left out of the ranking.
+One that is not held (more new messages than B, R1) must stay a candidate, as R1 says.

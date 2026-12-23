@@ -468,3 +468,33 @@ def test_query_vector_shared_only_with_flag(tmp_path, monkeypatch, share, query_
     model.batches.clear()
     assert ix.rank("cue", cl) == ix.rank("cue", cl)
     assert len(model.batches) == query_calls
+
+
+# --- held items can be recalled again (D6) ---
+
+def test_held_item_is_a_candidate_only_when_asked():
+    rb = _bridge(3)
+    st = WMTMStore(capacity=5)
+    st.admit("ep-note-c1", "turn 1")
+    ids = lambda **k: {c.cluster_id for c in rb.recall("turn", st, top_k=5, **k)}
+    assert "ep-note-c1" not in ids() and "ep-note-c1" in ids(include_held=True)
+
+
+def test_held_item_named_by_a_new_message_gets_a_new_stay(tmp_path):
+    # the held old item has the lowest STI, so without a stay this turn's admits evict it first
+    from wmtm.journal import PettaJournal
+    m = _wm(tmp_path, PettaJournal(tmp_path / "j"), recall_budget=5)
+    m.journal.append("[round 0] A: the walrus lives in Tromso", about=["heard"])
+    for i in range(1, 40):
+        _hear(m, i)
+    m._ensure_store_ready(); m._ensure_journal_ready()
+    o, old = m.orchestrator, m._journal_clusters[0]
+    for j in range(19):
+        o.store.admit(f"res{j}", f"resident {j}", source_type="recalled", initial_sti=400.0)
+    o.store.admit(old.id, old.event_note, source_type="recalled", initial_sti=1.0)
+    o.wm_turnover_last = m._journal_clusters[-1].id
+    m.journal.append("[round 40] B: where is that walrus?", about=["heard"])
+    _hear(m, 41)
+    m.context_for("what now?")
+    assert old.id in o.store and old.id in o.wm_turnover_recalled
+    assert len(o.wm_turnover_recalled) <= 5 - 2          # two new messages leave three of the five places
