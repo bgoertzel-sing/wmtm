@@ -138,6 +138,9 @@ def person_lines_v3(text, sources=None, bot_ids=BOT_IDS_DEFAULT, rindex=()):
         # v3.1 (12-23 13:23): a body that starts with a markup tag ("<...>") is a wrapper block
         # (group-context or authority tag), not a person's words. The false-positive check found 2 of these among 43 matches.
         if k.startswith("<"): continue
+        # v3.2 (12-23 14:30): a known-answer probe ("WMTM canary: ...", "canary: ...") is a test, not a person's words.
+        # The false-positive check found 1 of these among 42 attributed matches (direct chat, request without user_id).
+        if re.match(r"(?i)^\s*(\w+\s+)?canary\b", k): continue
         for tail, c, m, u in rindex:
             if k in tail: out.append((c, m, u)); break
     return out
