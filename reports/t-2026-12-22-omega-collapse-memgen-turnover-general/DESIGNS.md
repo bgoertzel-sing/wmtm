@@ -18,7 +18,7 @@ Too few cases to judge recall, and the rules from D5 on were shaped by looking a
 | D7 | 585894e | D6 + R7 | 1.00 / 1.00 / 1.00 | 1 of 4 | 2 of 4 | 4 of 4 | True |
 | D8 | cc884cd | D7 + new messages outside the recall budget | 1.00 / 1.00 / 1.00 | 1 of 4 | 2 of 4 | 4 of 4 | True |
 | D9 | 328b01f | D8 + shown by strength of match | 1.00 / 1.00 / 1.00 | 4 of 4 | 4 of 4 | 4 of 4 | True |
-| D10 | 6458a6b | D9 + no made-up relevance for new messages | not run yet | | | | |
+| D10 | 6458a6b | D9 + no made-up relevance for new messages | 1.00 / 1.00 / 1.00 | 4 of 4 | 4 of 4 | 4 of 4 | True |
 
 ## Tried offline or in a unit test only, never replayed
 - R5 with rank fusion over cues: failed a made-up unit test; replaced by cues taking turns.
@@ -40,3 +40,8 @@ any of the 60 scored reads. D9 and D10 gave identical read logs here. Max STI wa
 | D8 | cc884cd | 1.00 | 0 | not recorded | True |
 | D9 | 328b01f | 1.00 | 0 | 64.2 | True |
 | D10 | 6458a6b | 1.00 | 0 | 64.2 | True |
+
+## D9 or D10
+D10's read logs are identical to D9's on both pilots (R_s0 first 200 records, 183 reads; P5, 100 reads). By the rule
+set before D10 was built, the simpler D10 is kept unless a full run shows it worse. The two are compared in full on
+R_s0 only; D9's other full runs were dropped to save machine time.
