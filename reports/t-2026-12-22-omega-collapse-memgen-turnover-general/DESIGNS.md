@@ -81,3 +81,8 @@ The read log (600 reads) and the STI log are byte-identical to D9's on the full 
 So the scores and the 10 missed cases are the same as D9's above. D10 removes one line of package code (the made-up
 relevance 1.0 for a new message); on these two transcripts that line changed nothing in the read logs.
 Each replay loads the frozen checkout of its own commit (WMTM_PATH in rep.sh).
+
+## Full run: D10 (6458a6b) on R_s1
+Recency min 0.9979, used 13 of 26 (0.500, exactly the mark), held at t1 20 of 26, recalled 15 of 26. Max STI 101.0.
+The 13 missed cases: 5 not held at t1, 6 held but not shown at t1, 2 held but not shown at t2.
+R_s0 and R_s1 pooled: used 25 of 48 (0.521); the mark needs 24. The recency window alone: 0 of 48.
