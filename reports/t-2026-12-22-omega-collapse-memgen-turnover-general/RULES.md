@@ -126,3 +126,25 @@ Why general: whether an old item is needed doesn't depend on whether it happens 
 D6 = D5 + this.
 Correction while building D6 (not scored yet): only the newest C/2 messages that are HELD are left out of the ranking.
 One that is not held (more new messages than B, R1) must stay a candidate, as R1 says.
+
+## R7. A message is matched sentence by sentence (D7; written before D7 was built or scored)
+Known when writing: D4 pilot (R_s0, first 200 records, 4 planted cases): recency 1.00, recalled 0 of 4. D5 and D6 had
+no scores. With the whole callback as cue, the planted item was 14th or 18th in the fused ranking (2 items, 2 agents),
+while about 2 places per cue are free. An offline bench then ranked the planted item among all older records, by
+keywords only. Pairs where it came first, on R_s0 (11 pairs), R_s1 (13), D2g_s0 (13):
+| ranker | R_s0 | R_s1 | D2g_s0 |
+|---|---|---|---|
+| A current keyword sum | 0 | 1 | 1 |
+| B tf-idf cosine, whole message to whole item | 1 | 1 | 0 |
+| C tf-idf cosine, best cue sentence to whole item | 7 | 9 | 10 |
+| D tf-idf cosine, best cue sentence to best item sentence | 0 | 0 | 1 |
+Rule: an item's keyword relevance to a new message is its best tf-idf cosine with any one sentence of that message.
+Order of places: the keyword best of each cue, then the embedding best of each cue, then the seconds, and so on. The two
+rankings are no longer fused per cue. If the current message is already among the new messages, it is one cue, not two.
+Why general: a message can touch several subjects, and one sentence is enough to refer to an old one. A sum over the
+whole message drowns that sentence, more so the longer the message; the cosine also stops long items from winning by
+length. For a one-sentence message this is plain cosine matching. No new constant.
+Weak point: C was chosen from four rankers because it scored best here, and the planted callbacks are themselves
+separate sentences made from one template. So the bench favours C and says nothing about other wordings, or about
+references spread over several sentences. The practice set is the first independent check.
+D7 = D6 + R7.
