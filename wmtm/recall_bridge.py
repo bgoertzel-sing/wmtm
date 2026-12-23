@@ -298,6 +298,7 @@ class RecallBridge:
         semantic_min_sim: float = 0.6,
         lti_weight: float = 0.0,
         lti_cap: float = 8.0,
+        exclude: frozenset = frozenset(),
     ) -> list[RecallCandidate]:
         """Recall items from LTM matching query_context, or linked to the active set (design s3.3, s8.1).
 
@@ -349,7 +350,7 @@ class RecallBridge:
             own = {"exclude_seed_self": True}   # a keyword hit seeding the spread is not "connected" to itself
 
         for cluster in self._clusters:
-            if cluster.id in active_ids:
+            if cluster.id in active_ids or cluster.id in exclude:     # exclude: wm_turnover R5
                 continue
             score = self._score_cluster(cluster, query_terms, seeds, store, graph=True, **own, **own_lti)
             if score <= 0 or score <= floor:
@@ -364,10 +365,21 @@ class RecallBridge:
 
         candidates.sort(key=lambda c: c.score, reverse=True)
         if semantic:
-            fused = self._semantic_fuse(query_context, candidates, active_ids, floor, top_k, semantic_min_sim)
+            fused = self._semantic_fuse(query_context, candidates, active_ids | exclude, floor, top_k, semantic_min_sim)
             if fused is not None:
                 return fused
         return candidates[:top_k]
+
+    def recall_cues(self, cues: list[str], store: WMTMStore, top_k: int, **kw) -> list[RecallCandidate]:
+        """wm_turnover R5: recall for each cue; the results take turns (each cue's best, then each cue's second, ...),
+        so an item that one message names is not outvoted by items that match every message a little."""
+        ranked = [self.recall(q, store, top_k=top_k, **kw) for q in dict.fromkeys(cues) if q]
+        out: dict[str, RecallCandidate] = {}
+        for r in range(max(map(len, ranked), default=0)):
+            for lst in ranked:
+                if r < len(lst):
+                    out.setdefault(lst[r].cluster_id, lst[r])
+        return list(out.values())[:top_k]
 
     def clusters_since(self, last_id: Optional[str]) -> list[LTMCluster]:
         """wm_turnover R1: clusters journalled after last_id, newest first; all of them if last_id is None/unknown."""

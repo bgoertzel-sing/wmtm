@@ -79,3 +79,17 @@ Already in WMTM, used by the path, not changed by these rules:
 | min_request_items 5, min_score 0.2, recent_focus 2, weights 0.7/0.3 | display ranking |
 Several of these count turns, so with more agents they span more messages. If one of them, and not a rule above, turns
 out to decide a result, that is reported. This list is redone on the final code.
+
+## Addition to R5 (written after D1 and D2 were built, before D3 was built or scored)
+Found by reading recall(): it runs before the new messages are admitted, and they match the cue best (the last one is
+the cue), so in D1 and D2 they can fill recall's places and old items lose them. In D3 the new messages R1 will admit
+are left out of recall's candidates. The cues are those same messages, so at most B of them: after a restart or a long
+silence n can be the whole journal. No new constant.
+
+## Change to R5 (before D3 was scored): cues take turns instead of rank fusion
+The rule above said to fuse the rankings with the existing rrf. A made-up unit test (one of two new messages names an
+old item, 39 filler lines) failed: rrf adds up ranks over cues, so lines that match every cue a little beat the one
+line that a single message names. More speakers means more cues and makes this worse. So the cues' results now take
+turns: each cue's best, then each cue's second, starting with the current message, then newest first. No constant.
+The rrf version of R5 was never scored on a transcript. Known limit: when the current message is passed without its
+"[round R] SPEAKER:" prefix it counts as a separate cue from its journal line, so it gets two turns.

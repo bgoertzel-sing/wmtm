@@ -344,7 +344,16 @@ class WMTM:
                     _ei.share_vectors = bool(pcfg.get("wm_turnover"))
                 skw.update(_recall_semantic_kw(pcfg))     # M-09: {} with recall_semantic off (the default)
                 skw.update(_recall_lti_kw(pcfg))          # M-06: {} with recall_lti_weight 0 (the default)
-                candidates = rb.recall(user_msg, store, top_k=top_k, floor=_recall_floor(pcfg), **skw) if top_k > 0 else []
+                if pcfg.get("wm_turnover"):
+                    # R5: the cue is every new message, not only the last one; the new messages themselves are left
+                    # out of recall (R1 admits them), so they cannot fill its places.
+                    new = rb.clusters_since(orch.wm_turnover_last)
+                    fresh = new[:budget or _ctx.RECALL_TOP_K_UNBUDGETED]
+                    candidates = rb.recall_cues([user_msg] + [cl.event_note or cl.text for cl in fresh], store, top_k,
+                                                floor=_recall_floor(pcfg), exclude=frozenset(cl.id for cl in fresh),
+                                                **skw) if top_k > 0 else []
+                else:
+                    candidates = rb.recall(user_msg, store, top_k=top_k, floor=_recall_floor(pcfg), **skw) if top_k > 0 else []
                 admitted_snippets = []
                 skip_noise = bool(_ctx.setting(pcfg, "recall_skip_noise"))   # S2X-4
                 if pcfg.get("wm_turnover"):
@@ -358,7 +367,6 @@ class WMTM:
                     stay = orch.wm_turnover_stays((store.capacity - kept) // per_turn)
                     store.turnover_protected = rb.newest_ids(kept) | set(stay)
                     # R1: admit what was journalled since this agent's last turn, newest first, before recall.
-                    new = rb.clusters_since(orch.wm_turnover_last)
                     if rb._clusters:
                         orch.wm_turnover_last = rb._clusters[-1].id
                     for cl in new:

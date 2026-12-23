@@ -362,3 +362,32 @@ def test_r3_recalled_item_is_held_for_its_stay(tmp_path):
         _hear(m, i)
     m.context_for("something else entirely")
     assert all(k in o.store for k in stay)
+
+
+# --- rule R5 ---
+
+def test_r5_every_cue_recalls_and_excluded_ids_do_not():
+    from wmtm.recall_bridge import RecallBridge, LTMCluster
+    rb = RecallBridge([LTMCluster(id=f"ep-note-{w}", event_note=f"{w} fact")
+                       for w in ("walrus", "comet", "teapot")])
+    st = WMTMStore(capacity=5)
+    ids = lambda cues, **k: {c.cluster_id for c in rb.recall_cues(cues, st, 5, **k)}
+    assert ids(["walrus"]) == {"ep-note-walrus"}
+    assert ids(["walrus", "comet"]) == {"ep-note-walrus", "ep-note-comet"}
+    assert ids(["walrus", "comet"], exclude=frozenset({"ep-note-comet"})) == {"ep-note-walrus"}
+    assert len(rb.recall_cues(["walrus", "comet"], st, 1)) == 1
+
+
+def test_r5_old_item_named_by_an_earlier_new_message_is_recalled(tmp_path):
+    from wmtm.journal import PettaJournal
+    m = _wm(tmp_path, PettaJournal(tmp_path / "j"), recall_budget=6)
+    m.journal.append("[round 0] A: the walrus lives in Tromso", about=["heard"])
+    for i in range(1, 40):
+        _hear(m, i)
+    m.context_for("what now?")
+    held = lambda: any("Tromso" in it.content for it in m.orchestrator.store.get_active_set())
+    assert not held()
+    m.journal.append("[round 40] B: where is that walrus?", about=["heard"])
+    _hear(m, 41)
+    m.context_for("[round 41] S41: remark number41 about subject41")      # the last message does not name it
+    assert held()
