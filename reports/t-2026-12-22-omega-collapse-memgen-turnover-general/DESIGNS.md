@@ -98,3 +98,7 @@ R_s0: recency min 0.8503, used 0 of 22. R_s1: recency min 0.814, used 0 of 26. D
 
 ## Flag-off check
 6458a6b with the flag off is identical to 6d984f7 with the flag off on the full R_s0. Other transcripts not compared.
+
+## Full run: D0 (6d984f7, flag on) on D2g_s0
+Recency min 0.8455, used 0 of 26, held at t1 5 of 26. Misses: 21 not held at t1, 5 held but not shown at t1.
+D0 over R_s0, R_s1 and D2g_s0: used 0 of 74. D2g_s1 not finished.
