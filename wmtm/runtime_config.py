@@ -225,6 +225,7 @@ SPEC = {
     # the admit value (max), with no boost/consolidation, so residents cannot outbid new turns without bound.
     "wm_turnover":         ("WMTM_WM_TURNOVER", bool, False, None),
     "wm_turnover_share":   ("WMTM_WM_TURNOVER_SHARE", float, 0.5, None),   # R2: part of capacity kept for the newest messages
+    "wm_turnover_show_share": ("WMTM_WM_TURNOVER_SHOW_SHARE", float, 0.5, None),   # R6: part of the shown lines for recalled items
     "usefulness_signal":   ("WMTM_USEFULNESS_SIGNAL", bool, False, None),
     "utility_display_weight": ("WMTM_UTILITY_DISPLAY_WEIGHT", float, 0.0, None),   # per display (shown_count)
     "utility_half_life":   ("WMTM_UTILITY_HALF_LIFE", float, 20.0, None),         # ticks; recency decay of uses

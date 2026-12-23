@@ -1097,7 +1097,8 @@ def render_ranked(entries, context_rel, cycle, cfg):
         stay = [by_id[i] for i in stay_ids if i in by_id]
         held = {e["id"] for e in stay}
         rest = [e for e in ranked if e["id"] not in held]
-        stay = stay[:max(max_items // 2, max_items - len(rest))]     # half the lines; unused ones go to the other side
+        half = int(max_items * min(1.0, max(0.0, float(setting(cfg, "wm_turnover_show_share")))))
+        stay = stay[:max(half, max_items - len(rest))]     # their share of the lines; unused ones go to the other side
         keep = {e["id"] for e in _select_attention_free(rest, max_items - len(stay))}
         ranked = stay + [e for e in rest if e["id"] in keep]
     if not ranked:

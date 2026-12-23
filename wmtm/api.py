@@ -350,7 +350,7 @@ class WMTM:
                     new = rb.clusters_since(orch.wm_turnover_last)
                     fresh = new[:budget or _ctx.RECALL_TOP_K_UNBUDGETED]
                     candidates = rb.recall_cues([user_msg] + [cl.event_note or cl.text for cl in fresh], store, top_k,
-                                                floor=_recall_floor(pcfg), exclude=frozenset(cl.id for cl in fresh),
+                                                floor=_recall_floor(pcfg), exclude=rb.enrichment_ids() | {cl.id for cl in fresh},
                                                 **skw) if top_k > 0 else []
                 else:
                     candidates = rb.recall(user_msg, store, top_k=top_k, floor=_recall_floor(pcfg), **skw) if top_k > 0 else []

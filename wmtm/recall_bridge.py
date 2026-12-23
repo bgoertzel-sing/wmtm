@@ -387,12 +387,28 @@ class RecallBridge:
         for c in reversed(self._clusters):
             if last_id is not None and c.id == last_id:
                 break
-            out.append(c)
+            if not self._own_note(c):
+                out.append(c)
         return out
+
+    @staticmethod
+    def _own_note(c: LTMCluster, kinds=("enrich", "derived")) -> bool:
+        """wm_turnover: c is a note WMTM's writeback wrote (header from writeback.py), not a message."""
+        return (c.event_note or "").startswith(tuple(f"(MemoryCluster wmtm-{k}-" for k in kinds))
+
+    def enrichment_ids(self) -> frozenset:
+        """wm_turnover: written-back copies of items whose own cluster is in the journal; no recall candidates."""
+        return frozenset(c.id for c in self._clusters if self._own_note(c, ("enrich",)))
 
     def newest_ids(self, k: int) -> set[str]:
         """wm_turnover R2: ids of the k newest clusters (journal order), resident or not."""
-        return {c.id for c in self._clusters[-k:]} if k > 0 else set()
+        out: set[str] = set()
+        for c in reversed(self._clusters):
+            if len(out) >= k:
+                break
+            if not self._own_note(c):
+                out.add(c.id)
+        return out
 
     def _semantic_fuse(self, query, keyword, active_ids, floor, top_k, min_sim):
         """M-09: rrf(keyword ranking, embedding ranking); None = keyword-only (no model or ranker failure)."""

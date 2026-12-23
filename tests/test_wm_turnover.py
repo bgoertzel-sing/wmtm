@@ -426,3 +426,29 @@ def test_r6_stay_survives_a_restart(tmp_path):
     m2 = _wm(tmp_path, PettaJournal(tmp_path / "j"))
     m2._ensure_store_ready()
     assert m2.orchestrator.wm_turnover_recalled == m.orchestrator.wm_turnover_recalled != {}
+
+
+# --- WMTM's own writeback notes are not messages ---
+
+def test_own_writeback_notes_are_not_messages():
+    from wmtm.item import WMTMItem
+    from wmtm.recall_bridge import RecallBridge, LTMCluster
+    from wmtm.writeback import format_derived_metta, format_enrichment_metta
+    it = WMTMItem(id="x", content="walrus fact", source_type="recalled")
+    rb = RecallBridge([LTMCluster(id="m1", event_note="walrus one"),
+                       LTMCluster(id="e", event_note=format_enrichment_metta(it)),
+                       LTMCluster(id="m2", event_note="walrus two"),
+                       LTMCluster(id="d", event_note=format_derived_metta(it))])
+    assert [c.id for c in rb.clusters_since(None)] == ["m2", "m1"]
+    assert rb.clusters_since("m2") == []
+    assert rb.newest_ids(2) == {"m1", "m2"} and rb.newest_ids(0) == set()
+    assert rb.enrichment_ids() == {"e"}
+
+
+def test_r6_share_setting(monkeypatch):
+    from wmtm import context as ctx
+    monkeypatch.setattr(ctx, "_belief_tag", lambda e, *a: "recalled")
+    rel = {"scores": {f"rest{i}": 1.0 for i in range(30)}, "terms": {"item": 1.0}, "smax": 1.0,
+           "stay": [f"stay{i}" for i in range(30)]}
+    n = lambda v: sum(i.startswith("stay") for i in ctx.render_ranked(_entries(30, 30), rel, 1, {"wm_turnover_show_share": v})[1])
+    assert [n(0.25), n(0.5), n(1.0)] == [3, 7, 15]
