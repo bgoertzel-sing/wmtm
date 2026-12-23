@@ -102,3 +102,15 @@ R_s0: recency min 0.8503, used 0 of 22. R_s1: recency min 0.814, used 0 of 26. D
 ## Full run: D0 (6d984f7, flag on) on D2g_s0
 Recency min 0.8455, used 0 of 26, held at t1 5 of 26. Misses: 21 not held at t1, 5 held but not shown at t1.
 D0 over R_s0, R_s1 and D2g_s0: used 0 of 74. D2g_s1 not finished.
+
+## Full run: D0 (6d984f7, flag on) on D2g_s1
+Recency min 0.6683, used 2 of 36, recalled 5 of 36, held at t1 5 of 36. Misses: 29 not held at t1, 1 lost by t2,
+2 held but not shown at t1, 2 held but not shown at t2.
+D0 over all four dev6 runs: used 2 of 110 (D10: 57 of 110). D2g pooled: D0 2 of 62, D10 32 of 62.
+
+## Full run: flag off (6d984f7) on R_s0
+Recency min 0.108, used 0 of 22, held at t1 2 of 22. Misses: 20 not held at t1, 2 held but not shown at t1.
+
+## Two replays side by side
+D10 on the full R_s0, run beside D0 on D2g_s1, is byte-identical to the same run done in the serial queue (read log and
+STI log). Checked on this one run.
