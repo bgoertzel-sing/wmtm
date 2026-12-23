@@ -1,0 +1,202 @@
+{
+ "frozen_1440": {
+  "parser": 1143,
+  "wmtm": 233,
+  "person": 2,
+  "person_repeat": 5,
+  "canary": 4,
+  "ingress": 17,
+  "unresolved": 2,
+  "tool": 32,
+  "checkpoint": 2
+ },
+ "kept_1108": {
+  "parser": 1085,
+  "canary": 4,
+  "ingress": 17,
+  "unresolved": 2
+ },
+ "kept_n": 1108,
+ "judge40": {
+  "parser": 39,
+  "ingress": 1
+ },
+ "judge40_n": 40,
+ "labels_A_all": {
+  "parser": 41
+ },
+ "labels_A_turn_ge_70": {
+  "parser": 25
+ },
+ "labels_B_all": {
+  "wmtm": 209,
+  "parser": 732,
+  "person_repeat": 2,
+  "ingress": 27,
+  "unresolved": 9,
+  "tool": 61,
+  "checkpoint": 4
+ },
+ "labels_B_turn_ge_70": {
+  "wmtm": 62,
+  "parser": 254,
+  "person_repeat": 2,
+  "ingress": 18,
+  "tool": 27,
+  "checkpoint": 2
+ },
+ "all_turns_by_source_class": {
+  "archive:canary": 4,
+  "archive:checkpoint": 177,
+  "archive:ingress": 273,
+  "archive:parser": 4569,
+  "archive:person": 32,
+  "archive:person_repeat": 1952,
+  "archive:threads": 434,
+  "archive:tool": 2700,
+  "archive:unresolved": 393,
+  "archive:wmtm": 23510,
+  "sqlite:checkpoint": 239,
+  "sqlite:ingress": 1,
+  "sqlite:parser": 11648,
+  "sqlite:person": 9,
+  "sqlite:person_repeat": 205,
+  "sqlite:threads": 2432,
+  "sqlite:tool": 3895,
+  "sqlite:unresolved": 509,
+  "sqlite:wmtm": 14314
+ },
+ "people_messages_unique": 54,
+ "people_per_day": [
+  {
+   "day": "2026-10-05",
+   "source": "archive",
+   "chat": "chat D (direct)",
+   "person": "person 1",
+   "n": 1
+  },
+  {
+   "day": "2026-10-12",
+   "source": "archive",
+   "chat": "chat D (direct)",
+   "person": "person 1",
+   "n": 4
+  },
+  {
+   "day": "2026-10-14",
+   "source": "archive",
+   "chat": "chat D (direct)",
+   "person": "person 1",
+   "n": 5
+  },
+  {
+   "day": "2026-10-15",
+   "source": "archive",
+   "chat": "chat D (direct)",
+   "person": "person 1",
+   "n": 4
+  },
+  {
+   "day": "2026-10-16",
+   "source": "archive",
+   "chat": "chat D (direct)",
+   "person": "person 1",
+   "n": 8
+  },
+  {
+   "day": "2026-10-17",
+   "source": "archive",
+   "chat": "chat D (direct)",
+   "person": "person 1",
+   "n": 2
+  },
+  {
+   "day": "2026-10-18",
+   "source": "archive",
+   "chat": "chat D (direct)",
+   "person": "person 1",
+   "n": 2
+  },
+  {
+   "day": "2026-10-19",
+   "source": "archive",
+   "chat": "chat D (direct)",
+   "person": "person 1",
+   "n": 4
+  },
+  {
+   "day": "2026-10-20",
+   "source": "archive",
+   "chat": "chat D (direct)",
+   "person": "person 1",
+   "n": 6
+  },
+  {
+   "day": "2026-10-21",
+   "source": "archive",
+   "chat": "chat D (direct)",
+   "person": "person 1",
+   "n": 4
+  },
+  {
+   "day": "2026-10-29",
+   "source": "archive",
+   "chat": "chat A (group)",
+   "person": "person 1",
+   "n": 3
+  },
+  {
+   "day": "2026-11-03",
+   "source": "archive",
+   "chat": "chat A (group)",
+   "person": "person 1",
+   "n": 2
+  },
+  {
+   "day": "2026-12-04",
+   "source": "sqlite",
+   "chat": "chat A (group)",
+   "person": "person 2",
+   "n": 1
+  },
+  {
+   "day": "2026-12-04",
+   "source": "sqlite",
+   "chat": "chat B (group)",
+   "person": "person 2",
+   "n": 5
+  },
+  {
+   "day": "2026-12-05",
+   "source": "sqlite",
+   "chat": "chat A (group)",
+   "person": "person 2",
+   "n": 1
+  },
+  {
+   "day": "2026-12-05",
+   "source": "sqlite",
+   "chat": "chat B (group)",
+   "person": "person 2",
+   "n": 2
+  }
+ ],
+ "frozen_stretch_people": 2,
+ "request_store": {
+  "requests_with_source": 342,
+  "with_person_sender": 64,
+  "found_in_transcripts": 54,
+  "not_found": {
+   "person 2, chat E (direct)": 4,
+   "person 1, chat A (group)": 1,
+   "person 1, chat D (direct)": 5
+  }
+ },
+ "bot_ids_n": 6,
+ "read_problems": {
+  "archive_unreadable_files": 1,
+  "sqlite_decoded_bytes_match": 1,
+  "sqlite_events": 262865
+ },
+ "rule": "people_rule.classify_v3"
+}

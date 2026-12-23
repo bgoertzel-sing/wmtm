@@ -1,0 +1,50 @@
+test_bot_flag (test_people_rule.T) ... ok
+test_bot_id (test_people_rule.T) ... ok
+test_canary (test_people_rule.T) ... ok
+test_checkpoint (test_people_rule.T) ... ok
+test_copy (test_people_rule.T) ... ok
+test_empty (test_people_rule.T) ... ok
+test_hive (test_people_rule.T) ... ok
+test_ingress (test_people_rule.T) ... ok
+test_no_sender (test_people_rule.T) ... ok
+test_noinput (test_people_rule.T) ... ok
+test_other_machine_text_not_person (test_people_rule.T) ... ok
+test_parser (test_people_rule.T) ... ok
+test_person_plain (test_people_rule.T) ... ok
+test_person_reply_step (test_people_rule.T) ... ok
+test_person_wrapped (test_people_rule.T) ... ok
+test_person_wrapped_user_prefix (test_people_rule.T) ... ok
+test_quoted_person_not_current (test_people_rule.T) ... ok
+test_threads (test_people_rule.T) ... ok
+test_tool (test_people_rule.T) ... ok
+test_unknown_cite (test_people_rule.T) ... ok
+test_bot_id_line (test_people_rule_v2.T) ... ok
+test_bot_line (test_people_rule_v2.T) ... ok
+test_free_text_never_person (test_people_rule_v2.T) ... ok
+test_hive_only (test_people_rule_v2.T) ... ok
+test_mid_line_cite_not_counted (test_people_rule_v2.T) ... ok
+test_no_sender (test_people_rule_v2.T) ... ok
+test_other_threads_excluded (test_people_rule_v2.T) ... ok
+test_parser_ingress_tool (test_people_rule_v2.T) ... ok
+test_person_in_chat_block (test_people_rule_v2.T) ... ok
+test_repeat (test_people_rule_v2.T) ... ok
+test_bracket_body_ignored (test_people_rule_v3.T) ... ok
+test_canary_probe_ignored (test_people_rule_v3.T) ... ok
+test_cited_still_works (test_people_rule_v3.T) ... ok
+test_direct_attributed (test_people_rule_v3.T) ... ok
+test_hive_line_ignored (test_people_rule_v3.T) ... ok
+test_markup_body_ignored (test_people_rule_v3.T) ... ok
+test_other_threads_excluded (test_people_rule_v3.T) ... ok
+test_parser_untouched (test_people_rule_v3.T) ... ok
+test_short_body_ignored (test_people_rule_v3.T) ... ok
+test_uncited_bot (test_people_rule_v3.T) ... ok
+test_uncited_nomatch (test_people_rule_v3.T) ... ok
+test_uncited_person (test_people_rule_v3.T) ... ok
+test_uncited_repeat (test_people_rule_v3.T) ... ok
+test_uncited_unknown_chat (test_people_rule_v3.T) ... ok
+test_unknown_direct_not_attributed (test_people_rule_v3.T) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.002s
+
+OK

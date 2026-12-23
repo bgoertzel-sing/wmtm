@@ -1,9 +1,11 @@
 # t-2026-12-20-selfpln-judge-40: stage 2a result
 
+> **Correction 2026-12-23 (t-2026-12-23-selfpln-people-audit, branch hive/t-2026-12-23-selfpln-people-audit, rule selfpln/harness/people/people_rule.py classify_v2, counts results/people/counts.json).** The 40 cases are not messages from people: 39 are parser prompts and 1 is an ingress request. The 9.8% needed rate and the self-agreement (97.2%, kappa 0.83) describe the judge on machine prompts. They say nothing about messages from people. The figures below are left as written and are marked **[machine turns, see correction 2026-12-23]**.
+
 ## Summary
 The judge (claude-opus-5-5, low effort, exactly per JUDGE_DESIGN.md + Amendment 1) has run on all 40 of Ben's validation cases: 40/40 cases judged, 0 failures, 0 refusals, 0 parse retries. Measured cost USD 3.06 (686,387 input + 13,374 output tokens over 67 calls + 1 pilot call). One earlier run was killed by my shell's 30 s limit before it saved anything; its spend can't be measured (upper bound about USD 2.1), so the true total may be above the USD 4 cap. cos accepted that overrun at 19:47.
 
-Ben has labelled nothing yet (0 cases, 0 pairs), so there is no kappa or pass/fail call yet. The bar is unchanged (kappa >= 0.6 AND precision of "needed" >= 0.8). The judge marks 98 of 1000 notes needed (9.8%; median 2 per case, 7 cases with none). On 27 cases it judged twice, it agreed with itself on 97.2% of pairs (kappa 0.83).
+Ben has labelled nothing yet (0 cases, 0 pairs), so there is no kappa or pass/fail call yet. The bar is unchanged (kappa >= 0.6 AND precision of "needed" >= 0.8). The judge marks 98 of 1000 notes needed (9.8%; median 2 per case, 7 cases with none). **[machine turns, see correction 2026-12-23]** On 27 cases it judged twice, it agreed with itself on 97.2% of pairs (kappa 0.83). **[machine turns, see correction 2026-12-23]**
 
 **Next for Ben (as user ben on pop-os, one command):**
 `python3 /srv/openclaw/handoff/to-human/needed-judge-20261219/viewer.py --review`
