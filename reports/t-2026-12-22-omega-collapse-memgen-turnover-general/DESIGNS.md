@@ -75,3 +75,9 @@ Recency min 0.9997, used 12 of 22 (0.545), held at t1 18 of 22, recalled 17 of 2
 The 10 missed cases: 4 not held at t1, 1 held but not shown at t1, 5 held but not shown at t2.
 This is one transcript, and the rules were picked on its first 200 records.
 The mark (0.50 pooled over a group) is passed here by one case only.
+
+## First full run: D10 (6458a6b) on R_s0
+The read log (600 reads) and the STI log are byte-identical to D9's on the full R_s0, and the read log also on P5.
+So the scores and the 10 missed cases are the same as D9's above. D10 removes one line of package code (the made-up
+relevance 1.0 for a new message); on these two transcripts that line changed nothing in the read logs.
+Each replay loads the frozen checkout of its own commit (WMTM_PATH in rep.sh).
