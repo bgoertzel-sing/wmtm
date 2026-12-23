@@ -55,21 +55,6 @@ class WMTMConfig:
     pending_filename: str = "_wmtm_pending_derives.jsonl"
 
 
-def _wm_turnover_recall_sti(store, v, smx):
-    """F4 (wm_turnover on) review-1 F1: initial STI of a semantic recall admit on the resident scale.
-
-    v is the clamped recall value in [1, smx].  Result is the resident lower quartile q25 (or v if larger), so
-    the admit is not the lowest-STI item (not evicted by the next admit of the same call) yet stays below the
-    newest-turn admits, which enter at the resident max (fix 7; median before); a first try that scaled up to the median let semantic
-    admits tie the newest turns and evict them (A0_s1 r200 recent 17/23/19).  Above the resident max only when v is.
-    Empty store: v itself.  smx is kept for the call signature.
-    """
-    res = sorted(x.attention.sti for x in store.get_active_set())
-    if not res:
-        return v
-    return max(v, res[len(res) // 4])
-
-
 def _recall_floor(cfg):
     """recall_relevance_floor (design s8.2) from the resolved flags, SPEC default when absent.  Never raises."""
     try:
@@ -360,28 +345,23 @@ class WMTM:
                 admitted_snippets = []
                 skip_noise = bool(_ctx.setting(pcfg, "recall_skip_noise"))   # S2X-4
                 if pcfg.get("wm_turnover"):
-                    # F4 fix 6: runs BEFORE the semantic loop so the newest turns get their slots first; after
-                    # it, the semantic loop used the whole recall budget and newest turns were refused (on6 forget log).
-                    # F4 (wm_turnover on): recall ranks by keyword/spread and wall-clock recency, so in a dialogue the
-                    # newest turns compete evenly with every older journal cluster and rarely get in.  Admit up to
-                    # wm_turnover_recent newest journal clusters not resident, newest first, inside the same budget.
-                    k_new = max(0, int(_ctx.setting(pcfg, "wm_turnover_recent")))
-                    for cl in rb.newest_clusters(store, k_new):
+                    # Rules R1, R2, R4: reports/t-2026-12-22-omega-collapse-memgen-turnover-general/RULES.md
+                    # R2: the newest share of capacity, counted in messages, is no capacity victim and pays no rent.
+                    share = min(1.0, max(0.0, float(_ctx.setting(pcfg, "wm_turnover_share"))))
+                    store.turnover_protected = rb.newest_ids(int(store.capacity * share))
+                    # R1: admit what was journalled since this agent's last turn, newest first, before recall.
+                    new = rb.clusters_since(orch.wm_turnover_last)
+                    if rb._clusters:
+                        orch.wm_turnover_last = rb._clusters[-1].id
+                    for cl in new:
                         if cl.id in store or (skip_noise and _ctx.is_operational_noise(cl.event_note or cl.text or "")):
                             continue
                         if not orch.take_recall_slot(budget):
                             orch.wm_turnover_refused = getattr(orch, "wm_turnover_refused", 0) + 1
                             break
-                        # F4 fix 5: a fixed 10 sits far below residents' steady STI (median ~50 on R_s1), so the newest
-                        # turn is the next capacity victim; enter on the resident scale. Not clamped by stimulus_max
-                        # (default 10 made this a no-op).
-                        _res = sorted(x.attention.sti for x in store.get_active_set())
-                        # T2 fix 7 (A0_s1 q25 run, KPTSG 16/60): at the median the newest turn sat inside the resident
-                        # band (~202-215) and was the next victim at age 1-2; enter at the resident max (floor 10) so it
-                        # is not the lowest until it has decayed unmatched.  Above the resident max only if that is below 10.
-                        _sti0 = max(_res[-1] if _res else 10.0, 10.0)
                         it = store.admit(cl.id, cl.event_note or cl.text, source_type='recalled',
-                                         initial_sti=_sti0, origin_timestamp=rb.get_cluster_timestamp(cl.id),
+                                         initial_sti=float(_ctx.setting(pcfg, "stimulus_max")),   # R4
+                                         origin_timestamp=rb.get_cluster_timestamp(cl.id),
                                          bounded_readmit=True)
                         if protect:
                             it.mark_recalled(orch.cycle_count)
@@ -401,15 +381,9 @@ class WMTM:
                         it = store.admit(
                             c.cluster_id, c.content,
                             source_type='recalled',
-                            # F4 (wm_turnover on): the keyword score is an unbounded IDF sum (a long multi-line turn
-                            # scores hundreds), so score*10 could admit far above the stimulus scale; clamp to stimulus_max.
-                            # Review-1 F1: the clamped value alone (<= stimulus_max, 10) sat below every resident
-                            # (~200), so each recall admit was evicted by the next admit in the same call.  Map it onto
-                            # the resident scale: enter at the resident lower quartile, below the newest-turn admits (resident max).
-                            initial_sti=(_wm_turnover_recall_sti(store, min(max(c.score * 10, 1.0),
-                                                                            float(_ctx.setting(pcfg, "stimulus_max"))),
-                                                                 float(_ctx.setting(pcfg, "stimulus_max")))
-                                         if pcfg.get("wm_turnover") else max(c.score * 10, 1.0)),
+                            # wm_turnover R4: entry STI is one best-match boost, not the unbounded keyword score
+                            initial_sti=(float(_ctx.setting(pcfg, "stimulus_max")) if pcfg.get("wm_turnover")
+                                         else max(c.score * 10, 1.0)),
                             origin_timestamp=origin_ts,
                             bounded_readmit=bool(pcfg.get("wm_turnover")),
                         )
@@ -426,8 +400,8 @@ class WMTM:
                     smx = float(_ctx.setting(pcfg, "stimulus_max"))
                     _ctx.rescale_attention(store, smx, float(_ctx.setting(pcfg, "attention_rescale_limit")))
                     stim_kw = {"stimulus_max": smx}
-                if pcfg.get("wm_turnover"):    # F4: rent grace for new items; off -> call unchanged
-                    stim_kw["rent_grace"] = max(0, int(_ctx.setting(pcfg, "wm_turnover_grace")))
+                if pcfg.get("wm_turnover"):    # R2; off -> call unchanged
+                    stim_kw["rent_free"] = store.turnover_protected
                 stim_scores = _ctx.relevance_stimulus(store, rb, user_msg, orch, **stim_kw) or {}
                 for iid, sc in stim_scores.items():   # Track P: residents matching this request count as recalled now
                     it = store.get(iid)

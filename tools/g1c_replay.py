@@ -71,7 +71,7 @@ def main(argv):
     paths = {n for n, s in rc.SPEC.items() if s[3]}
     rec = {"g1c": Path(argv[0]).name, "pin": git("rev-parse", "HEAD"), "wm_turnover_reads": dict(reads),
            "non_default_flags": {n: v for n, v in last.items() if n not in paths and v != dflt[n]},
-           "wm_turnover_recent": last["wm_turnover_recent"], "wm_turnover_grace": last["wm_turnover_grace"],
+           "wm_turnover_share": last["wm_turnover_share"],
            "start_utc": time.strftime("%F %T", time.gmtime(t0)), "wall_s": round(time.time() - t0),
            "load_start": load0, "load_end": os.getloadavg()}
     Path(argv[1] + ".flags.json").write_text(json.dumps(rec, indent=1, default=str))

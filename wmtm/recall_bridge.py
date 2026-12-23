@@ -369,18 +369,18 @@ class RecallBridge:
                 return fused
         return candidates[:top_k]
 
-    def newest_clusters(self, store: WMTMStore, k: int) -> list[LTMCluster]:
-        """F4 (wm_turnover): the k newest journal clusters (journal order, newest first) not in the active set."""
-        if k <= 0:
-            return []
-        active = {item.id for item in store.get_active_set()}
+    def clusters_since(self, last_id: Optional[str]) -> list[LTMCluster]:
+        """wm_turnover R1: clusters journalled after last_id, newest first; all of them if last_id is None/unknown."""
         out: list[LTMCluster] = []
         for c in reversed(self._clusters):
-            if c.id not in active:
-                out.append(c)
-                if len(out) >= k:
-                    break
+            if last_id is not None and c.id == last_id:
+                break
+            out.append(c)
         return out
+
+    def newest_ids(self, k: int) -> set[str]:
+        """wm_turnover R2: ids of the k newest clusters (journal order), resident or not."""
+        return {c.id for c in self._clusters[-k:]} if k > 0 else set()
 
     def _semantic_fuse(self, query, keyword, active_ids, floor, top_k, min_sim):
         """M-09: rrf(keyword ranking, embedding ranking); None = keyword-only (no model or ranker failure)."""

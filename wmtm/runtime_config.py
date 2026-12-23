@@ -224,8 +224,7 @@ SPEC = {
     # is not counted as used (no record_use, so no _reinforce +2), and re-admitting a resident only lifts its STI to
     # the admit value (max), with no boost/consolidation, so residents cannot outbid new turns without bound.
     "wm_turnover":         ("WMTM_WM_TURNOVER", bool, False, None),
-    "wm_turnover_recent":  ("WMTM_WM_TURNOVER_RECENT", int, 3, None),
-    "wm_turnover_grace":   ("WMTM_WM_TURNOVER_GRACE", int, 30, None),
+    "wm_turnover_share":   ("WMTM_WM_TURNOVER_SHARE", float, 0.5, None),   # R2: part of capacity kept for the newest messages
     "usefulness_signal":   ("WMTM_USEFULNESS_SIGNAL", bool, False, None),
     "utility_display_weight": ("WMTM_UTILITY_DISPLAY_WEIGHT", float, 0.0, None),   # per display (shown_count)
     "utility_half_life":   ("WMTM_UTILITY_HALF_LIFE", float, 20.0, None),         # ticks; recency decay of uses

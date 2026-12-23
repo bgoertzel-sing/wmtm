@@ -73,22 +73,12 @@ def test_api_flag_on_display_not_counted_as_use_sti_not_above_off(tmp_path):
     a = tmp_path / "off"; b = tmp_path / "on"; a.mkdir(); b.mkdir()
     # omega runs use bounded_stimulus on (stimulus_max 10); without it relevance_stimulus feeds top STI back (M-12).
     rec_off, it_off = _turns(a, {"bounded_stimulus": True})
-    rec_on, it_on = _turns(b, {"bounded_stimulus": True, "wm_turnover": True, "wm_turnover_recent": 0})
+    rec_on, it_on = _turns(b, {"bounded_stimulus": True, "wm_turnover": True})
     sti = lambda it: float(it["attention"]["sti"])
     # display no longer counts as use; the canary's STI here comes from the bounded relevance stimulus
     # (<= stimulus_max per turn), not from display, so on is never above off and stays finite.
     assert rec_on.get("use_count", 0) < rec_off["use_count"]
     assert sti(it_on) <= sti(it_off) and math.isfinite(sti(it_on))
-
-
-def test_newest_clusters_journal_order_skips_resident():
-    from wmtm.recall_bridge import RecallBridge, LTMCluster
-    cl = [LTMCluster(id=f"ep-note-c{i}", event_note=f"turn {i}") for i in range(6)]
-    rb = RecallBridge(cl)
-    st = WMTMStore(capacity=10)
-    st.admit("ep-note-c5", "turn 5", source_type="recalled", initial_sti=1.0)
-    assert [c.id for c in rb.newest_clusters(st, 3)] == ["ep-note-c4", "ep-note-c3", "ep-note-c2"]
-    assert rb.newest_clusters(st, 0) == []
 
 
 class _StubBridge:
@@ -113,15 +103,15 @@ def _rent_store():
     return ctx, s, _StubBridge(["hit", "new", "old"])
 
 
-def test_rent_grace_off_new_item_pays_rent():
+def test_rent_free_unset_new_item_pays_rent():
     ctx, s, b = _rent_store()
     ctx.relevance_stimulus(s, b, "q", stimulus_max=10.0)
     assert s.get("new").attention.sti < 8.0 and s.get("old").attention.sti < 8.0
 
 
-def test_rent_grace_on_spares_only_young_items():
+def test_r2_rent_free_spares_only_named_items():
     ctx, s, b = _rent_store()
-    ctx.relevance_stimulus(s, b, "q", stimulus_max=10.0, rent_grace=30)
+    ctx.relevance_stimulus(s, b, "q", stimulus_max=10.0, rent_free={"new"})
     assert s.get("new").attention.sti == 8.0
     assert s.get("old").attention.sti < 8.0
     assert s.get("hit").attention.sti > 8.0
@@ -189,8 +179,7 @@ def test_recall_admit_sti_off_is_unbounded_eb34fb6(tmp_path, monkeypatch):
 
 
 def test_recall_admit_sti_on_clamped_to_stimulus_max(tmp_path, monkeypatch):
-    sti = _admit_sti_with_huge_score(tmp_path, {"bounded_stimulus": True, "wm_turnover": True,
-                                                "wm_turnover_recent": 0}, monkeypatch)
+    sti = _admit_sti_with_huge_score(tmp_path, {"bounded_stimulus": True, "wm_turnover": True}, monkeypatch)
     assert sti and max(sti) <= 10.0
 
 
@@ -216,110 +205,100 @@ def test_forget_log_capacity_eviction_on_logged():
     assert "old" in _capacity_overflow_logged({"wm_turnover": True})
 
 
-def test_newest_turn_admit_enters_at_resident_max_sti(tmp_path, monkeypatch):
-    # F4 fix 5/7: with wm_turnover on, a newest-turn admit enters at the residents' max STI (floor 10); a fixed 10
-    # made it the lowest-STI resident and the next capacity victim, and the median (fix 5) left it inside the resident
-    # band, evicted at age 1-2 (A0_s1 KPTSG 16/60). Runs at the DEFAULT stimulus_max (10, as omega):
-    # an earlier version clamped by stimulus_max, a no-op there, and passed only because this test raised it to 100.
-    seen = []
-    orig_admit = WMTMStore.admit
+# --- rules R1, R2, R4 (reports/t-2026-12-22-omega-collapse-memgen-turnover-general/RULES.md) ---
 
-    def spy(self, item_id, *a, **k):
-        if item_id in newest_ids and item_id not in self:
-            res = sorted(x.attention.sti for x in self.get_active_set())
-            seen.append((item_id, k.get("initial_sti"), res[len(res) // 2] if res else 10.0, res[-1] if res else 10.0))
-        return orig_admit(self, item_id, *a, **k)
-    (tmp_path / "_wmtm_flags.json").write_text(json.dumps({"bounded_stimulus": True, "wm_turnover": True,
-                                                           "wm_turnover_recent": 2}))
-    m = WMTM(WMTMConfig(state_dir=tmp_path, journal=_ta.ListJournal(_ta.CANARY + _ta.DECOY), reasoner="off",
-                        use_pln=False))
+def _bridge(n):
+    from wmtm.recall_bridge import RecallBridge, LTMCluster
+    return RecallBridge([LTMCluster(id=f"ep-note-c{i}", event_note=f"turn {i}") for i in range(n)])
+
+
+def test_r1_clusters_since_last_turn_newest_first():
+    rb = _bridge(6)
+    assert [c.id for c in rb.clusters_since("ep-note-c3")] == ["ep-note-c5", "ep-note-c4"]
+    assert rb.clusters_since("ep-note-c5") == []
+    assert len(rb.clusters_since(None)) == len(rb.clusters_since("gone")) == 6
+
+
+def _wm(tmp_path, journal, **flags):
+    (tmp_path / "_wmtm_flags.json").write_text(json.dumps(dict({"bounded_stimulus": True, "wm_turnover": True}, **flags)))
+    return WMTM(WMTMConfig(state_dir=tmp_path, journal=journal, reasoner="off", use_pln=False, capacity=20,
+                           journal_refresh_interval=0))
+
+
+def _hear(m, i):
+    line = f"[round {i}] S{i}: remark number{i} about subject{i}"
+    m.journal.append(line, about=["heard"])
+    m.observe({"user": line})
+    return line
+
+
+@pytest.mark.parametrize("gap", [1, 2, 5, 8])
+def test_r1_every_message_since_last_turn_is_admitted(tmp_path, gap):
+    # gap = messages between two turns of one agent; nothing tells the code what it is
+    from wmtm.journal import PettaJournal
+    m, i = _wm(tmp_path, PettaJournal(tmp_path / "j")), 0
+    for _ in range(5):
+        lines = []
+        for _ in range(gap):
+            lines.append(_hear(m, i)); i += 1
+        m.context_for("what now?")
+        held = " ".join(it.content for it in m.orchestrator.store.get_active_set())
+        assert all(ln.split(": ")[1] in held for ln in lines)
+
+
+def test_r1_position_survives_a_restart(tmp_path):
+    from wmtm.journal import PettaJournal
+    m = _wm(tmp_path, PettaJournal(tmp_path / "j"))
+    _hear(m, 0); m.context_for("what now?")
+    last = m.orchestrator.wm_turnover_last
+    m2 = _wm(tmp_path, PettaJournal(tmp_path / "j"))
+    m2._ensure_store_ready()
+    assert last and m2.orchestrator.wm_turnover_last == last
+
+
+def test_r1_new_messages_take_slots_before_recall(tmp_path):
+    from wmtm.journal import PettaJournal
+    m = _wm(tmp_path, PettaJournal(tmp_path / "j"), recall_budget=1)
+    for i in range(4):
+        _hear(m, i)
+    m.context_for("remark number0 about subject0")          # recall matches 0; the one slot goes to the newest
+    assert ["number3" in it.content for it in m.orchestrator.store.get_active_set()
+            if it.source_type == "recalled"] == [True]
+
+
+def test_r2_newest_ids():
+    rb = _bridge(6)
+    assert rb.newest_ids(2) == {"ep-note-c4", "ep-note-c5"} and rb.newest_ids(0) == set()
+
+
+def test_r2_protected_item_is_not_the_capacity_victim():
+    s = WMTMStore(capacity=2)
+    s.admit("new", "n", initial_sti=1.0); s.admit("old", "o", initial_sti=9.0)
+    s.turnover_protected = {"new"}
+    s.admit("x", "x", initial_sti=5.0)
+    assert "new" in s and "old" not in s
+
+
+def test_r2_all_protected_falls_back_to_lowest_sti():
+    s = WMTMStore(capacity=2)
+    s.admit("a", "a", initial_sti=1.0); s.admit("b", "b", initial_sti=9.0)
+    s.turnover_protected = {"a", "b"}
+    s.admit("x", "x", initial_sti=5.0)
+    assert "a" not in s and "b" in s and len(s.get_active_set()) == 2
+
+
+def test_r4_entry_sti_ignores_residents(tmp_path, monkeypatch):
+    from wmtm.journal import PettaJournal
+    m = _wm(tmp_path, PettaJournal(tmp_path / "j"))
     m._ensure_store_ready()
-    orch = m.orchestrator
-    for j in range(5):    # steady residents well above 10, as on the omega replays (median ~50)
-        orch.store.admit(f"res{j}", f"resident note {j}", source_type="recalled", initial_sti=40.0 + 5.0 * j)
-    monkeypatch.setattr(WMTMStore, "admit", spy)
-    from wmtm import recall_bridge as rbm
-    newest_ids = set()
-    orig_newest = rbm.RecallBridge.newest_clusters
-
-    def newest_spy(self, *a, **k):    # only the newest-turn path, not the ordinary (clamped) recall admit
-        out = orig_newest(self, *a, **k)
-        newest_ids.update(c.id for c in out)
-        return out
-    monkeypatch.setattr(rbm.RecallBridge, "newest_clusters", newest_spy)
-    q = "what is the canary codeword in the kestrel archive?"
-    m.observe({"user": q, "assistant": None})
-    m.context_for(q)
-    smax = float(rc.resolve(tmp_path)["stimulus_max"])
-    assert seen, "no newest-turn admit happened (test would be vacuous)"
-    for _id, sti0, med, mx in seen:
-        assert 10.0 < med < mx                  # non-vacuous: max differs from the median (fix 5) and the old fixed 10
-        assert sti0 == max(mx, 10.0)
-        assert sti0 > smax                      # default config: entry STI really above the old clamp
-        assert sti0 <= mx                       # at admit time: never above the resident max
-
-
-def test_newest_turns_reserved_before_semantic_recall(tmp_path, monkeypatch):
-    # F4 fix 6: with wm_turnover on, the newest-turn path takes its recall slots BEFORE the semantic loop; before,
-    # the semantic loop spent the whole recall budget and every newest turn was refused (on6 forget log: evicted
-    # at age 0). Budget 1 here: the single slot must go to a newest cluster even though semantic recall has a match.
-    (tmp_path / "_wmtm_flags.json").write_text(json.dumps({"bounded_stimulus": True, "wm_turnover": True,
-                                                           "wm_turnover_recent": 1, "recall_budget": 1}))
-    from wmtm import recall_bridge as rbm
-    newest_ids, admitted = set(), []
-    orig_newest = rbm.RecallBridge.newest_clusters
-
-    def newest_spy(self, *a, **k):
-        out = orig_newest(self, *a, **k)
-        newest_ids.update(c.id for c in out)
-        return out
-    monkeypatch.setattr(rbm.RecallBridge, "newest_clusters", newest_spy)
-    orig_admit = WMTMStore.admit
+    for j in range(5):
+        m.orchestrator.store.admit(f"res{j}", f"resident {j}", source_type="recalled", initial_sti=400.0)
+    seen, orig = [], WMTMStore.admit
 
     def spy(self, item_id, *a, **k):
-        if item_id not in self and k.get("source_type", a[1] if len(a) > 1 else None) == "recalled":
-            admitted.append(item_id)
-        return orig_admit(self, item_id, *a, **k)
+        if k.get("source_type") == "recalled" and item_id not in self:
+            seen.append(k["initial_sti"])
+        return orig(self, item_id, *a, **k)
     monkeypatch.setattr(WMTMStore, "admit", spy)
-    m = WMTM(WMTMConfig(state_dir=tmp_path, journal=_ta.ListJournal(_ta.CANARY + _ta.DECOY), reasoner="off",
-                        use_pln=False))
-    q = "what is the canary codeword in the kestrel archive?"
-    m.observe({"user": q, "assistant": None})
-    m.context_for(q)
-    assert newest_ids, "newest path offered nothing (test would be vacuous)"
-    assert admitted, "nothing recalled at all (test would be vacuous)"
-    assert admitted[0] in newest_ids
-    assert getattr(m.orchestrator, "wm_turnover_refused", 0) == 0
-
-
-def _store_with_stis(stis):
-    st = WMTMStore(capacity=len(stis) + 1)
-    for n, v in enumerate(stis):
-        st.admit("r%d" % n, "resident %d" % n, initial_sti=float(v))
-    return st
-
-
-def test_recall_admit_sti_on_resident_scale_not_lowest():
-    # Review-1 F1: clamped recall value (<= 10) under residents ~200 must not enter as the lowest-STI item.
-    from wmtm.api import _wm_turnover_recall_sti
-    st = _store_with_stis([11.6] + [180.0 + n for n in range(59)])
-    res = sorted(x.attention.sti for x in st.get_active_set())
-    q25, med = res[len(res) // 4], res[len(res) // 2]
-    lo, hi = _wm_turnover_recall_sti(st, 1.0, 10.0), _wm_turnover_recall_sti(st, 10.0, 10.0)
-    assert lo == hi == q25 > min(res)
-    assert hi < med <= max(res)            # below the newest-turn admit (resident max), so it cannot evict newest turns
-
-
-def test_recall_admit_sti_survives_next_admit_at_capacity():
-    from wmtm.api import _wm_turnover_recall_sti
-    st = _store_with_stis([11.6] + [180.0 + n for n in range(59)])
-    st.capacity = 60
-    st.admit("new1", "recall one", initial_sti=_wm_turnover_recall_sti(st, 10.0, 10.0))
-    st.admit("new2", "recall two", initial_sti=_wm_turnover_recall_sti(st, 10.0, 10.0))
-    assert "new1" in st and "new2" in st
-
-
-def test_recall_admit_sti_low_residents_keep_value():
-    from wmtm.api import _wm_turnover_recall_sti
-    assert _wm_turnover_recall_sti(_store_with_stis([2.0, 3.0, 4.0]), 8.0, 10.0) == 8.0   # v above q25 keeps v
-    assert _wm_turnover_recall_sti(WMTMStore(capacity=5), 8.0, 10.0) == 8.0
+    _hear(m, 0); m.context_for("what now?")
+    assert seen and set(seen) == {float(rc.resolve(tmp_path)["stimulus_max"])}
