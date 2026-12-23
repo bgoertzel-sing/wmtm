@@ -52,3 +52,16 @@ Flag off keeps the old path. A vector can depend on the batch it was computed in
 up to 2.1e-7. So the output may differ from the old path, and it has not been compared yet. All designs from D2 on
 include 13c9cb7; D6 to D10 also include 1a6cffc. Two pairs of read logs will be compared byte by byte on R_s0, first
 200 records: 278771f with 13c9cb7, and 18073ca with 1a6cffc.
+
+## Recall floor of 0.1 (diagnostic, no rule changed)
+Keyword cosine between each planted item and its callback, D10 code (6458a6b), 55 item/callback pairs from the four
+dev6 runs. The pool is every record before the callback except the newest 30.
+
+| item length (chars) | pairs | min | median | at or below 0.1 |
+|---|---|---|---|---|
+| 655 to 2153 | 27 | 0.079 | 0.197 | 1 |
+| 2187 to 2589 | 28 | 0.089 | 0.175 | 1 |
+
+So the floor drops 2 of 55 planted items from the keyword ranking. The median share of the pool above the floor is 3%.
+Limits: embedding recall is not included, the planted questions share one template, and dev6 has no short planted items,
+so this says nothing about short messages.
