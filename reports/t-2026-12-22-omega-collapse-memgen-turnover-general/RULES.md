@@ -1,0 +1,81 @@
+# Turnover rules (flag wm_turnover), written before any design built from them was scored
+
+Known when writing: the T2 code and its published scores, the M1 measures and marks (including that (a) looks at the
+newest 20 heard messages and that the shown block has 15 lines), and one unscored timing profile. So the rules are
+not blind to the test. Each must therefore stand on its own argument, and each constant gets a halve/double check.
+
+Names: C = store capacity; B = recall_budget (most new recalled items per turn). Both already exist in WMTM.
+A turn = one context_for call of one agent. n = messages journalled since that agent's previous turn.
+
+## R1. Admit what is new since the agent's last turn (replaces wm_turnover_recent = 3)
+Admit all n new messages, newest first, within B; recall gets the B - n places left. If n > B the oldest of the new
+ones are left to recall. n is counted from the journal position saved at the last turn, never from an agent count.
+Why general: with any number of speakers, n is exactly what is needed to keep up. Length plays no part.
+
+## R2. Half the store follows the conversation, half holds older items (replaces wm_turnover_grace = 30)
+The newest C/2 messages cannot be the capacity victim and pay no rent. Position is counted in messages, not turns, so
+the time protected scales with the pace by itself. Everything older competes on STI as before.
+Why general: the count is in messages, the unit of capacity. The share 1/2 is a CHOICE: two jobs, no reason to favour
+one. It is the only new constant. It must be tested at 1/4 and at 1 (1 leaves no room for old items).
+
+## R3. A recalled older item stays long enough to be used
+It cannot be the capacity victim, and pays no rent, for T = floor((C - C/2) / B) turns after its recall.
+Why general: T is the longest stay that can be promised to every recalled item, since at most B arrive per turn and
+B * T fits in the other half. It is derived, not chosen. After T turns it stays only if later messages match it.
+If every item is protected (extra derived items, say), the lowest STI goes, as today.
+
+## R4. Admission STI does not depend on the residents (replaces resident max / lower quartile / floor 10)
+New and recalled items both enter at stimulus_max, the boost WMTM already gives the best match of a turn.
+Why general: T2 needed a high entry STI only to escape eviction in the first turns. R2 and R3 now give that directly,
+so entry need not follow the resident scale, and cannot ratchet it upwards.
+
+## R5. The recall cue is everything new, not only the last message
+Rank older items against each of the n new messages and fuse the rankings (existing rrf).
+Why general: with more speakers, the message that needs an old item is less often the last one before the turn.
+
+## R6. An item recalled for its meaning must be able to reach the shown block
+Display relevance is a keyword score; a semantic-only recall has a cosine (at most 1) on that same scale, so it can
+be admitted and never shown. While an item is in its R3 stay, order it for display by its fused recall rank, and share
+the shown lines equally between such items and the existing ranking; unused lines go to the other side.
+Why general: ranks have no scale, so message length (which inflates keyword sums) cannot crowd recalls out.
+
+## Order of trial
+D0 = T2 as merged. D1 = R1+R2+R4. D2 = D1+R3. D3 = D2+R5. D4 = D3+R6. Every one is reported, failures included.
+A rule that does not help is dropped, and said so. Dev6 has only 3 agents and long messages: it cannot choose the
+candidate; that waits for the practice set.
+
+## More that was known when writing
+From MEMGEN_SPEC section 3: in six early dev6 replays planted items were sometimes held at the callback without their
+code word being shown (15 of 158 cases, with the older plant placement). R6 is partly a response to that. I also ran
+the earlier memgen pilot. And (a) scores the newest 20: R2 at C/4 = 15 protects fewer than that, at C/2 = 30 more.
+The argument for 1/2 is the two-jobs one above, but I knew this when choosing it.
+
+## Fixed numbers in the flag's code path at 6d984f7 (T2 as merged)
+Set by the flag's own code:
+| number | where | stands for | plan |
+|---|---|---|---|
+| wm_turnover_recent 3 | runtime_config, api | newest messages admitted per turn | removed, R1 |
+| wm_turnover_grace 30 | runtime_config, context | turns without rent | removed, R2/R3 |
+| resident max | api, newest admit | entry STI of a new message | removed, R4 |
+| floor 10.0 | api, newest admit | entry STI when residents are low | removed, R4 |
+| lower quartile (len // 4) | api, recall admit | entry STI of a recalled item | removed, R4 |
+| score * 10, at least 1.0 | api, recall admit | keyword score to STI (older than the flag) | flag on: removed, R4 |
+| 1.0 | api, newest admit | recall score recorded for a new message | review when building |
+
+Already in WMTM, used by the path, not changed by these rules:
+| number | stands for |
+|---|---|
+| capacity (harness sets 60) | store size C |
+| recall_budget 10 | new recalled items per turn, B |
+| stimulus_max 10 | boost of the best match |
+| rent 0.5 | STI fraction lost by an unmatched item |
+| STI decay 0.90 per turn | attention decay |
+| attention_rescale_limit 1000 | one-off repair of runaway attention |
+| max_age 50 turns, min_utility 0.5 | age review in ForgettingPolicy |
+| cleanup_grace_turns 10, cleanup_grace_s 1800 | stale cleanup spares fresh recalls |
+| recall_relevance_floor 0.1, semantic_min_sim 0.6, rrf k 60 | recall ranking |
+| recall_spread_add_pct 10 | residents that seed the spread |
+| context_max_items 15, total_chars 6000, item_chars 600 | size of the shown block |
+| min_request_items 5, min_score 0.2, recent_focus 2, weights 0.7/0.3 | display ranking |
+Several of these count turns, so with more agents they span more messages. If one of them, and not a rule above, turns
+out to decide a result, that is reported. This list is redone on the final code.
