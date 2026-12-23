@@ -159,7 +159,16 @@ Reads with at least 100 heard messages on R_s0 (513 reads), own diagnostic, not 
 | 0.5 (D10) | 15.38 | 8.75 | 0.135 | 0.131 |
 | 1.0 | 15.48 | 11.85 | 0.000 | 0.002 |
 
-So D10 itself also shows only about 13% of the newest 5 messages. D0 and flag off not yet measured this way.
+So D10 itself also shows only about 13% of the newest 5 messages. The other designs are in the next section.
 
 ## Pilot: D6 (82c36bc) on R_s0, first 200 records
 Recency min 1.0, used 2 of 4, recalled 2 of 4, held at t1 and t2 3 of 4. Only 4 cases: says nothing about the mark.
+
+## Newest messages shown, by design (R_s0 only, same 513 reads, own diagnostic, not a mark)
+
+| design | lines shown, mean | of these older than the last 60 heard | newest 5 heard that are shown | newest 30 |
+|---|---|---|---|---|
+| flag off | 13.5 | 12.15 | 0.016 | 0.021 |
+| D0 | 10.7 | 5.38 | 0.169 | 0.114 |
+| D10 | 15.38 | 8.75 | 0.135 | 0.131 |
+| D11 | 15.39 | 8.39 | 0.135 | 0.131 |
