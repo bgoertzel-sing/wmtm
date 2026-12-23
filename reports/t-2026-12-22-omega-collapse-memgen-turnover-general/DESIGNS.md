@@ -192,3 +192,58 @@ Recency min 0.0899, used 0 of 36, recalled 0 of 36.
 ## Flag off on R_s1
 Valid. Recency min 0.0246, used 0 of 26, recalled 0 of 26, held at t1 and t2 2 of 26. At most 25 resident items.
 Misses: 24 not held at t1, 2 held but not shown at t1.
+
+## Flag off on D2g_s0
+Valid. Recency min 0.1618, used 0 of 26, recalled 1 of 26, held at t1 and t2 3 of 26.
+Misses: 23 not held at t1, 2 held but not shown at t1, 1 held but not shown at t2.
+
+<!-- full runs: begin -->
+## Full dev6 runs (3 agents, long messages), beside the last-60 window
+Marks: recency at least 0.90 for every agent; used at least 0.50 pooled, with at least 20 cases.
+
+| run | design | recency min | used | recalled | held | max STI | valid | window recency min | window used |
+|---|---|---|---|---|---|---|---|---|---|
+| P5 | D0 | 0.7083 | - | - | - | - | True | 1.0 | - |
+| P5 | D5 | 0.9875 | - | - | - | - | True | 1.0 | - |
+| P5 | D8 | 1.0 | - | - | - | - | True | 1.0 | - |
+| P5 | D9+sti | 1.0 | - | - | - | 64.2 | True | 1.0 | - |
+| P5 | D10+sti | 1.0 | - | - | - | 64.2 | True | 1.0 | - |
+| R_s0 | OFF+sti | 0.108 | 0/22 | 0/22 | 2/22 | 900.9 | True | 1.0 | 0/22 |
+| R_s0 | D0 | 0.8503 | 0/22 | 0/22 | 4/22 | - | True | 1.0 | 0/22 |
+| R_s0 | D9+sti | 0.9997 | 12/22 | 17/22 | 18/22 | 85.2 | True | 1.0 | 0/22 |
+| R_s0 | D10+sti | 0.9997 | 12/22 | 17/22 | 18/22 | 85.2 | True | 1.0 | 0/22 |
+| R_s0 | D11+sti | 0.9997 | 13/22 | 16/22 | 18/22 | 85.2 | True | 1.0 | 0/22 |
+| R_s1 | OFF+sti | 0.0246 | 0/26 | 0/26 | 2/26 | 698.9 | True | 1.0 | 0/26 |
+| R_s1 | D0 | 0.814 | 0/26 | 0/26 | 4/26 | - | True | 1.0 | 0/26 |
+| R_s1 | D10+sti | 0.9979 | 13/26 | 15/26 | 20/26 | 101.0 | True | 1.0 | 0/26 |
+| R_s1 | D11+sti | 0.9979 | 7/26 | 16/26 | 20/26 | 101.0 | True | 1.0 | 0/26 |
+| D2g_s0 | OFF+sti | 0.1618 | 0/26 | 1/26 | 3/26 | 905.3 | True | 1.0 | 0/26 |
+| D2g_s0 | D0 | 0.8455 | 0/26 | 0/26 | 5/26 | - | True | 1.0 | 0/26 |
+| D2g_s0 | D10+sti | 0.9976 | 17/26 | 17/26 | 22/26 | 101.3 | True | 1.0 | 0/26 |
+| D2g_s0 | D11+sti | 0.9976 | 13/26 | 22/26 | 22/26 | 101.3 | True | 1.0 | 0/26 |
+| D2g_s1 | OFF+sti | 0.0899 | 0/36 | 0/36 | 0/36 | 900.9 | True | 1.0 | 0/36 |
+| D2g_s1 | D0 | 0.6683 | 2/36 | 5/36 | 5/36 | - | True | 1.0 | 0/36 |
+| D2g_s1 | D10+sti | 0.9963 | 15/36 | 16/36 | 28/36 | 130.6 | True | 1.0 | 0/36 |
+| D2g_s1 | D11+sti | 0.9963 | 11/36 | 25/36 | 28/36 | 130.6 | True | 1.0 | 0/36 |
+OFF+sti: pooled used 0/110 = 0.00 over 4 dev6 runs
+D0: pooled used 2/110 = 0.02 over 4 dev6 runs
+D9+sti: pooled used 12/22 = 0.55 over 1 dev6 runs
+D10+sti: pooled used 57/110 = 0.52 over 4 dev6 runs
+D11+sti: pooled used 44/110 = 0.40 over 4 dev6 runs
+
+## Sensitivity of D10 on R_s0, full run
+| setting | recency min | used | held | max STI | finite | valid |
+|---|---|---|---|---|---|---|
+| both 0.5 (candidate) | 1.000 | 12/22 | 18/22 | 85.2 | True | True |
+| share 0.25 | 0.807 | 13/22 | 16/22 | 85.7 | True | True |
+| share 1.0 | 0.955 | 0/22 | 0/22 | 80.4 | True | True |
+| show_share 0.25 | 1.000 | 11/22 | 18/22 | 85.2 | True | True |
+| show_share 1.0 | 1.000 | 18/22 | 18/22 | 85.2 | True | True |
+
+## Speed-up check
+text vectors, one per call + shared (278771f vs 13c9cb7), R_s0 200: BYTE-IDENTICAL
+shared query vectors (18073ca vs 1a6cffc), R_s0 200: BYTE-IDENTICAL
+
+## Flag off against 6d984f7
+FLAG-OFF IDENTICAL R_s0 6458a6b max=0
+<!-- full runs: end -->
