@@ -172,3 +172,19 @@ Recency min 1.0, used 2 of 4, recalled 2 of 4, held at t1 and t2 3 of 4. Only 4 
 | D0 | 10.7 | 5.38 | 0.169 | 0.114 |
 | D10 | 15.38 | 8.75 | 0.135 | 0.131 |
 | D11 | 15.39 | 8.39 | 0.135 | 0.131 |
+
+## D11 (dc5236b) on D2g_s1, and D11 against D10 on all four dev6 runs
+D2g_s1: valid, recency min 0.9963, used 11 of 36, recalled 25 of 36, held at t1 and t2 28 of 36.
+Misses: 14 held but not shown at t2, 3 held but not shown at t1, 8 not held at t1.
+
+| used | R (2 runs) | D2g (2 runs) | all four |
+|---|---|---|---|
+| D10 | 25/48 | 32/62 | 57/110 |
+| D11 | 20/48 | 24/62 | 44/110 |
+
+D11 is below the 0.50 mark in both groups. On D2g_s1 it shows more planted items at t1 than D10 (25 against 16 of 36)
+but fewer at both t1 and t2 (11 against 15). By the rule written before the build, these dev6 scores do not choose
+between D10 and D11: part B scores both.
+
+## Flag off on D2g_s1
+Recency min 0.0899, used 0 of 36, recalled 0 of 36.
