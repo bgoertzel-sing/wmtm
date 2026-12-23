@@ -109,7 +109,12 @@ class EmbedIndex:
         if not self.ensure(texts):
             return []
         mat = np.stack([self._vecs[_h(t)] for t in texts])
-        q = m.encode([QUERY_PREFIX + query], normalize_embeddings=True, show_progress_bar=False)[0]
+        qk = "q:" + _h(query)
+        q = _shared.get(qk) if share_vectors else None
+        if q is None:
+            q = m.encode([QUERY_PREFIX + query], normalize_embeddings=True, show_progress_bar=False)[0]
+            if share_vectors:            # wm_turnover R5: agents that hear the same message use the same cue
+                _shared[qk] = q
         sims = mat @ q
         order = np.argsort(-sims)[:k]
         return [(clusters[i].id, float(sims[i])) for i in order]

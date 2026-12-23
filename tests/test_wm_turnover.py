@@ -452,3 +452,19 @@ def test_r6_share_setting(monkeypatch):
            "stay": [f"stay{i}" for i in range(30)]}
     n = lambda v: sum(i.startswith("stay") for i in ctx.render_ranked(_entries(30, 30), rel, 1, {"wm_turnover_show_share": v})[1])
     assert [n(0.25), n(0.5), n(1.0)] == [3, 7, 15]
+
+
+@pytest.mark.parametrize("share,query_calls", [(False, 2), (True, 1)])
+def test_query_vector_shared_only_with_flag(tmp_path, monkeypatch, share, query_calls):
+    from wmtm import embed_index as ei
+    from wmtm.recall_bridge import LTMCluster
+    model = _CountingModel()
+    monkeypatch.setattr(ei, "_get_model", lambda: model)
+    monkeypatch.setattr(ei, "share_vectors", share)
+    monkeypatch.setattr(ei, "_shared", {})
+    cl = [LTMCluster(id="a", event_note="walrus")]
+    ix = ei.EmbedIndex(tmp_path / "a.npz")
+    ix.ensure(["walrus"])
+    model.batches.clear()
+    assert ix.rank("cue", cl) == ix.rank("cue", cl)
+    assert len(model.batches) == query_calls
