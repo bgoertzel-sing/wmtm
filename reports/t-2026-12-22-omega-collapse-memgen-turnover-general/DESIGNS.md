@@ -145,3 +145,21 @@ Misses: 4 not held at t1, 2 held but not shown at t1, 5 held but not shown at t2
 Recency min 0.9976, used 13 of 26 (0.500), recalled 22 of 26, held at t1 and t2 22 of 26 (D10: 17, 17 and 22 of 26).
 Misses: 4 not held at t1, 9 held but not shown at t2 (D10: 4 not held at t1, 5 held but not shown at t1).
 Logged only, as for D11 on the R runs.
+
+## Sensitivity: D10 with show share 1.0 on R_s0
+Recency min 0.9997 (passes), used 18 of 22, recalled 18 of 22, held at t1 and t2 18 of 22. Misses: 4 not held at t1.
+Not a better setting on this evidence: almost none of the newest messages are shown (table). Mark (a) counts messages
+HELD, not shown, and mark (b) only looks at the planted items, so neither mark sees this.
+
+Reads with at least 100 heard messages on R_s0 (513 reads), own diagnostic, not a mark:
+
+| show share | lines shown, mean | of these older than the last 60 heard | newest 5 heard that are shown | newest 30 |
+|---|---|---|---|---|
+| 0.25 | 15.38 | 8.39 | 0.149 | 0.145 |
+| 0.5 (D10) | 15.38 | 8.75 | 0.135 | 0.131 |
+| 1.0 | 15.48 | 11.85 | 0.000 | 0.002 |
+
+So D10 itself also shows only about 13% of the newest 5 messages. D0 and flag off not yet measured this way.
+
+## Pilot: D6 (82c36bc) on R_s0, first 200 records
+Recency min 1.0, used 2 of 4, recalled 2 of 4, held at t1 and t2 3 of 4. Only 4 cases: says nothing about the mark.
