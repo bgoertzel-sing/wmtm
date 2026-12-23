@@ -188,3 +188,7 @@ between D10 and D11: part B scores both.
 
 ## Flag off on D2g_s1
 Recency min 0.0899, used 0 of 36, recalled 0 of 36.
+
+## Flag off on R_s1
+Valid. Recency min 0.0246, used 0 of 26, recalled 0 of 26, held at t1 and t2 2 of 26. At most 25 resident items.
+Misses: 24 not held at t1, 2 held but not shown at t1.
