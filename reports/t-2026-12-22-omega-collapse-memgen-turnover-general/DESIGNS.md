@@ -1,0 +1,30 @@
+# Designs tried (acceptance 3)
+
+Rules and reasons: RULES.md. Scores: M1's scorer, unchanged. "Used" is the mark for (b): the planted item is shown at the
+read that first hears the question and at the agent's next read. "Recalled" and "held" are diagnostics.
+
+## Pilots: R_s0 (3 agents, long messages), first 200 records, 4 planted cases (2 facts, 2 agents each)
+Too few cases to judge recall, and the rules from D5 on were shaped by looking at these transcripts.
+
+| design | commit | what | recency per agent | (b) used | recalled | held | valid |
+|---|---|---|---|---|---|---|---|
+| D0 | 6d984f7 | T2 as merged | 0.87 / 0.84 / 0.90 | 0 of 4 | 0 of 4 | 1 of 4 | True |
+| D1 | 278771f | R1 + R2 + R4 | 1.00 / 1.00 / 1.00 | 0 of 4 | 0 of 4 | 0 of 4 | True |
+| D2 | 5ef2242 | D1 + R3 | 1.00 / 1.00 / 1.00 | 0 of 4 | 0 of 4 | 0 of 4 | True |
+| D3 | 444e987 | D2 + R5 | 1.00 / 1.00 / 1.00 | 0 of 4 | 0 of 4 | 1 of 4 | True |
+| D4 | c46ae96 | D3 + R6 | 1.00 / 1.00 / 1.00 | 0 of 4 | 0 of 4 | 1 of 4 | True |
+| D5 | 18073ca | D4 + WMTM's own notes are not messages | 1.00 / 1.00 / 1.00 | 0 of 4 | 0 of 4 | 1 of 4 | True |
+| D6 | 82c36bc | D5 + held items can be recalled again | not run yet | | | | |
+| D7 | 585894e | D6 + R7 | 1.00 / 1.00 / 1.00 | 1 of 4 | 2 of 4 | 4 of 4 | True |
+| D8 | cc884cd | D7 + new messages outside the recall budget | 1.00 / 1.00 / 1.00 | 1 of 4 | 2 of 4 | 4 of 4 | True |
+| D9 | 328b01f | D8 + shown by strength of match | 1.00 / 1.00 / 1.00 | 4 of 4 | 4 of 4 | 4 of 4 | True |
+| D10 | 6458a6b | D9 + no made-up relevance for new messages | not run yet | | | | |
+
+## Tried offline or in a unit test only, never replayed
+- R5 with rank fusion over cues: failed a made-up unit test; replaced by cues taking turns.
+- Keyword rankers A, B and D (C became R7): table in RULES.md, R7.
+- Display orders E, G and H (F became the order of D9): table in RULES.md, change to R6.
+
+## Not measured in part A
+Recall with 2 or 5 agents, or with short messages: the 5-agent pilot transcript (140 records) is too short for planted
+cases, so it gives recency only.
