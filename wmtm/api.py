@@ -354,8 +354,8 @@ class WMTM:
                     skip_own = bool(_ctx.setting(pcfg, "recall_skip_noise"))
                     # R5: the cue is every new message, not only the last one; the new messages themselves are left
                     # out of recall (R1 admits them), and so are the held newest ones (R2 protects them).
-                    new = rb.clusters_since(orch.wm_turnover_last)
-                    fresh = new[:per_turn]
+                    # R1: new messages do not use the recall budget; the places R2 keeps for the newest bound them.
+                    fresh = rb.clusters_since(orch.wm_turnover_last)[:kept]
                     cues = [cl.event_note or cl.text for cl in fresh]
                     # The current message comes first; its journal line "<speaker>: <message>" is the same cue.
                     flat = lambda x: "".join(x.replace("\\", "").split())
@@ -366,12 +366,10 @@ class WMTM:
                                             exclude=(rb.enrichment_ids() | {cl.id for cl in fresh}
                                                      | {i for i in newest if i in store}),
                                             **_recall_semantic_kw(pcfg)) if top_k > 0 else []
-                    # Held and new items share the places the new messages leave, so at most budget stays start per turn.
-                    places = top_k - sum(1 for cl in fresh if cl.id not in store and not (
-                        skip_own and _ctx.is_operational_noise(cl.event_note or cl.text or "")))
+                    # Held and newly recalled items share the budget, so at most budget stays start per turn (R3).
                     candidates, texts = [], []
                     for c in ranked:
-                        if len(candidates) >= places:
+                        if len(candidates) >= top_k:
                             break
                         if _ctx.is_duplicate_topic(c.content, texts) or (
                                 skip_own and _ctx.is_operational_noise(c.content or "")):
@@ -397,12 +395,9 @@ class WMTM:
                     # R1: admit what was journalled since this agent's last turn, newest first, before recall.
                     if rb._clusters:
                         orch.wm_turnover_last = rb._clusters[-1].id
-                    for cl in new:
+                    for cl in fresh:
                         if cl.id in store or (skip_noise and _ctx.is_operational_noise(cl.event_note or cl.text or "")):
                             continue
-                        if not orch.take_recall_slot(budget):
-                            orch.wm_turnover_refused = getattr(orch, "wm_turnover_refused", 0) + 1
-                            break
                         it = store.admit(cl.id, cl.event_note or cl.text, source_type='recalled',
                                          initial_sti=float(_ctx.setting(pcfg, "stimulus_max")),   # R4
                                          origin_timestamp=rb.get_cluster_timestamp(cl.id),

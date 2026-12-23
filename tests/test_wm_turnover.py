@@ -256,14 +256,17 @@ def test_r1_position_survives_a_restart(tmp_path):
     assert last and m2.orchestrator.wm_turnover_last == last
 
 
-def test_r1_new_messages_take_slots_before_recall(tmp_path):
+def test_r1_new_messages_do_not_use_the_recall_budget(tmp_path):
+    # capacity 20, share 0.5: 25 new messages -> the newest 10 enter; the one recall place still serves an old item
     from wmtm.journal import PettaJournal
     m = _wm(tmp_path, PettaJournal(tmp_path / "j"), recall_budget=1)
-    for i in range(4):
+    m.journal.append("[round 0] A: the walrus lives in Tromso", about=["heard"])
+    for i in range(1, 25):
         _hear(m, i)
-    m.context_for("remark number0 about subject0")          # recall matches 0; the one slot goes to the newest
-    assert ["number3" in it.content for it in m.orchestrator.store.get_active_set()
-            if it.source_type == "recalled"] == [True]
+    m.context_for("where is that walrus?")
+    held = [it.content for it in m.orchestrator.store.get_active_set() if it.source_type == "recalled"]
+    assert all(any(f"number{i} " in c for c in held) for i in range(15, 25))
+    assert any("Tromso" in c for c in held) and len(held) == 11
 
 
 def test_r2_newest_ids():
@@ -497,7 +500,7 @@ def test_held_item_named_by_a_new_message_gets_a_new_stay(tmp_path):
     _hear(m, 41)
     m.context_for("what now?")
     assert old.id in o.store and old.id in o.wm_turnover_recalled
-    assert len(o.wm_turnover_recalled) <= 5 - 2          # two new messages leave three of the five places
+    assert len(o.wm_turnover_recalled) <= 5              # at most budget stays start per turn
 
 
 # --- rule R7 ---
