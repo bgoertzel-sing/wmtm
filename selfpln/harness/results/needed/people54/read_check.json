@@ -1,0 +1,326 @@
+[
+{
+"case": 1,
+"turn_hash_ok": true,
+"body_chars": 74,
+"x1_empty": false
+},
+{
+"case": 2,
+"turn_hash_ok": true,
+"body_chars": 128,
+"x1_empty": false
+},
+{
+"case": 3,
+"turn_hash_ok": true,
+"body_chars": 71,
+"x1_empty": false
+},
+{
+"case": 4,
+"turn_hash_ok": true,
+"body_chars": 58,
+"x1_empty": false
+},
+{
+"case": 5,
+"turn_hash_ok": true,
+"body_chars": 450,
+"x1_empty": false
+},
+{
+"case": 6,
+"turn_hash_ok": true,
+"body_chars": 224,
+"x1_empty": false
+},
+{
+"case": 7,
+"turn_hash_ok": true,
+"body_chars": 29,
+"x1_empty": false
+},
+{
+"case": 8,
+"turn_hash_ok": true,
+"body_chars": 234,
+"x1_empty": false
+},
+{
+"case": 9,
+"turn_hash_ok": true,
+"body_chars": 92,
+"x1_empty": false
+},
+{
+"case": 10,
+"turn_hash_ok": true,
+"body_chars": 161,
+"x1_empty": false
+},
+{
+"case": 11,
+"turn_hash_ok": true,
+"body_chars": 113,
+"x1_empty": false
+},
+{
+"case": 12,
+"turn_hash_ok": true,
+"body_chars": 143,
+"x1_empty": false
+},
+{
+"case": 13,
+"turn_hash_ok": true,
+"body_chars": 96,
+"x1_empty": false
+},
+{
+"case": 14,
+"turn_hash_ok": true,
+"body_chars": 184,
+"x1_empty": false
+},
+{
+"case": 15,
+"turn_hash_ok": true,
+"body_chars": 331,
+"x1_empty": false
+},
+{
+"case": 16,
+"turn_hash_ok": true,
+"body_chars": 329,
+"x1_empty": false
+},
+{
+"case": 17,
+"turn_hash_ok": true,
+"body_chars": 185,
+"x1_empty": false
+},
+{
+"case": 18,
+"turn_hash_ok": true,
+"body_chars": 184,
+"x1_empty": false
+},
+{
+"case": 19,
+"turn_hash_ok": true,
+"body_chars": 184,
+"x1_empty": false
+},
+{
+"case": 20,
+"turn_hash_ok": true,
+"body_chars": 34,
+"x1_empty": false
+},
+{
+"case": 21,
+"turn_hash_ok": true,
+"body_chars": 184,
+"x1_empty": false
+},
+{
+"case": 22,
+"turn_hash_ok": true,
+"body_chars": 178,
+"x1_empty": false
+},
+{
+"case": 23,
+"turn_hash_ok": true,
+"body_chars": 183,
+"x1_empty": false
+},
+{
+"case": 24,
+"turn_hash_ok": true,
+"body_chars": 855,
+"x1_empty": false
+},
+{
+"case": 25,
+"turn_hash_ok": true,
+"body_chars": 121,
+"x1_empty": false
+},
+{
+"case": 26,
+"turn_hash_ok": true,
+"body_chars": 96,
+"x1_empty": false
+},
+{
+"case": 27,
+"turn_hash_ok": true,
+"body_chars": 119,
+"x1_empty": false
+},
+{
+"case": 28,
+"turn_hash_ok": true,
+"body_chars": 143,
+"x1_empty": false
+},
+{
+"case": 29,
+"turn_hash_ok": true,
+"body_chars": 109,
+"x1_empty": false
+},
+{
+"case": 30,
+"turn_hash_ok": true,
+"body_chars": 52,
+"x1_empty": false
+},
+{
+"case": 31,
+"turn_hash_ok": true,
+"body_chars": 122,
+"x1_empty": false
+},
+{
+"case": 32,
+"turn_hash_ok": true,
+"body_chars": 118,
+"x1_empty": false
+},
+{
+"case": 33,
+"turn_hash_ok": true,
+"body_chars": 119,
+"x1_empty": false
+},
+{
+"case": 34,
+"turn_hash_ok": true,
+"body_chars": 116,
+"x1_empty": false
+},
+{
+"case": 35,
+"turn_hash_ok": true,
+"body_chars": 122,
+"x1_empty": false
+},
+{
+"case": 36,
+"turn_hash_ok": true,
+"body_chars": 118,
+"x1_empty": false
+},
+{
+"case": 37,
+"turn_hash_ok": true,
+"body_chars": 113,
+"x1_empty": false
+},
+{
+"case": 38,
+"turn_hash_ok": true,
+"body_chars": 110,
+"x1_empty": false
+},
+{
+"case": 39,
+"turn_hash_ok": true,
+"body_chars": 68,
+"x1_empty": false
+},
+{
+"case": 40,
+"turn_hash_ok": true,
+"body_chars": 30,
+"x1_empty": false
+},
+{
+"case": 41,
+"turn_hash_ok": true,
+"body_chars": 1071,
+"x1_empty": false
+},
+{
+"case": 42,
+"turn_hash_ok": true,
+"body_chars": 367,
+"x1_empty": false
+},
+{
+"case": 43,
+"turn_hash_ok": true,
+"body_chars": 328,
+"x1_empty": false
+},
+{
+"case": 44,
+"turn_hash_ok": true,
+"body_chars": 230,
+"x1_empty": false
+},
+{
+"case": 45,
+"turn_hash_ok": true,
+"body_chars": 125,
+"x1_empty": false
+},
+{
+"case": 46,
+"turn_hash_ok": true,
+"body_chars": 889,
+"x1_empty": false
+},
+{
+"case": 47,
+"turn_hash_ok": true,
+"body_chars": 733,
+"x1_empty": false
+},
+{
+"case": 48,
+"turn_hash_ok": true,
+"body_chars": 131,
+"x1_empty": false
+},
+{
+"case": 49,
+"turn_hash_ok": true,
+"body_chars": 64223,
+"x1_empty": false
+},
+{
+"case": 50,
+"turn_hash_ok": true,
+"body_chars": 55419,
+"x1_empty": false
+},
+{
+"case": 51,
+"turn_hash_ok": true,
+"body_chars": 81170,
+"x1_empty": false
+},
+{
+"case": 52,
+"turn_hash_ok": true,
+"body_chars": 59,
+"x1_empty": false
+},
+{
+"case": 53,
+"turn_hash_ok": true,
+"body_chars": 124453,
+"x1_empty": false
+},
+{
+"case": 54,
+"turn_hash_ok": true,
+"body_chars": 46,
+"x1_empty": false
+}
+]
