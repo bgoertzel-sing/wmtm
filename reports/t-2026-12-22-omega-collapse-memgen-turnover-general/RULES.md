@@ -174,3 +174,23 @@ already limited by R2. Recall then has the same room whatever the pace. T (R3) a
 Cost: up to C/2 + B admits in one turn, and one recall cue per new message, up to C/2 of them, so slow turns after a
 long gap. This departs from the order's example ("within the recall budget"). No new constant.
 D8 = D7 + this.
+
+## Change to R6: recalled items are shown by strength of match (D9; written before D9 was built or scored)
+Known when writing: D5 pilot 0 of 4 used; D7 and D8 pilots 1 of 4 used (shown at both reads, the mark for (b)), with all
+4 items held at both reads. So on this pilot the remaining misses are in the display. D6 had no score yet.
+Reason: up to B * T = 30 items are in their stay and 7 lines are free. R6 orders them by place in the turn-taking order,
+so an item that is the best match of the third cue stands behind the first places of three turns.
+Offline bench on the four dev6 runs (110 planted cases): items among the first 7 (or 4) at both reads.
+| order | R_s0 (22) | R_s1 (26) | D2g_s0 (26) | D2g_s1 (36) | all, 7 lines | all, 4 lines |
+|---|---|---|---|---|---|---|
+| E place in turn-taking, then latest (R6 now) | 12 | 16 | 16 | 18 | 62 | 42 |
+| F strength of match | 16 | 17 | 19 | 26 | 78 | 56 |
+| G latest turn, then place | 2 | 2 | 3 | 1 | 8 | 2 |
+| H place within its cue, then latest | 14 | 18 | 21 | 18 | 71 | 33 |
+Rule: items in their stay are ordered by the strength of the match that recalled them, ties by the latest recall.
+Keyword and embedding cosines are different scales, so each kind has its own order and the two take turns, keyword first.
+Why general: the place in turn-taking depends on how many messages came in, so on the number of speakers; the strength
+of a match doesn't. No new constant.
+Weak points: F was picked as the best of four on these transcripts, and H beats it on two of the four runs. The bench
+uses keywords only and simplifies the replay. The planted questions share one template, which gives strong matches.
+D9 = D8 + this.
