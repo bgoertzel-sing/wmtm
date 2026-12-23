@@ -407,7 +407,7 @@ class WMTM:
                             it.mark_recalled(orch.cycle_count)
                         recall_scores[c.cluster_id] = c.score
                         if pcfg.get("wm_turnover"):      # R3
-                            orch.wm_turnover_recalled[c.cluster_id] = orch.cycle_count
+                            orch.wm_turnover_recalled[c.cluster_id] = [orch.cycle_count, candidates.index(c)]
                             if (store.capacity - kept) // per_turn > 0:
                                 store.turnover_protected.add(c.cluster_id)
                         admitted_snippets.append(c.content)
@@ -458,6 +458,10 @@ class WMTM:
             if recalled_now and _ctx.setting(pcfg, "context_rank"):
                 orch.context_rel = _ctx.request_relevance(store, self._recall_bridge, user_msg, recall_scores,
                                                           stim_scores, orch.cycle_count)
+                if pcfg.get("wm_turnover"):     # R6: items in their R3 stay, best recall rank first, then latest recall
+                    rec = orch.wm_turnover_recalled
+                    orch.context_rel["stay"] = sorted((i for i in rec if i in store and i in store.turnover_protected),
+                                                      key=lambda i: (rec[i][1], -rec[i][0]))
             t = lap("derives_cleanup_s", t)
             timing["elapsed_before_cycle_s"] = round(t - t_turn, 4)
 

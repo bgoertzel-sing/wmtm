@@ -338,7 +338,7 @@ def test_r3_stay_window_and_dropped_items():
         s.admit(k, k)
     o = WMTMOrchestrator(s, use_pln=False)
     o._cycle = 10
-    o.wm_turnover_recalled = {"now": 8, "old": 7, "gone": 10, "future": 11}
+    o.wm_turnover_recalled = {"now": [8, 0], "old": [7, 0], "gone": [10, 0], "future": [11, 0]}
     assert set(o.wm_turnover_stays(3)) == {"now"}
     assert o.wm_turnover_stays(0) == {}
 
@@ -391,3 +391,38 @@ def test_r5_old_item_named_by_an_earlier_new_message_is_recalled(tmp_path):
     _hear(m, 41)
     m.context_for("[round 41] S41: remark number41 about subject41")      # the last message does not name it
     assert held()
+
+
+# --- rule R6 ---
+
+def _entries(n_rest, n_stay):
+    e = lambda i, k: {"id": f"{k}{i}", "src": "recalled", "content": f"{k} item {i}", "sti": 1.0, "total": 1.0, "age": i}
+    return [e(i, "rest") for i in range(n_rest)] + [e(i, "stay") for i in range(n_stay)]
+
+
+@pytest.mark.parametrize("n_rest,n_stay,want", [(30, 30, 7), (30, 3, 3), (4, 30, 11)])
+def test_r6_shown_lines_are_shared(monkeypatch, n_rest, n_stay, want):
+    from wmtm import context as ctx
+    monkeypatch.setattr(ctx, "_belief_tag", lambda e, *a: "recalled")
+    rel = {"scores": {f"rest{i}": 1.0 for i in range(n_rest)}, "terms": {"item": 1.0}, "smax": 1.0,
+           "stay": [f"stay{i}" for i in range(n_stay)]}
+    text, shown = ctx.render_ranked(_entries(n_rest, n_stay), rel, 1, {})
+    stay = [i for i in shown if i.startswith("stay")]
+    assert len(shown) == 15 and stay == [f"stay{i}" for i in range(want)]     # best recall rank first
+    rel.pop("stay")
+    assert not any(i.startswith("stay") for i in ctx.render_ranked(_entries(n_rest, n_stay), rel, 1, {})[1])
+
+
+def test_r6_stay_survives_a_restart(tmp_path):
+    from wmtm.journal import PettaJournal
+    m = _wm(tmp_path, PettaJournal(tmp_path / "j"), recall_budget=6)
+    m.journal.append("[round 0] A: the walrus lives in Tromso", about=["heard"])
+    for i in range(1, 40):
+        _hear(m, i)
+    m.context_for("what now?")
+    _hear(m, 40)
+    text = m.context_for("where is that walrus?")
+    assert "Tromso" in str(text) and m.orchestrator.context_rel["stay"]
+    m2 = _wm(tmp_path, PettaJournal(tmp_path / "j"))
+    m2._ensure_store_ready()
+    assert m2.orchestrator.wm_turnover_recalled == m.orchestrator.wm_turnover_recalled != {}

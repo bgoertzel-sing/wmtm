@@ -1090,10 +1090,19 @@ def render_ranked(entries, context_rel, cycle, cfg):
     request-relevant window (_clip).  Same header as rc2 (adapters key on "[WMTM Active Working Memory").
     -> (text | None, shown ids)."""
     ranked = rank_entries(entries, context_rel, cfg)
+    max_items = max(1, int(setting(cfg, "context_max_items")))
+    stay_ids = (context_rel or {}).get("stay") or []     # wm_turnover R6; absent with the flag off
+    if stay_ids:
+        by_id = {e["id"]: e for e in entries if e["src"] != "user"}
+        stay = [by_id[i] for i in stay_ids if i in by_id]
+        held = {e["id"] for e in stay}
+        rest = [e for e in ranked if e["id"] not in held]
+        stay = stay[:max(max_items // 2, max_items - len(rest))]     # half the lines; unused ones go to the other side
+        keep = {e["id"] for e in _select_attention_free(rest, max_items - len(stay))}
+        ranked = stay + [e for e in rest if e["id"] in keep]
     if not ranked:
         return None, []
     focus = recent_focus(entries, {e["id"] for e in ranked}, cfg)   # F12 decision 3
-    max_items = max(1, int(setting(cfg, "context_max_items")))
     if len(ranked) > max_items:                  # F2 section 7: choose without attention, keep the ranked order
         keep = {e["id"] for e in _select_attention_free(ranked, max_items)}
         ranked = [e for e in ranked if e["id"] in keep]
@@ -1108,7 +1117,7 @@ def render_ranked(entries, context_rel, cycle, cfg):
         room = budget - used
         if room < 120 and shown:
             break
-        text = _clip(e["content"], min(per, room), terms if e.get("rel") else None)
+        text = _clip(e["content"], min(per, room), terms if e.get("rel") or e["id"] in stay_ids else None)
         used += len(text)
         rel_tag = f" rel={e['rel']:.2f}" if e.get("rel") else ""
         lines.append(f"  [{_belief_tag(e)} age={_age_str(e['age'])}{rel_tag}] {text}")

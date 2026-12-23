@@ -93,3 +93,9 @@ line that a single message names. More speakers means more cues and makes this w
 turns: each cue's best, then each cue's second, starting with the current message, then newest first. No constant.
 The rrf version of R5 was never scored on a transcript. Known limit: when the current message is passed without its
 "[round R] SPEAKER:" prefix it counts as a separate cue from its journal line, so it gets two turns.
+
+## R6 as built (before D4 was scored)
+R5 no longer fuses rankings, so "fused recall rank" is now the item's place in the turn-taking order when it was
+recalled. Items in their stay are ordered by that place, ties by the latest recall. They get half of the shown lines,
+rounded down (7 of 15); lines one side can't fill go to the other. The 1/2 is a choice, like R2's: two jobs, no reason
+to favour one. It gets the same halve/double check.
