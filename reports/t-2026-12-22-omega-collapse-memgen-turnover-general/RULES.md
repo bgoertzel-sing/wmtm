@@ -258,3 +258,9 @@ turn, so more first places compete for the same lines. The practice set can show
 No new number: the flag's own numbers stay wm_turnover_share 0.5 and wm_turnover_show_share 0.5.
 Choice in part B: D10 and D11 are scored on the same practice runs with the same marks. dev6 scores of D11 are logged
 but don't choose between them.
+
+## Halve/double check of the two added numbers (D10, R_s0 only; written after scoring, no rule changed)
+Both were halved and doubled on one dev6 run; scores in DESIGNS.md. Still owed on the practice set, per group.
+- wm_turnover_share: 0.25 fails recency (0.807), 1.0 fails recall (0 of 22 used). The result depends on this number.
+- wm_turnover_show_share: 0.25 is exactly at the recall mark (11 of 22); 1.0 scores 18 of 22 but shows almost none of the
+  newest messages, which neither mark measures. Kept at 0.5.
