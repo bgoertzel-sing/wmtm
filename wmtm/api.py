@@ -404,7 +404,6 @@ class WMTM:
                                          bounded_readmit=True)
                         if protect:
                             it.mark_recalled(orch.cycle_count)
-                        recall_scores.setdefault(cl.id, 1.0)
                 for c in candidates:
                     if c.cluster_id not in store:
                         if _ctx.is_duplicate_topic(c.content, admitted_snippets):

@@ -560,3 +560,18 @@ def test_r6_candidates_say_which_ranking_found_them():
     rb = _notes("walrus alpha", "comet", ranker=lambda q, pool: [("n1", 0.9), ("n0", 0.8)])
     got = rb.recall_cues(["walrus alpha"], WMTMStore(capacity=5), 3, semantic=True)
     assert [(c.cluster_id, c.by_embedding) for c in got] == [("n0", False), ("n1", True)]
+
+
+# --- D10: no made-up relevance for new messages ---
+
+def test_new_message_without_a_word_match_has_no_relevance(tmp_path):
+    from wmtm.journal import PettaJournal
+    m = _wm(tmp_path, PettaJournal(tmp_path / "j"))
+    m.journal.append("walrus sleeps", about=["heard"])
+    m.journal.append("comet passes", about=["heard"])
+    m.context_for("comet passes")
+    o = m.orchestrator
+    ids = {it.content: it.id for it in o.store.get_active_set() if it.source_type == "recalled"}
+    scores = o.context_rel["scores"]
+    assert "walrus sleeps" in ids and ids["walrus sleeps"] not in scores
+    assert scores[ids["comet passes"]] == 1.0
