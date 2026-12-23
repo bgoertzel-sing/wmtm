@@ -14,7 +14,7 @@ Too few cases to judge recall, and the rules from D5 on were shaped by looking a
 | D3 | 444e987 | D2 + R5 | 1.00 / 1.00 / 1.00 | 0 of 4 | 0 of 4 | 1 of 4 | True |
 | D4 | c46ae96 | D3 + R6 | 1.00 / 1.00 / 1.00 | 0 of 4 | 0 of 4 | 1 of 4 | True |
 | D5 | 18073ca | D4 + WMTM's own notes are not messages | 1.00 / 1.00 / 1.00 | 0 of 4 | 0 of 4 | 1 of 4 | True |
-| D6 | 82c36bc | D5 + held items can be recalled again | not run yet | | | | |
+| D6 | 82c36bc | D5 + held items can be recalled again | 1.00 / 1.00 / 1.00 | 2 of 4 | 2 of 4 | 3 of 4 | True |
 | D7 | 585894e | D6 + R7 | 1.00 / 1.00 / 1.00 | 1 of 4 | 2 of 4 | 4 of 4 | True |
 | D8 | cc884cd | D7 + new messages outside the recall budget | 1.00 / 1.00 / 1.00 | 1 of 4 | 2 of 4 | 4 of 4 | True |
 | D9 | 328b01f | D8 + shown by strength of match | 1.00 / 1.00 / 1.00 | 4 of 4 | 4 of 4 | 4 of 4 | True |
