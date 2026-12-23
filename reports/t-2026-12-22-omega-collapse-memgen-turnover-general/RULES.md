@@ -156,3 +156,21 @@ With the flag on, recall now uses only these two rankings. So these parts of the
 bigrams, evidence count, recency boost, spreading activation and the long-term-importance term. Not tested separately.
 Two existing numbers are reused: recall_relevance_floor (0.1) now cuts a cosine instead of a keyword sum, and an
 embedding match always needs semantic_min_sim (0.6); before, a keyword match was let in below it.
+
+## Change to R1: hearing is not recall (D8; written before D8 was built or scored)
+Known when writing: pilot scores of D0-D4 (R_s0, first 200 records). D5-D7 had no scores yet. Also a count of new
+messages per read, taken from finished read logs:
+| run | reads | new messages per read | reads with fewer recall places than new messages | reads with none |
+|---|---|---|---|---|
+| R_s0, 3 agents, 200 records | 180 | 3 or 5 | 0 | 0 |
+| P2, 2 agents | 38 | 2 or 3 | 0 | 0 |
+| P5, 5 agents | 95 | 5, 9, 13 or 21 | 30 | 10 |
+So with R1 inside the recall budget B = 10, a busy conversation leaves recall few places or none, and after a long gap
+some of the newest messages are not admitted at all. Dev6 alone would not have shown this.
+Rule: new messages do not use the recall budget. All of them are admitted, newest first, up to the C/2 places R2 keeps
+for the newest messages. Recall has its own B places every turn. New messages beyond C/2 stay recall candidates.
+Why general: B limits how much old material one turn brings back; how much was said meanwhile is a different quantity,
+already limited by R2. Recall then has the same room whatever the pace. T (R3) assumed B recalls per turn: unchanged.
+Cost: up to C/2 + B admits in one turn, and one recall cue per new message, up to C/2 of them, so slow turns after a
+long gap. This departs from the order's example ("within the recall budget"). No new constant.
+D8 = D7 + this.
