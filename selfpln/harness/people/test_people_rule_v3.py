@@ -23,4 +23,7 @@ class T(unittest.TestCase):
     def test_cited_still_works(self): self.assertEqual(self.c(wrap("User: Step 2026-01-01 10:00:00: [agent] (cite as telegram:-1/10) hello there")), "person")
     def test_other_threads_excluded(self): self.assertEqual(self.c(wrap("") .replace("User: [WMTM", "User: [OTHER THREADS (visibility only)]\n- bg: Step 2026-01-01 10:00:00: [agent] please rerun the small benchmark tonight\nUser: [WMTM")), "threads")  # the line inside OTHER THREADS is not counted; machine class of the turn is threads
     def test_parser_untouched(self): self.assertEqual(self.c("TEXT: please rerun the small benchmark tonight"), "parser")
+    def test_markup_body_ignored(self):
+        idx = R.request_index([(111, 21, "ctx <wrapper_block_tag> please rerun the small benchmark tonight")], A, frozenset({999}))
+        self.assertEqual(R.classify_v3(wrap("User: Step 2026-01-01 10:00:00: [agent] <wrapper_block_tag> please rerun"), A, frozenset({999}), set(), idx), "wmtm")
 if __name__ == "__main__": unittest.main()
