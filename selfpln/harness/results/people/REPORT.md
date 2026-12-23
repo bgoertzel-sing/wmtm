@@ -70,7 +70,7 @@ Tests: 45 made-up examples covering every class, including tag and probe bodies 
 - Across all transcripts: 54 unique messages from 2 people.
   - Archive (*.zst sessions): 45 unique, plus 1,952 turns that show an already-counted message again.
   - Agent sqlite transcript events: 9 unique, plus 205 turns that show one again.
-- Request store: 342 requests with a source, 64 of them from a person. 54 were found in the transcripts and 10 were not (person 1, chat D direct: 5; person 1, chat A group: 1; person 2, chat E direct: 4). These 10 were answered by sessions that are not in the archive or the sqlite.
+- Request store: 342 requests with a source, 64 of them from a person. 54 were found in the transcripts and 10 were not (person 1, chat D direct: 5; person 1, chat A group: 1; person 2, chat E direct: 4). These 10 do not appear in the archive or the sqlite; why is not established (unknown).
 
 | day | source | chat | person | unique messages |
 |---|---|---|---|---|
