@@ -1,0 +1,23 @@
+{
+ "0.05": {
+  "kappa_ci95_width_median": 0.198,
+  "precision_ci95_width_median": 0.301
+ },
+ "0.1": {
+  "kappa_ci95_width_median": 0.139,
+  "precision_ci95_width_median": 0.202
+ },
+ "0.2": {
+  "kappa_ci95_width_median": 0.101,
+  "precision_ci95_width_median": 0.156
+ },
+ "setup": {
+  "cases": 54,
+  "notes": 25,
+  "icc": 0.3,
+  "sims": 40,
+  "boot": 200,
+  "judge_recall": 0.8,
+  "judge_precision_target": 0.8
+ }
+}

@@ -33,5 +33,26 @@ None in this task: 0 calls, $0. If it is used later: 54 calls at about 5944 inpu
 - Text-leak probe: every 30-character fragment of the private message and note text (1,003,650 fragments) was searched for in the lines this branch adds (git diff 6d51796..HEAD). The 49 distinct matches are all ids or paths, with no prose.
 - The blind store holds no judge answer, rule-A mark, rank, score or K/E source (build_cases54.py docstring and fields).
 
+## A4: viewer for andy, and resume
+- Folder: /srv/openclaw/handoff/to-human/needed-people54-20261223/ (cases.jsonl, viewer.py). Command: `python3 /srv/openclaw/handoff/to-human/needed-people54-20261223/viewer.py` (labels go to labels_ben.jsonl in that folder; for andy's own file add `NJ_LABELS=/srv/openclaw/handoff/to-human/needed-people54-20261223/labels_andy.jsonl` before the command).
+- Tested as user openclaw with a scratch label file (answers y, n, q, then restart, n, q): 2 labels saved, the restart opened at "CASE 1/54 note 3/25 labelled 2/1350", 3 labels at the end. The scratch file was deleted (rm /tmp/pa/resume_test_labels.jsonl).
+- andy has no account on pop-os (`id andy`: no such user); only ben and openclaw are on the ACL, and I can't switch users (sudo is blocked here). Exact permission needed: a pop-os account for andy in group openclaw-handoff, or `setfacl -m u:andy:rwx <folder>` plus `setfacl -m u:andy:r <folder>/cases.jsonl` and `setfacl -m u:andy:rx <folder>/viewer.py`. ben can run it now.
+
+## Do 4: the first 40 withdrawn
+WITHDRAWN.txt was added to /srv/openclaw/handoff/to-human/needed-judge-20261219/. The 40 cases there are left untouched. A copy of the marker is committed at results/needed/people54/withdrawn40_marker.txt (it contains no message text).
+
+## Do 3: rule A coverage
+Rule-A labels (reply quotes a note id) exist only in the freeze. Only 2 of the 54 messages fall in the frozen stretches, and they have 0 rule-A labels, so the rate "rule-A notes among the 25" can't be measured on this set (0/0). This is reported as n/a, with no stand-in.
+
+## A5: the bar and its intervals at 54 cases
+The bar is unchanged: kappa >= 0.6 AND precision of "needed" >= 0.8. I simulated (needed/people54/bar54.py, results/needed/people54/bar54.json; seed 20261223, ICC 0.3, case-cluster bootstrap, 40 sims x 200 resamples; a judge at recall 0.8 and precision 0.8). Median 95% CI widths: at a needed rate of 0.05, kappa ±0.10 (width 0.198) and precision ±0.15 (0.301); at 0.10, kappa 0.139 and precision 0.202; at 0.20, kappa 0.101 and precision 0.156. So at about 10%, a judge measured at precision 0.8 has an interval of roughly 0.70-0.90. That is enough to show it is not at 0.5, but not enough to show it clears 0.8.
+
+## Note 13314
+- What Experiments 1 and 2 can say with these labels: E1 works as a coarse test (rates about 0.1 apart can be told apart). E2 depends on pairs labelled in both cases, which is only known after labelling. Both results describe 2 people (see E1/E2 feasibility above).
+- How long labelling takes: 10.0-15.8 h for all 1350 pairs (estimated, reading speed not measured).
+- What a judge is still useful for: labelling E1/E2 beyond what Ben labels, but only after it passes the bar against Ben's labels on real messages. At 54 cases the precision interval is about ±0.1 (A5), so a pass would be a weak pass. A rerun needs andy's OK with a cost first (about $2.7-4.9 for 54 calls).
+- The blind viewer: it has no judge answer, rule-A mark, rank, score or K/E source. Case order and note order are shuffled by sha256(record_id).
+- The four corrections from the audit's review: (1) reading-sample script plus 42-key check, cos/sample32.py; (2) WP10 row scripts plus merged-index coverage, cos/wp10*.py and wp10_index_coverage.txt (112db1c); (3) the limit about a bot that never appears in a header, LIMITS.md L1; (4) the TEXT: parser-prompt wording, LIMITS.md L2 (dbd0c97).
+
 ## Limits
 See needed/people54/LIMITS.md.

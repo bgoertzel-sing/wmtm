@@ -1,0 +1,4 @@
+WITHDRAWN 2026-12-23 (t-2026-12-23-selfpln-redraw-cases).
+The 40 cases in this folder are not messages from people (39 parser prompts, 1 ingress request; see
+t-2026-12-23-selfpln-people-audit). Do not label or review them. Files are left in place unchanged.
+Use instead: /srv/openclaw/handoff/to-human/needed-people54-20261223/ (54 messages from people).
