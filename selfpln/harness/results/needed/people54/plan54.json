@@ -1,9 +1,9 @@
 {
  "cases": 54,
  "pairs": 1350,
- "words_median": 1814,
- "words_mean": 2845,
- "words_max": 23235,
+ "words_median": 1979,
+ "words_mean": 2127,
+ "words_max": 3477,
  "words_min": 744,
  "ci95_width_needed_rate": {
   "0.02": {
@@ -37,12 +37,12 @@
   "0.5": 0.258,
   "0.8": 0.211
  },
- "ben_hours_low": 10.0,
- "ben_hours_high": 15.8,
- "judge_input_tokens_mean": 5944,
+ "ben_hours_low": 7.9,
+ "ben_hours_high": 12.6,
+ "judge_input_tokens_mean": 4644,
  "judge_cost_usd_54_calls": {
-  "think1k": 2.69,
-  "think3k": 4.85
+  "think1k": 2.41,
+  "think3k": 4.57
  },
  "note": "hours: 200-300 wpm reading + 4-8 s per yes/no; viewer mechanics only were measured before, not human reading. Cost: $4/Mtok in, $20/Mtok out; no judge call made."
 }

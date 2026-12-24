@@ -14,6 +14,17 @@ def turn_text(r):
     if ej is None: ej = subprocess.run(["zstd", "-dc"], input=ez, capture_output=True).stdout.decode("utf-8", "replace")
     return C.text_of(json.loads(ej)["message"]["content"])
 
+STOP = re.compile(r"^(User|Assistant|Tool[^:]*):|^<|^\[(?!reply to your message \d+\])|^Step \d{4}-\d\d-\d\d ")
+
+def _until_stop(L, start):
+    """Review 1 F1: the person's message ends at the next turn marker, wrapper/attachment tag ('<...'), runtime
+    block ('[...', e.g. [Current message], PDF receipts) or Step line. Attachments are not the person's words."""
+    body = []
+    for k in range(start, len(L)):
+        if STOP.match(L[k]): break
+        body.append(L[k])
+    return "\n".join(body).strip()
+
 def body_of(t, c, m, rindex=()):
     """The person's line for this (chat,msg) in the turn, wrappers removed. Cite line first (person_lines);
     else the 'Step ... [channel] body' line that the request index maps to (c,m) (person_lines_v3). '' if neither."""
@@ -26,17 +37,15 @@ def body_of(t, c, m, rindex=()):
                 L = t2.splitlines(); i = L.index(ln)
                 j = next((k for k in range(i, len(L)) if "</external_untrusted_telegram_group_context>" in L[k]), None)
                 if j is None: return ""
-                body = []
-                for k in range(j + 1, len(L)):
-                    if re.match(r"^(User|Assistant|Tool[^:]*):", L[k]): break
-                    body.append(L[k])
-                return "\n".join(body).strip()
-            return rest
+                return _until_stop(L, j + 1)
+            return (rest + "\n" + _until_stop(t2.splitlines(), t2.splitlines().index(ln) + 1)).strip()
     for ch, body in R.ULINE.findall(t2):
         k = R._norm(body)[:120]
         if ch == "hive" or len(k) < 15 or k.startswith("<"): continue
         for tail, c2, m2, u in rindex:
-            if k in tail and (c2, m2) == (c, m): return body.strip()
+            if k in tail and (c2, m2) == (c, m):
+                L = t2.splitlines(); i = next((n for n, x in enumerate(L) if body in x), None)
+                return (body + ("\n" + _until_stop(L, i + 1) if i is not None else "")).strip()
     return ""
 
 def main():
@@ -46,9 +55,10 @@ def main():
     for r in cs:
         t = turn_text(r); ok_hash = hashlib.sha256(t.encode()).hexdigest()[:16] == r["sha16_turn"]
         b = body_of(t, r["chat_id"], r["message_id"], RIDX); b = re.sub(r"<[^>]{0,200}>", "", b).strip()
-        res.append(dict(case=r["case"], turn_hash_ok=ok_hash, body_chars=len(b), x1_empty=len(b) == 0))
-        if o.show: print(r["case"], r["ts"], r["chat"], "p%d" % r["person"], "|", re.sub(r"\s+", " ", b)[:150])
+        res.append(dict(case=r["case"], turn_hash_ok=ok_hash, body_chars=len(b), body_lines=len(b.splitlines()), x1_empty=len(b) == 0,
+                        over_tg_cap=len(b) > 4096, has_attachment_tag="<external_untrusted_document>" in t, body_sha16=hashlib.sha256(b.encode()).hexdigest()[:16]))
+        if o.show: print(r["case"], r["ts"], r["chat"], "p%d" % r["person"], "|", re.sub(r"\s+", " ", b))  # full body (review 1 F1)
     json.dump(res, open(f"{o.out}/read_check.json", "w"), indent=0)
-    print("hash_ok", sum(x["turn_hash_ok"] for x in res), "/", len(res), "x1_empty", [x["case"] for x in res if x["x1_empty"]])
+    print("over_4096", [x["case"] for x in res if x["over_tg_cap"]], "max_chars", max(x["body_chars"] for x in res)); print("hash_ok", sum(x["turn_hash_ok"] for x in res), "/", len(res), "x1_empty", [x["case"] for x in res if x["x1_empty"]])
 
 if __name__ == "__main__": main()
