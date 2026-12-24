@@ -12,6 +12,8 @@
 - MACHINE_OPEN is checked only when the turn has no `(cite as telegram:...)` marker (people_rule.py:44-47). So a person's cited message that happens to start with "TEXT:" is still attributed through the cite and its header. The marker matters only for turns with no cite, and those are never counted as people anyway (they come out as a machine class or as 'unresolved').
 - Wording used in reports: "parser prompt (a journal note wrapped as `TEXT:` by wmtm semparse, sent in a one-shot gateway session)". It is not called a "user message".
 
+- Frozen journals (review 1 F2): each of the 12 frozen journals (/srv/hive-evidence/t-2026-12-18-selfpln-wp1-freeze/s-*/journal/journal.metta) has exactly one line containing `TEXT:`. It is the same old line in all 12: line 10052, 357 bytes, sha256 prefix 36547a5b4ccd. It is identical and at the same position from s-20261028 to s-20261124, so it was written before the first frozen stretch. Checked with `grep -n 'TEXT:'` on each journal. This corrects results/people/REPORT.md section 4, which said 0 hits.
+
 ## L3. Other limits carried over
 - 1 archive file could not be read (cases54.json `read_problems.archive_unreadable_files`). Any people messages that exist only in that file are missing from the 54.
 - The 54 messages come from 2 people, and 40 of them are from person 1 in a single direct chat. Results on these cases describe these two people, not users in general.

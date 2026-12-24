@@ -1,0 +1,50 @@
+# handoff listing 2026-12-23T18:59:40-07:00
+total 920
+drwxrws---+ 2 openclaw openclaw-handoff   4096 Dec 23 17:14 .
+drwxrws---+ 5 root     openclaw-handoff   4096 Dec 23 17:14 ..
+-rw-r-----+ 1 openclaw openclaw-handoff 915525 Dec 23 18:54 cases.jsonl
+-rwxr-x---+ 1 openclaw openclaw-handoff   6305 Dec 23 17:14 viewer.py
+# file: /srv/openclaw/handoff/to-human/needed-people54-20261223
+# owner: openclaw
+# group: openclaw-handoff
+# flags: -s-
+user::rwx
+user:ben:rwx
+user:openclaw:rwx
+group::rwx
+group:openclaw-handoff:rwx
+mask::rwx
+other::---
+default:user::rwx
+default:user:ben:rwx
+default:user:openclaw:rwx
+default:group::rwx
+default:group:openclaw-handoff:rwx
+default:mask::rwx
+default:other::---
+
+# file: /srv/openclaw/handoff/to-human/needed-people54-20261223/cases.jsonl
+# owner: openclaw
+# group: openclaw-handoff
+user::rw-
+user:ben:rwx	#effective:r--
+user:openclaw:rwx	#effective:r--
+group::rwx	#effective:r--
+group:openclaw-handoff:rwx	#effective:r--
+mask::r--
+other::---
+
+# file: /srv/openclaw/handoff/to-human/needed-people54-20261223/viewer.py
+# owner: openclaw
+# group: openclaw-handoff
+user::rwx
+user:ben:rwx	#effective:r-x
+user:openclaw:rwx	#effective:r-x
+group::rwx	#effective:r-x
+group:openclaw-handoff:rwx	#effective:r-x
+mask::r-x
+other::---
+
+5f9caa321a6bbb049f766970a40abd25dc3efcc45e1d3e7d92a0f3a754ca1539  /srv/openclaw/handoff/to-human/needed-people54-20261223/cases.jsonl
+7fa6404f384819e3a6329364955b5024ec2536faf6709a34cfe1b7134975e398  /srv/openclaw/handoff/to-human/needed-people54-20261223/viewer.py
+7fa6404f384819e3a6329364955b5024ec2536faf6709a34cfe1b7134975e398  needed/viewer.py
