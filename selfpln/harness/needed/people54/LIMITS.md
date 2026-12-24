@@ -17,3 +17,6 @@
 ## L3. Other limits carried over
 - 1 archive file could not be read (cases54.json `read_problems.archive_unreadable_files`). Any people messages that exist only in that file are missing from the 54.
 - The 54 messages come from 2 people, and 40 of them are from person 1 in a single direct chat. Results on these cases describe these two people, not users in general.
+
+## Repeatability (review 1 note)
+cos/wp10.py needs scan_v2.jsonl, scan_sqlite.jsonl and wp10_cls.json; candidates54.py needs the journal copy under ~/tmp/redraw. These contain message text, so they stay out of git; the scripts can be rerun only on pop-os.

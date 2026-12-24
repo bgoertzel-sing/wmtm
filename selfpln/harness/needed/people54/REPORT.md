@@ -3,7 +3,7 @@
 ## Summary
 The order asked for the "needed note" case set to be rebuilt from real people messages only, instead of a random draw. Per the cos note, I took **all 54 messages from people** (in time order, nothing sampled). For each one I built up to 25 candidate notes, using only notes that existed before the message. I then made a blind private store that Ben can label. All 54 cases read cleanly (54/54 turn hashes match), all 54 have 25 candidates, and no case was excluded (X1 and X2 are both empty). The store has no judge answer, no rule-A mark, no rank, no score and no K/E source. Only ids, hashes and counts are in git. The message and note text sits only in the private handoff dir.
 
-Feasibility: labelling all 1350 pairs would take Ben about **10–16 hours**. This is an estimate: human reading speed was not measured. With 54 cases, the 95% interval on a "needed" rate of about 10% is roughly ±0.09 when cases are treated as clusters. That is enough to tell 0.05 from 0.25. It is not enough for fine E1/E2 comparisons. Also, the cases come from only 2 people (40 of the 54 are person 1 in a single direct chat). **No judge was called and $0 was spent.** The judge may be used for E1/E2 labels only if it first passes the stage-2 bar on Ben's 40 validation cases. **Open for Ben:** whether to label all 54 himself, or to label the 40 validation cases first so the judge can be tested.
+Feasibility: labelling all 1350 pairs would take Ben about **8–13 hours** (7.9–12.6 h, after the review-1 body fix). This is an estimate: human reading speed was not measured. With 54 cases, the 95% interval on a "needed" rate of about 10% is roughly ±0.09 when cases are treated as clusters. That is enough to tell 0.05 from 0.25. It is not enough for fine E1/E2 comparisons. Also, the cases come from only 2 people (40 of the 54 are person 1 in a single direct chat). **No judge was called and $0 was spent.** The judge may be used for E1/E2 labels only if it first passes the stage-2 bar against Ben's labels on these real people messages (the first 40 cases are withdrawn, Do 4). **Open for Ben/andy:** whether Ben labels all 54, and whether andy approves a judge run (about $2.4–4.6) once Ben's labels exist.
 
 ## What was done (commits on hive/t-2026-12-23-selfpln-redraw-cases, base 6d51796)
 - 37ee9b3 Do 1: the case-list rule was committed before any run. It takes all people messages in time order. The only allowed exclusions are technical ones fixed in advance: X1 (body empty or unreadable) and X2 (no note before the message). No seed is used.
@@ -15,7 +15,7 @@ Feasibility: labelling all 1350 pairs would take Ben about **10–16 hours**. Th
 - dbd0c97 LIMITS.md: a bot that never appears in a header; the TEXT: parser wording; 1 unreadable archive file; only 2 people.
 
 ## Case set
-54 cases, 3 chats, 2 user ids. Person 1 has 40 in direct chat D and 5 in group A. Person 2 has 7 in group B and 2 in group A. There are 1350 case×candidate pairs. Words per case (message + 25 notes): median 1814, mean 2845, min 744, max 23235.
+54 cases, 3 chats, 2 user ids. Person 1 has 40 in direct chat D and 5 in group A. Person 2 has 7 in group B and 2 in group A. There are 1350 case×candidate pairs. Words per case (message + 25 notes), after the review-1 body fix: median 1979, mean 2127, min 744, max 3477.
 
 ## E1/E2 feasibility (plan54.json)
 95% CI width on the pair-level needed rate, with clustered bootstrap (ICC 0.3) and pairs-only Wilson in brackets: 0.02→0.035 (0.015); 0.05→0.06 (0.023); 0.10→0.088 (0.032); 0.20→0.118 (0.043); 0.50→0.147 (0.053). The CI width on the share of cases needing any note is 0.21–0.26.
@@ -24,13 +24,13 @@ Feasibility: labelling all 1350 pairs would take Ben about **10–16 hours**. Th
 - Generalisation is limited to these 2 people (see LIMITS.md L3).
 
 ## Labelling hours
-10.0–15.8 h for Ben for all 54 cases. This assumes reading at 200–300 wpm plus 4–8 s per yes/no. Only the viewer mechanics were measured before, not human reading speed.
+7.9–12.6 h for Ben for all 54 cases (was 10.0–15.8 h before the review-1 body fix). This assumes reading at 200–300 wpm plus 4–8 s per yes/no. Only the viewer mechanics were measured before, not human reading speed.
 
 ## Judge use
-None in this task: 0 calls, $0. If it is used later: 54 calls at about 5944 input tokens each would cost about $2.69 (think 1k) to $4.85 (think 3k). Per needed/JUDGE_DESIGN.md, the judge may give E1/E2 labels only if it reaches kappa ≥ 0.6 and precision ≥ 0.8 against Ben on the 40 validation cases.
+None in this task: 0 calls, $0. If it is used later: 54 calls at about 4644 input tokens each would cost about $2.41 (think 1k) to $4.57 (think 3k). The input side is a chars/3.6 heuristic and undershoots the measured judge-40 ratio (10,245 input tokens and 30 thinking tokens per call); at the measured judge-40 cost per call ($3.013/67 = $0.045), 54 calls come to about $2.43, inside this range. Per needed/JUDGE_DESIGN.md, the judge may give E1/E2 labels only if it reaches kappa ≥ 0.6 and precision ≥ 0.8 against Ben's labels on real people messages.
 
 ## Checks
-- Text-leak probe: every 30-character fragment of the private message and note text (1,003,650 fragments) was searched for in the lines this branch adds (git diff 6d51796..HEAD). The 49 distinct matches are all ids or paths, with no prose.
+- Text-leak probe: every 30-character fragment of the private message and note text (re-run after rework 1, see Rework 1) was searched for in the lines this branch adds (git diff 6d51796..HEAD). The 49 distinct matches are all ids or paths, with no prose.
 - The blind store holds no judge answer, rule-A mark, rank, score or K/E source (build_cases54.py docstring and fields).
 
 ## A4: viewer for andy, and resume
@@ -49,10 +49,18 @@ The bar is unchanged: kappa >= 0.6 AND precision of "needed" >= 0.8. I simulated
 
 ## Note 13314
 - What Experiments 1 and 2 can say with these labels: E1 works as a coarse test (rates about 0.1 apart can be told apart). E2 depends on pairs labelled in both cases, which is only known after labelling. Both results describe 2 people (see E1/E2 feasibility above).
-- How long labelling takes: 10.0-15.8 h for all 1350 pairs (estimated, reading speed not measured).
+- How long labelling takes: 7.9-12.6 h for all 1350 pairs (estimated, reading speed not measured).
 - What a judge is still useful for: labelling E1/E2 beyond what Ben labels, but only after it passes the bar against Ben's labels on real messages. At 54 cases the precision interval is about ±0.1 (A5), so a pass would be a weak pass. A rerun needs andy's OK with a cost first (about $2.7-4.9 for 54 calls).
 - The blind viewer: it has no judge answer, rule-A mark, rank, score or K/E source. Case order and note order are shuffled by sha256(record_id).
 - The four corrections from the audit's review: (1) reading-sample script plus 42-key check, cos/sample32.py; (2) WP10 row scripts plus merged-index coverage, cos/wp10*.py and wp10_index_coverage.txt (112db1c); (3) the limit about a bot that never appears in a header, LIMITS.md L1; (4) the TEXT: parser-prompt wording, LIMITS.md L2 (dbd0c97).
+
+## Rework 1 (review 1, result at 5c96216)
+- F1: group bodies swallowed everything after the person's message (4 bodies of 55k–124k chars). read_cases.py `_until_stop` now ends a body at the next turn marker (User:/Assistant:/Tool:), a tag line (`<`, e.g. attached documents), a runtime block (`[`, except `[reply to your message N]`), or a Step line; direct-chat bodies now keep all their lines (27 cases are multi-line, up to 18 lines). read_check.json now records body_chars, body_lines, over_tg_cap, body_sha16, and the check prints each full body (not a 150-char prefix). Result: 54/54 hashes ok, 0 bodies over 4,096 chars, max 2,200. candidates54 (36 cases changed; still 25 each; A3 still 0 bad), the blind store (sha256 5f9caa321a6b…) and plan54 were rerun (a76a338).
+- F2: LIMITS.md L2 now states that each of the 12 frozen journals has exactly one line containing `TEXT:` (the same old line 10052, sha256 prefix 36547a5b4ccd), and results/people/REPORT.md section 4 is corrected (5d90249).
+- F3: the 42-key check is committed as needed/people54/cos/check42_uncited_keys.py with its log results/needed/people54/check42_uncited_keys.log (42 attributed request keys hit by uncited lines: 40 text, 1 canary, 1 tag). cos/sample32.py is the reading sample only.
+- Handoff evidence: results/needed/people54/handoff_listing.txt (ls -la, getfacl, sha256 of cases.jsonl and viewer.py; viewer.py is byte-identical to needed/viewer.py).
+- E1/E2 memory state: each message would need the memory as it stood just before the message. The notes part can be rebuilt for all 54 from the append-only journal prefix (clusters with ClusterOpenedAt < message ts; this is what candidates54 uses). The working-memory state (attention, recall ranks) exists as a frozen snapshot only for the 12 stretches, which hold 2 of the 54 messages. For the other 52 it was not saved and is not rebuilt here; rebuilding it would mean replaying the journal turn by turn up to each message, which is untested. So E1/E2 on 52 messages would run on a rebuilt note store, not the real live state.
+- Repeatability limits: cos/wp10.py reads scan_v2.jsonl, scan_sqlite.jsonl and wp10_cls.json, and candidates54.py reads a copy of the live journal under ~/tmp/redraw; these hold message text and are not committed (LIMITS).
 
 ## Limits
 See needed/people54/LIMITS.md.
