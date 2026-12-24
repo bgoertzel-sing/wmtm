@@ -264,3 +264,8 @@ Both were halved and doubled on one dev6 run; scores in DESIGNS.md. Still owed o
 - wm_turnover_share: 0.25 fails recency (0.807), 1.0 fails recall (0 of 22 used). The result depends on this number.
 - wm_turnover_show_share: 0.25 is exactly at the recall mark (11 of 22); 1.0 scores 18 of 22 but shows almost none of the
   newest messages, which neither mark measures. Kept at 0.5.
+
+## Note on the replay version (no rule changed)
+The full dev6 runs, the sensitivity runs and P5 were replayed with the batch 1 replay.py: read logs byte-identical, no score
+changed. The pilot figures quoted above (first 200 records of R_s0) come from the older replay.py and were not replayed.
+The halve/double check was also run on D2g_s1; see the end of DESIGNS.md.

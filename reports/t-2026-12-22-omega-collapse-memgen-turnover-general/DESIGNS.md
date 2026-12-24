@@ -247,3 +247,26 @@ shared query vectors (18073ca vs 1a6cffc), R_s0 200: BYTE-IDENTICAL
 ## Flag off against 6d984f7
 FLAG-OFF IDENTICAL R_s0 6458a6b max=0
 <!-- full runs: end -->
+
+## Replayed with the batch 1 replay.py
+The scores above were first made with an older replay.py (sha256 dadb10c4), which counted a planted item as held when its
+code word was anywhere in the held text. The merged batch 1 version (sha256 00c62663, commit 8a98943) counts each held
+item for at most one planted record. These dev6 runs were replayed with it:
+- OFF, D0, D10 and D11 on all four dev6 runs (16 replays): read logs byte-identical to the old ones, so no score changes.
+- Sensitivity of D10 on R_s0 and D2g_s1 (8 replays): read logs byte-identical to the old ones.
+- P5 with D0, D5, D8, D9 and D10 (5 replays): read logs byte-identical to the old ones.
+- R_s0 with D9 (1 replay): read log byte-identical to the old one.
+Not replayed: the pilots on the first 200 records of R_s0. Their recency and held figures come from the old replay.py.
+
+Scores from old and new logs, both through the batch 1 score.py, are equal in all 30 rows.
+
+## Sensitivity of D10 on D2g_s1, full run (batch 1 replay.py)
+| setting | recency min | used | recalled | held |
+|---|---|---|---|---|
+| both 0.5 (candidate) | 0.9963 | 15/36 | 16/36 | 28/36 |
+| share 0.25 | 0.7841 | 12/36 | 14/36 | 25/36 |
+| share 1.0 | 0.9516 | 0/36 | 0/36 | 0/36 |
+| show_share 0.25 | 0.9963 | 10/36 | 15/36 | 28/36 |
+| show_share 1.0 | 0.9963 | 24/36 | 27/36 | 28/36 |
+
+On this run alone the candidate is below 0.50 used (15 of 36 = 0.42); the mark is pooled per group.
