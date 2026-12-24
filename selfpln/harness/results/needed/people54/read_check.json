@@ -1,0 +1,542 @@
+[
+{
+"case": 1,
+"turn_hash_ok": true,
+"body_chars": 91,
+"body_lines": 2,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "13496b11ce6f5a25"
+},
+{
+"case": 2,
+"turn_hash_ok": true,
+"body_chars": 128,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "efb5dbcb0fdc12b6"
+},
+{
+"case": 3,
+"turn_hash_ok": true,
+"body_chars": 71,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "3b67b070a0e05bdf"
+},
+{
+"case": 4,
+"turn_hash_ok": true,
+"body_chars": 58,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "24aef437f06f5b53"
+},
+{
+"case": 5,
+"turn_hash_ok": true,
+"body_chars": 450,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "4eaaba6657480384"
+},
+{
+"case": 6,
+"turn_hash_ok": true,
+"body_chars": 224,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "324582ca5809e9dd"
+},
+{
+"case": 7,
+"turn_hash_ok": true,
+"body_chars": 29,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "0f02bf4dc231cdf9"
+},
+{
+"case": 8,
+"turn_hash_ok": true,
+"body_chars": 234,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "cabc73bc58a6d495"
+},
+{
+"case": 9,
+"turn_hash_ok": true,
+"body_chars": 136,
+"body_lines": 2,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "4f749aa0fa333a39"
+},
+{
+"case": 10,
+"turn_hash_ok": true,
+"body_chars": 360,
+"body_lines": 4,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "04f3c7c3ceafbd77"
+},
+{
+"case": 11,
+"turn_hash_ok": true,
+"body_chars": 1309,
+"body_lines": 9,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "239f1b54ae7b175d"
+},
+{
+"case": 12,
+"turn_hash_ok": true,
+"body_chars": 1702,
+"body_lines": 14,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "101ea44804bb2d3d"
+},
+{
+"case": 13,
+"turn_hash_ok": true,
+"body_chars": 1637,
+"body_lines": 13,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "af5b57587b5f0db1"
+},
+{
+"case": 14,
+"turn_hash_ok": true,
+"body_chars": 763,
+"body_lines": 5,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "d7b62ee77845bcd0"
+},
+{
+"case": 15,
+"turn_hash_ok": true,
+"body_chars": 331,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "b6bd4abcf81c7b5b"
+},
+{
+"case": 16,
+"turn_hash_ok": true,
+"body_chars": 1148,
+"body_lines": 4,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "614f6bdbc7b16031"
+},
+{
+"case": 17,
+"turn_hash_ok": true,
+"body_chars": 1283,
+"body_lines": 9,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "fb125b1bd0bc4142"
+},
+{
+"case": 18,
+"turn_hash_ok": true,
+"body_chars": 1409,
+"body_lines": 10,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "d2fad3e502c78b5d"
+},
+{
+"case": 19,
+"turn_hash_ok": true,
+"body_chars": 1323,
+"body_lines": 8,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "c4beb0374b52b770"
+},
+{
+"case": 20,
+"turn_hash_ok": true,
+"body_chars": 34,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "66237f8ec6b5559f"
+},
+{
+"case": 21,
+"turn_hash_ok": true,
+"body_chars": 1065,
+"body_lines": 6,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "3301a305eb3a6224"
+},
+{
+"case": 22,
+"turn_hash_ok": true,
+"body_chars": 1035,
+"body_lines": 6,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "a3a9e9ac6938fe5c"
+},
+{
+"case": 23,
+"turn_hash_ok": true,
+"body_chars": 1070,
+"body_lines": 6,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "7fa670d8d1af4059"
+},
+{
+"case": 24,
+"turn_hash_ok": true,
+"body_chars": 855,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "ecc9427462285d78"
+},
+{
+"case": 25,
+"turn_hash_ok": true,
+"body_chars": 708,
+"body_lines": 6,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "98d24d2996edb485"
+},
+{
+"case": 26,
+"turn_hash_ok": true,
+"body_chars": 1245,
+"body_lines": 11,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "ad4e5c4254acca49"
+},
+{
+"case": 27,
+"turn_hash_ok": true,
+"body_chars": 1435,
+"body_lines": 12,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "a191e295e8af885d"
+},
+{
+"case": 28,
+"turn_hash_ok": true,
+"body_chars": 149,
+"body_lines": 2,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "d14387ebedb54139"
+},
+{
+"case": 29,
+"turn_hash_ok": true,
+"body_chars": 1891,
+"body_lines": 14,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "31bbcac545ec65ee"
+},
+{
+"case": 30,
+"turn_hash_ok": true,
+"body_chars": 136,
+"body_lines": 2,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "edd8e89e1af90d7c"
+},
+{
+"case": 31,
+"turn_hash_ok": true,
+"body_chars": 2200,
+"body_lines": 18,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "4d0fb546d7e3e339"
+},
+{
+"case": 32,
+"turn_hash_ok": true,
+"body_chars": 1242,
+"body_lines": 13,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "1b63f6417e35e2de"
+},
+{
+"case": 33,
+"turn_hash_ok": true,
+"body_chars": 921,
+"body_lines": 8,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "bfeba6d3c57ef25e"
+},
+{
+"case": 34,
+"turn_hash_ok": true,
+"body_chars": 1159,
+"body_lines": 10,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "36d9cab2e4ab15fd"
+},
+{
+"case": 35,
+"turn_hash_ok": true,
+"body_chars": 919,
+"body_lines": 8,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "575caee50e4ab596"
+},
+{
+"case": 36,
+"turn_hash_ok": true,
+"body_chars": 1178,
+"body_lines": 10,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "1bd31c1036c08643"
+},
+{
+"case": 37,
+"turn_hash_ok": true,
+"body_chars": 113,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "4ce5bd67880f4d02"
+},
+{
+"case": 38,
+"turn_hash_ok": true,
+"body_chars": 110,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "f5006878ab985108"
+},
+{
+"case": 39,
+"turn_hash_ok": true,
+"body_chars": 68,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "3d890ce9de831eac"
+},
+{
+"case": 40,
+"turn_hash_ok": true,
+"body_chars": 30,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "d98fee47edd00dcd"
+},
+{
+"case": 41,
+"turn_hash_ok": true,
+"body_chars": 1034,
+"body_lines": 4,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": true,
+"body_sha16": "b8175d8e149fd2ec"
+},
+{
+"case": 42,
+"turn_hash_ok": true,
+"body_chars": 330,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": true,
+"body_sha16": "ac61f5ff678e62da"
+},
+{
+"case": 43,
+"turn_hash_ok": true,
+"body_chars": 291,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": true,
+"body_sha16": "81338c6da70c0475"
+},
+{
+"case": 44,
+"turn_hash_ok": true,
+"body_chars": 193,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": true,
+"body_sha16": "191fe1eee148574c"
+},
+{
+"case": 45,
+"turn_hash_ok": true,
+"body_chars": 88,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": true,
+"body_sha16": "4b583e4298684e11"
+},
+{
+"case": 46,
+"turn_hash_ok": true,
+"body_chars": 852,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "81e8d154b8f97728"
+},
+{
+"case": 47,
+"turn_hash_ok": true,
+"body_chars": 733,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": true,
+"body_sha16": "830dbc7887623015"
+},
+{
+"case": 48,
+"turn_hash_ok": true,
+"body_chars": 131,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": true,
+"body_sha16": "c43cdb792daa571c"
+},
+{
+"case": 49,
+"turn_hash_ok": true,
+"body_chars": 347,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": true,
+"body_sha16": "e85f313d7670e5df"
+},
+{
+"case": 50,
+"turn_hash_ok": true,
+"body_chars": 231,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": true,
+"body_sha16": "2e922b42e6f55857"
+},
+{
+"case": 51,
+"turn_hash_ok": true,
+"body_chars": 212,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": true,
+"body_sha16": "6ce7b82cb80a621c"
+},
+{
+"case": 52,
+"turn_hash_ok": true,
+"body_chars": 59,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": false,
+"body_sha16": "79be8a222a9f5dc0"
+},
+{
+"case": 53,
+"turn_hash_ok": true,
+"body_chars": 899,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": true,
+"body_sha16": "d3689ace6d1d8db7"
+},
+{
+"case": 54,
+"turn_hash_ok": true,
+"body_chars": 46,
+"body_lines": 1,
+"x1_empty": false,
+"over_tg_cap": false,
+"has_attachment_tag": true,
+"body_sha16": "7c5531f97cdf96a3"
+}
+]

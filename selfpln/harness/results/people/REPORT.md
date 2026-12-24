@@ -99,7 +99,7 @@ Could not be read: 1 archive file was unreadable. The live sqlite grew during th
 
 No. The 1,143 parser turns are one-shot gateway sessions: session key agent:protocosmo2:openai:<uuid>, 1 user turn, 1 reply, no tool calls, a bare prompt with no WMTM block.
 - semparse_provider.gateway_llm calls the gateway directly. iter.py's transform() and mem.observe run only on iter turns, which is why iter turns carry WMTM blocks.
-- Parser markers have 0 hits in the frozen s-20261124 journal and 0 in the live journal.
+- Correction (t-2026-12-23-selfpln-redraw-cases, review 1 F2): each of the 12 frozen journals, s-20261124 included, has exactly one line containing `TEXT:`. It is the same old line in all 12 (line 10052, sha256 prefix 36547a5b4ccd), written before the first frozen stretch, so it is not a trace of parser turns going through WMTM. The earlier wording "0 hits in the frozen s-20261124 journal" was wrong. See needed/people54/LIMITS.md L2.
 - WP1's STRETCH_RULE asks for turns on which the live agent called mem.observe. WP1 applied its filter to every archived session, the parser sessions included.
 
 ## 5. What the results rest on (A5)
