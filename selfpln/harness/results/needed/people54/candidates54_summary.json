@@ -1,0 +1,9 @@
+{
+ "cases": 54,
+ "x2_excluded": [],
+ "notes_total": 8963,
+ "pred_clusters": 24345,
+ "live_only_clusters": 1211,
+ "N": 25,
+ "ts_note": "case ts compared as UTC to ClusterOpenedAt (Z) on first 19 chars"
+}
