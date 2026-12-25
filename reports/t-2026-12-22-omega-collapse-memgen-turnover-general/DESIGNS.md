@@ -334,3 +334,17 @@ On this run alone the candidate is below 0.50 used (15 of 36 = 0.42); the mark i
 Reading, D14 against D12 on the same nine runs: used 13 of 216 against 12, so no real gain; recalled 36 against 33;
 held 59 against 37. All three designs fail the used mark (0.50) in every group, with 0 of 96 for 5 agents.
 D14 was picked with offline ranking on these same practice runs, so these scores are not an independent test.
+
+## Idea for a fourth design, counted offline and not built: recall places only for items not already held
+Nine practice runs, 216 pairs. D14's ranking rule applied offline to the lists and stores of the D12 probes, at the first
+read after the callback. "Held" means resident at the agent's previous read. These are places in recall, not used scores.
+
+| agents | wanted fact among the 10 places, D14 | same, held items left out | places taken by held items |
+|---|---|---|---|
+| 2 | 17/48 | 21/48 | 32% |
+| 3 | 29/72 | 29/72 | 26% |
+| 5 | 8/96 | 13/96 | 19% |
+
+The D14 column equals what the D14 probes returned. No place was lost to a dropped duplicate, so refilling gains nothing.
+Counting every fact already held before the callback as well (8, 7 and 0) gives at most 29/48, 36/72 and 13/96.
+For 5 agents that is 0.135, far below 0.50, so the idea was not built. One-step count: effects over a whole run are not included.
