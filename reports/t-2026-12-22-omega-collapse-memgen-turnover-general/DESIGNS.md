@@ -348,3 +348,37 @@ read after the callback. "Held" means resident at the agent's previous read. The
 The D14 column equals what the D14 probes returned. No place was lost to a dropped duplicate, so refilling gains nothing.
 Counting every fact already held before the callback as well (8, 7 and 0) gives at most 29/48, 36/72 and 13/96.
 For 5 agents that is 0.135, far below 0.50, so the idea was not built. One-step count: effects over a whole run are not included.
+
+## Newest messages shown, D12 to D14 on the nine practice runs (a figure, not a mark)
+Share of the newest 5 heard messages an agent sees at a read, by route; reads with at least 100 heard messages.
+"Prompt" is inferred from delivery and is a low bound. The last-60 window shows all of them through the memory (1.000).
+
+| group | run | design | reads | newest 5: prompt | memory | either | newest 5 from others: prompt | memory | either |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | D2s_1 | D12 | 318 | 0.608 | 0.117 | 0.660 | 0.177 | 0.121 | 0.278 |
+| 2 | D2s_2 | D12 | 314 | 0.571 | 0.098 | 0.622 | 0.115 | 0.108 | 0.210 |
+| 2 | D2l_1 | D12 | 312 | 0.573 | 0.251 | 0.699 | 0.128 | 0.233 | 0.338 |
+| 2 | D2l_2 | D12 | 334 | 0.728 | 0.165 | 0.772 | 0.386 | 0.165 | 0.487 |
+| 3 | D3s_1 | D12 | 510 | 0.376 | 0.112 | 0.451 | 0.077 | 0.120 | 0.191 |
+| 3 | D3s_2 | D12 | 540 | 0.465 | 0.210 | 0.589 | 0.198 | 0.202 | 0.369 |
+| 3 | D3l_2 | D12 | 516 | 0.361 | 0.139 | 0.457 | 0.057 | 0.143 | 0.196 |
+| 5 | D5s_1 | D12 | 905 | 0.226 | 0.093 | 0.302 | 0.048 | 0.098 | 0.143 |
+| 5 | D5l_1 | D12 | 955 | 0.316 | 0.172 | 0.429 | 0.154 | 0.176 | 0.298 |
+| 2 | D2s_1 | D13 | 318 | 0.608 | 0.118 | 0.660 | 0.177 | 0.121 | 0.277 |
+| 2 | D2s_2 | D13 | 314 | 0.571 | 0.100 | 0.621 | 0.115 | 0.110 | 0.213 |
+| 2 | D2l_1 | D13 | 312 | 0.573 | 0.253 | 0.697 | 0.128 | 0.233 | 0.338 |
+| 2 | D2l_2 | D13 | 334 | 0.728 | 0.173 | 0.774 | 0.386 | 0.171 | 0.492 |
+| 3 | D3s_1 | D13 | 510 | 0.376 | 0.115 | 0.453 | 0.077 | 0.122 | 0.193 |
+| 3 | D3s_2 | D13 | 540 | 0.465 | 0.215 | 0.591 | 0.198 | 0.207 | 0.373 |
+| 3 | D3l_2 | D13 | 516 | 0.361 | 0.148 | 0.464 | 0.057 | 0.153 | 0.207 |
+| 5 | D5s_1 | D13 | 905 | 0.226 | 0.099 | 0.307 | 0.048 | 0.105 | 0.149 |
+| 5 | D5l_1 | D13 | 955 | 0.316 | 0.186 | 0.438 | 0.154 | 0.189 | 0.309 |
+| 2 | D2s_1 | D14 | 318 | 0.608 | 0.117 | 0.658 | 0.177 | 0.118 | 0.275 |
+| 2 | D2s_2 | D14 | 314 | 0.571 | 0.097 | 0.621 | 0.115 | 0.108 | 0.210 |
+| 2 | D2l_1 | D14 | 312 | 0.573 | 0.251 | 0.698 | 0.128 | 0.236 | 0.341 |
+| 2 | D2l_2 | D14 | 334 | 0.728 | 0.162 | 0.771 | 0.386 | 0.162 | 0.486 |
+| 3 | D3s_1 | D14 | 510 | 0.376 | 0.111 | 0.450 | 0.077 | 0.117 | 0.189 |
+| 3 | D3s_2 | D14 | 540 | 0.465 | 0.211 | 0.588 | 0.198 | 0.204 | 0.369 |
+| 3 | D3l_2 | D14 | 516 | 0.361 | 0.138 | 0.455 | 0.057 | 0.142 | 0.195 |
+| 5 | D5s_1 | D14 | 905 | 0.226 | 0.092 | 0.302 | 0.048 | 0.098 | 0.143 |
+| 5 | D5l_1 | D14 | 955 | 0.316 | 0.171 | 0.428 | 0.154 | 0.174 | 0.297 |
