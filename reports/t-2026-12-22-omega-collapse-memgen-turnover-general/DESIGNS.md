@@ -270,3 +270,67 @@ Scores from old and new logs, both through the batch 1 score.py, are equal in al
 | show_share 1.0 | 0.9963 | 24/36 | 27/36 | 28/36 |
 
 On this run alone the candidate is below 0.50 used (15 of 36 = 0.42); the mark is pooled per group.
+
+## D12 (f7d0270, rule R8) on the nine practice runs
+
+| group | run | design | recency min | used | recalled | held | valid |
+|---|---|---|---|---|---|---|---|
+| 2 | D2s_1 | D12 | 0.9992 | 2/12 | 2/12 | 3/12 | True |
+| 2 | D2s_2 | D12 | 0.9997 | 3/12 | 4/12 | 3/12 | True |
+| 2 | D2l_1 | D12 | 0.996 | 0/12 | 0/12 | 3/12 | True |
+| 2 | D2l_2 | D12 | 0.9978 | 1/12 | 1/12 | 1/12 | True |
+| 3 | D3s_1 | D12 | 0.997 | 4/24 | 7/24 | 7/24 | True |
+| 3 | D3s_2 | D12 | 0.9987 | 0/24 | 10/24 | 8/24 | True |
+| 3 | D3l_2 | D12 | 0.9967 | 2/24 | 6/24 | 8/24 | True |
+| 5 | D5s_1 | D12 | 0.9984 | 0/48 | 3/48 | 4/48 | True |
+| 5 | D5l_1 | D12 | 0.9943 | 0/48 | 0/48 | 0/48 | True |
+
+| group | design | runs | used, pooled | share | lowest recency | marks |
+|---|---|---|---|---|---|---|
+| 2 | D12 | 4 | 6/48 | 0.125 | 0.996 | fails: used |
+| 3 | D12 | 3 | 6/72 | 0.083 | 0.9967 | fails: used |
+| 5 | D12 | 2 | 0/96 | 0.000 | 0.9943 | fails: used |
+
+## D13 (cdab455, rule R9) on the nine practice runs
+
+| group | run | design | recency min | used | recalled | held | valid |
+|---|---|---|---|---|---|---|---|
+| 2 | D2s_1 | D13 | 1.0 | 0/12 | 0/12 | 3/12 | True |
+| 2 | D2s_2 | D13 | 0.9977 | 1/12 | 2/12 | 2/12 | True |
+| 2 | D2l_1 | D13 | 0.9994 | 0/12 | 0/12 | 0/12 | True |
+| 2 | D2l_2 | D13 | 0.9975 | 0/12 | 1/12 | 3/12 | True |
+| 3 | D3s_1 | D13 | 0.9981 | 4/24 | 4/24 | 8/24 | True |
+| 3 | D3s_2 | D13 | 0.9963 | 0/24 | 0/24 | 6/24 | True |
+| 3 | D3l_2 | D13 | 0.9962 | 1/24 | 2/24 | 6/24 | True |
+| 5 | D5s_1 | D13 | 0.9963 | 0/48 | 0/48 | 4/48 | True |
+| 5 | D5l_1 | D13 | 0.9884 | 0/48 | 0/48 | 0/48 | True |
+
+| group | design | runs | used, pooled | share | lowest recency | marks |
+|---|---|---|---|---|---|---|
+| 2 | D13 | 4 | 1/48 | 0.021 | 0.9975 | fails: used |
+| 3 | D13 | 3 | 5/72 | 0.069 | 0.9962 | fails: used |
+| 5 | D13 | 2 | 0/96 | 0.000 | 0.9884 | fails: used |
+
+## D14 (1771182, rule R10) on the nine practice runs
+
+| group | run | design | recency min | used | recalled | held | valid |
+|---|---|---|---|---|---|---|---|
+| 2 | D2s_1 | D14 | 1.0 | 1/12 | 3/12 | 6/12 | True |
+| 2 | D2s_2 | D14 | 0.9994 | 3/12 | 4/12 | 5/12 | True |
+| 2 | D2l_1 | D14 | 1.0 | 0/12 | 2/12 | 3/12 | True |
+| 2 | D2l_2 | D14 | 0.9978 | 1/12 | 2/12 | 6/12 | True |
+| 3 | D3s_1 | D14 | 0.9986 | 6/24 | 8/24 | 10/24 | True |
+| 3 | D3s_2 | D14 | 0.9989 | 1/24 | 10/24 | 14/24 | True |
+| 3 | D3l_2 | D14 | 0.9989 | 1/24 | 4/24 | 7/24 | True |
+| 5 | D5s_1 | D14 | 0.9976 | 0/48 | 3/48 | 8/48 | True |
+| 5 | D5l_1 | D14 | 0.9941 | 0/48 | 0/48 | 0/48 | True |
+
+| group | design | runs | used, pooled | share | lowest recency | marks |
+|---|---|---|---|---|---|---|
+| 2 | D14 | 4 | 5/48 | 0.104 | 0.9978 | fails: used |
+| 3 | D14 | 3 | 8/72 | 0.111 | 0.9986 | fails: used |
+| 5 | D14 | 2 | 0/96 | 0.000 | 0.9941 | fails: used |
+
+Reading, D14 against D12 on the same nine runs: used 13 of 216 against 12, so no real gain; recalled 36 against 33;
+held 59 against 37. All three designs fail the used mark (0.50) in every group, with 0 of 96 for 5 agents.
+D14 was picked with offline ranking on these same practice runs, so these scores are not an independent test.
