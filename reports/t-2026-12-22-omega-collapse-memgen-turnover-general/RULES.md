@@ -342,3 +342,17 @@ Choice: both rules together, for the practice rows; on dev6 they equal D12 (87 o
 No lost turn alone is 2 rows better on dev6 (89) but lower on the practice rows with 2 and 5 agents.
 List gates passed before the choice: 9 of 9 practice runs, 4 of 4 dev6 runs, every recall event rebuilt.
 Variant tables: r10_offline/ (sharing rules on practice and dev6, turn orders on both).
+
+## Update to the list of numbers, at D14 (1771182)
+Written after D14 was scored; read from the code, no rule changed. The D9 list above holds except for these rows:
+| number | at D14 | note |
+|---|---|---|
+| wm_turnover_share 0.5, wm_turnover_show_share 0.5 | unchanged, still the flag's only own settings | choices; dev6 scores are sensitive to both |
+| recall_semantic_min_sim 0.6 | read and passed on, but not used by the flag's recall | R10 dropped it: it was set for plain cosines |
+| recall_relevance_floor 0.1 | cuts the keyword ranking only | can depend on message length, still open |
+| embedding text cut 2000 characters | now applies to one sentence, not to a whole message | only a single sentence longer than that loses its end |
+| 50 best | ranks kept per cue, then cut to the recall budget of 10 | no effect while the budget is below 50 |
+| 1e-9 | guards a division by zero | not a tuning number |
+
+Also fixed in the path: a sentence ends at . ! or ? followed by white space, or at a line break (R7). Text without
+these marks counts as one sentence, so the matching depends on punctuation.
