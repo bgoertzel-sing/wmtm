@@ -269,3 +269,21 @@ Both were halved and doubled on one dev6 run; scores in DESIGNS.md. Still owed o
 The full dev6 runs, the sensitivity runs and P5 were replayed with the batch 1 replay.py: read logs byte-identical, no score
 changed. The pilot figures quoted above (first 200 records of R_s0) come from the older replay.py and were not replayed.
 The halve/double check was also run on D2g_s1; see the end of DESIGNS.md.
+
+## R8. Meaning is matched sentence by sentence too (D12; written before D12 was built, ranked offline or scored)
+Known when writing: nine practice runs (216 pairs), diagnosed with D10 and D11. At the first read after the callback
+recall ranked 147 (D10) and 145 (D11) facts too low and did not rank 55. The callback alone puts 69 of 216 facts in the
+embedding top 15, median rank 39. All 216 pairs share no rare word, so keywords cannot find them. With the fact put
+first in recall, used is 44/48, 72/72 and 96/96 (2, 3, 5 agents). Used in the real designs: D10 4, D11 7 of 216.
+No sentence-level embedding ranking has been tried on any run.
+Rule: an item's embedding relevance to a new message is the best cosine between any one sentence of that message and
+any one sentence of the item. Sentences are split as in R7. Turn-taking, the 0.6 threshold, the number of ranks kept
+per cue and the recall budget stay as they are. The keyword ranking stays as in R7.
+Base: D11, so recalled items are shown by place within their cue. A best-of-many cosine grows with the number of
+sentences, so cosines of short and long messages are not on one scale, and D11 does not compare them for display.
+Why general: one vector for a long message averages its subjects, so one remark in it is hard to find by meaning. It
+uses nothing about speakers, topics, data sets or the wording of facts and callbacks. No new constant.
+Weak points: long items get more chances at a high cosine by accident; more pairs will pass 0.6; for keywords the
+sentence-to-sentence ranking (D in the R7 table) was the worst of four; more texts to encode, so replays are slower.
+The dilution by turn-taking is not touched here; it is a separate design if one is needed.
+These nine runs are now development data for D12 and later designs. Only D3l_1, D5s_2 and D5l_2 remain as a check.
