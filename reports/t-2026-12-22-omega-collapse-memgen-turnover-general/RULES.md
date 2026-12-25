@@ -287,3 +287,27 @@ Weak points: long items get more chances at a high cosine by accident; more pair
 sentence-to-sentence ranking (D in the R7 table) was the worst of four; more texts to encode, so replays are slower.
 The dilution by turn-taking is not touched here; it is a separate design if one is needed.
 These nine runs are now development data for D12 and later designs. Only D3l_1, D5s_2 and D5l_2 remain as a check.
+
+## R9. Recall places go to the matches that stand out most (D13; written before D13 was built, ranked offline or scored)
+Known when writing: D12 on the nine practice runs used 12 of 216 (6/48, 6/72, 0/96). Recall returned 31 facts at the
+first read after the callback. The fact was in the callback's own embedding top 10 in 28/48, 44/72 and 48/96 pairs, and
+in its top 5 in 16/48, 38/72 and 24/96; 92 of the 185 facts not returned were in that top 10. Ten places are shared by
+two lists per cue (median 4, 5, 7 cues), so mostly only the first one or two of each list get in. Of 33 facts shown at
+the first read, 18 were held but not shown at the next one; the display puts the latest recall first among equal places.
+No ranking by how much a match stands out has been tried on any run.
+Rule, recall: for every sentence of a new message, each candidate's cosine is restated as its distance from the mean of
+all candidates' cosines with that sentence, in standard deviations of those cosines (zero spread: no match). An item's
+strength is its highest value over all sentences of all new messages. This is done separately for keywords and for
+embeddings, giving two lists in place of two per cue. The two lists take turns for the recall budget. The 0.1 and 0.6
+thresholds still act on the plain cosines.
+Rule, display: held recalled items are shown by the same strengths, keyword and embedding matches taking turns, instead
+of by place within the cue. The time of recall no longer matters; an item recalled again takes its new strength.
+Base: D12. Stays (R3), budget, shares and the admission of new messages do not change.
+Why general: a message that refers to nothing old matches many items about equally, so none stands out and it takes few
+places. Plain cosines are not on one scale between sentences; distances from each sentence's own mean are closer to it.
+Keyword and embedding distances are not compared, because most keyword cosines are zero. The rule does not use the
+position of a message, its speaker, topic or wording. No new constant.
+Weak points: embeddings get about 5 of the 10 places, for all cues together. If the callback's own ranking does not
+improve, its top 5 allows about 0.33, 0.53 and 0.25, so 2 and 5 agents would miss 0.50. Long items and long messages
+get more chances at a high value. An old strong match can hold a shown line for its whole stay. Recall and display change
+together, so the score alone does not separate them; the probe counts of returned and shown facts will.
