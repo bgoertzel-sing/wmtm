@@ -382,3 +382,155 @@ Share of the newest 5 heard messages an agent sees at a read, by route; reads wi
 | 3 | D3l_2 | D14 | 516 | 0.361 | 0.138 | 0.455 | 0.057 | 0.142 | 0.195 |
 | 5 | D5s_1 | D14 | 905 | 0.226 | 0.092 | 0.302 | 0.048 | 0.098 | 0.143 |
 | 5 | D5l_1 | D14 | 955 | 0.316 | 0.171 | 0.428 | 0.154 | 0.174 | 0.297 |
+
+## D0 (6d984f7, T2 as merged, flag on) on the nine practice runs
+
+| group | run | design | recency min | used | recalled | held | valid |
+|---|---|---|---|---|---|---|---|
+| 2 | D2s_1 | D0 | 0.7799 | 0/12 | 1/12 | 4/12 | True |
+| 2 | D2s_1 | last-60 window | 1.0 | 0/12 | 0/12 | 0/12 | True |
+| 2 | D2s_2 | D0 | 0.7774 | 1/12 | 1/12 | 5/12 | True |
+| 2 | D2s_2 | last-60 window | 1.0 | 0/12 | 0/12 | 0/12 | True |
+| 2 | D2l_1 | D0 | 0.782 | 0/12 | 0/12 | 2/12 | True |
+| 2 | D2l_1 | last-60 window | 1.0 | 0/12 | 0/12 | 0/12 | True |
+| 2 | D2l_2 | D0 | 0.716 | 0/12 | 0/12 | 0/12 | True |
+| 2 | D2l_2 | last-60 window | 1.0 | 0/12 | 0/12 | 0/12 | True |
+| 3 | D3s_1 | D0 | 0.8372 | 0/24 | 0/24 | 2/24 | True |
+| 3 | D3s_1 | last-60 window | 1.0 | 0/24 | 0/24 | 0/24 | True |
+| 3 | D3s_2 | D0 | 0.635 | 0/24 | 0/24 | 1/24 | True |
+| 3 | D3s_2 | last-60 window | 1.0 | 0/24 | 0/24 | 0/24 | True |
+| 3 | D3l_2 | D0 | 0.8386 | 0/24 | 0/24 | 2/24 | True |
+| 3 | D3l_2 | last-60 window | 1.0 | 0/24 | 0/24 | 0/24 | True |
+| 5 | D5s_1 | D0 | 0.6037 | 0/48 | 1/48 | 1/48 | True |
+| 5 | D5s_1 | last-60 window | 1.0 | 0/48 | 0/48 | 0/48 | True |
+| 5 | D5l_1 | D0 | 0.442 | 0/48 | 1/48 | 0/48 | True |
+| 5 | D5l_1 | last-60 window | 1.0 | 0/48 | 0/48 | 0/48 | True |
+
+| group | design | runs | used, pooled | share | lowest recency | marks |
+|---|---|---|---|---|---|---|
+| 2 | D0 | 4 | 1/48 | 0.021 | 0.716 | fails: recency, used |
+| 2 | last-60 window | 4 | 0/48 | 0.000 | 1.0 | fails: used |
+| 3 | D0 | 3 | 0/72 | 0.000 | 0.635 | fails: recency, used |
+| 3 | last-60 window | 3 | 0/72 | 0.000 | 1.0 | fails: used |
+| 5 | D0 | 2 | 0/96 | 0.000 | 0.442 | fails: recency, used |
+| 5 | last-60 window | 2 | 0/96 | 0.000 | 1.0 | fails: used |
+
+Reads with >= 100 heard messages.
+| group | run | design | reads | newest 5: prompt | memory | either | newest 5 from others: prompt | memory | either |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | D2s_1 | D0 | 318 | 0.608 | 0.208 | 0.706 | 0.177 | 0.221 | 0.359 |
+| 2 | D2s_1 | last-60 window | 318 | 0.608 | 1.000 | 1.000 | 0.177 | 1.000 | 1.000 |
+| 2 | D2s_2 | D0 | 314 | 0.571 | 0.191 | 0.676 | 0.115 | 0.217 | 0.314 |
+| 2 | D2s_2 | last-60 window | 314 | 0.571 | 1.000 | 1.000 | 0.115 | 1.000 | 1.000 |
+| 2 | D2l_1 | D0 | 312 | 0.573 | 0.308 | 0.733 | 0.128 | 0.284 | 0.387 |
+| 2 | D2l_1 | last-60 window | 312 | 0.573 | 1.000 | 1.000 | 0.128 | 1.000 | 1.000 |
+| 2 | D2l_2 | D0 | 334 | 0.728 | 0.171 | 0.777 | 0.386 | 0.171 | 0.490 |
+| 2 | D2l_2 | last-60 window | 334 | 0.728 | 1.000 | 1.000 | 0.386 | 1.000 | 1.000 |
+| 3 | D3s_1 | D0 | 510 | 0.376 | 0.222 | 0.530 | 0.077 | 0.220 | 0.289 |
+| 3 | D3s_1 | last-60 window | 510 | 0.376 | 1.000 | 1.000 | 0.077 | 1.000 | 1.000 |
+| 3 | D3s_2 | D0 | 540 | 0.465 | 0.206 | 0.588 | 0.198 | 0.197 | 0.369 |
+| 3 | D3s_2 | last-60 window | 540 | 0.465 | 1.000 | 1.000 | 0.198 | 1.000 | 1.000 |
+| 3 | D3l_2 | D0 | 516 | 0.361 | 0.165 | 0.478 | 0.057 | 0.166 | 0.218 |
+| 3 | D3l_2 | last-60 window | 516 | 0.361 | 1.000 | 1.000 | 0.057 | 1.000 | 1.000 |
+| 5 | D5s_1 | D0 | 905 | 0.226 | 0.181 | 0.369 | 0.048 | 0.180 | 0.223 |
+| 5 | D5s_1 | last-60 window | 905 | 0.226 | 1.000 | 1.000 | 0.048 | 1.000 | 1.000 |
+| 5 | D5l_1 | D0 | 955 | 0.316 | 0.130 | 0.407 | 0.154 | 0.116 | 0.254 |
+| 5 | D5l_1 | last-60 window | 955 | 0.316 | 1.000 | 1.000 | 0.154 | 1.000 | 1.000 |
+
+missing: D2s_1 OFF, D2s_1 D10, D2s_1 D11, D2s_2 OFF, D2s_2 D10, D2s_2 D11, D2l_1 OFF, D2l_1 D10, D2l_1 D11, D2l_2 OFF, D2l_2 D10, D2l_2 D11, D3s_1 OFF, D3s_1 D10, D3s_1 D11, D3s_2 OFF, D3s_2 D10, D3s_2 D11, D3l_2 OFF, D3l_2 D10, D3l_2 D11, D5s_1 OFF, D5s_1 D10, D5s_1 D11, D5l_1 OFF, D5l_1 D10, D5l_1 D11
+
+## Sensitivity of D14 (1771182): each share halved and doubled, one short run per group
+
+One run per group, so the pooled rows here are single runs. Base rows (both shares 0.5), same columns as the first table:
+
+| 2 | D2s_1 | D14 | 1.0 | 1/12 | 3/12 | 6/12 | True |
+| 3 | D3s_1 | D14 | 0.9986 | 6/24 | 8/24 | 10/24 | True |
+| 5 | D5s_1 | D14 | 0.9976 | 0/48 | 3/48 | 8/48 | True |
+
+| group | run | design | recency min | used | recalled | held | valid |
+|---|---|---|---|---|---|---|---|
+| 2 | D2s_1 | D14.share025 | 0.865 | 2/12 | 4/12 | 4/12 | True |
+| 2 | D2s_1 | D14.share100 | 0.9669 | 0/12 | 0/12 | 0/12 | True |
+| 2 | D2s_1 | D14.show025 | 1.0 | 0/12 | 2/12 | 6/12 | True |
+| 2 | D2s_1 | D14.show100 | 1.0 | 3/12 | 4/12 | 6/12 | True |
+| 2 | D2s_1 | last-60 window | 1.0 | 0/12 | 0/12 | 0/12 | True |
+| 3 | D3s_1 | D14.share025 | 0.8216 | 6/24 | 7/24 | 8/24 | True |
+| 3 | D3s_1 | D14.share100 | 0.9579 | 0/24 | 0/24 | 0/24 | True |
+| 3 | D3s_1 | D14.show025 | 0.9986 | 3/24 | 5/24 | 10/24 | True |
+| 3 | D3s_1 | D14.show100 | 0.9986 | 8/24 | 10/24 | 10/24 | True |
+| 3 | D3s_1 | last-60 window | 1.0 | 0/24 | 0/24 | 0/24 | True |
+| 5 | D5s_1 | D14.share025 | 0.7878 | 1/48 | 3/48 | 8/48 | True |
+| 5 | D5s_1 | D14.share100 | 0.978 | 0/48 | 0/48 | 0/48 | True |
+| 5 | D5s_1 | D14.show025 | 0.9976 | 0/48 | 3/48 | 8/48 | True |
+| 5 | D5s_1 | D14.show100 | 0.9976 | 3/48 | 4/48 | 8/48 | True |
+| 5 | D5s_1 | last-60 window | 1.0 | 0/48 | 0/48 | 0/48 | True |
+
+| group | design | runs | used, pooled | share | lowest recency | marks |
+|---|---|---|---|---|---|---|
+| 2 | D14.share025 | 1 | 2/12 | 0.167 | 0.865 | fails: recency, used, under 20 callbacks |
+| 2 | D14.share100 | 1 | 0/12 | 0.000 | 0.9669 | fails: used, under 20 callbacks |
+| 2 | D14.show025 | 1 | 0/12 | 0.000 | 1.0 | fails: used, under 20 callbacks |
+| 2 | D14.show100 | 1 | 3/12 | 0.250 | 1.0 | fails: used, under 20 callbacks |
+| 2 | last-60 window | 1 | 0/12 | 0.000 | 1.0 | fails: used, under 20 callbacks |
+| 3 | D14.share025 | 1 | 6/24 | 0.250 | 0.8216 | fails: recency, used |
+| 3 | D14.share100 | 1 | 0/24 | 0.000 | 0.9579 | fails: used |
+| 3 | D14.show025 | 1 | 3/24 | 0.125 | 0.9986 | fails: used |
+| 3 | D14.show100 | 1 | 8/24 | 0.333 | 0.9986 | fails: used |
+| 3 | last-60 window | 1 | 0/24 | 0.000 | 1.0 | fails: used |
+| 5 | D14.share025 | 1 | 1/48 | 0.021 | 0.7878 | fails: recency, used |
+| 5 | D14.share100 | 1 | 0/48 | 0.000 | 0.978 | fails: used |
+| 5 | D14.show025 | 1 | 0/48 | 0.000 | 0.9976 | fails: used |
+| 5 | D14.show100 | 1 | 3/48 | 0.062 | 0.9976 | fails: used |
+| 5 | last-60 window | 1 | 0/48 | 0.000 | 1.0 | fails: used |
+
+Reads with >= 100 heard messages.
+| group | run | design | reads | newest 5: prompt | memory | either | newest 5 from others: prompt | memory | either |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | D2s_1 | D14.share025 | 318 | 0.608 | 0.125 | 0.665 | 0.177 | 0.126 | 0.282 |
+| 2 | D2s_1 | D14.share100 | 318 | 0.608 | 0.163 | 0.676 | 0.177 | 0.164 | 0.317 |
+| 2 | D2s_1 | D14.show025 | 318 | 0.608 | 0.128 | 0.664 | 0.177 | 0.130 | 0.286 |
+| 2 | D2s_1 | D14.show100 | 318 | 0.608 | 0.000 | 0.608 | 0.177 | 0.000 | 0.177 |
+| 2 | D2s_1 | last-60 window | 318 | 0.608 | 1.000 | 1.000 | 0.177 | 1.000 | 1.000 |
+| 3 | D3s_1 | D14.share025 | 510 | 0.376 | 0.117 | 0.454 | 0.077 | 0.123 | 0.195 |
+| 3 | D3s_1 | D14.share100 | 510 | 0.376 | 0.164 | 0.482 | 0.077 | 0.174 | 0.242 |
+| 3 | D3s_1 | D14.show025 | 510 | 0.376 | 0.122 | 0.458 | 0.077 | 0.130 | 0.202 |
+| 3 | D3s_1 | D14.show100 | 510 | 0.376 | 0.000 | 0.376 | 0.077 | 0.000 | 0.077 |
+| 3 | D3s_1 | last-60 window | 510 | 0.376 | 1.000 | 1.000 | 0.077 | 1.000 | 1.000 |
+| 5 | D5s_1 | D14.share025 | 905 | 0.226 | 0.095 | 0.304 | 0.048 | 0.102 | 0.147 |
+| 5 | D5s_1 | D14.share100 | 905 | 0.226 | 0.159 | 0.356 | 0.048 | 0.166 | 0.209 |
+| 5 | D5s_1 | D14.show025 | 905 | 0.226 | 0.097 | 0.305 | 0.048 | 0.103 | 0.148 |
+| 5 | D5s_1 | D14.show100 | 905 | 0.226 | 0.000 | 0.226 | 0.048 | 0.000 | 0.048 |
+| 5 | D5s_1 | last-60 window | 905 | 0.226 | 1.000 | 1.000 | 0.048 | 1.000 | 1.000 |
+
+missing: D2s_1 OFF, D2s_1 D0, D2s_1 D10, D2s_1 D11, D3s_1 OFF, D3s_1 D0, D3s_1 D10, D3s_1 D11, D5s_1 OFF, D5s_1 D0, D5s_1 D10, D5s_1 D11
+
+## Newest messages shown, sensitivity of D10 on dev6 (R_s0 and D2g_s1)
+
+Own diagnostic, not a mark.
+
+reads with >= 100 heard messages
+| run | design | reads | messages shown, mean | older than the last 60 | newest 5 shown | newest 6 | newest 30 |
+|---|---|---|---|---|---|---|---|
+| R_s0 | D10 | 513 | 15.38 | 8.75 | 0.135 | 0.132 | 0.131 |
+| R_s0 | show 0.25 | 513 | 15.38 | 8.39 | 0.149 | 0.147 | 0.145 |
+| R_s0 | show 1.0 | 513 | 15.48 | 11.85 | 0.000 | 0.000 | 0.002 |
+| R_s0 | share 0.25 | 513 | 15.39 | 9.39 | 0.145 | 0.142 | 0.116 |
+| R_s0 | share 1.0 | 513 | 11.81 | 0.19 | 0.191 | 0.188 | 0.187 |
+| R_s0 | last-60 window | 513 | 60.00 | 0.00 | 1.000 | 1.000 | 1.000 |
+| D2g_s1 | D10 | 549 | 15.30 | 7.38 | 0.226 | 0.219 | 0.197 |
+| D2g_s1 | show 0.25 | 549 | 15.29 | 5.83 | 0.279 | 0.274 | 0.259 |
+| D2g_s1 | show 1.0 | 549 | 15.35 | 12.49 | 0.000 | 0.000 | 0.002 |
+| D2g_s1 | share 0.25 | 549 | 15.32 | 8.76 | 0.266 | 0.263 | 0.154 |
+| D2g_s1 | share 1.0 | 549 | 13.82 | 0.26 | 0.247 | 0.246 | 0.229 |
+| D2g_s1 | last-60 window | 549 | 60.00 | 0.00 | 1.000 | 1.000 | 1.000 |
+
+## R3 stay check by item id, D14 (1771182)
+
+Is an item recalled less than T = 3 turns ago still held at the start and end of the agent's next reads? Both read logs equal the scored D14 logs. Control: items recalled 3 to 19 turns ago, which may leave.
+
+| run | reads | due | lost at start | lost at end | control due | control lost at end |
+|---|---|---|---|---|---|---|
+| D2s_2 | 400 | 6611 | 0 | 0 | 3357 | 2286 |
+| D3s_1 | 600 | 10383 | 0 | 3 | 5099 | 3819 |
+
+The 3 losses were capacity victims while a new message was admitted (wmtm/api.py line 419). The store held 60 items, 59 of them protected. By the code of _evict_lowest_sti the remaining one is the user request item, which goes last, so the lowest STI among the protected items left. T does not count the request item's place: R3's stay is therefore not a full guarantee. In that run 11 of 5340 capacity victims were protected items; the other 8 were not classified.
