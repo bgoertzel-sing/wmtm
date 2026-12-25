@@ -1,0 +1,17 @@
+START D2s_2 D14 1771182  23:41:15
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6218.92it/s]
+reads 400 budget_trips 0 valid True
+encode {'hit': 2491} token texts 2835
+STAYIDS {'reads': 400, 'cycle step 1': 400, 'due same read': 3702, 'due at start': 6611, 'due at end': 6611, 'control due at start': 3357, 'control due at end': 3357, 'control lost at end': 2286} by path {}
+check ok: reads 400 max items 60 max sti 75.08122046297129
+END D2s_2 D14 ok 23:41:50
+LOG SAME D2s_2
+START D3s_1 D14 1771182  23:41:50
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5982.03it/s]
+reads 600 budget_trips 0 valid True
+encode {'hit': 3803} token texts 4251
+STAYIDS {'reads': 600, 'cycle step 1': 600, 'due same read': 5709, 'due at start': 10383, 'due at end': 10383, 'control due at start': 5099, 'control due at end': 5099, 'control lost at end': 3819, 'lost at end': 3} by path {('end', 'no evict call seen (capacity victim or reload)'): 3}
+check ok: reads 600 max items 60 max sti 81.00878862994252
+END D3s_1 D14 ok 23:43:05
+LOG SAME D3s_1
+STAYID DONE 23:43:05
