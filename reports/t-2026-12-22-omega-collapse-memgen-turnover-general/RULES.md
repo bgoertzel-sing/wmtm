@@ -311,3 +311,8 @@ Weak points: embeddings get about 5 of the 10 places, for all cues together. If 
 improve, its top 5 allows about 0.33, 0.53 and 0.25, so 2 and 5 agents would miss 0.50. Long items and long messages
 get more chances at a high value. An old strong match can hold a shown line for its whole stay. Recall and display change
 together, so the score alone does not separate them; the probe counts of returned and shown facts will.
+
+Amendment to R9 (made after the unit tests, before D13 was ranked offline or scored on any run): "zero spread: no match"
+is replaced by "zero spread: strength 0". Two existing tests failed because a store whose candidates all match equally,
+such as one with a single old item, recalled nothing. Such items pass the plain thresholds and are now recalled, after
+those that stand out above their sentence's mean.
