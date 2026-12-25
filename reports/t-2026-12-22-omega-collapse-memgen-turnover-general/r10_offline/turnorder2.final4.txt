@@ -1,0 +1,49 @@
+rows {'dev6': 110, 'D2': 48, 'D3': 72, 'D5': 96} median cues {'dev6': 4, 'D2': 4, 'D3': 5, 'D5': 7} | fact among the 10 places
+now (turns)                  R8  asis    D2 7/48 D3 20/72 D5 4/96 dev6 87/110
+now (turns)                  R8  newest  D2 7/48 D3 20/72 D5 4/96 dev6 88/110
+now (turns)                  R8  middle  D2 7/48 D3 17/72 D5 2/96 dev6 88/110
+now (turns)                  R8  oldest  D2 7/48 D3 16/72 D5 0/96 dev6 86/110
+now (turns)                  cen asis    D2 12/48 D3 20/72 D5 4/96 dev6 85/110
+now (turns)                  cen newest  D2 12/48 D3 20/72 D5 4/96 dev6 86/110
+now (turns)                  cen middle  D2 11/48 D3 17/72 D5 4/96 dev6 86/110
+now (turns)                  cen oldest  D2 11/48 D3 16/72 D5 0/96 dev6 84/110
+cue pairs, turns             R8  asis    D2 9/48 D3 22/72 D5 8/96 dev6 77/110
+cue pairs, turns             R8  newest  D2 9/48 D3 22/72 D5 8/96 dev6 87/110
+cue pairs, turns             R8  middle  D2 6/48 D3 21/72 D5 4/96 dev6 81/110
+cue pairs, turns             R8  oldest  D2 6/48 D3 17/72 D5 0/96 dev6 70/110
+cue pairs, turns             cen asis    D2 16/48 D3 21/72 D5 8/96 dev6 77/110
+cue pairs, turns             cen newest  D2 15/48 D3 21/72 D5 8/96 dev6 85/110
+cue pairs, turns             cen middle  D2 11/48 D3 20/72 D5 4/96 dev6 82/110
+cue pairs, turns             cen oldest  D2 10/48 D3 16/72 D5 0/96 dev6 68/110
+emb before kw, turns         R8  asis    D2 10/48 D3 28/72 D5 8/96 dev6 73/110
+emb before kw, turns         R8  newest  D2 10/48 D3 28/72 D5 8/96 dev6 78/110
+emb before kw, turns         R8  middle  D2 7/48 D3 21/72 D5 8/96 dev6 72/110
+emb before kw, turns         R8  oldest  D2 6/48 D3 21/72 D5 4/96 dev6 66/110
+emb before kw, turns         cen asis    D2 19/48 D3 27/72 D5 8/96 dev6 74/110
+emb before kw, turns         cen newest  D2 19/48 D3 27/72 D5 8/96 dev6 80/110
+emb before kw, turns         cen middle  D2 15/48 D3 21/72 D5 8/96 dev6 73/110
+emb before kw, turns         cen oldest  D2 12/48 D3 20/72 D5 4/96 dev6 64/110
+now, no lost turn            R8  asis    D2 8/48 D3 29/72 D5 4/96 dev6 89/110
+now, no lost turn            R8  newest  D2 8/48 D3 29/72 D5 4/96 dev6 86/110
+now, no lost turn            R8  middle  D2 9/48 D3 23/72 D5 0/96 dev6 87/110
+now, no lost turn            R8  oldest  D2 9/48 D3 23/72 D5 0/96 dev6 88/110
+now, no lost turn            cen asis    D2 17/48 D3 29/72 D5 8/96 dev6 87/110
+now, no lost turn            cen newest  D2 17/48 D3 29/72 D5 8/96 dev6 86/110
+now, no lost turn            cen middle  D2 18/48 D3 23/72 D5 0/96 dev6 87/110
+now, no lost turn            cen oldest  D2 17/48 D3 23/72 D5 0/96 dev6 86/110
+cue pairs, no lost turn      R8  asis    D2 9/48 D3 28/72 D5 8/96 dev6 78/110
+cue pairs, no lost turn      R8  newest  D2 9/48 D3 28/72 D5 8/96 dev6 86/110
+cue pairs, no lost turn      R8  middle  D2 8/48 D3 29/72 D5 4/96 dev6 80/110
+cue pairs, no lost turn      R8  oldest  D2 8/48 D3 23/72 D5 0/96 dev6 67/110
+cue pairs, no lost turn      cen asis    D2 16/48 D3 28/72 D5 12/96 dev6 76/110
+cue pairs, no lost turn      cen newest  D2 16/48 D3 28/72 D5 12/96 dev6 84/110
+cue pairs, no lost turn      cen middle  D2 17/48 D3 29/72 D5 8/96 dev6 79/110
+cue pairs, no lost turn      cen oldest  D2 16/48 D3 23/72 D5 0/96 dev6 65/110
+emb before kw, no lost turn  R8  asis    D2 10/48 D3 21/72 D5 8/96 dev6 73/110
+emb before kw, no lost turn  R8  newest  D2 10/48 D3 21/72 D5 8/96 dev6 78/110
+emb before kw, no lost turn  R8  middle  D2 6/48 D3 21/72 D5 8/96 dev6 76/110
+emb before kw, no lost turn  R8  oldest  D2 6/48 D3 21/72 D5 4/96 dev6 64/110
+emb before kw, no lost turn  cen asis    D2 20/48 D3 21/72 D5 8/96 dev6 73/110
+emb before kw, no lost turn  cen newest  D2 20/48 D3 21/72 D5 8/96 dev6 79/110
+emb before kw, no lost turn  cen middle  D2 11/48 D3 21/72 D5 8/96 dev6 74/110
+emb before kw, no lost turn  cen oldest  D2 10/48 D3 21/72 D5 4/96 dev6 61/110

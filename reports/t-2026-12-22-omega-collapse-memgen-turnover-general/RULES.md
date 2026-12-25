@@ -316,3 +316,29 @@ Amendment to R9 (made after the unit tests, before D13 was ranked offline or sco
 is replaced by "zero spread: strength 0". Two existing tests failed because a store whose candidates all match equally,
 such as one with a single old item, recalled nothing. Such items pass the plain thresholds and are now recalled, after
 those that stand out above their sentence's mean.
+
+## R10. Centred meaning match, and no lost turns (D14; picked with offline ranking, before D14 was built or scored)
+Rule 1: the mean of all sentence vectors of the candidate pool is subtracted from item and cue sentence vectors, which
+are then renormalised. An item's embedding relevance is its best sentence pair, as in R8. Ranks kept per cue: 50.
+Rule 2: an item already taken does not use up a list's turn; the list gives its next item instead.
+Floor: 0.6 was set for plain cosines and does not carry over. The offline lists had none, so D14 has none either.
+Base: D12 (display, keyword ranking, budget, stay unchanged). No new constant.
+How picked: best of many on the same practice and dev6 rows, so its offline gain is optimistic. List every variant:
+sharetest (20 sharing rules x R8/centred), turnorder2 (5 more x 2), rerank_var (max, meanq, max_c, meanq_c, z_max,
+z_mean, whole_q), hubtest (dropped), position controls (cenpos, cenpos2, turnorder2).
+Weak points: 5 agents stay very low offline (8/96; 0/96 with the callback moved to the middle). Newest-first rules
+score higher there only because our generator makes the callback the newest message; not used for that reason.
+Without a floor, a message that refers to nothing old still fills all its places. Some cues kept their R8 list.
+Offline: 60 ranks per cue and an inferred pool; the build keeps 50 and uses the real pool.
+Offline numbers (wanted fact among the 10 recall places; 2/3/5 agents of 48/72/96 rows; not recall scores):
+callback newest | middle | oldest | dev6 as recorded, of 110 (all 4 runs)
+D12 today:                7/20/4  | 7/17/2  | 7/16/0  | 87
+centring only:            12/20/4 | 11/17/4 | 11/16/0 | 85
+no lost turn only:        8/29/4  | 9/23/0  | 9/23/0  | 89
+both (this rule):         17/29/8 | 18/23/0 | 17/23/0 | 87
+Cutting the centred lists to 50 per cue, as the build does, gives the same table as 60.
+Cutting every list to 10 per cue, as recall_cues does today (top_k), also gives the same table for the no-lost-turn rules.
+Choice: both rules together, for the practice rows; on dev6 they equal D12 (87 of 110), so dev6 gives no support for a gain.
+No lost turn alone is 2 rows better on dev6 (89) but lower on the practice rows with 2 and 5 agents.
+List gates passed before the choice: 9 of 9 practice runs, 4 of 4 dev6 runs, every recall event rebuilt.
+Variant tables: r10_offline/ (sharing rules on practice and dev6, turn orders on both).
