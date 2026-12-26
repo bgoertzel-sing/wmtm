@@ -5,7 +5,7 @@ Forecast: this design is expected to fail the target of 0.50 used in every group
 
 These counts are facts found, not facts used. Used can only be lower, because a found fact must also survive the excerpt and still be shown at the next read.
 
-Decision for andy: whether to build at all, given this forecast. For comparison, the best design so far (D14) gets the fact used in 13 of 216 callbacks, and perfect recall would give 212, so recall is the main loss.
+Decision needed: whether to build at all, given this forecast. For comparison, the best design so far (D14) gets the fact used in 13 of 216 callbacks, and perfect recall would give 212, so recall is the main loss.
 
 The plan is one approach: recall more items, show each as the one sentence that matched, let all new messages compete on one score that ignores their place, and keep each recalled line for two reads. Total characters shown stay at 6000.
 
