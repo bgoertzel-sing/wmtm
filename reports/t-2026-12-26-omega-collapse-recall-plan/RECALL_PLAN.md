@@ -1,27 +1,27 @@
 # Recall plan
 
 ## Summary
-The best design so far (D14) gets the planted fact used in 13 of 216 callbacks. With perfect recall it is 212 of 216, so recall is the main loss.
+Forecast: this design is expected to fail the target of 0.50 used in every group. At most 85 of 216 planted facts are found at the callback read (15 recalled items, under the character limit). D2l (7/24), D5s (12/48) and D5l (5/48) are below 0.50 even if every found fact were used. D3l (12/24) and D2s (15/24) leave little or no room for loss and will probably miss too. Only D3s (34/48) could pass. On natural old facts (dev6) it finds 8 of 110 in the first 10 places.
 
-The plan is one approach: recall more items, show each as the one sentence that matched, let the new messages take turns in choosing items, in an order that does not depend on their place, and keep each recalled line for two reads. Total characters shown stay at 6000. No rule looks at who asked or how the message is worded. The order of the turns comes from a hash of each message's text. That matters: when the newest message goes first, D5 recalls 20 of 96 facts in 10 places, and 4 of 96 with the oldest first (earlier count, bge-small, speaker label still embedded).
+These counts are facts found, not facts used. Used can only be lower, because a found fact must also survive the excerpt and still be shown at the next read.
 
-Encoder: an int8 version of multi-qa-mpnet-base, about as fast as the present bge-small (30.0 against 32.5 ms per sentence) but with a higher memory peak (1418 against 576 MB). Two written rules decided it; section A5 gives them, when each was written and what had been seen by then. Its model page states no licence, so its use needs your yes. The fallback is bge-small.
+Decision for andy: whether to build at all, given this forecast. For comparison, the best design so far (D14) gets the fact used in 13 of 216 callbacks, and perfect recall would give 212, so recall is the main loss.
 
-Forecast: with int8 mpnet about 139 of 216 facts are recalled at the callback read under the character limit. Below 0.50 even at that ceiling: D5l. Likely to fail: D3l. Could pass: D2s, D2l, D3s, D5s. On natural old facts (dev6) I expect little.
+The plan is one approach: recall more items, show each as the one sentence that matched, let all new messages compete on one score that ignores their place, and keep each recalled line for two reads. Total characters shown stay at 6000.
 
-Not settled by offline counting: these counts show whether the fact is recalled, not whether it is used. Used can only be lower.
+Encoder: bge-small, as now. The licensed alternatives, all-mpnet-base-v2 (Apache-2.0) and bge-base-en-v1.5 (MIT), both as int8 versions made on this machine with PyTorch dynamic quantization, missed the rule set before those versions were counted: at least 5 more facts than bge-small on the four short runs. They gave -2.0 and +2.6 of 72. The encoder in the earlier version of this plan, multi-qa-mpnet-base-dot-v1, states no licence and is out of the design.
 
-## The approach (A2): turns without a place, short excerpts, lines kept for two reads
+## The approach (A2): one score for all new messages, short excerpts, lines kept for two reads
 Losses it removes, measured on the nine runs (216 pairs):
-1. Sharing. The callback message's own top 10 holds the fact in 137 pairs; after all new messages share 10 places equally, in random turn order, it is there in 61 (bge-small, speaker label removed, mean over random orders).
+1. Sharing. The callback message's own top 10 holds the fact in 137 pairs; once all new messages share 10 places, it is there in 67 with one score and in 61 with equal turns in random order (bge-small, speaker label removed). One score is the better of the two but recovers little of this loss.
 2. Showing. D14 showed the fact at the callback read in 36 pairs, and at both that read and the next in 13. In 22 of the 23 lost pairs the item was still held: its line went to something else.
 
 Rules, in order, at each read:
 1. Cues: every message heard since the agent's previous read. The agent's own query is not a cue.
 2. Match: remove the "[round N] NAME:" label from cue and stored messages; split them into sentences; embed; subtract the mean stored-sentence vector; an item's score for a cue is its best sentence pair.
 3. Leave out items already held.
-4. Share: each cue ranks the items by its own score. The cues take turns, one item each, skipping items already taken. The order of the turns is the order of the SHA-1 hash of each message's text without its label, so a message's place, speaker and age do not enter it. Items are taken until B items are recalled or their lines, at their real length, fill half of the room left for recalled lines; at least one item is always taken. That room is 6000 characters minus the newest messages' lines (250 each). Half, because each line is kept for two reads.
-5. Excerpt: a recalled item's line is the sentence that best matches the cue whose turn recalled it, not the opening of the message and not the best match over all cues. Counted with bge-small on the planted items, 216 pairs, speaker label still embedded: the callback's own best sentence holds the fact in 215, the best over all cues in 188.
+4. Share: all (cue, item) pairs compete on one scale: the pair's score minus the mean score of that cue's 50 best items. An item counts once, with its best pair. A message's place, speaker and age do not enter the score. Items are taken until B items are recalled or their lines, at their real length, fill half of the room left for recalled lines; at least one item is always taken. That room is 6000 characters minus the newest messages' lines (250 each). Half, because each line is kept for two reads.
+5. Excerpt: a recalled item's line is the sentence that best matches the cue of the pair that recalled it, not the opening of the message and not the best match over all cues. Counted with bge-small on the planted items, 216 pairs, speaker label still embedded: the callback's own best sentence holds the fact in 215, the best over all cues in 188.
    Form of the line: the message's round and speaker label, " … ", then the sentence; if the sentence opens the message, label and sentence with "…" at the end. A sentence that is too long is cut at its end and gets "…". The label counts towards the line length (at most 22 characters in the two runs checked). The label is needed: the scorer only accepts a line that starts as the message starts. Checked with the unchanged scorer functions on D2s_1 and D3s_1: bare sentences from later in a message counted in 0 of 200 cases, labelled lines mapped to their own message, and only to it, in all 325.
 6. Keep: a recalled item keeps its line at the agent's next read as well.
 7. Total characters shown stay at 6000. Only the number of lines and their length change.
@@ -36,7 +36,8 @@ Credit for outside methods:
 | Code words, topic, data set | matching is by sentence vectors only; no word list |
 | MODERATOR | the round and speaker label is removed before embedding, from new and stored messages. Without that the word would reach the match: in the three runs checked all 84 callbacks were embedded as "[round N] MODERATOR: ..." |
 | Callback's form | no rule looks for questions |
-| Callback's place | the turn order comes from a hash of the text, not from the position |
+| The words "Moderator question:" | no rule looks for them, but they are part of the message text and stay in what is embedded, so they can still affect the match. The reworded-callback replay in A4 tests this; a design that depends on them fails |
+| Callback's place | all new messages compete on one score; position is not an input |
 | Planted positions | the line is the matched sentence; the opening gets no preference |
 | Agent count | not an input; more agents means more cues, so fewer places each |
 
@@ -57,22 +58,28 @@ Stated openly: rule 6 (keep a line for two reads) matches the score, which asks 
 | Newest message only (banned) | 4.0 | 2.0 | 6.0 |
 
   dev6 exposes a newest-only rule, but not the milder case of turns that start with the newest message. That case is real: on the practice runs (bge-small, speaker label still embedded) it gives 84 of 216 with the callback first and 54 with it last. So dev6 is not enough, and the moved-callback replay is required. Counts on dev6 are small; a difference of a few pairs means little.
-- Turn order: earlier counts of mine gave the newest message the first turn, which is the fault this check exists for. The counts used now are means over random orders. A hash gives one fixed order, so a single run can come out above or below the mean.
+- Turn order: earlier counts of mine gave the newest message the first turn, which is the fault this check exists for. The counts for turns used now are means over random orders. The chosen rule, one score, has no turn order.
 - The label and dev6: with the speaker label embedded, one score recalled 14 of the 110 old facts; without it, 8. So part of the dev6 recall came from the label, and dev6 has little power to check this plan. D14 embeds the label, so this plan may lose to D14 on dev6 and fail the rule below. The rule is kept.
-- The callback's wording (diagnosis, bge-small, speaker label removed, five short runs, 120 pairs, first 10 places): with the opening words "Moderator question:" kept, one score recalls 51 and turns 48.7; with them removed, 61 and 82. So these words do not help the callback. But without them turns do much better than one score, almost all of it on the 5-agent run D5s_1: 28.0 against 8 of 48. This also speaks for turns, but it was not used to choose them.
+- The callback's wording (diagnosis, bge-small, speaker label removed, five short runs, 120 pairs, first 10 places): with the opening words "Moderator question:" kept, one score recalls 51 and turns 48.7; with them removed, 61 and 82. So these words do not help the callback. But without them turns do much better than one score, almost all of it on the 5-agent run D5s_1: 28.0 against 8 of 48. This is the main known weakness of one score with 5 agents. It was seen before the sharing rule was applied to the label-free counts, and the rule was not changed because of it.
 - Pass rule (thresholds chosen before any build):
   1. Moved callback: with the callback placed 2nd, 3rd and last, the pooled used count of each group falls by no more than 10% of its pairs against the unmoved replay.
-  2. Reworded callback and moved fact, each on its own: the same limit, 10% of each group's pairs.
+  2. Reworded callback ("Moderator question:" removed) and moved fact, each on its own: the same limit, 10% of each group's pairs. A larger fall in the reworded replay means the design depends on those words, and it fails.
   3. dev6: the build recalls the old fact at least as often as D14 on the same 110 pairs (no D14 replay of dev6 was found in the kept logs, so the build must first make one), both over all pairs and over those where the asking message is not the newest.
   4. Failing any one fails the design, whatever the practice scores say.
+
+## Kept-back runs: what was read (D3l_1, D5l_2, D5s_2)
+- The plan files. Copies of the three files are in two of my omega-collapse checkouts, made on 24 December 17:14 and 25 December 09:24 UTC. I did not open them. The recorded read time of all six copies equals their write time, and this disk setting records the first read after a write, so I take them as unread since checkout. File times do not show reads through git. A search of my command log found no such read, but the log may not hold every command in full.
+- Scripts. A text search of the Python and shell scripts in my R1 and M3 scratch folders found none that names the plans folder, the run list or its generator. Those that search the practice folder with a pattern look for run folders (D*) or transcripts; neither checkout has a run folder for these three. The scripts committed with this plan name neither the plans folder nor these runs.
+- The generator. `tools/memgen/practice_plans.py` writes those plans, so it may contain their facts. It was read by a checksum listing (25 December 09:24:50), by a search that printed file names only (25 December 19:16:20), and by my search for the word "plans" (26 December 09:08:50), which printed path, usage and code lines and no fact.
+- To be judged by the reviewer: on 25 December, about 09:24, I read `README_batch2.md` at omega-collapse 87f0c20. Its entry on D3l_1, "planted fact refused", quotes the run console. That quote may hold D3l_1's planted fact or its position. While checking today I looked at the entry only with quotes and digits masked, so I cannot say whether it does. Designs D12 to D14 and this plan were written after that read. If the quote does give the fact away, D3l_1 is no longer a clean check run.
 
 ## Where the build changes D14
 | Rule | Place in D14 | Now | Change |
 |---|---|---|---|
 | Cues | `wmtm/api.py`, turnover branch of the recall step | every new message, but the current message is moved to the front | keep the messages, drop the move to the front: it favours the newest message |
-| Match and share | `recall_bridge.recall_cues` | each cue has a keyword ranking and an embedding ranking, taking turns | embedding only; cues take turns in the hash order of rule 4. Why no keywords: with equal turns in random order and the label still embedded, keyword-only recalled 6 of 216 in the first 10 places, embedding-only 72 |
+| Match and share | `recall_bridge.recall_cues` | each cue has a keyword ranking and an embedding ranking, taking turns | embedding only; all (cue, item) pairs compete on one score, the pair's score minus the mean of that cue's 50 best items (rule 4). Why no keywords: with equal turns in random order and the label still embedded, keyword-only recalled 6 of 216 in the first 10 places, embedding-only 72 |
 | Label | text given to `embed_index` for cues and stored messages | the "[round N] NAME:" label is embedded with the first sentence | strip it before embedding; the shown line keeps it (rule 5) |
-| Encoder | `embed_index.MODEL_NAME`, `MODEL_REVISION` | bge-small | set WMTM_EMBED_MODEL and WMTM_EMBED_MODEL_REVISION, and cache the model first (nothing is downloaded at run time). QUERY_PREFIX is a constant written for the bge models: for mpnet it must be empty, and one vector per sentence then serves both uses. The int8 conversion (section A5) is new code in `embed_index._get_model`; the settings alone would load the normal, slow mpnet. The vector cache is keyed by a hash of the text alone, with no model name (`embed_index._h`, `EmbedIndex`), so an old cache would mix 384- and 768-number vectors: the build must store the model name and revision with the cache and rebuild it when they differ. Test: open a bge-small cache with the new model |
+| Encoder | `embed_index.MODEL_NAME`, `MODEL_REVISION` | bge-small | no change |
 | Leave out held items | `recall_cues(include_held=...)` | True | False |
 | Number recalled | `recall_budget` | 10 | B; still counts all recall paths of the cycle |
 | Excerpt | `context.render_ranked`, `_clip` | up to 600 characters, opening always kept | recalled items: label, " … " and the sentence that won the match (rule 5); `recall_cues` has to return that sentence |
@@ -102,27 +109,31 @@ Sentences to embed per read (new messages only; stored vectors are kept):
 | mean | 6 | 14 | 14 | 54 | 39 | 148 |
 | 95th percentile | 9 | 32 | 24 | 126 | 73 | 288 |
 
-Measured on this machine, 1 CPU thread, one sentence per call, 144 sentences from three runs:
+Measured on this machine, 1 CPU thread, one sentence per call, 144 sentences from three runs. The int8 models were made here with PyTorch dynamic quantization, per-channel weights on the Linear layers:
 
-| Encoder | Mean ms per encoding | Peak memory | D5l read, mean / 95th percentile |
+| Encoder | Licence | Mean ms per encoding | Peak memory | D5l read, mean / 95th percentile |
+|---|---|---|---|---|
+| bge-small-en-v1.5, revision 5c38ec7c (now, and this plan) | MIT | 32.2 | 579 MB | 9.5 s / 18.5 s |
+| all-mpnet-base-v2, int8, revision e8c3b32e | Apache-2.0 | 30.1 | 1420 MB | 8.9 s / 17.3 s; 4.5 s / 8.7 s if one vector serves both uses |
+| bge-base-en-v1.5, int8, revision a5beb1e3 | MIT | 29.6 | 1343 MB | 8.8 s / 17.0 s |
+
+The read times are encodings times the mean, not timed reads. Each new sentence is encoded twice, as stored text and as a cue with a prefix (`embed_index.py`); all-mpnet needs no prefix. Peak memory of the int8 models includes loading the normal model first.
+
+What can help is embedding each message when it is written to the journal (`PettaJournal.append`), not at the read. A D5l message has 18 sentences on average and 26 at the 95th percentile: about 1.7 s with bge-small. This only helps a bot that writes each message as it arrives. The test harness does not: it queues the other agents' messages and writes them just before the read (`wmtm_memory.py`, `_flush`). In the reference Iter adapter (`adapters/iter_transformation.py`) `observe` and `context_for` also run in the same step, just before the LLM call, so it shows no gap to use either. The deployed bots were not checked. wmtm already has a pattern for a detached worker that a read never waits on (`wmtm/pc_shadow.py`); embedding could run that way, with a fallback for messages not embedded yet. This was not built or timed.
+
+How the encoder was chosen (26 December, UTC):
+- Rule 2, 08:18: another encoder replaces bge-small only if it recalls at least 5 more facts over D2s_1, D2s_2, D3s_1 and D3s_2 (72 pairs) and is no worse on the two dev6 runs R_s0 and R_s1 (48 pairs). It was first written for int8 multi-qa-mpnet.
+- 09:09: the same rule was set for the two licensed encoders, before any count of all-mpnet and before any int8 or label-free count of bge-base. Normal bge-base counts with the label, on D2s_1, D2s_2 and D3s_1, had been seen.
+
+Outcome, speaker label removed, equal turns, first 10 places:
+
+| Encoder | Four short runs (72) | dev6, two runs (48) | D5s_1 (48), not used to choose |
 |---|---|---|---|
-| bge-small (now) | 31.8 | 575 MB | 9.4 s / 18.3 s |
-| multi-qa-mpnet-base | 102.3 | 851 MB | 30.3 s / 58.9 s; 15.2 s / 29.5 s if one vector serves both uses |
-| bge-base | 105.3 | 852 MB | 31.2 s / 60.7 s |
-| int8 mpnet, per channel (this plan) | 30.0 | 1418 MB | 8.9 s / 17.3 s; 4.4 s / 8.6 s if one vector serves both uses |
+| bge-small | 34.1 | 0.0 | 14.6 |
+| all-mpnet, int8 | 32.1 | 0.7 | 14.4 |
+| bge-base, int8 | 36.7 | 2.6 | 9.2 |
 
-The read times are encodings times the mean, not timed reads. Each new sentence is encoded twice: as stored text, and as a cue with a prefix (`embed_index.py`). mpnet has no prefix, so there one vector could serve both. All four take longer than 5 s at the 95th percentile, the present encoder included; section A8 says what follows from that. Batches of 32 hardly help (rough test on a busy machine, CPU ms per sentence: mpnet 93.7 to 93.5, bge-small 29.0 to 24.5).
-
-What can help is embedding each message when it is written to the journal (`PettaJournal.append`), not at the read. A D5l message has 18 sentences on average and 26 at the 95th percentile: about 1.7 s for bge-small, 5.5 s for bge-base, 5.3 s for mpnet as coded or 2.7 s with one vector for both uses. This only helps a bot that writes each message as it arrives. The test harness does not: it queues the other agents' messages and writes them just before the read (`wmtm_memory.py`, `_flush`). In the reference Iter adapter (`adapters/iter_transformation.py`) `observe` and `context_for` also run in the same step, just before the LLM call, so it shows no gap to use either. The deployed bots were not checked. wmtm already has a pattern for a detached worker that a read never waits on (`wmtm/pc_shadow.py`); embedding could run that way, with a fallback for messages not embedded yet. This was not built or timed.
-
-A second way is an int8 version of mpnet (PyTorch dynamic quantisation). In a rough test on a busy machine it took 29.1 CPU ms per sentence against 97.1 for the normal model, about the cost of bge-small (29.0 in a similar rough test). It is not the same encoder in effect: of each sentence's 10 nearest neighbours only 4.25 on average stayed the same (128 sentences). So the mpnet recall counts in this plan do not apply to it, and its recall has to be counted on its own. On D5s_1 it recalled 6.7 of 48 facts in the first 10 places, against 10.0 for bge-small and 22.7 for normal mpnet (equal turns, random order), so it is rejected. With per-channel weights int8 stays closer to normal mpnet (6.13 of 10 neighbours shared, 27.8 CPU ms per sentence in the same rough test). On D5s_1 it recalls 12.1 of 48 in the first 10 places and 20.7 in the first 15, against 10.0 and 14.0 for bge-small. All recall counts in this paragraph and in rules 1 and 2 as first applied had the speaker label still embedded; the outcome below does not. How the encoder is chosen, with the time each rule was written (26 December, UTC):
-- Rule 1, 08:06, before any D5s_1 or dev6 count of a new encoder: a model about three times as slow is taken only if it recalls at least 5 more of the 48 facts of D5s_1 than bge-small in the first 10 places, and is no worse on dev6. bge-base fails (+4.6). Normal mpnet passes the first part (+12.7).
-- Normal mpnet still cannot run inside the read: about 59 s for a 95th-percentile D5l read as the code stands, 29.5 s with one vector per sentence, while the bots' transform is cut off after 30 s. It would need a separate process that embeds between reads.
-- Rule 2, 08:18, for per-channel int8 mpnet, which rule 1 does not cover. It was written after its D5s_1 count (+2.1) and before any other: it replaces bge-small only if it recalls at least 5 more facts pooled over D2s_1, D2s_2, D3s_1 and D3s_2 (72 pairs), and is no worse on the dev6 runs counted. Otherwise bge-small stays. The dev6 part turned out to have no power: on the two dev6 runs it is counted on, bge-small recalls 0 of 48 without the label, so no encoder can be worse. The choice therefore rests on the practice runs.
-
-Outcome, speaker label removed, equal turns, first 10 places: int8 mpnet recalls 49.9 and bge-small 34.1 of the 72 facts in the four short runs, so rule 2 takes per-channel int8 mpnet. Timed again with little else running, it takes 30.0 ms per encoding against 32.5 for bge-small in the same session. Its peak memory is 1418 MB against 576 MB, partly because the normal model is loaded first and then converted; how much stays in use afterwards was not measured.
-
-Model: sentence-transformers/multi-qa-mpnet-base-dot-v1, revision 17997f24dca0df1a4fed68894fb0e1e133e60482, made int8 at load time with PyTorch dynamic quantisation, per-channel weights (`per_channel_dynamic_qconfig`) on the Linear layers, no query prefix, so one stored vector per sentence serves both as stored text and as cue. New download of 438 MB, no new data, CPU only. Its model page states no licence. If that rules it out, the fallback is bge-small as used now; nothing else in the plan changes. It stores 768 numbers per sentence (bge-small now: 384). With one vector per sentence, as planned, the estimate for a D5l read is 4.4 s on average and 8.6 s at the 95th percentile (table above).
+Neither gains 5, so bge-small stays, with no download and no change of model. The licensed encoders were not counted on the long runs, because the rule had already dropped them. The earlier version of this plan used int8 multi-qa-mpnet-base-dot-v1 (49.9 of 72). Its model page states no licence, so it is out.
 
 ## Numbers that may be tuned on the nine runs (A7)
 | Number | Range | Start |
@@ -143,37 +154,25 @@ At most 72 h from assignment. It counts as failed early, and the build stops, if
 An earlier draft set 5 s for the 95th-percentile read of D5l_1. The present encoder misses that too (about 18 s estimated), so the limit would stop any build, sound or not, and it was replaced after the timings were seen. The problem it pointed at remains: WMTM skips its full cycle after 15 s and its heavy phases after 20 s (`cycle_budget`, `time_budget` in `wmtm/api.py`), so in long 5-agent talks recall may be skipped on slow machines, in D14 as well as in this plan.
 
 ## Forecast against 0.50 (A6)
-Facts recalled at the callback read, taking turns, speaker label removed, items already held left out, lines of about 170 characters filling the free room. Each figure is the mean over 100 random turn orders. These are ceilings for used, not forecasts of it: the build fills by real line lengths, the excerpt can miss the fact, and the line must survive to the next read.
-
-With int8 mpnet, the plan's encoder:
+Facts recalled at the callback read with bge-small and one score, speaker label removed, items already held left out, lines of about 170 characters filling the free room. These are ceilings for used, not forecasts of it: the build fills by real line lengths, the excerpt can miss the fact, and the line must survive to the next read.
 
 | Group | D14 used | B 10 | B 12 | B 15 |
 |---|---|---|---|---|
-| D2s | 4/24 | 19.0/24 (0.79) | 19.0/24 (0.79) | 19.0/24 (0.79) |
-| D2l | 1/24 | 15.8/24 (0.66) | 17.0/24 (0.71) | 18.0/24 (0.75) |
-| D3s | 7/48 | 33.9/48 (0.71) | 35.0/48 (0.73) | 35.0/48 (0.73) |
-| D3l | 1/24 | 12.7/24 (0.53) | 14.0/24 (0.58) | 14.0/24 (0.58) |
-| D5s | 0/48 | 27.4/48 (0.57) | 33.0/48 (0.69) | 33.4/48 (0.70) |
-| D5l | 0/48 | 19.3/48 (0.40) | 19.3/48 (0.40) | 19.3/48 (0.40) |
+| D2s | 4/24 | 11/24 (0.46) | 12/24 (0.50) | 15/24 (0.62) |
+| D2l | 1/24 | 6/24 (0.25) | 6/24 (0.25) | 7/24 (0.29) |
+| D3s | 7/48 | 30/48 (0.62) | 31/48 (0.65) | 34/48 (0.71) |
+| D3l | 1/24 | 12/24 (0.50) | 12/24 (0.50) | 12/24 (0.50) |
+| D5s | 0/48 | 12/48 (0.25) | 12/48 (0.25) | 12/48 (0.25) |
+| D5l | 0/48 | 4/48 (0.08) | 5/48 (0.10) | 5/48 (0.10) |
+| All | 13/216 | 75/216 | 78/216 | 85/216 |
 
-Expected against 0.50, from B 15. Fail, because the ceiling itself is below 0.50: D5l. Likely to fail, because the ceiling is under 0.65 and some recalled facts will be lost before they are used: D3l. Could pass: D2s, D2l, D3s, D5s. The 0.65 line is my judgement; how many recalled facts get lost cannot be counted offline.
+Expected against 0.50, from B 15. Fail, because the ceiling itself is below 0.50: D2l, D5s, D5l. Likely to fail, because the ceiling is under 0.65 and some recalled facts will be lost before they are used: D2s, D3l. Could pass: D3s. So the target of 0.50 in every group is expected to be missed. The 0.65 line is my judgement; how many recalled facts get lost cannot be counted offline.
 
-With bge-small, the fallback:
-
-| Group | D14 used | B 10 | B 12 | B 15 |
-|---|---|---|---|---|
-| D2s | 4/24 | 13.0/24 (0.54) | 13.0/24 (0.54) | 13.0/24 (0.54) |
-| D2l | 1/24 | 3.8/24 (0.16) | 5.0/24 (0.21) | 7.5/24 (0.31) |
-| D3s | 7/48 | 26.6/48 (0.55) | 28.0/48 (0.58) | 29.1/48 (0.61) |
-| D3l | 1/24 | 10.1/24 (0.42) | 12.0/24 (0.50) | 12.0/24 (0.50) |
-| D5s | 0/48 | 16.0/48 (0.33) | 16.0/48 (0.33) | 16.1/48 (0.34) |
-| D5l | 0/48 | 1.0/48 (0.02) | 1.5/48 (0.03) | 1.5/48 (0.03) |
-
-Fail: D2l, D5s, D5l. Likely to fail: D2s, D3s, D3l. Could pass: none.
+Equal turns instead of one score gives 79.2 of 216 at B 15. It is better on D5s (16.1 against 12) and worse on D3s (29.1 against 34), and it would fail the same three groups.
 
 Why 5 agents are harder: each read brings 6 to 8 new messages on average (up to 17), so more messages compete for the places, and the new messages themselves take more of the characters. In the long runs each read also brings about 148 new sentences, so there is far more stored text to outrank the fact.
 
-dev6: without the speaker label, bge-small taking turns recalls 5.3 of 110 old facts in the first 10 places. On the two dev6 runs counted with both encoders, both recall 0 of 48. These pairs were found by shared key words, and nobody planted them. So the practice figures say little about natural old facts, and I expect the plan to recall few of them.
+dev6: without the speaker label, bge-small with one score recalls 8 of 110 old facts in the first 10 places. These pairs were found by shared key words, and nobody planted them. So the practice figures say little about natural old facts, and I expect the plan to recall few of them.
 
 ## Upper bound: how to rerun it (A1)
 What it is: a measuring aid, not a design. D10 is replayed unchanged, except that at the first read that has heard the callback the planted item is put first in the recall result. Same 60 held items, same recall budget (10). It assumes the right item is known, so it only bounds what better recall could give.
@@ -218,6 +217,8 @@ Encoders, equal turns in random order, all items, first 10 places, label also st
 bge-base misses the rule set beforehand (at least 5 more facts on D5s_1): it gains 4.6. MiniLM-L6 gains nothing over the five short runs together (46.8 against 47.1 of 120). On two dev6 runs it recalls 4.6 of 48 old facts against 6.6 for bge-small. Both are rejected.
 
 ### The counts the plan rests on
+The plan uses the first column. The int8 mpnet columns (multi-qa-mpnet, no stated licence) are kept only as a record.
+
 Speaker label removed, first 10 places, all items, recalled at the callback read, not used. Turns are the mean over random orders.
 
 | Run (pairs) | bge-small, one score | bge-small, turns | int8 mpnet, one score | int8 mpnet, turns |
@@ -234,7 +235,7 @@ Speaker label removed, first 10 places, all items, recalled at the callback read
 
 "One score" means that all (message, item) pairs compete on one scale, the cosine minus the mean of that message's 50 best items. It is related to CSLS in "Word Translation Without Parallel Data", arXiv 1710.04087.
 
-Sharing rule, written at 08:09 UTC on 26 December: with the chosen encoder take the way that recalls more in the first 10 places over all practice runs counted; if they differ by less than 5 pairs, take one score. The rule did not say whether held items are left out, and the two readings disagreed on the five short runs. I fixed it to "left out", as the plan does, after seeing those and before the long runs. Over nine runs, turns recall 128.4 and one score 120.0 with held items left out, and 122.8 against 108.0 over all items. Both readings pick turns.
+Sharing rule, written at 08:09 UTC on 26 December: with the chosen encoder take the way that recalls more in the first 10 places over all practice runs counted; if they differ by less than 5 pairs, take one score. The rule did not say whether held items are left out, and the two readings disagreed on the five short runs. I fixed it to "left out", as the plan does, after seeing those and before the long runs. With bge-small over nine runs, one score recalls 75.0 and turns 70.4 with held items left out, and 67.0 against 61.4 over all items. Both readings pick one score. The earlier version of this plan picked turns, because its encoder was int8 mpnet (128.4 against 120.0).
 
 Rerankers, run D2s_1 only (12 pairs), best rule that ignores cue order: MiniLM on messages 2, MiniLM on sentences 2, bge-reranker-base 2, plain cosine on the same pool 4. One run is too few to rule rerankers out in general.
 

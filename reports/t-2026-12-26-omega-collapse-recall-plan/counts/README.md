@@ -7,3 +7,4 @@ Kept as a record of how each figure was counted. Unlike scripts/, they are not p
 - reject_neutral_A.py, neutral_A.py, i15_neutral_A.py, i1_compete.py, i2_*.py, i3_score.py: ideas counted earlier, label still embedded
 - i12, i24, i25: excerpt, turn-order and scorer-line checks
 - time_enc_A.py, quant_pc_A.py, cost_A.py: cost
+- i33_enc_A.py: i29_nolabel_A.py plus the two licensed int8 encoders; rule2_lic.py applies the encoder rule to its counts; time_lic_A.py times them
