@@ -170,6 +170,20 @@ Expected against 0.50, from B 15. Fail, because the ceiling itself is below 0.50
 
 Equal turns instead of one score gives 79.2 of 216 at B 15. It is better on D5s (16.1 against 12) and worse on D3s (29.1 against 34), and it would fail the same three groups.
 
+For comparison only, B 15 with int8 multi-qa-mpnet-base-dot-v1 (**not allowed: no stated licence**) beside bge-small. Same counting; the figures for turns are means over 100 random orders:
+
+| Group | bge-small, one score (this plan) | multi-qa-mpnet, one score (not allowed: no stated licence) | multi-qa-mpnet, equal turns (not allowed: no stated licence) |
+|---|---|---|---|
+| D2s | 15/24 (0.62) | 19/24 (0.79) | 19.0/24 (0.79) |
+| D2l | 7/24 (0.29) | 16/24 (0.67) | 18.0/24 (0.75) |
+| D3s | 34/48 (0.71) | 39/48 (0.81) | 35.0/48 (0.73) |
+| D3l | 12/24 (0.50) | 14/24 (0.58) | 14.0/24 (0.58) |
+| D5s | 12/48 (0.25) | 28/48 (0.58) | 33.4/48 (0.70) |
+| D5l | 5/48 (0.10) | 12/48 (0.25) | 19.3/48 (0.40) |
+| All | 85/216 | 128/216 | 138.8/216 |
+
+The sharing rule picked equal turns for multi-qa-mpnet. D5l misses 0.50 with either encoder, even if every fact found were used. With multi-qa-mpnet it is the only group whose ceiling is below 0.50; with bge-small, D2l and D5s are below it too. So that encoder would raise the ceilings, but the target of 0.50 in every group would still be missed.
+
 Why 5 agents are harder: each read brings 6 to 8 new messages on average (up to 17), so more messages compete for the places, and the new messages themselves take more of the characters. In the long runs each read also brings about 148 new sentences, so there is far more stored text to outrank the fact.
 
 dev6: without the speaker label, bge-small with one score recalls 8 of 110 old facts in the first 10 places. These pairs were found by shared key words, and nobody planted them. So the practice figures say little about natural old facts, and I expect the plan to recall few of them.
