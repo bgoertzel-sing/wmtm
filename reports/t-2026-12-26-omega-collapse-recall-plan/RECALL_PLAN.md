@@ -1,11 +1,11 @@
 # Recall plan
 
 ## Summary
-Forecast: this design is expected to fail the target of 0.50 used in every group. At most 85 of 216 planted facts are found at the callback read (15 recalled items, under the character limit). D2l (7/24), D5s (12/48) and D5l (5/48) are below 0.50 even if every found fact were used. D3l (12/24) and D2s (15/24) leave little or no room for loss and will probably miss too. Only D3s (34/48) could pass. On natural old facts (dev6) it finds 8 of 110 in the first 10 places.
+Forecast: this design is expected to fail the target of 0.50 used in every group. At most 85 of 216 planted facts are found at the callback read (15 recalled items, under the character limit). D2l (7/24), D5s (12/48) and D5l (5/48) are below 0.50 even if every found fact were used. D3l (12/24) and D2s (15/24) leave little or no room for loss and will probably miss too. Only D3s (34/48) could pass. It is also expected to fail its own dev6 check (pass rule 3), and so to fail as a design whatever the practice scores say: on 110 natural old facts it finds 8 in the first 10 places, where the current rules (D12 to D14) find 85 to 89 in the M3 offline count. The cause is that this plan drops the keyword ranking.
 
 These counts are facts found, not facts used. Used can only be lower, because a found fact must also survive the excerpt and still be shown at the next read.
 
-Decision needed: whether to build at all, given this forecast. For comparison, the best design so far (D14) gets the fact used in 13 of 216 callbacks, and perfect recall would give 212, so recall is the main loss.
+Decision needed: whether to build at all, given this forecast. I recommend not building it as written. For comparison, the best design so far (D14) gets the fact used in 13 of 216 callbacks, and perfect recall would give 212, so recall is the main loss.
 
 The plan is one approach: recall more items, show each as the one sentence that matched, let all new messages compete on one score that ignores their place, and keep each recalled line for two reads. Total characters shown stay at 6000.
 
@@ -15,6 +15,16 @@ Encoder: bge-small, as now. The licensed alternatives, all-mpnet-base-v2 (Apache
 Losses it removes, measured on the nine runs (216 pairs):
 1. Sharing. The callback message's own top 10 holds the fact in 137 pairs; once all new messages share 10 places, it is there in 67 with one score and in 61 with equal turns in random order (bge-small, speaker label removed). One score is the better of the two but recovers little of this loss.
 2. Showing. D14 showed the fact at the callback read in 36 pairs, and at both that read and the next in 13. In 22 of the 23 lost pairs the item was still held: its line went to something else.
+
+Evidence against generality: dev6 is the only data here whose old facts our generator did not plant. There the current design, with keywords, does far better than this plan:
+
+| dev6, 110 pairs | Fact found or used |
+|---|---|
+| D12 to D14 rules, offline, first 10 places (M3 RULES.md, R10) | 85 to 89 found (D14's rule: 87) |
+| D10, full replay (M3 DESIGNS.md) | 65 recalled, 57 used |
+| This plan, offline, first 10 places | 8 found |
+
+The dev6 asking messages share rare words with the old record, so the keyword ranking finds them; this plan has none. That favours keywords on dev6, but people do repeat rare words when they refer back, so it is a real loss and not only an artefact. The practice callbacks do not share such words, so the practice runs cannot show it. The argument for this plan therefore covers only references made in other words; it does not hold for conversations in general.
 
 Rules, in order, at each read:
 1. Cues: every message heard since the agent's previous read. The agent's own query is not a cue.
@@ -59,12 +69,12 @@ Stated openly: rule 6 (keep a line for two reads) matches the score, which asks 
 
   dev6 exposes a newest-only rule, but not the milder case of turns that start with the newest message. That case is real: on the practice runs (bge-small, speaker label still embedded) it gives 84 of 216 with the callback first and 54 with it last. So dev6 is not enough, and the moved-callback replay is required. Counts on dev6 are small; a difference of a few pairs means little.
 - Turn order: earlier counts of mine gave the newest message the first turn, which is the fault this check exists for. The counts for turns used now are means over random orders. The chosen rule, one score, has no turn order.
-- The label and dev6: with the speaker label embedded, one score recalled 14 of the 110 old facts; without it, 8. So part of the dev6 recall came from the label, and dev6 has little power to check this plan. D14 embeds the label, so this plan may lose to D14 on dev6 and fail the rule below. The rule is kept.
+- The label and dev6: with the speaker label embedded, one score recalled 14 of the 110 old facts; without it, 8. The label therefore explains only 6 pairs of the gap to D14's 87. The main cause is the dropped keyword ranking. The build is expected to fail pass rule 3 below by a wide margin. The rule is kept: a design that loses natural old facts the current one finds should not pass.
 - The callback's wording (diagnosis, bge-small, speaker label removed, five short runs, 120 pairs, first 10 places): with the opening words "Moderator question:" kept, one score recalls 51 and turns 48.7; with them removed, 61 and 82. So these words do not help the callback. But without them turns do much better than one score, almost all of it on the 5-agent run D5s_1: 28.0 against 8 of 48. This is the main known weakness of one score with 5 agents. It was seen before the sharing rule was applied to the label-free counts, and the rule was not changed because of it.
 - Pass rule (thresholds chosen before any build):
   1. Moved callback: with the callback placed 2nd, 3rd and last, the pooled used count of each group falls by no more than 10% of its pairs against the unmoved replay.
   2. Reworded callback ("Moderator question:" removed) and moved fact, each on its own: the same limit, 10% of each group's pairs. A larger fall in the reworded replay means the design depends on those words, and it fails.
-  3. dev6: the build recalls the old fact at least as often as D14 on the same 110 pairs (no D14 replay of dev6 was found in the kept logs, so the build must first make one), both over all pairs and over those where the asking message is not the newest.
+  3. dev6: the build recalls the old fact at least as often as D14 on the same 110 pairs (expected to fail: 8 against 87 found offline; no full D14 replay of dev6 was found in the kept logs, so the build must first make one), both over all pairs and over those where the asking message is not the newest.
   4. Failing any one fails the design, whatever the practice scores say.
 
 ## Kept-back runs: what was read (D3l_1, D5l_2, D5s_2)
@@ -77,7 +87,7 @@ Stated openly: rule 6 (keep a line for two reads) matches the score, which asks 
 | Rule | Place in D14 | Now | Change |
 |---|---|---|---|
 | Cues | `wmtm/api.py`, turnover branch of the recall step | every new message, but the current message is moved to the front | keep the messages, drop the move to the front: it favours the newest message |
-| Match and share | `recall_bridge.recall_cues` | each cue has a keyword ranking and an embedding ranking, taking turns | embedding only; all (cue, item) pairs compete on one score, the pair's score minus the mean of that cue's 50 best items (rule 4). Why no keywords: with equal turns in random order and the label still embedded, keyword-only recalled 6 of 216 in the first 10 places, embedding-only 72 |
+| Match and share | `recall_bridge.recall_cues` | each cue has a keyword ranking and an embedding ranking, taking turns | embedding only; all (cue, item) pairs compete on one score, the pair's score minus the mean of that cue's 50 best items (rule 4). Why no keywords: with equal turns in random order and the label still embedded, keyword-only recalled 6 of 216 in the first 10 places, embedding-only 72. That is practice data only; on dev6 dropping keywords is what loses the old facts (8 found against 87 of 110) |
 | Label | text given to `embed_index` for cues and stored messages | the "[round N] NAME:" label is embedded with the first sentence | strip it before embedding; the shown line keeps it (rule 5) |
 | Encoder | `embed_index.MODEL_NAME`, `MODEL_REVISION` | bge-small | no change |
 | Leave out held items | `recall_cues(include_held=...)` | True | False |
@@ -147,9 +157,12 @@ Everything else is fixed by this plan. Final commit: the setting with the highes
 
 ## Time limit and early failure (A8)
 At most 72 h from assignment. It counts as failed early, and the build stops, if any of these holds:
+- dev6 comes first: pass rule 3 fails at the starting numbers. This is expected (8 against 87 of 110 found offline), so a build of this plan as written would probably stop here;
 - after the first two runs (D2s_1, D3s_1) at the starting numbers, used is not above D14's on the same runs;
 - the moved-callback check fails on those two runs;
 - embedding takes longer than in D14 on the same reads of D5l_1, timed in real seconds on one CPU thread (the replays count clock calls, so they cannot show it).
+
+There is no fallback design or encoder: bge-small is the plan's only encoder, and a failed test ends the build.
 
 An earlier draft set 5 s for the 95th-percentile read of D5l_1. The present encoder misses that too (about 18 s estimated), so the limit would stop any build, sound or not, and it was replaced after the timings were seen. The problem it pointed at remains: WMTM skips its full cycle after 15 s and its heavy phases after 20 s (`cycle_budget`, `time_budget` in `wmtm/api.py`), so in long 5-agent talks recall may be skipped on slow machines, in D14 as well as in this plan.
 
@@ -186,7 +199,7 @@ The sharing rule picked equal turns for multi-qa-mpnet. D5l misses 0.50 with eit
 
 Why 5 agents are harder: each read brings 6 to 8 new messages on average (up to 17), so more messages compete for the places, and the new messages themselves take more of the characters. In the long runs each read also brings about 148 new sentences, so there is far more stored text to outrank the fact.
 
-dev6: without the speaker label, bge-small with one score recalls 8 of 110 old facts in the first 10 places. These pairs were found by shared key words, and nobody planted them. So the practice figures say little about natural old facts, and I expect the plan to recall few of them.
+dev6: without the speaker label, bge-small with one score recalls 8 of 110 old facts in the first 10 places. These pairs were found by shared key words, and nobody planted them. The current rules, with the keyword ranking, find 85 to 89 of the same 110 offline (D14's rule: 87), and D10's full replay recalled 65 and used 57. So I expect this plan to fail pass rule 3, both over all pairs and over those where the asking message is not the newest (8 of 82 found), and therefore to fail as a design even if a practice group reaches 0.50.
 
 ## Upper bound: how to rerun it (A1)
 What it is: a measuring aid, not a design. D10 is replayed unchanged, except that at the first read that has heard the callback the planted item is put first in the recall result. Same 60 held items, same recall budget (10). It assumes the right item is known, so it only bounds what better recall could give.
@@ -253,7 +266,7 @@ Sharing rule, written at 08:09 UTC on 26 December: with the chosen encoder take 
 
 Rerankers, run D2s_1 only (12 pairs), best rule that ignores cue order: MiniLM on messages 2, MiniLM on sentences 2, bge-reranker-base 2, plain cosine on the same pool 4. One run is too few to rule rerankers out in general.
 
-Counted as a diagnosis, never a candidate: cues holding a question first gives 33/48, 60/72, 56/96. All 216 callbacks hold a question and few other messages do, so this reads the form of the callback, which the order bans.
+Counted as a diagnosis, never a candidate: cues holding a question first gives 33/48, 60/72, 56/96. All 216 callbacks hold a question; of the other messages, 724 of 7018 have a question mark (27 to 30 percent in D5l_1 and D2l_2; counted by the reviewer). So this largely reads the form of the callback, which the order bans.
 
 ## Check for dependence on the callback's place (A4), data
 The callback is the newest message cue in 216 of 216 practice pairs, so the practice runs alone cannot expose a newest-message rule. In dev6, whose old facts nobody planted, it is the newest in only 26 of 110 pairs.
