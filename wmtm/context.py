@@ -392,7 +392,7 @@ def extract_distinctive_phrases(content):
         yield m.group(1)
 
 
-def relevance_stimulus(store, bridge, user_msg, orch=None, rent=0.5, stimulus_max=None, rent_grace=0):
+def relevance_stimulus(store, bridge, user_msg, orch=None, rent=0.5, stimulus_max=None, rent_free=None):
     """F33b: ECAN-style stimulus for items already in working memory.
 
     recall() skips clusters already active, so resident items never saw the
@@ -431,8 +431,8 @@ def relevance_stimulus(store, bridge, user_msg, orch=None, rent=0.5, stimulus_ma
                 # bounded_stimulus on, the top match gets a fixed design amount (s10 sti_boost_on_use) instead.
                 scale = stimulus_max if (stimulus_max is not None and stimulus_max > 0) else (top_sti + 1.0)
                 it.attention.boost((s / smax) * scale)
-            elif rent_grace and it.age < rent_grace:
-                # F4 (wm_turnover on): a newly admitted item pays no rent for its first rent_grace ticks.
+            elif rent_free and it.id in rent_free:
+                # wm_turnover R2: the newest messages pay no rent (position in messages, not age in turns).
                 continue
             else:
                 it.attention.penalty(it.attention.sti * rent)
@@ -1090,10 +1090,20 @@ def render_ranked(entries, context_rel, cycle, cfg):
     request-relevant window (_clip).  Same header as rc2 (adapters key on "[WMTM Active Working Memory").
     -> (text | None, shown ids)."""
     ranked = rank_entries(entries, context_rel, cfg)
+    max_items = max(1, int(setting(cfg, "context_max_items")))
+    stay_ids = (context_rel or {}).get("stay") or []     # wm_turnover R6; absent with the flag off
+    if stay_ids:
+        by_id = {e["id"]: e for e in entries if e["src"] != "user"}
+        stay = [by_id[i] for i in stay_ids if i in by_id]
+        held = {e["id"] for e in stay}
+        rest = [e for e in ranked if e["id"] not in held]
+        half = int(max_items * min(1.0, max(0.0, float(setting(cfg, "wm_turnover_show_share")))))
+        stay = stay[:max(half, max_items - len(rest))]     # their share of the lines; unused ones go to the other side
+        keep = {e["id"] for e in _select_attention_free(rest, max_items - len(stay))}
+        ranked = stay + [e for e in rest if e["id"] in keep]
     if not ranked:
         return None, []
     focus = recent_focus(entries, {e["id"] for e in ranked}, cfg)   # F12 decision 3
-    max_items = max(1, int(setting(cfg, "context_max_items")))
     if len(ranked) > max_items:                  # F2 section 7: choose without attention, keep the ranked order
         keep = {e["id"] for e in _select_attention_free(ranked, max_items)}
         ranked = [e for e in ranked if e["id"] in keep]
@@ -1108,7 +1118,7 @@ def render_ranked(entries, context_rel, cycle, cfg):
         room = budget - used
         if room < 120 and shown:
             break
-        text = _clip(e["content"], min(per, room), terms if e.get("rel") else None)
+        text = _clip(e["content"], min(per, room), terms if e.get("rel") or e["id"] in stay_ids else None)
         used += len(text)
         rel_tag = f" rel={e['rel']:.2f}" if e.get("rel") else ""
         lines.append(f"  [{_belief_tag(e)} age={_age_str(e['age'])}{rel_tag}] {text}")

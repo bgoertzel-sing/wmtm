@@ -237,6 +237,10 @@ class RecallCandidate:
     score: float
     source_cluster: str
     about_tags: list[str] = field(default_factory=list)
+    by_embedding: bool = False      # wm_turnover R6: score is an embedding cosine, not a keyword cosine
+
+
+_SENTENCE_END_RE = re.compile(r"(?<=[.!?])\s+|\n+")       # wm_turnover R7
 
 
 class RecallBridge:
@@ -369,17 +373,85 @@ class RecallBridge:
                 return fused
         return candidates[:top_k]
 
-    def newest_clusters(self, store: WMTMStore, k: int) -> list[LTMCluster]:
-        """F4 (wm_turnover): the k newest journal clusters (journal order, newest first) not in the active set."""
-        if k <= 0:
+    def recall_cues(self, cues: list[str], store: WMTMStore, top_k: int, floor: float = 0.0,
+                    exclude: frozenset = frozenset(), include_held: bool = False, semantic: bool = False,
+                    semantic_min_sim: float = 0.6) -> list[RecallCandidate]:
+        """wm_turnover R5 + R7: every cue ranks the clusters twice, by its best sentence (tf-idf cosine with the whole
+        cluster) and by embedding.  The rankings take turns: each cue's keyword best, each cue's embedding best, then
+        the seconds, ..., so an item one sentence names is not outvoted by items that match everything a little."""
+        cues = [q for q in dict.fromkeys(cues) if q]
+        skip = set(exclude) | (set() if include_held else {it.id for it in store.get_active_set()})
+        pool = [c for c in self._clusters if c.id not in skip]
+        if not cues or not pool:
             return []
-        active = {item.id for item in store.get_active_set()}
+        terms = [self._tokenize(c.event_note or c.text) for c in pool]
+        df: dict[str, int] = {}
+        for ts in terms:
+            for w in ts:
+                df[w] = df.get(w, 0) + 1
+        sq = {w: (math.log(len(pool) / n) + 1.0) ** 2 for w, n in df.items()}       # squared idf
+        weight = lambda ts: sum(sq.get(w, 0.0) for w in sorted(ts))      # sorted: same float sum in every process
+        norms = [math.sqrt(weight(ts)) for ts in terms]
+        by_kw = []
+        for cue in cues:
+            best = [0.0] * len(pool)
+            for sentence in _SENTENCE_END_RE.split(cue):
+                q = self._tokenize(sentence)
+                qn = math.sqrt(weight(q))
+                if qn == 0.0:
+                    continue
+                for k, ts in enumerate(terms):
+                    if norms[k] and not q.isdisjoint(ts):
+                        best[k] = max(best[k], weight(q & ts) / (qn * norms[k]))
+            order = sorted((k for k in range(len(pool)) if best[k] > floor), key=lambda k: -best[k])[:top_k]
+            by_kw.append([(pool[k].id, best[k]) for k in order])
+        by_sem = []
+        ranker = (self._semantic_ranker or _default_semantic_ranker()) if semantic else None
+        if ranker is not None:
+            try:
+                by_sem = [[(i, float(s)) for i, s in ranker(cue, pool) if s > semantic_min_sim and s > floor][:top_k]
+                          for cue in cues]
+            except Exception as e:  # noqa: BLE001 - any model failure degrades to keyword-only
+                _log_semantic_fallback(f"semantic ranker failed ({type(e).__name__}); keyword-only recall")
+                by_sem = []
+        ranked = by_kw + by_sem
+        out: dict[str, RecallCandidate] = {}
+        for r in range(max(map(len, ranked), default=0)):
+            for n, lst in enumerate(ranked):
+                if r < len(lst) and lst[r][0] not in out:
+                    cl = self._by_id[lst[r][0]]
+                    out[cl.id] = RecallCandidate(cluster_id=cl.id, content=cl.event_note or cl.text, score=lst[r][1],
+                                                 source_cluster=cl.id, about_tags=cl.about_tags,
+                                                 by_embedding=n >= len(by_kw))
+        return list(out.values())[:top_k]
+
+    def clusters_since(self, last_id: Optional[str]) -> list[LTMCluster]:
+        """wm_turnover R1: clusters journalled after last_id, newest first; all of them if last_id is None/unknown."""
         out: list[LTMCluster] = []
         for c in reversed(self._clusters):
-            if c.id not in active:
+            if last_id is not None and c.id == last_id:
+                break
+            if not self._own_note(c):
                 out.append(c)
-                if len(out) >= k:
-                    break
+        return out
+
+    @staticmethod
+    def _own_note(c: LTMCluster, kinds=("enrich", "derived")) -> bool:
+        """wm_turnover: c is a note WMTM's writeback wrote (header from writeback.py), not a message."""
+        return (c.event_note or "").startswith(tuple(f"(MemoryCluster wmtm-{k}-" for k in kinds))
+
+    def enrichment_ids(self) -> frozenset:
+        """wm_turnover: written-back copies of items whose own cluster is in the journal; no recall candidates."""
+        return frozenset(c.id for c in self._clusters if self._own_note(c, ("enrich",)))
+
+    def newest_ids(self, k: int) -> set[str]:
+        """wm_turnover R2: ids of the k newest clusters (journal order), resident or not."""
+        out: set[str] = set()
+        for c in reversed(self._clusters):
+            if len(out) >= k:
+                break
+            if not self._own_note(c):
+                out.add(c.id)
         return out
 
     def _semantic_fuse(self, query, keyword, active_ids, floor, top_k, min_sim):

@@ -74,19 +74,14 @@ def _instrument():
         d["cand_resident"] = d.get("cand_resident", 0) + sum(1 for c in out if c.cluster_id in store)
         return out
     from wmtm.orchestrator import WMTMOrchestrator as _O
-    orig_newest, orig_slot = _rbm.RecallBridge.newest_clusters, _O.take_recall_slot
-
-    def newest(self, store, k):
-        out = orig_newest(self, store, k)
-        _bump(store, "newest_ret", len(out))
-        return out
+    orig_slot = _O.take_recall_slot
 
     def slot(self, budget):
         ok = orig_slot(self, budget)
         f = _sys._getframe(1)
         _bump(self.store, "slot_%s:%d" % ("ok" if ok else "refused", f.f_lineno))
         return ok
-    _rbm.RecallBridge.newest_clusters, _O.take_recall_slot = newest, slot
+    _O.take_recall_slot = slot
     orig_evict, orig_tick, orig_low = WMTMStore.evict, WMTMStore.tick, WMTMStore._evict_lowest_sti
 
     def _bump(store, key, n=1):

@@ -55,21 +55,6 @@ class WMTMConfig:
     pending_filename: str = "_wmtm_pending_derives.jsonl"
 
 
-def _wm_turnover_recall_sti(store, v, smx):
-    """F4 (wm_turnover on) review-1 F1: initial STI of a semantic recall admit on the resident scale.
-
-    v is the clamped recall value in [1, smx].  Result is the resident lower quartile q25 (or v if larger), so
-    the admit is not the lowest-STI item (not evicted by the next admit of the same call) yet stays below the
-    newest-turn admits, which enter at the resident max (fix 7; median before); a first try that scaled up to the median let semantic
-    admits tie the newest turns and evict them (A0_s1 r200 recent 17/23/19).  Above the resident max only when v is.
-    Empty store: v itself.  smx is kept for the call signature.
-    """
-    res = sorted(x.attention.sti for x in store.get_active_set())
-    if not res:
-        return v
-    return max(v, res[len(res) // 4])
-
-
 def _recall_floor(cfg):
     """recall_relevance_floor (design s8.2) from the resolved flags, SPEC default when absent.  Never raises."""
     try:
@@ -354,38 +339,71 @@ class WMTM:
                         v = _ctx.recall_spread_pct(pcfg, f)
                         if v > 0:
                             skw[k] = v
+                if pcfg.get("recall_semantic"):
+                    from . import embed_index as _ei
+                    _ei.share_vectors = bool(pcfg.get("wm_turnover"))
                 skw.update(_recall_semantic_kw(pcfg))     # M-09: {} with recall_semantic off (the default)
                 skw.update(_recall_lti_kw(pcfg))          # M-06: {} with recall_lti_weight 0 (the default)
-                candidates = rb.recall(user_msg, store, top_k=top_k, floor=_recall_floor(pcfg), **skw) if top_k > 0 else []
+                if pcfg.get("wm_turnover"):
+                    # Rules R1-R6: reports/t-2026-12-22-omega-collapse-memgen-turnover-general/RULES.md
+                    # R2: the newest share of capacity, counted in messages, is no capacity victim and pays no rent.
+                    share = min(1.0, max(0.0, float(_ctx.setting(pcfg, "wm_turnover_share"))))
+                    kept = int(store.capacity * share)
+                    newest = rb.newest_ids(kept)
+                    per_turn = budget or _ctx.RECALL_TOP_K_UNBUDGETED
+                    skip_own = bool(_ctx.setting(pcfg, "recall_skip_noise"))
+                    # R5: the cue is every new message, not only the last one; the new messages themselves are left
+                    # out of recall (R1 admits them), and so are the held newest ones (R2 protects them).
+                    # R1: new messages do not use the recall budget; the places R2 keeps for the newest bound them.
+                    fresh = rb.clusters_since(orch.wm_turnover_last)[:kept]
+                    cues = [cl.event_note or cl.text for cl in fresh]
+                    # The current message comes first; its journal line "<speaker>: <message>" is the same cue.
+                    flat = lambda x: "".join(x.replace("\\", "").split())
+                    same = next((q for q in cues if flat(q).endswith(flat(user_msg))), None)
+                    cues = [same or user_msg] + [q for q in cues if q is not same]
+                    ranked = rb.recall_cues(cues, store, top_k,
+                                            floor=_recall_floor(pcfg), include_held=True,
+                                            exclude=(rb.enrichment_ids() | {cl.id for cl in fresh}
+                                                     | {i for i in newest if i in store}),
+                                            **_recall_semantic_kw(pcfg)) if top_k > 0 else []
+                    # Held and newly recalled items share the budget, so at most budget stays start per turn (R3).
+                    candidates, texts = [], []
+                    for c in ranked:
+                        if len(candidates) >= top_k:
+                            break
+                        if _ctx.is_duplicate_topic(c.content, texts) or (
+                                skip_own and _ctx.is_operational_noise(c.content or "")):
+                            continue
+                        candidates.append(c)
+                        texts.append(c.content)
+                else:
+                    candidates = rb.recall(user_msg, store, top_k=top_k, floor=_recall_floor(pcfg), **skw) if top_k > 0 else []
                 admitted_snippets = []
                 skip_noise = bool(_ctx.setting(pcfg, "recall_skip_noise"))   # S2X-4
                 if pcfg.get("wm_turnover"):
-                    # F4 fix 6: runs BEFORE the semantic loop so the newest turns get their slots first; after
-                    # it, the semantic loop used the whole recall budget and newest turns were refused (on6 forget log).
-                    # F4 (wm_turnover on): recall ranks by keyword/spread and wall-clock recency, so in a dialogue the
-                    # newest turns compete evenly with every older journal cluster and rarely get in.  Admit up to
-                    # wm_turnover_recent newest journal clusters not resident, newest first, inside the same budget.
-                    k_new = max(0, int(_ctx.setting(pcfg, "wm_turnover_recent")))
-                    for cl in rb.newest_clusters(store, k_new):
+                    # R3: a recalled older item stays T turns, the longest stay the rest of the store can promise to
+                    # every recalled item (at most budget of them arrive per turn).  A held item that is recalled again
+                    # starts a new stay here, before this turn's admits could evict it.
+                    turns = (store.capacity - kept) // per_turn
+                    for n, c in enumerate(candidates):
+                        if c.cluster_id in store:
+                            orch.wm_turnover_recalled[c.cluster_id] = [orch.cycle_count, n, c.score, c.by_embedding]
+                            recall_scores[c.cluster_id] = c.score
+                            if protect:
+                                store.get(c.cluster_id).mark_recalled(orch.cycle_count)
+                    store.turnover_protected = newest | set(orch.wm_turnover_stays(turns))
+                    # R1: admit what was journalled since this agent's last turn, newest first, before recall.
+                    if rb._clusters:
+                        orch.wm_turnover_last = rb._clusters[-1].id
+                    for cl in fresh:
                         if cl.id in store or (skip_noise and _ctx.is_operational_noise(cl.event_note or cl.text or "")):
                             continue
-                        if not orch.take_recall_slot(budget):
-                            orch.wm_turnover_refused = getattr(orch, "wm_turnover_refused", 0) + 1
-                            break
-                        # F4 fix 5: a fixed 10 sits far below residents' steady STI (median ~50 on R_s1), so the newest
-                        # turn is the next capacity victim; enter on the resident scale. Not clamped by stimulus_max
-                        # (default 10 made this a no-op).
-                        _res = sorted(x.attention.sti for x in store.get_active_set())
-                        # T2 fix 7 (A0_s1 q25 run, KPTSG 16/60): at the median the newest turn sat inside the resident
-                        # band (~202-215) and was the next victim at age 1-2; enter at the resident max (floor 10) so it
-                        # is not the lowest until it has decayed unmatched.  Above the resident max only if that is below 10.
-                        _sti0 = max(_res[-1] if _res else 10.0, 10.0)
                         it = store.admit(cl.id, cl.event_note or cl.text, source_type='recalled',
-                                         initial_sti=_sti0, origin_timestamp=rb.get_cluster_timestamp(cl.id),
+                                         initial_sti=float(_ctx.setting(pcfg, "stimulus_max")),   # R4
+                                         origin_timestamp=rb.get_cluster_timestamp(cl.id),
                                          bounded_readmit=True)
                         if protect:
                             it.mark_recalled(orch.cycle_count)
-                        recall_scores.setdefault(cl.id, 1.0)
                 for c in candidates:
                     if c.cluster_id not in store:
                         if _ctx.is_duplicate_topic(c.content, admitted_snippets):
@@ -401,21 +419,20 @@ class WMTM:
                         it = store.admit(
                             c.cluster_id, c.content,
                             source_type='recalled',
-                            # F4 (wm_turnover on): the keyword score is an unbounded IDF sum (a long multi-line turn
-                            # scores hundreds), so score*10 could admit far above the stimulus scale; clamp to stimulus_max.
-                            # Review-1 F1: the clamped value alone (<= stimulus_max, 10) sat below every resident
-                            # (~200), so each recall admit was evicted by the next admit in the same call.  Map it onto
-                            # the resident scale: enter at the resident lower quartile, below the newest-turn admits (resident max).
-                            initial_sti=(_wm_turnover_recall_sti(store, min(max(c.score * 10, 1.0),
-                                                                            float(_ctx.setting(pcfg, "stimulus_max"))),
-                                                                 float(_ctx.setting(pcfg, "stimulus_max")))
-                                         if pcfg.get("wm_turnover") else max(c.score * 10, 1.0)),
+                            # wm_turnover R4: entry STI is one best-match boost, not the unbounded keyword score
+                            initial_sti=(float(_ctx.setting(pcfg, "stimulus_max")) if pcfg.get("wm_turnover")
+                                         else max(c.score * 10, 1.0)),
                             origin_timestamp=origin_ts,
                             bounded_readmit=bool(pcfg.get("wm_turnover")),
                         )
                         if protect:
                             it.mark_recalled(orch.cycle_count)
                         recall_scores[c.cluster_id] = c.score
+                        if pcfg.get("wm_turnover"):      # R3
+                            orch.wm_turnover_recalled[c.cluster_id] = [orch.cycle_count, candidates.index(c),
+                                                                         c.score, c.by_embedding]
+                            if turns > 0:
+                                store.turnover_protected.add(c.cluster_id)
                         admitted_snippets.append(c.content)
                 if orch.utility.cfg is not None:      # M-02: recalled for this request = relevant this tick
                     for iid in recall_scores:
@@ -426,8 +443,8 @@ class WMTM:
                     smx = float(_ctx.setting(pcfg, "stimulus_max"))
                     _ctx.rescale_attention(store, smx, float(_ctx.setting(pcfg, "attention_rescale_limit")))
                     stim_kw = {"stimulus_max": smx}
-                if pcfg.get("wm_turnover"):    # F4: rent grace for new items; off -> call unchanged
-                    stim_kw["rent_grace"] = max(0, int(_ctx.setting(pcfg, "wm_turnover_grace")))
+                if pcfg.get("wm_turnover"):    # R2; off -> call unchanged
+                    stim_kw["rent_free"] = store.turnover_protected
                 stim_scores = _ctx.relevance_stimulus(store, rb, user_msg, orch, **stim_kw) or {}
                 for iid, sc in stim_scores.items():   # Track P: residents matching this request count as recalled now
                     it = store.get(iid)
@@ -464,6 +481,8 @@ class WMTM:
             if recalled_now and _ctx.setting(pcfg, "context_rank"):
                 orch.context_rel = _ctx.request_relevance(store, self._recall_bridge, user_msg, recall_scores,
                                                           stim_scores, orch.cycle_count)
+                if pcfg.get("wm_turnover"):     # R6: items in their R3 stay, strongest match first
+                    orch.context_rel["stay"] = [i for i in orch.wm_turnover_order() if i in store.turnover_protected]
             t = lap("derives_cleanup_s", t)
             timing["elapsed_before_cycle_s"] = round(t - t_turn, 4)
 

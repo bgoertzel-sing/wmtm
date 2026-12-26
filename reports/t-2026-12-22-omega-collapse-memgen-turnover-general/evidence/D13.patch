@@ -1,0 +1,395 @@
+diff --git a/tests/test_wm_turnover.py b/tests/test_wm_turnover.py
+index 083ad6d..8d568f5 100644
+--- a/tests/test_wm_turnover.py
++++ b/tests/test_wm_turnover.py
+@@ -542,18 +542,42 @@ def test_r7_current_message_is_one_cue(tmp_path, monkeypatch):
+     assert [len(c) for c in seen] == [2] and "number1" in seen[0][0]
+ 
+ 
+-# --- R6 order: strength of match (D9) ---
++# --- D13 / R9: places go to the matches that stand out most ---
+ 
+-def test_r6_order_is_match_strength_and_the_two_kinds_take_turns():
++def test_r9_order_is_strength_with_the_two_kinds_taking_turns():
+     from wmtm.orchestrator import WMTMOrchestrator
+     s = WMTMStore(capacity=9)
+-    for k in ("k_weak", "k_strong", "k_tie_old", "k_tie_new", "e_weak", "e_strong"):
++    for k in ("kw_strong_old", "kw_weak_new", "emb_strong", "emb_weak"):
+         s.admit(k, k)
+     o = WMTMOrchestrator(s, use_pln=False)
+-    o.wm_turnover_recalled = {"k_weak": [5, 0, 0.2, False], "k_strong": [4, 6, 0.9, False], "gone": [5, 0, 1.0, False],
+-                              "k_tie_old": [3, 0, 0.5, False], "k_tie_new": [5, 9, 0.5, False],
+-                              "e_weak": [5, 0, 0.7, True], "e_strong": [5, 3, 0.8, True]}
+-    assert o.wm_turnover_order() == ["k_strong", "e_strong", "k_tie_new", "e_weak", "k_tie_old", "k_weak"]
++    o.wm_turnover_recalled = {"kw_weak_new": [9, 0, 0.9, False, 6.0], "kw_strong_old": [4, 3, 0.2, False, 8.0],
++                              "gone": [9, 0, 1.0, False, 99.0], "emb_weak": [9, 1, 0.9, True, 2.0],
++                              "emb_strong": [5, 2, 0.7, True, 3.0]}
++    assert o.wm_turnover_order() == ["kw_strong_old", "emb_strong", "kw_weak_new", "emb_weak"]
++
++
++def test_r9_keep_strongest_measures_from_the_sentence_mean():
++    from wmtm.recall_bridge import _keep_strongest
++    best = {}
++    _keep_strongest(best, ["a", "b", "c", "d"], [0.9, 0.8, 0.8, 0.9], 0.6)       # nobody stands out much
++    _keep_strongest(best, ["a", "b", "c", "d"], [0.1, 0.1, 0.7, 0.1], 0.6)       # c does
++    assert best["c"] == (pytest.approx(3 ** 0.5), 0.7)
++    assert best["a"] == (pytest.approx(1.0), 0.9)
++    assert "b" in best and best["b"][0] == pytest.approx(-1.0)
++    flat = {}
++    _keep_strongest(flat, [], [], 0.6)
++    _keep_strongest(flat, ["a", "b"], [0.6, 0.1], 0.6)                          # not above the threshold
++    assert flat == {}
++    _keep_strongest(flat, ["a", "b"], [0.9, 0.9], 0.6)                          # equal: a match, but none stands out
++    assert flat == {"a": (0.0, 0.9), "b": (0.0, 0.9)}
++
++
++def test_r9_a_flat_cue_does_not_take_the_place_of_one_that_stands_out():
++    sims = {"flat": [("n0", 0.80), ("n1", 0.79), ("n2", 0.61), ("n3", 0.62)],
++            "clear": [("n0", 0.10), ("n1", 0.10), ("n2", 0.10), ("n3", 0.70)]}
++    rb = _notes("walrus", "comet", "gravel", "lantern", ranker=lambda q, pool: sims[q])
++    got = rb.recall_cues(["flat", "clear"], WMTMStore(capacity=5), 1, semantic=True)
++    assert [(c.cluster_id, c.score, c.by_embedding) for c in got] == [("n3", 0.70, True)]
+ 
+ 
+ def test_r6_candidates_say_which_ranking_found_them():
+@@ -575,3 +599,79 @@ def test_new_message_without_a_word_match_has_no_relevance(tmp_path):
+     scores = o.context_rel["scores"]
+     assert "walrus sleeps" in ids and ids["walrus sleeps"] not in scores
+     assert scores[ids["comet passes"]] == 1.0
++
++
++# --- D12 / R8: meaning is matched sentence by sentence ---
++
++class _AxisModel:
++    """Each known word is one axis; a text is the normalised sum of its words, so extra subjects dilute it."""
++    WORDS = ["boat", "tax", "moss", "drum"]
++    SAME = {"ship": "boat"}
++
++    def encode(self, texts, **kw):
++        import numpy as np
++        out = []
++        for t in texts:
++            v = np.full(len(self.WORDS) + 1, 1e-6, dtype="float32")
++            for w in t.lower().replace(".", " ").split():
++                w = self.SAME.get(w, w)
++                if w in self.WORDS:
++                    v[self.WORDS.index(w)] += 1
++            out.append(v / np.linalg.norm(v))
++        return np.stack(out)
++
++
++def _sentence_index(monkeypatch, tmp_path, share=True):
++    from wmtm import embed_index as ei
++    monkeypatch.setattr(ei, "_get_model", lambda: _AxisModel())
++    monkeypatch.setattr(ei, "share_vectors", share)
++    monkeypatch.setattr(ei, "_shared", {})
++    return ei.EmbedIndex(tmp_path / "vec.npz")
++
++
++def test_r8_one_sentence_in_a_long_item_is_found(monkeypatch, tmp_path):
++    from wmtm.recall_bridge import LTMCluster, _SENTENCE_END_RE
++    idx = _sentence_index(monkeypatch, tmp_path)
++    cl = [LTMCluster(id="mixed", event_note="boat tax."),
++          LTMCluster(id="long", event_note="tax. moss. drum. boat."),
++          LTMCluster(id="empty", event_note=" ")]
++    assert idx.rank("ship. drum moss tax", cl[:2])[0][0] == "long"      # whole texts: no clean match
++    assert dict(idx.rank("ship", cl[:2]))["long"] < 0.6
++    got = idx.rank_sentences("ship", cl, _SENTENCE_END_RE.split)
++    assert [i for i, _ in got] == ["long", "mixed"]
++    assert got[0][1] == pytest.approx(1.0, abs=1e-4)
++
++
++def test_r8_scores_follow_the_clusters_given(monkeypatch, tmp_path):
++    from wmtm.recall_bridge import LTMCluster, _SENTENCE_END_RE
++    idx = _sentence_index(monkeypatch, tmp_path)
++    a, b = LTMCluster(id="a", event_note="tax. boat."), LTMCluster(id="b", event_note="moss.")
++    split = _SENTENCE_END_RE.split
++    assert idx.rank_sentences("ship", [a, b], split)[0][0] == "a"
++    assert [i for i, _ in idx.rank_sentences("moss", [b], split)] == ["b"]
++    assert idx.rank_sentences("moss", [a, b], split)[0][0] == "b"
++    assert idx.rank_sentences("  ", [a, b], split) == []
++
++
++def test_r9_recall_cues_uses_the_default_index_by_sentence(monkeypatch, tmp_path):
++    from wmtm import recall_bridge as r
++    idx = _sentence_index(monkeypatch, tmp_path)
++    calls = []
++    real = idx.sentence_cosines
++    monkeypatch.setattr(idx, "sentence_cosines", lambda *a: calls.append(1) or real(*a))
++    monkeypatch.setattr(r, "_default_semantic_ranker", lambda: idx.rank)
++    rb = _notes("tax. moss. drum. boat.", "tax", "moss")
++    got = rb.recall_cues(["ship"], WMTMStore(capacity=5), 3, semantic=True)
++    assert [c.cluster_id for c in got] == ["n0"] and calls
++    calls.clear()
++    rb.recall("ship", WMTMStore(capacity=5), top_k=3, semantic=True)
++    assert not calls
++
++
++def test_r8_an_injected_index_is_used_by_sentence_too(monkeypatch, tmp_path):
++    """The memory provider injects idx.rank into every bridge; R8 must reach that index, not only the default one."""
++    idx = _sentence_index(monkeypatch, tmp_path)
++    rb = _notes("tax. moss. drum. boat.", "drum.", ranker=idx.rank)
++    got = rb.recall_cues(["ship"], WMTMStore(capacity=5), 3, semantic=True)
++    assert [(c.cluster_id, c.by_embedding) for c in got] == [("n0", True)]
++    assert got[0].score == pytest.approx(1.0, abs=1e-4)
+diff --git a/wmtm/api.py b/wmtm/api.py
+index 4d94e5e..4686b9f 100644
+--- a/wmtm/api.py
++++ b/wmtm/api.py
+@@ -387,7 +387,7 @@ class WMTM:
+                     turns = (store.capacity - kept) // per_turn
+                     for n, c in enumerate(candidates):
+                         if c.cluster_id in store:
+-                            orch.wm_turnover_recalled[c.cluster_id] = [orch.cycle_count, n, c.score, c.by_embedding]
++                            orch.wm_turnover_recalled[c.cluster_id] = [orch.cycle_count, n, c.score, c.by_embedding, c.strength]
+                             recall_scores[c.cluster_id] = c.score
+                             if protect:
+                                 store.get(c.cluster_id).mark_recalled(orch.cycle_count)
+@@ -430,7 +430,7 @@ class WMTM:
+                         recall_scores[c.cluster_id] = c.score
+                         if pcfg.get("wm_turnover"):      # R3
+                             orch.wm_turnover_recalled[c.cluster_id] = [orch.cycle_count, candidates.index(c),
+-                                                                         c.score, c.by_embedding]
++                                                                         c.score, c.by_embedding, c.strength]
+                             if turns > 0:
+                                 store.turnover_protected.add(c.cluster_id)
+                         admitted_snippets.append(c.content)
+@@ -481,7 +481,7 @@ class WMTM:
+             if recalled_now and _ctx.setting(pcfg, "context_rank"):
+                 orch.context_rel = _ctx.request_relevance(store, self._recall_bridge, user_msg, recall_scores,
+                                                           stim_scores, orch.cycle_count)
+-                if pcfg.get("wm_turnover"):     # R6: items in their R3 stay, strongest match first
++                if pcfg.get("wm_turnover"):     # R6: items in their R3 stay, best place within its cue first
+                     orch.context_rel["stay"] = [i for i in orch.wm_turnover_order() if i in store.turnover_protected]
+             t = lap("derives_cleanup_s", t)
+             timing["elapsed_before_cycle_s"] = round(t - t_turn, 4)
+diff --git a/wmtm/embed_index.py b/wmtm/embed_index.py
+index ad549de..9d5db54 100644
+--- a/wmtm/embed_index.py
++++ b/wmtm/embed_index.py
+@@ -119,6 +119,54 @@ class EmbedIndex:
+         order = np.argsort(-sims)[:k]
+         return [(clusters[i].id, float(sims[i])) for i in order]
+ 
++    def rank_sentences(self, query: str, clusters, split, k=50):
++        """wm_turnover R8: like rank(), but a cluster's score is the best cosine between any one sentence of the query
++        and any one sentence of the cluster.  split(text) -> sentences."""
++        np = self._np
++        ids, rows = self.sentence_cosines(query, clusters, split)
++        if not rows:
++            return []
++        sims = np.max(np.stack(rows), axis=0)
++        order = np.argsort(-sims, kind="stable")[:k]
++        return [(ids[i], float(sims[i])) for i in order]
++
++    def sentence_cosines(self, query: str, clusters, split):
++        """wm_turnover R8 + R9: (ids, rows), one row per sentence of the query: for each id the best cosine between that
++        sentence and any one sentence of the cluster.  ([], []) when nothing can be compared."""
++        np = self._np
++        m = _get_model()
++        if m is None or not clusters:
++            return [], []
++        parts = lambda t: [x for x in (y.strip() for y in split(t)) if x]
++        asked = list(dict.fromkeys(parts(query)))
++        # every cue of a turn ranks the same clusters: keep the last matrix
++        key = tuple((c.id, _h(c.event_note or c.text)) for c in clusters)
++        if getattr(self, "_sent_key", None) != key:
++            texts, starts, owners = [], [], []
++            for i, c in enumerate(clusters):
++                own = parts(c.event_note or c.text)
++                if own:
++                    starts.append(len(texts))
++                    owners.append(i)
++                    texts.extend(own)
++            if not texts or not self.ensure(texts):
++                return [], []
++            self._sent_mat = np.stack([self._vecs[_h(t)] for t in texts])
++            self._sent_starts, self._sent_owners, self._sent_key = starts, owners, key
++        if not asked:
++            return [], []
++        qs = []
++        for sentence in asked:
++            qk = "q:" + _h(sentence)
++            q = _shared.get(qk) if share_vectors else None
++            if q is None:
++                q = m.encode([QUERY_PREFIX + sentence], normalize_embeddings=True, show_progress_bar=False)[0]
++                if share_vectors:
++                    _shared[qk] = q
++            qs.append(q)
++        return ([clusters[i].id for i in self._sent_owners],
++                [np.maximum.reduceat(self._sent_mat @ q, self._sent_starts) for q in qs])
++
+ 
+ def rrf(*ranked_lists, k=60, top=15):
+     """Reciprocal rank fusion over lists of ids."""
+diff --git a/wmtm/orchestrator.py b/wmtm/orchestrator.py
+index 79ba11e..e7a0a6e 100644
+--- a/wmtm/orchestrator.py
++++ b/wmtm/orchestrator.py
+@@ -91,7 +91,7 @@ class WMTMOrchestrator:
+         self.context_rel = None            # Track P: relevance of items to the last real request (context.request_relevance)
+         self._recall_used = [-1, 0]        # design s8.3: [cycle, new recalled items admitted in that cycle]
+         self.wm_turnover_last: Optional[str] = None     # wm_turnover R1: newest cluster seen at the last turn
+-        self.wm_turnover_recalled: dict = {}            # wm_turnover R3: item id -> [cycle of its recall, rank in it, score, by embedding]
++        self.wm_turnover_recalled: dict = {}            # wm_turnover R3: item id -> [cycle of its recall, rank in it, score, by embedding, strength (R9)]
+         self._wb_cfg = None                # M-03 (ii) / M-11: eviction_writeback thresholds (None = switch off)
+         self._wb_restored = False          # writeback-once: the restored snapshot had a "writeback" key (keep writing it)
+ 
+@@ -181,7 +181,7 @@ class WMTMOrchestrator:
+         if isinstance(snapshot.get("wm_turnover_last"), str):
+             self.wm_turnover_last = snapshot["wm_turnover_last"]
+         if isinstance(snapshot.get("wm_turnover_recalled"), dict):
+-            self.wm_turnover_recalled = {str(k): [int(v[0]), int(v[1]), float(v[2]), bool(v[3])]
++            self.wm_turnover_recalled = {str(k): [int(v[0]), int(v[1]), float(v[2]), bool(v[3]), float(v[4])]
+                                          for k, v in snapshot["wm_turnover_recalled"].items()}
+         ru = snapshot.get("recall_used")
+         if isinstance(ru, (list, tuple)) and len(ru) == 2:
+@@ -211,13 +211,16 @@ class WMTMOrchestrator:
+         return self.wm_turnover_recalled
+ 
+     def wm_turnover_order(self) -> list:
+-        """wm_turnover R6: held recalled items, strongest match first, ties by the latest recall.  Keyword and embedding
+-        cosines are different scales: each kind has its own order and the two take turns, keyword first."""
+-        from itertools import zip_longest
++        """wm_turnover R9: held recalled items, strongest first, keyword and embedding matches taking turns.  The two
++        kinds of strength are never compared, and the time of recall does not matter."""
+         rec = self.wm_turnover_recalled
+-        kinds = [sorted((i for i in rec if i in self.store and rec[i][3] is kind), key=lambda i: (-rec[i][2], -rec[i][0]))
+-                 for kind in (False, True)]
+-        return [i for pair in zip_longest(*kinds) for i in pair if i is not None]
++        held = sorted((i for i in rec if i in self.store), key=lambda i: (-rec[i][4], i))
++        turn, keyed = {False: 0, True: 0}, []
++        for i in held:
++            kind = bool(rec[i][3])
++            keyed.append((turn[kind], kind, i))
++            turn[kind] += 1
++        return [i for _, _, i in sorted(keyed)]
+ 
+     def take_recall_slot(self, budget) -> bool:
+         """Count one new recalled item against this cycle's budget; False (nothing counted) when it is spent."""
+diff --git a/wmtm/recall_bridge.py b/wmtm/recall_bridge.py
+index 2edf814..1e7d127 100644
+--- a/wmtm/recall_bridge.py
++++ b/wmtm/recall_bridge.py
+@@ -238,6 +238,7 @@ class RecallCandidate:
+     source_cluster: str
+     about_tags: list[str] = field(default_factory=list)
+     by_embedding: bool = False      # wm_turnover R6: score is an embedding cosine, not a keyword cosine
++    strength: float = 0.0           # wm_turnover R9: how far the match stands out, in standard deviations
+ 
+ 
+ _SENTENCE_END_RE = re.compile(r"(?<=[.!?])\s+|\n+")       # wm_turnover R7
+@@ -376,9 +377,10 @@ class RecallBridge:
+     def recall_cues(self, cues: list[str], store: WMTMStore, top_k: int, floor: float = 0.0,
+                     exclude: frozenset = frozenset(), include_held: bool = False, semantic: bool = False,
+                     semantic_min_sim: float = 0.6) -> list[RecallCandidate]:
+-        """wm_turnover R5 + R7: every cue ranks the clusters twice, by its best sentence (tf-idf cosine with the whole
+-        cluster) and by embedding.  The rankings take turns: each cue's keyword best, each cue's embedding best, then
+-        the seconds, ..., so an item one sentence names is not outvoted by items that match everything a little."""
++        """wm_turnover R5 + R7 + R8 + R9: every sentence of every cue is compared with all clusters, by keywords (tf-idf
++        cosine with the whole cluster) and by embedding (best cluster sentence).  A cluster's strength is the furthest
++        any one sentence's cosine lies above that sentence's mean over the clusters, in standard deviations.  The
++        keyword list and the embedding list, each strongest first, take turns."""
+         cues = [q for q in dict.fromkeys(cues) if q]
+         skip = set(exclude) | (set() if include_held else {it.id for it in store.get_active_set()})
+         pool = [c for c in self._clusters if c.id not in skip]
+@@ -392,37 +394,36 @@ class RecallBridge:
+         sq = {w: (math.log(len(pool) / n) + 1.0) ** 2 for w, n in df.items()}       # squared idf
+         weight = lambda ts: sum(sq.get(w, 0.0) for w in sorted(ts))      # sorted: same float sum in every process
+         norms = [math.sqrt(weight(ts)) for ts in terms]
+-        by_kw = []
+-        for cue in cues:
+-            best = [0.0] * len(pool)
+-            for sentence in _SENTENCE_END_RE.split(cue):
+-                q = self._tokenize(sentence)
+-                qn = math.sqrt(weight(q))
+-                if qn == 0.0:
+-                    continue
+-                for k, ts in enumerate(terms):
+-                    if norms[k] and not q.isdisjoint(ts):
+-                        best[k] = max(best[k], weight(q & ts) / (qn * norms[k]))
+-            order = sorted((k for k in range(len(pool)) if best[k] > floor), key=lambda k: -best[k])[:top_k]
+-            by_kw.append([(pool[k].id, best[k]) for k in order])
+-        by_sem = []
+-        ranker = (self._semantic_ranker or _default_semantic_ranker()) if semantic else None
+-        if ranker is not None:
++        kw: dict[str, tuple] = {}
++        ids = [c.id for c in pool]
++        for sentence in dict.fromkeys(x for cue in cues for x in _SENTENCE_END_RE.split(cue)):
++            q = self._tokenize(sentence)
++            qn = math.sqrt(weight(q))
++            if qn == 0.0:
++                continue
++            _keep_strongest(kw, ids, [weight(q & ts) / (qn * norms[k]) if norms[k] and not q.isdisjoint(ts) else 0.0
++                                      for k, ts in enumerate(terms)], floor)
++        sem: dict[str, tuple] = {}
++        rows = (_sentence_rows(self._semantic_ranker) or _sentence_rows(_default_semantic_ranker())) if semantic else None
++        if rows is not None:
+             try:
+-                by_sem = [[(i, float(s)) for i, s in ranker(cue, pool) if s > semantic_min_sim and s > floor][:top_k]
+-                          for cue in cues]
++                for cue in cues:
++                    found, cosines = rows(cue, pool)
++                    for row in cosines:
++                        _keep_strongest(sem, found, [float(x) for x in row], max(floor, semantic_min_sim))
+             except Exception as e:  # noqa: BLE001 - any model failure degrades to keyword-only
+                 _log_semantic_fallback(f"semantic ranker failed ({type(e).__name__}); keyword-only recall")
+-                by_sem = []
+-        ranked = by_kw + by_sem
++                sem = {}
++        at = {i: k for k, i in enumerate(ids)}
++        lists = [sorted(d, key=lambda i: (-d[i][0], at[i])) for d in (kw, sem)]
+         out: dict[str, RecallCandidate] = {}
+-        for r in range(max(map(len, ranked), default=0)):
+-            for n, lst in enumerate(ranked):
+-                if r < len(lst) and lst[r][0] not in out:
+-                    cl = self._by_id[lst[r][0]]
+-                    out[cl.id] = RecallCandidate(cluster_id=cl.id, content=cl.event_note or cl.text, score=lst[r][1],
++        for r in range(max(map(len, lists))):
++            for d, lst in zip((kw, sem), lists):
++                if r < len(lst) and lst[r] not in out:
++                    cl = self._by_id[lst[r]]
++                    out[cl.id] = RecallCandidate(cluster_id=cl.id, content=cl.event_note or cl.text, score=d[cl.id][1],
+                                                  source_cluster=cl.id, about_tags=cl.about_tags,
+-                                                 by_embedding=n >= len(by_kw))
++                                                 by_embedding=d is sem, strength=d[cl.id][0])
+         return list(out.values())[:top_k]
+ 
+     def clusters_since(self, last_id: Optional[str]) -> list[LTMCluster]:
+@@ -879,6 +880,36 @@ def _log_semantic_fallback(msg: str) -> None:
+         logger.warning("recall_semantic: %s", msg)
+ 
+ 
++def _keep_strongest(best: dict, ids, cosines, floor: float) -> None:
++    """wm_turnover R9: restate one sentence's cosines as distances from their mean in standard deviations, and keep each
++    id's highest (distance, cosine) in best.  Cosines not above floor are no match; equal cosines have distance 0."""
++    if not cosines:
++        return
++    mean = math.fsum(cosines) / len(cosines)
++    sd = math.sqrt(math.fsum((x - mean) ** 2 for x in cosines) / len(cosines))
++    even = sd == 0.0 or max(cosines) == min(cosines)
++    for i, x in zip(ids, cosines):
++        far = 0.0 if even else (x - mean) / sd
++        if x > floor and (i not in best or far > best[i][0]):
++            best[i] = (far, x)
++
++
++def _sentence_rows(ranker):
++    """wm_turnover R8 + R9: rows(cue, clusters) -> (ids, one list of cosines per cue sentence), or None without a ranker.
++    A caller may inject its own index's rank method (one index per agent): that same index is used.  Any other callable
++    ranks the whole cue, as one row."""
++    if ranker is None:
++        return None
++    index = getattr(ranker, "__self__", None)
++    if getattr(ranker, "__name__", "") == "rank" and hasattr(index, "sentence_cosines"):
++        return lambda cue, clusters: index.sentence_cosines(cue, clusters, _SENTENCE_END_RE.split)
++
++    def rows(cue, clusters):
++        got = list(ranker(cue, clusters))
++        return [i for i, _ in got], [[s for _, s in got]]
++    return rows
++
++
+ def _default_semantic_ranker():
+     """EmbedIndex.rank on the pinned, locally cached model, or None (logged once) when it is not available.
+ 

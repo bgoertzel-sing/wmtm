@@ -153,6 +153,9 @@ class WMTMStore:
             lowest = self.composite_victim()                       # M-05: s7.1c composite (flag on)
         else:
             pool = [it for it in self._items.values() if it.source_type != "user"] or list(self._items.values())
+            prot = getattr(self, "turnover_protected", None)       # wm_turnover R2; unset with the flag off
+            if prot:                                               # everything protected -> lowest STI, as before
+                pool = [it for it in pool if it.id not in prot] or pool
             lowest = min(pool, key=lambda it: it.attention.sti)
         evicted = self._items.pop(lowest.id)
         self._pending_evicted.append(evicted)
