@@ -4,6 +4,7 @@
 ; Version 1.1, 17 December 2026.  Corrects the rule retest, which now also needs the old version's results on the cases
 ; that changed, and the function FromLaw near 0 and 1.  Of several results SelfPLN.Ask now takes the narrowest, not the
 ; most confident.  Its effort no longer doubles with every version in a chain, and chains may be 40 rules deep, not 12.
+; Version 1.2, 29 December 2026, adds the option declarations-by-kind (Truth_Declared), off unless it is turned on.
 ; Load after lib_pln (trueagi-io/PLN).  Same conventions: truth values (stv strength confidence), horizon 1,
 ; evidence weight w = c/(1-c), and (Sentence (statement truth) evidence) atoms.
 ;
