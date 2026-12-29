@@ -38,7 +38,8 @@ messages from 2 people were found. Nothing here shows that the library works on 
 - The intervals for remembering held 84.9 percent of the time against a line of 85. That is a miss, if a narrow one.
 - Asked whether a new version could skip its full test, the library was safe but nearly useless: it saved 1 test in 37,
   where 28 were not needed. Judging each kind of developer's promise by its own record changed nothing: again 1 in 37, on the same
-  histories that had suggested the idea. On made-up histories it saved more tests but let more bad versions through. It stays off.
+  histories that had suggested the idea. On made-up histories it saved many more tests for reliable kinds of promise,
+  but let more bad versions through, most of all when a reliable kind turned bad. It stays off.
 - Asked which of 15 settings it is running with, the agent is overconfident. When it was 70 to 90 percent sure, it was
   right 32 percent of the time. A repair was tried and did not work.
 - After two copies of an agent are merged, the intervals held 72 percent of the time. One skill fails completely, because
