@@ -2,15 +2,15 @@
 
 Task t-2026-12-29-selfpln-wp7-round2. Committed before any fork of the new seeds is made; not changed afterwards (what is learned
 later goes into REPORT.md). The library, the harness and the design of Experiment 6 are Ben Goertzel's; the forks and the merge are
-round 1's (\`../wp7/\`); the synthetic journals come from the WMTM team's generator. Code: \`experiments/e6_retest.py\`,
-\`experiments/e6_retest.sh\`, \`tests/test_e6_retest.py\`.
+round 1's (`../wp7/`); the synthetic journals come from the WMTM team's generator. Code: `experiments/e6_retest.py`,
+`experiments/e6_retest.sh`, `tests/test_e6_retest.py`.
 
 ## 1. Question
 After two forked copies are merged, do the library's 90% intervals for the merged agent hold at least 85% of the time if the
 merged agent is first tested on a few cases, and is the shared past counted once? Both changes were decided by Ben on 2026-12-29.
 
 ## 2. What was known and done before this commit
-- Round 1's published results (\`../wp7/REPORT.md\`): the library held 0.72, no-outdated 0 and 3 of 200. The choices and the forecast
+- Round 1's published results (`../wp7/REPORT.md`): the library held 0.72, no-outdated 0 and 3 of 200. The choices and the forecast
   below use those published figures. No method of round 2 was scored on round 1's forks.
 - The code was tried on made-up pools (the tests) and, for its structure and speed only, on round 1's forks with 2-6 draws. That
   run printed no coverage, and the summary file it made was not opened. Known from it: every question is answered, Python gives the
@@ -19,7 +19,7 @@ merged agent is first tested on a few cases, and is the shared past counted once
 
 ## 3. Forks and draws
 - **24 new forks, seeds 801-824**, by round 1's program and settings, unchanged (40 turns, two lives of 60, the merge, 60 turns after
-  it), on the same WMTM code as round 1 (\`6bebed3\`), so that the retest is the only thing that differs. Both store variants (keep, empty).
+  it), on the same WMTM code as round 1 (`6bebed3`), so that the agent is the same. Both store variants (keep, empty).
 - **200 draws per skill** (seeds: in-view 2026122981, no-outdated 2026122982, on-subject 2026122983, some-needed 2026122984), the same
   draws for all methods, variants and countings. Each splits the forks at random into 12 of evidence and 12 of outcome.
 - From the evidence forks 200 cases each, without replacement: the past, copy a's tests, copy b's tests, the link to a, the link to b.
@@ -32,16 +32,16 @@ merged agent is first tested on a few cases, and is the shared past counted once
 - **How drawn:** uniformly at random, without replacement, from the merged agents' cases after the merge in the 12 evidence forks,
   per store variant. Nested: the 5 are among the 10, and so on.
 - **Which skills: all four, always.** So the rule cannot depend on an outcome.
-- **Never an outcome:** \`no_outcome_retested\` stops the program if a judged case is an outcome case or comes from an outcome fork, in
+- **Never an outcome:** `no_outcome_retested` stops the program if a judged case is an outcome case or comes from an outcome fork, in
   every draw and every resampling. When forks are resampled, all copies of a fork go to one side, which round 1 did not ensure.
-- **How it enters the library: as a plain new record** \`((Implication (Being vM) S) (Counted k n)) (retest-N)\`, beside the crossed
+- **How it enters the library: as a plain new record** `((Implication (Being vM) S) (Counted k n)) (retest-N)`, beside the crossed
   links; Rule 4 pools them. Why not Rule 5 (Retest):
   1. Rule 5 needs cases on which the versions differ. These say nothing by themselves about the rate, so the rival "retested cases
      alone" could not be given the same cases. A random record serves all rivals alike.
   2. Rule 5 costs two verdicts per case, and there are two old versions.
   3. Rule 5 corrects for what the merge changed, but takes the old rate as it was. In round 1 the copies' own rate also rose by about
      0.10 after their lives. A random record of the merged agent contains both effects.
-  4. \`SelfPLN.Ask\` starts from the narrowest proof. On made-up pools a Rule 5 result from five changed cases per copy was wider than
+  4. `SelfPLN.Ask` starts from the narrowest proof. On made-up pools a Rule 5 result from five changed cases per copy was wider than
      plain Crossing and was dropped. A plain record is always pooled in.
   What it costs: pooling goes by weight, and the crossed record is worth about 130 cases, so 10 retested ones move the answer little.
 
@@ -63,7 +63,7 @@ Each identifier stands for a set of verdicts (a link: those of both agents compa
 library says it used, the program counts the verdicts that stand behind more than one. More than 0 is a violation.
 
 At 10 retested cases, by conversation, for the library, in **each** store variant:
-- **L1** intervals held (\`ledger.holds\`) in at least 85% of forecasts, on average over the four skills (6.6). Each skill is also
+- **L1** intervals held (`ledger.holds`) in at least 85% of forecasts, on average over the four skills (6.6). Each skill is also
   judged against 85% and named if it is below, whatever the average.
 - **L2** no violation of the check in any library answer (all numbers of cases, both countings).
 - **L3** not by width: the library's mean width is at most 2/3 of that of the retested cases alone (the ratio Section 6.1 uses
@@ -93,9 +93,9 @@ does harm in no-outdated. Rule 5: about 0.75. Early retest: as the library. Prob
   out evidence it was given (except Rule 5), on an unknown identifier, and if Python and the library differ.
 - Check: 0 for the library, 200 shared verdicts for rival 1. 0 for rival 1 would mean that the check is blind.
 - Outcomes: about 720 cases per variant and draw (in-view more).
-- Library: sha256 \`a67060efd71f7b1b633b591aa74e63c233e2e017ed69b45583117a3c6f38e55c\`, checked before the run.
+- Library: sha256 `a67060efd71f7b1b633b591aa74e63c233e2e017ed69b45583117a3c6f38e55c`, checked before the run.
 
 ## 9. The run
-One round, nothing tuned afterwards. From \`selfpln/harness\`:
+One round, nothing tuned afterwards. From `selfpln/harness`:
 
     sh experiments/e6_retest.sh WMTM PETTA results/wp7r2
