@@ -1,0 +1,14 @@
+in-view: held() agrees with ledger.holds in 8400 of 8400 forecasts
+no-outdated: held() agrees with ledger.holds in 8400 of 8400 forecasts
+on-subject: held() agrees with ledger.holds in 8400 of 8400 forecasts
+some-needed: held() agrees with ledger.holds in 8400 of 8400 forecasts
+   replicate 20
+   replicate 40
+   replicate 60
+   replicate 80
+   replicate 100
+   replicate 120
+   replicate 140
+   replicate 160
+   replicate 180
+   replicate 200

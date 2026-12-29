@@ -1,0 +1,86 @@
+keep   library           0 in-view      credence 0.194 outcome 0.227 error 0.033 width 0.122
+keep   library           0 no-outdated  credence 0.463 outcome 0.675 error 0.212 width 0.174
+keep   library           0 on-subject   credence 0.637 outcome 0.613 error 0.027 width 0.115
+keep   library           0 some-needed  credence 0.803 outcome 0.856 error 0.053 width 0.171
+keep   library           5 in-view      credence 0.194 outcome 0.227 error 0.033 width 0.120
+keep   library           5 no-outdated  credence 0.472 outcome 0.675 error 0.203 width 0.170
+keep   library           5 on-subject   credence 0.637 outcome 0.613 error 0.027 width 0.114
+keep   library           5 some-needed  credence 0.808 outcome 0.856 error 0.048 width 0.163
+keep   library          10 in-view      credence 0.196 outcome 0.227 error 0.032 width 0.118
+keep   library          10 no-outdated  credence 0.480 outcome 0.675 error 0.194 width 0.166
+keep   library          10 on-subject   credence 0.636 outcome 0.613 error 0.027 width 0.113
+keep   library          10 some-needed  credence 0.811 outcome 0.856 error 0.045 width 0.157
+keep   library          20 in-view      credence 0.198 outcome 0.227 error 0.031 width 0.115
+keep   library          20 no-outdated  credence 0.497 outcome 0.675 error 0.178 width 0.159
+keep   library          20 on-subject   credence 0.636 outcome 0.613 error 0.027 width 0.110
+keep   library          20 some-needed  credence 0.817 outcome 0.856 error 0.040 width 0.146
+keep   library          50 in-view      credence 0.203 outcome 0.227 error 0.028 width 0.106
+keep   library          50 no-outdated  credence 0.529 outcome 0.675 error 0.146 width 0.143
+keep   library          50 on-subject   credence 0.632 outcome 0.613 error 0.026 width 0.104
+keep   library          50 some-needed  credence 0.827 outcome 0.856 error 0.034 width 0.123
+keep   retested alone    5 in-view      credence 0.286 outcome 0.227 error 0.135 width 0.541
+keep   retested alone    5 no-outdated  credence 0.621 outcome 0.675 error 0.164 width 0.583
+keep   retested alone    5 on-subject   credence 0.575 outcome 0.613 error 0.144 width 0.616
+keep   retested alone    5 some-needed  credence 0.794 outcome 0.856 error 0.119 width 0.471
+keep   retested alone   10 in-view      credence 0.259 outcome 0.227 error 0.096 width 0.424
+keep   retested alone   10 no-outdated  credence 0.644 outcome 0.675 error 0.117 width 0.462
+keep   retested alone   10 on-subject   credence 0.600 outcome 0.613 error 0.109 width 0.477
+keep   retested alone   10 some-needed  credence 0.823 outcome 0.856 error 0.080 width 0.354
+keep   retested alone   20 in-view      credence 0.245 outcome 0.227 error 0.066 width 0.321
+keep   retested alone   20 no-outdated  credence 0.663 outcome 0.675 error 0.082 width 0.347
+keep   retested alone   20 on-subject   credence 0.616 outcome 0.613 error 0.085 width 0.359
+keep   retested alone   20 some-needed  credence 0.842 outcome 0.856 error 0.059 width 0.262
+keep   retested alone   50 in-view      credence 0.234 outcome 0.227 error 0.049 width 0.210
+keep   retested alone   50 no-outdated  credence 0.661 outcome 0.675 error 0.059 width 0.234
+keep   retested alone   50 on-subject   credence 0.608 outcome 0.613 error 0.058 width 0.240
+keep   retested alone   50 some-needed  credence 0.850 outcome 0.856 error 0.040 width 0.175
+keep   Rule 5           10 in-view      credence 0.227 outcome 0.227 error 0.028 width 0.110
+keep   Rule 5           10 no-outdated  credence 0.534 outcome 0.675 error 0.141 width 0.136
+keep   Rule 5           10 on-subject   credence 0.662 outcome 0.613 error 0.050 width 0.090
+keep   Rule 5           10 some-needed  credence 0.880 outcome 0.856 error 0.048 width 0.152
+empty  library           0 in-view      credence 0.194 outcome 0.238 error 0.044 width 0.128
+empty  library           0 no-outdated  credence 0.462 outcome 0.636 error 0.174 width 0.181
+empty  library           0 on-subject   credence 0.637 outcome 0.642 error 0.019 width 0.138
+empty  library           0 some-needed  credence 0.803 outcome 0.857 error 0.054 width 0.175
+empty  library           5 in-view      credence 0.195 outcome 0.238 error 0.043 width 0.126
+empty  library           5 no-outdated  credence 0.469 outcome 0.636 error 0.167 width 0.176
+empty  library           5 on-subject   credence 0.638 outcome 0.642 error 0.018 width 0.135
+empty  library           5 some-needed  credence 0.808 outcome 0.857 error 0.049 width 0.167
+empty  library          10 in-view      credence 0.197 outcome 0.238 error 0.042 width 0.123
+empty  library          10 no-outdated  credence 0.477 outcome 0.636 error 0.159 width 0.172
+empty  library          10 on-subject   credence 0.637 outcome 0.642 error 0.019 width 0.133
+empty  library          10 some-needed  credence 0.812 outcome 0.857 error 0.047 width 0.160
+empty  library          20 in-view      credence 0.201 outcome 0.238 error 0.039 width 0.120
+empty  library          20 no-outdated  credence 0.491 outcome 0.636 error 0.145 width 0.164
+empty  library          20 on-subject   credence 0.636 outcome 0.642 error 0.020 width 0.129
+empty  library          20 some-needed  credence 0.818 outcome 0.857 error 0.043 width 0.148
+empty  library          50 in-view      credence 0.208 outcome 0.238 error 0.034 width 0.110
+empty  library          50 no-outdated  credence 0.520 outcome 0.636 error 0.117 width 0.148
+empty  library          50 on-subject   credence 0.636 outcome 0.642 error 0.022 width 0.119
+empty  library          50 some-needed  credence 0.829 outcome 0.857 error 0.035 width 0.125
+empty  retested alone    5 in-view      credence 0.295 outcome 0.238 error 0.134 width 0.544
+empty  retested alone    5 no-outdated  credence 0.589 outcome 0.636 error 0.159 width 0.600
+empty  retested alone    5 on-subject   credence 0.629 outcome 0.642 error 0.132 width 0.602
+empty  retested alone    5 some-needed  credence 0.794 outcome 0.857 error 0.121 width 0.464
+empty  retested alone   10 in-view      credence 0.265 outcome 0.238 error 0.097 width 0.423
+empty  retested alone   10 no-outdated  credence 0.613 outcome 0.636 error 0.118 width 0.475
+empty  retested alone   10 on-subject   credence 0.627 outcome 0.642 error 0.098 width 0.476
+empty  retested alone   10 some-needed  credence 0.823 outcome 0.857 error 0.085 width 0.355
+empty  retested alone   20 in-view      credence 0.254 outcome 0.238 error 0.072 width 0.325
+empty  retested alone   20 no-outdated  credence 0.625 outcome 0.636 error 0.088 width 0.358
+empty  retested alone   20 on-subject   credence 0.625 outcome 0.642 error 0.081 width 0.360
+empty  retested alone   20 some-needed  credence 0.842 outcome 0.857 error 0.065 width 0.266
+empty  retested alone   50 in-view      credence 0.246 outcome 0.238 error 0.047 width 0.213
+empty  retested alone   50 no-outdated  credence 0.636 outcome 0.636 error 0.056 width 0.246
+empty  retested alone   50 on-subject   credence 0.632 outcome 0.642 error 0.054 width 0.237
+empty  retested alone   50 some-needed  credence 0.853 outcome 0.857 error 0.043 width 0.174
+empty  Rule 5           10 in-view      credence 0.238 outcome 0.238 error 0.033 width 0.114
+empty  Rule 5           10 no-outdated  credence 0.500 outcome 0.636 error 0.137 width 0.146
+empty  Rule 5           10 on-subject   credence 0.687 outcome 0.642 error 0.048 width 0.104
+empty  Rule 5           10 some-needed  credence 0.886 outcome 0.857 error 0.052 width 0.152
+keep   as if independent minus library, share held, 5/50/95: in-view -0.04/+0.00/+0.04  no-outdated -0.10/-0.02/+0.00  on-subject -0.28/-0.12/+0.00  some-needed -0.02/+0.02/+0.08  mean -0.08/-0.03/+0.01
+keep   one copy minus library, share held, 5/50/95: in-view -0.02/+0.06/+0.14  no-outdated +0.00/+0.04/+0.16  on-subject -0.12/-0.02/+0.06  some-needed +0.00/+0.06/+0.20  mean -0.02/+0.04/+0.10
+keep   retested alone minus library, share held, 5/50/95: in-view -0.12/-0.02/+0.14  no-outdated +0.66/+0.86/+0.94  on-subject -0.10/+0.02/+0.28  some-needed -0.10/+0.06/+0.26  mean +0.15/+0.24/+0.32
+empty  as if independent minus library, share held, 5/50/95: in-view -0.04/+0.00/+0.06  no-outdated -0.14/-0.06/+0.00  on-subject -0.10/+0.00/+0.02  some-needed -0.04/+0.02/+0.10  mean -0.05/-0.02/+0.02
+empty  one copy minus library, share held, 5/50/95: in-view +0.02/+0.11/+0.20  no-outdated +0.00/+0.10/+0.28  on-subject -0.02/+0.00/+0.06  some-needed +0.00/+0.06/+0.20  mean +0.02/+0.07/+0.15
+empty  retested alone minus library, share held, 5/50/95: in-view -0.06/+0.06/+0.22  no-outdated +0.46/+0.70/+0.90  on-subject -0.12/-0.06/+0.04  some-needed -0.08/+0.04/+0.32  mean +0.10/+0.20/+0.30

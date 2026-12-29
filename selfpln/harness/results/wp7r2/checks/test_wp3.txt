@@ -1,0 +1,6 @@
+test_a_logistic passed
+test_b_change passed
+test_c_sure passed
+test_d_lookup passed
+test_margins passed
+exit 0

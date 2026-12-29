@@ -1,0 +1,7 @@
+e09faebcadd1ea1446684f45beb411f908f14915a1bbf89f99c130e3e8592557  -
+e09faebcadd1ea1446684f45beb411f908f14915a1bbf89f99c130e3e8592557  -
+no-outdated plain 2800 questions to the library
+   answered 2800 of 2800; Python differs from the library in 0 of 2800
+   answers with a verdict counted twice: library 0 of 800; as if independent 800 of 800; one copy 0 of 800; retested alone 0 of 400
+no-outdated plain ledger again, apart from time and previous: identical True 5600 5600
+summary again: identical
