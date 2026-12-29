@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Experiment 3 on WMTM's own past replays (WP4, task t-2026-12-18-selfpln-wp4-history).
 
-    python3 experiments/wp4/e3_replays.py results/wp4 PETTA_ROOT LIBRARY LEDGER [strict] > results/wp4/e3_replays.txt
+    python3 experiments/wp4/e3_replays.py results/wp4 PETTA_ROOT LIBRARY LEDGER [strict|-] [off|by-kind] > results/wp4/e3_replays.txt
 
 strict (round 2, REPORT.md): the results of the version a step was made from count as on record only if they were
 committed strictly before the step's code commit; otherwise the step is taken with no results of earlier versions.
 Without it (round 1, as pre-registered) they count if they came from an earlier or the same replay.
+
+off, by-kind (task t-2026-12-29-selfpln-declarations-by-kind): the record of declarations is given kind by kind and the
+library (version 1.2) works out what it is worth, with its option declarations-by-kind off or on.  Without this argument
+the script counts all declarations together itself, as in WP4.
 
 Reads results/wp4/replays.csv (one line per version and case) and results/wp4/histories.json (versions, what each was
 made from, dates, what each declared, contracts; built by build_table.py).  The steps of all histories are gone through
@@ -67,7 +71,8 @@ GID = {}
 def gid(g): return GID.setdefault(g, len(GID) + 1)
 
 
-def main(folder, petta, library, ledger_path, strict=''):
+def main(folder, petta, library, ledger_path, strict='', kinds=''):
+    assert kinds in ('', 'off', 'by-kind'), kinds
     H, cases = load(folder); strict = strict == 'strict'
     steps = []
     H = [h for h in H if h['in_experiment3']]
@@ -112,6 +117,13 @@ def main(folder, petta, library, ledger_path, strict=''):
         h, w, v = s['h'], s['w'], s['v']; t_code = code_time(w)
         rec = [int(r) for (t, r, _) in decl.values() if t and t_code and t < t_code]
         r_t, n_t = sum(rec), len(rec); s['record'] = (r_t, n_t)
+        worth = f'(Counted {r_t} {n_t})'
+        if kinds and n_t:
+            per = defaultdict(lambda: defaultdict(lambda: [0, 0]))        # kind -> history -> right, total
+            for key, (t, r, hs) in decl.items():
+                if t and t_code and t < t_code: x = per[key[3].replace('_', '-')][min(hs)]; x[0] += int(r); x[1] += 1
+            table = ' '.join(f"({k} ({' '.join(f'({a} {b})' for _, (a, b) in sorted(H1.items()))}))" for k, H1 in sorted(per.items()))
+            worth = f"(Truth_Declared {w['declared'].get('code', 'none').replace('_', '-')} ({table}))"
         t_v = v.get('result_date_iso') or ''
         s['parent_on_record'] = on = (not strict) or bool(t_v and t_code and t_v < t_code)
         named = {g for g in s['groups'] for c in (w['declared'].get('named_cases') or []) if c in s['common'][g]}
@@ -121,7 +133,7 @@ def main(folder, petta, library, ledger_path, strict=''):
             convs = sorted({old[c][1] for c in C if old[c][1]})
             un = declared_untouched(w['declared'], g, named, s['groups']); s.setdefault('untouched', {})[g] = un
             K, P = f'k{j}g{gid(g)}', f'pass{gid(g)}'
-            said = lambda S: [f"(Sentence ((Implication (Reports (As {sv(s, v)} {S})) (As {sv(s, v)} {S})) (Counted {r_t} {n_t})) (declarations-{j}))",
+            said = lambda S: [f"(Sentence ((Implication (Reports (As {sv(s, v)} {S})) (As {sv(s, v)} {S})) {worth}) (declarations-{j}))",
                               f"(Sentence ((Implication (Being {sv(s, w)}) (Reports (As {sv(s, v)} {S}))) (stv 1.0 1.0)) (said-{j}))"] if (un and n_t) else []
             # (a) is the pass line still known to be met?  The pass line is over these cases, all of them run: confidence 1
             th = round(float(s['theta'][g]), 6)
@@ -135,6 +147,7 @@ def main(folder, petta, library, ledger_path, strict=''):
                 todo.append((kb or [f"(Sentence ((Implication (Being {sv(s, v)}) nothing-{j}) (stv 0.5 0.0)) (empty-{j}))"], being(sv(s, w), P))); meta.append(('rate', j, g, mode, ke, ne, on))
 
     L, book = Library(petta, library), Ledger(ledger_path)
+    if kinds == 'by-kind': L.text += '\n!(add-atom &self (SelfPLN.Option declarations-by-kind))\n'
     answers = L.ask(todo, depth=100)
 
     # forecasts first ...
@@ -219,4 +232,4 @@ def report(steps, decl, book, L):
 
 if __name__ == '__main__':
     if len(sys.argv) < 5: sys.exit(__doc__)
-    main(*sys.argv[1:6])
+    main(*sys.argv[1:7])
