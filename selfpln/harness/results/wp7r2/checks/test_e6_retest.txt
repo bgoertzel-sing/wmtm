@@ -1,0 +1,7 @@
+passed: drawing
+passed: outcome_guard
+passed: resampled_split
+passed: the_check
+passed: held_fast
+passed: in_the_library
+exit 0

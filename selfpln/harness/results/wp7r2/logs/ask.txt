@@ -1,0 +1,24 @@
+in-view by conversation 8400 questions to the library
+   answered 8400 of 8400; Python differs from the library in 0 of 8000
+   answers with a verdict counted twice: library 0 of 2000; as if independent 2000 of 2000; one copy 0 of 2000; retested alone 0 of 1600; Rule 5 0 of 400; early retest 0 of 400
+no-outdated by conversation 8400 questions to the library
+   answered 8400 of 8400; Python differs from the library in 0 of 8000
+   answers with a verdict counted twice: library 0 of 2000; as if independent 2000 of 2000; one copy 0 of 2000; retested alone 0 of 1600; Rule 5 0 of 400; early retest 0 of 400
+on-subject by conversation 8400 questions to the library
+   answered 8400 of 8400; Python differs from the library in 0 of 8000
+   answers with a verdict counted twice: library 0 of 2000; as if independent 2000 of 2000; one copy 0 of 2000; retested alone 0 of 1600; Rule 5 0 of 400; early retest 0 of 400
+some-needed by conversation 8400 questions to the library
+   answered 8400 of 8400; Python differs from the library in 0 of 8000
+   answers with a verdict counted twice: library 0 of 2000; as if independent 2000 of 2000; one copy 0 of 2000; retested alone 0 of 1600; Rule 5 0 of 400; early retest 0 of 400
+in-view plain 2800 questions to the library
+   answered 2800 of 2800; Python differs from the library in 0 of 2800
+   answers with a verdict counted twice: library 0 of 800; as if independent 800 of 800; one copy 0 of 800; retested alone 0 of 400
+no-outdated plain 2800 questions to the library
+   answered 2800 of 2800; Python differs from the library in 0 of 2800
+   answers with a verdict counted twice: library 0 of 800; as if independent 800 of 800; one copy 0 of 800; retested alone 0 of 400
+on-subject plain 2800 questions to the library
+   answered 2800 of 2800; Python differs from the library in 0 of 2800
+   answers with a verdict counted twice: library 0 of 800; as if independent 800 of 800; one copy 0 of 800; retested alone 0 of 400
+some-needed plain 2800 questions to the library
+   answered 2800 of 2800; Python differs from the library in 0 of 2800
+   answers with a verdict counted twice: library 0 of 800; as if independent 800 of 800; one copy 0 of 800; retested alone 0 of 400

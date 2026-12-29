@@ -1,0 +1,14 @@
+2026-12-29T03:54:18Z start
+a67060efd71f7b1b633b591aa74e63c233e2e017ed69b45583117a3c6f38e55c  ../library/lib_selfpln.metta
+2026-12-29T03:54:51Z canary: fork 701 as in round 1
+2026-12-29T04:02:44Z forks 801-824 done
+2026-12-29T04:07:21Z ask in-view  done
+2026-12-29T04:11:39Z ask no-outdated  done
+2026-12-29T04:17:24Z ask on-subject  done
+2026-12-29T04:22:26Z ask some-needed  done
+2026-12-29T04:23:49Z ask in-view --plain done
+2026-12-29T04:24:55Z ask no-outdated --plain done
+2026-12-29T04:26:01Z ask on-subject --plain done
+2026-12-29T04:27:15Z ask some-needed --plain done
+2026-12-29T04:41:58Z resample done
+2026-12-29T04:43:24Z ALL DONE

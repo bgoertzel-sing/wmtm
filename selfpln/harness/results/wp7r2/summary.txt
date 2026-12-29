@@ -1,0 +1,133 @@
+Experiment 6 round 2: 24 forks, seeds 801-824; merge of a copy with itself: same journal in 24, same turns in 24
+
+== counting by conversation (primary).  Held: forecasts whose 90% interval held, of 200 per skill; twice: answers with a verdict counted twice
+   variant method               n     in-view no-outdated  on-subject some-needed    all four  share  width  error       twice judged
+   keep    library              0  189 of 200    0 of 200  191 of 200  197 of 200  577 of 800  0.721  0.146  0.081    0 of 800    0.0
+   keep    library              5  190 of 200    2 of 200  191 of 200  193 of 200  576 of 800  0.720  0.142  0.078    0 of 800    5.0
+   keep    library             10  191 of 200    5 of 200  192 of 200  186 of 200  574 of 800  0.718  0.139  0.075    0 of 800   10.0
+   keep    library             20  188 of 200    7 of 200  193 of 200  187 of 200  575 of 800  0.719  0.133  0.069    0 of 800   20.0
+   keep    library             50  185 of 200   22 of 200  189 of 200  191 of 200  587 of 800  0.734  0.119  0.059    0 of 800   50.0
+   keep    as if independent    0  188 of 200    0 of 200  171 of 200  197 of 200  556 of 800  0.695  0.135  0.086  800 of 800    0.0
+   keep    as if independent    5  188 of 200    0 of 200  171 of 200  192 of 200  551 of 800  0.689  0.132  0.083  800 of 800    5.0
+   keep    as if independent   10  184 of 200    0 of 200  171 of 200  189 of 200  544 of 800  0.680  0.130  0.080  800 of 800   10.0
+   keep    as if independent   20  189 of 200    2 of 200  167 of 200  190 of 200  548 of 800  0.685  0.125  0.075  800 of 800   20.0
+   keep    as if independent   50  184 of 200   12 of 200  169 of 200  193 of 200  558 of 800  0.698  0.113  0.064  800 of 800   50.0
+   keep    one copy             0  195 of 200    3 of 200  190 of 200  199 of 200  587 of 800  0.734  0.190  0.092    0 of 800    0.0
+   keep    one copy             5  193 of 200    5 of 200  187 of 200  196 of 200  581 of 800  0.726  0.182  0.085    0 of 800    5.0
+   keep    one copy            10  195 of 200   14 of 200  186 of 200  189 of 200  584 of 800  0.730  0.175  0.080    0 of 800   10.0
+   keep    one copy            20  193 of 200   27 of 200  184 of 200  194 of 200  598 of 800  0.748  0.163  0.072    0 of 800   20.0
+   keep    one copy            50  183 of 200   54 of 200  183 of 200  194 of 200  614 of 800  0.767  0.140  0.058    0 of 800   50.0
+   keep    retested alone       5  188 of 200  163 of 200  175 of 200  196 of 200  722 of 800  0.902  0.553  0.140    0 of 800    5.0
+   keep    retested alone      10  175 of 200  185 of 200  187 of 200  189 of 200  736 of 800  0.920  0.429  0.100    0 of 800   10.0
+   keep    retested alone      20  185 of 200  183 of 200  177 of 200  183 of 200  728 of 800  0.910  0.322  0.073    0 of 800   20.0
+   keep    retested alone      50  185 of 200  181 of 200  181 of 200  185 of 200  732 of 800  0.915  0.215  0.052    0 of 800   50.0
+   keep    Rule 5              10  181 of 200   25 of 200  124 of 200  167 of 200  497 of 800  0.621  0.122  0.067    0 of 800   20.0
+   keep    early retest        10  186 of 200    3 of 200  191 of 200  189 of 200  569 of 800  0.711  0.138  0.075    0 of 800   10.0
+   empty   library              0  175 of 200   14 of 200  200 of 200  195 of 200  584 of 800  0.730  0.155  0.073    0 of 800    0.0
+   empty   library              5  175 of 200   17 of 200  200 of 200  194 of 200  586 of 800  0.733  0.151  0.069    0 of 800    5.0
+   empty   library             10  173 of 200   24 of 200  200 of 200  189 of 200  586 of 800  0.733  0.147  0.067    0 of 800   10.0
+   empty   library             20  170 of 200   39 of 200  200 of 200  188 of 200  597 of 800  0.746  0.141  0.062    0 of 800   20.0
+   empty   library             50  173 of 200   70 of 200  196 of 200  186 of 200  625 of 800  0.781  0.125  0.052    0 of 800   50.0
+   empty   as if independent    0  172 of 200    5 of 200  200 of 200  197 of 200  574 of 800  0.718  0.145  0.075  800 of 800    0.0
+   empty   as if independent    5  171 of 200    8 of 200  199 of 200  197 of 200  575 of 800  0.719  0.142  0.071  800 of 800    5.0
+   empty   as if independent   10  172 of 200   10 of 200  199 of 200  191 of 200  572 of 800  0.715  0.139  0.069  800 of 800   10.0
+   empty   as if independent   20  171 of 200   17 of 200  198 of 200  191 of 200  577 of 800  0.721  0.133  0.064  800 of 800   20.0
+   empty   as if independent   50  174 of 200   39 of 200  196 of 200  188 of 200  597 of 800  0.746  0.120  0.055  800 of 800   50.0
+   empty   one copy             0  195 of 200   23 of 200  200 of 200  200 of 200  618 of 800  0.772  0.213  0.079    0 of 800    0.0
+   empty   one copy             5  191 of 200   38 of 200  200 of 200  197 of 200  626 of 800  0.782  0.202  0.073    0 of 800    5.0
+   empty   one copy            10  189 of 200   46 of 200  200 of 200  191 of 200  626 of 800  0.782  0.194  0.069    0 of 800   10.0
+   empty   one copy            20  188 of 200   72 of 200  199 of 200  189 of 200  648 of 800  0.810  0.180  0.062    0 of 800   20.0
+   empty   one copy            50  187 of 200  114 of 200  194 of 200  190 of 200  685 of 800  0.856  0.152  0.049    0 of 800   50.0
+   empty   retested alone       5  191 of 200  167 of 200  175 of 200  196 of 200  729 of 800  0.911  0.553  0.137    0 of 800    5.0
+   empty   retested alone      10  175 of 200  184 of 200  190 of 200  186 of 200  735 of 800  0.919  0.432  0.099    0 of 800   10.0
+   empty   retested alone      20  188 of 200  187 of 200  189 of 200  174 of 200  738 of 800  0.922  0.327  0.076    0 of 800   20.0
+   empty   retested alone      50  187 of 200  184 of 200  186 of 200  183 of 200  740 of 800  0.925  0.218  0.050    0 of 800   50.0
+   empty   Rule 5              10  167 of 200   46 of 200  136 of 200  163 of 200  512 of 800  0.640  0.129  0.068    0 of 800   20.0
+   empty   early retest        10  176 of 200   23 of 200  198 of 200  195 of 200  592 of 800  0.740  0.147  0.068    0 of 800   10.0
+   Rule 5: its result was used (not dropped for a narrower crossing) in 1547 of 1600 answers
+
+== counting plain.  Held: forecasts whose 90% interval held, of 200 per skill; twice: answers with a verdict counted twice
+   variant method               n     in-view no-outdated  on-subject some-needed    all four  share  width  error       twice judged
+   keep    library              0  182 of 200    0 of 200  192 of 200  179 of 200  553 of 800  0.691  0.134  0.081    0 of 800    0.0
+   keep    library             10  180 of 200    0 of 200  191 of 200  175 of 200  546 of 800  0.682  0.128  0.075    0 of 800   10.0
+   keep    as if independent    0  181 of 200    0 of 200  170 of 200  189 of 200  540 of 800  0.675  0.127  0.085  800 of 800    0.0
+   keep    as if independent   10  178 of 200    0 of 200  171 of 200  180 of 200  529 of 800  0.661  0.121  0.080  800 of 800   10.0
+   keep    one copy             0  193 of 200    0 of 200  186 of 200  198 of 200  577 of 800  0.721  0.178  0.091    0 of 800    0.0
+   keep    one copy            10  188 of 200    0 of 200  184 of 200  185 of 200  557 of 800  0.696  0.163  0.081    0 of 800   10.0
+   keep    retested alone      10  175 of 200  175 of 200  186 of 200  188 of 200  724 of 800  0.905  0.394  0.101    0 of 800   10.0
+   empty   library              0  161 of 200    4 of 200  200 of 200  176 of 200  541 of 800  0.676  0.144  0.072    0 of 800    0.0
+   empty   library             10  159 of 200    8 of 200  200 of 200  176 of 200  543 of 800  0.679  0.137  0.066    0 of 800   10.0
+   empty   as if independent    0  162 of 200    0 of 200  200 of 200  183 of 200  545 of 800  0.681  0.137  0.074  800 of 800    0.0
+   empty   as if independent   10  161 of 200    2 of 200  199 of 200  181 of 200  543 of 800  0.679  0.131  0.068  800 of 800   10.0
+   empty   one copy             0  191 of 200    7 of 200  200 of 200  198 of 200  596 of 800  0.745  0.202  0.079    0 of 800    0.0
+   empty   one copy            10  185 of 200   25 of 200  200 of 200  184 of 200  594 of 800  0.743  0.183  0.069    0 of 800   10.0
+   empty   retested alone      10  174 of 200  177 of 200  185 of 200  185 of 200  721 of 800  0.901  0.395  0.100    0 of 800   10.0
+
+== mean width per skill, by conversation
+   keep    library              0 in-view 0.122 no-outdated 0.174 on-subject 0.115 some-needed 0.171
+   keep    library              5 in-view 0.120 no-outdated 0.170 on-subject 0.114 some-needed 0.163
+   keep    library             10 in-view 0.118 no-outdated 0.166 on-subject 0.113 some-needed 0.157
+   keep    library             20 in-view 0.115 no-outdated 0.159 on-subject 0.110 some-needed 0.146
+   keep    library             50 in-view 0.106 no-outdated 0.143 on-subject 0.104 some-needed 0.123
+   keep    as if independent   10 in-view 0.113 no-outdated 0.155 on-subject 0.104 some-needed 0.147
+   keep    one copy            10 in-view 0.156 no-outdated 0.208 on-subject 0.144 some-needed 0.193
+   keep    retested alone      10 in-view 0.424 no-outdated 0.462 on-subject 0.477 some-needed 0.354
+   empty   library              0 in-view 0.128 no-outdated 0.181 on-subject 0.138 some-needed 0.175
+   empty   library              5 in-view 0.126 no-outdated 0.176 on-subject 0.135 some-needed 0.167
+   empty   library             10 in-view 0.123 no-outdated 0.172 on-subject 0.133 some-needed 0.160
+   empty   library             20 in-view 0.120 no-outdated 0.164 on-subject 0.129 some-needed 0.148
+   empty   library             50 in-view 0.110 no-outdated 0.148 on-subject 0.119 some-needed 0.125
+   empty   as if independent   10 in-view 0.118 no-outdated 0.161 on-subject 0.125 some-needed 0.150
+   empty   one copy            10 in-view 0.170 no-outdated 0.226 on-subject 0.181 some-needed 0.198
+   empty   retested alone      10 in-view 0.423 no-outdated 0.475 on-subject 0.476 some-needed 0.355
+
+== 200 resamplings of the forks, 50 draws each: share held, 5th / 50th / 95th percentile, by conversation
+   keep    library              0 in-view 0.78/0.90/0.98  no-outdated 0.00/0.02/0.14  on-subject 0.64/0.90/1.00  some-needed 0.60/0.88/1.00  mean 0.58/0.67/0.74  mean >= 0.85 in 0
+   keep    library              5 in-view 0.76/0.88/0.98  no-outdated 0.00/0.02/0.18  on-subject 0.64/0.90/1.00  some-needed 0.66/0.90/0.98  mean 0.58/0.67/0.74  mean >= 0.85 in 0
+   keep    library             10 in-view 0.76/0.88/0.98  no-outdated 0.00/0.04/0.20  on-subject 0.66/0.90/1.00  some-needed 0.68/0.88/0.98  mean 0.59/0.67/0.74  mean >= 0.85 in 0
+   keep    library             20 in-view 0.78/0.88/0.98  no-outdated 0.00/0.08/0.26  on-subject 0.66/0.90/1.00  some-needed 0.66/0.88/0.96  mean 0.59/0.68/0.76  mean >= 0.85 in 0
+   keep    library             50 in-view 0.78/0.87/0.96  no-outdated 0.02/0.18/0.38  on-subject 0.68/0.90/0.98  some-needed 0.72/0.86/0.96  mean 0.60/0.69/0.77  mean >= 0.85 in 0
+   keep    as if independent   10 in-view 0.76/0.88/0.96  no-outdated 0.00/0.00/0.12  on-subject 0.42/0.78/0.98  some-needed 0.68/0.90/0.98  mean 0.54/0.63/0.72  mean >= 0.85 in 0
+   keep    one copy            10 in-view 0.86/0.94/1.00  no-outdated 0.00/0.10/0.30  on-subject 0.58/0.88/1.00  some-needed 0.82/0.94/1.00  mean 0.63/0.71/0.79  mean >= 0.85 in 1
+   keep    retested alone      10 in-view 0.80/0.88/0.94  no-outdated 0.82/0.90/0.96  on-subject 0.86/0.92/0.98  some-needed 0.86/0.93/1.00  mean 0.87/0.91/0.94  mean >= 0.85 in 199
+   empty   library              0 in-view 0.68/0.82/0.94  no-outdated 0.00/0.14/0.42  on-subject 0.92/0.98/1.00  some-needed 0.60/0.88/1.00  mean 0.59/0.71/0.80  mean >= 0.85 in 1
+   empty   library              5 in-view 0.66/0.82/0.92  no-outdated 0.02/0.18/0.42  on-subject 0.90/0.98/1.00  some-needed 0.62/0.88/0.98  mean 0.61/0.71/0.80  mean >= 0.85 in 1
+   empty   library             10 in-view 0.70/0.82/0.92  no-outdated 0.02/0.20/0.44  on-subject 0.90/0.98/1.00  some-needed 0.64/0.88/0.98  mean 0.62/0.72/0.80  mean >= 0.85 in 1
+   empty   library             20 in-view 0.68/0.82/0.92  no-outdated 0.06/0.28/0.48  on-subject 0.90/0.97/1.00  some-needed 0.64/0.88/0.96  mean 0.64/0.73/0.80  mean >= 0.85 in 0
+   empty   library             50 in-view 0.70/0.82/0.92  no-outdated 0.16/0.38/0.56  on-subject 0.86/0.96/1.00  some-needed 0.68/0.86/0.94  mean 0.67/0.75/0.81  mean >= 0.85 in 0
+   empty   as if independent   10 in-view 0.66/0.83/0.94  no-outdated 0.00/0.12/0.36  on-subject 0.84/0.98/1.00  some-needed 0.66/0.92/1.00  mean 0.61/0.70/0.78  mean >= 0.85 in 0
+   empty   one copy            10 in-view 0.84/0.94/0.98  no-outdated 0.08/0.34/0.54  on-subject 0.92/1.00/1.00  some-needed 0.82/0.94/1.00  mean 0.71/0.80/0.86  mean >= 0.85 in 21
+   empty   retested alone      10 in-view 0.82/0.90/0.96  no-outdated 0.82/0.90/0.98  on-subject 0.86/0.92/0.98  some-needed 0.86/0.94/0.98  mean 0.88/0.91/0.94  mean >= 0.85 in 199
+
+== the pass lines (PREREG section 6), 10 retested cases, by conversation
+   keep: L1 held 574 of 800 = 0.718: BELOW 0.85.  Per skill: in-view 191/200 meets, no-outdated 5/200 BELOW, on-subject 192/200 meets, some-needed 186/200 meets
+   keep: L3 width 0.139 against 0.429 for the retested cases alone, ratio 0.32: meets 2/3
+   empty: L1 held 586 of 800 = 0.733: BELOW 0.85.  Per skill: in-view 173/200 meets, no-outdated 24/200 BELOW, on-subject 200/200 meets, some-needed 189/200 meets
+   empty: L3 width 0.147 against 0.432 for the retested cases alone, ratio 0.34: meets 2/3
+   L2 answers with a verdict counted twice, all n and both countings: library 0 of 11200, as if independent 11200 of 11200, one copy 0 of 11200, retested alone 0 of 8000, Rule 5 0 of 1600, early retest 0 of 1600
+   the check works (rival 1 caught in every answer): yes
+   ROUND 2 FAILS
+
+== does the past add anything, and is a rival better?  (at least as often held, and narrower: dominates)
+   keep    as if independent  held 544 vs 574 of 800, width 0.130 vs 0.139: holds less often
+   keep    one copy           held 584 vs 574 of 800, width 0.175 vs 0.139: holds at least as often, wider
+   keep    retested alone     held 736 vs 574 of 800, width 0.429 vs 0.139: holds at least as often, wider
+   empty   as if independent  held 572 vs 586 of 800, width 0.139 vs 0.147: holds less often
+   empty   one copy           held 626 vs 586 of 800, width 0.194 vs 0.147: holds at least as often, wider
+   empty   retested alone     held 735 vs 586 of 800, width 0.432 vs 0.147: holds at least as often, wider
+
+== what the retest costs and gains: library, against no retest
+   keep      5 cases judged: held -1 of 800 (0.721 to 0.720), width -0.0038, error -0.0036; no-outdated +2 of 200
+   keep     10 cases judged: held -3 of 800 (0.721 to 0.718), width -0.0072, error -0.0066; no-outdated +5 of 200
+   keep     20 cases judged: held -2 of 800 (0.721 to 0.719), width -0.0132, error -0.0126; no-outdated +7 of 200
+   keep     50 cases judged: held +10 of 800 (0.721 to 0.734), width -0.0269, error -0.0229; no-outdated +22 of 200
+   empty     5 cases judged: held +2 of 800 (0.730 to 0.733), width -0.0043, error -0.0037; no-outdated +3 of 200
+   empty    10 cases judged: held +2 of 800 (0.730 to 0.733), width -0.0081, error -0.0064; no-outdated +10 of 200
+   empty    20 cases judged: held +13 of 800 (0.730 to 0.746), width -0.0148, error -0.0112; no-outdated +25 of 200
+   empty    50 cases judged: held +41 of 800 (0.730 to 0.781), width -0.0298, error -0.0210; no-outdated +56 of 200
+
+== what the agents did, all forks, plain (not deciding)
+   in-view      before 0.206  life a 0.168 b 0.193  | keep merged 0.227 a 0.171 b 0.186  | empty merged 0.239 a 0.171 b 0.186
+   no-outdated  before 0.409  life a 0.487 b 0.509  | keep merged 0.674 a 0.574 b 0.607  | empty merged 0.636 a 0.574 b 0.607
+   on-subject   before 0.686  life a 0.631 b 0.606  | keep merged 0.612 a 0.576 b 0.588  | empty merged 0.641 a 0.576 b 0.588
+   some-needed  before 0.829  life a 0.786 b 0.808  | keep merged 0.857 a 0.735 b 0.740  | empty merged 0.858 a 0.735 b 0.740
