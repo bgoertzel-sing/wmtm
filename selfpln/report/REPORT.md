@@ -1,7 +1,8 @@
 # Self-epistemic PLN on WMTM: what was built, what holds, what fails
 
-Technical report, 29 December 2026. Base: `wmtm` main at `23f2712`. Every number is traced in section 11 and
-most are recomputed by `selfpln/report/check.py`.
+Technical report, 29 December 2026. Base: `wmtm` main at `82503df`. Every number is traced in section 11 and
+most are recomputed by `selfpln/report/check.py`. Updated the same day with two results: declarations scored by kind (section 5.3)
+and the second round of the merge experiment (section 3.5).
 
 ## Summary
 
@@ -36,19 +37,23 @@ messages from 2 people were found. Nothing here shows that the library works on 
 
 - The intervals for remembering held 84.9 percent of the time against a line of 85. That is a miss, if a narrow one.
 - Asked whether a new version could skip its full test, the library was safe but nearly useless: it saved 1 test in 37,
-  where 28 were not needed.
+  where 28 were not needed. Judging each kind of developer's promise by its own record changed nothing: again 1 in 37, on the same
+  histories that had suggested the idea. On made-up histories it saved more tests but let more bad versions through. It stays off.
 - Asked which of 15 settings it is running with, the agent is overconfident. When it was 70 to 90 percent sure, it was
   right 32 percent of the time. A repair was tried and did not work.
 - After two copies of an agent are merged, the intervals held 72 percent of the time. One skill fails completely, because
-  the merged agent is better than either copy and the library cannot foresee that.
+  the merged agent is better than either copy and the library cannot foresee that. **Testing the merged agent on ten cases first
+  did not repair this.** In a second round, on new conversations, the intervals held 72 and 73 percent of the time, and the same skill failed.
+  The ten cases alone, without the past, held 92 percent, but with intervals about three times as wide.
 
 **A watcher for the live agent** was built and tried on copies for three past changes. It works as a program. It says
-nothing about real users. Two planned experiments, on what the agent's own word is worth and on whether all this pays,
+nothing about real users, and it has not reached its first pass line, which asks for at least 20 changes forecast in advance. Two planned experiments, on what the agent's own word is worth and on whether all this pays,
 have not been run.
 
 **What is needed next.** A test on real memory needs messages from people with trustworthy labels of which notes were
-needed. The 54 messages allow a coarse check at most, and only of these 2 people. Four decisions are open for Ben Goertzel: one change to the
-library, whether to try a third round on overconfidence, and two about the merge experiment (section 9).
+needed. The 54 messages allow a coarse check at most, and only of these 2 people. Ben Goertzel has answered the questions
+about promises by kind and the two about the merge experiment; both new results come from those answers. One new question is open: what to do for skills that a merge changes.
+The library could compare the new test with the past before combining them, or drop the past. Whether to try a third round on overconfidence has no recorded answer yet (section 9).
 
 ## All work packages at a glance
 
@@ -63,10 +68,12 @@ invented conversations. WP numbers are those of the programme.
 | WP3 | Will a note come up later? | Persistence laws, 24 new synthetic conversations, 100 splits | Beats every rival; laws held ≥ 0.85; "still sure" right within 10 points | Beats all rivals; held 0.849; said 0.874, found 0.868 | **Fail**, narrowly |
 | WP3 real table | The same on real memory | 41 pairs | The same | 0 valid pairs left | **No result** (withdrawn) |
 | WP4 | Could a version have skipped its full replay? | 41 recorded histories of WMTM replays, 130 steps | P1 no bad version let through; P2 a third of replays saved where there is margin; P3 worth of declarations known to an interval of at most 0.3 | P1 0 of 130; P2 1 of 37; P3 interval 0.59 to 0.81 | **Fail** (P2) |
+| WP4, by kind | Does a separate record for each kind of declaration save more replays? | The same 41 histories with the option on and off; made-up histories | None: the histories suggested the idea. Two conditions for switching it on, fixed beforehand | 1 of 37 on and off, 0 slips; 0 independent histories; made-up: more saved, more slips | **Descriptive only**; recommendation: leave it off |
 | WP5 | Over many changes, does it decide well? | 12 seasons of 40 changes, 7 policies | P1 held ≥ 0.85; P2 no drop over 0.05; P3 decisions as good as a new record of twice the tests, and no more skill lost | 0.888; 0.908 to 0.867; right decisions 0.819 against 0.637, skill lost 0.058 against 0.100 | **Pass**, with limits |
 | WP6 part 2 | Which settings am I running with? | Rule 10 over 15 settings, profiles learned on other conversations | Of credences in 0.7 to 0.9, 70 to 90% true, at least 30 of them | Round 1: 46 of 144 (0.32). Round 2: 8 credences | **Fail**; round 2 cannot say |
 | WP6 part 3 | After undoing a change, am I back? | Forecasts of agreement with the old self | Held ≥ 0.85 | 345 of 385 (0.896) | **Pass** |
-| WP7 | What does a merged agent know of itself? | 24 forks, merge, 4 skills | Held ≥ 0.85; no more evidence claimed than there is | 576 and 577 of 800 (0.72); 0 over-claims | **Fail** |
+| WP7 round 1 | What does a merged agent know of itself? | 24 forks, merge, 4 skills | Held ≥ 0.85; no more evidence claimed than there is | 576 and 577 of 800 (0.72); 0 over-claims | **Fail** |
+| WP7 round 2 | And if it is first tested on 10 cases? | 24 new forks, the same 4 skills, 3 rivals | Held ≥ 0.85; no case under two names in an answer; width ≤ 2/3 of that of the 10 cases alone | 574 and 586 of 800 (0.72, 0.73); 0 of 11,200; width 0.32 and 0.34. The 10 cases alone: 736 and 735 of 800, about three times as wide | **Fail** (coverage, in no-outdated only) |
 | WP8 | What is the agent's word worth? | Needs a language model and a budget | n/a | n/a | **Not run** |
 | WP9 | Does it pay? | Comes after WP3, WP5 and WP8 | n/a | n/a | **Not run** |
 | WP10 | Can switches of the live agent be forecast? | Watcher on copies, 3 past switches, 5 skills | First stage: at least 20 switches or commits forecast in advance; 80% of intervals held; no requirement broken without the Contract rule having asked for a check | 3 past switches of the 20, one of them informative; 14 of 15 forecasts held; Contract rule not evaluated; labelled skills had no cases | **Line not reached**; the mechanics work, nothing about real users |
@@ -83,7 +90,8 @@ against simple rivals, and decisions. On synthetic conversations, re-testing onl
 evidence was counted by conversation, a choice made after a first round failed. A decision policy met its three
 lines over 12 seasons, and forecasts of the return to an earlier state were calibrated. Persistence laws beat all
 rivals but missed the coverage line (0.849 against 0.85). Skipping replays by contract, identifying the running
-configuration, and self-knowledge after a merge failed. No result exists for real memory: the cases first used were
+configuration, and self-knowledge after a merge failed. Testing the merged agent on ten cases first left the failure in place, and scoring
+declarations by kind saved no further replay on the recorded histories. No result exists for real memory: the cases first used were
 machine prompts. We list all choices made after seeing results and what a valid real-memory test would need.
 
 ## 1. The idea
@@ -134,7 +142,9 @@ conversations differ and reduces the count accordingly (programme [2], A.8). Thi
 
 ## 2. The library and the harness
 
-**Library.** `selfpln/library/lib_selfpln.metta` 1.1, by Ben Goertzel, runs on PeTTa with the PLN library. No experiment changed it.
+**Library.** `selfpln/library/lib_selfpln.metta` 1.1, by Ben Goertzel, runs on PeTTa with the PLN library. All results here are from
+version 1.1, except section 5.3. Main now has version 1.2, which adds the option tested there. It is off by default, and with it off the 112 tests of 1.1 pass and
+WP4's stored results come out the same.
 
 **Harness.** `selfpln/harness` runs WMTM as a function: a conversation goes in, and the block of notes shown comes out on
 each turn. An agent can be copied at any turn, and a copy can run with other settings. The harness and the first
@@ -227,7 +237,7 @@ everything" held 13 times. The finding itself is of use: a rollback does *not* r
 afterwards it shows the same notes as its old self on 37% of turns, and sixty turns later on 57%. Its skills, though, agree on
 about 86 to 97% of cases (averages over blocks of turns after the rollback, from 0.860 to 0.970, over the four skills). The intervals were weakest for one change (bounded stimulus: 15 of 25).
 
-### 3.4 After a merge (WP7; Experiment 6)
+### 3.4 After a merge, round 1 (WP7; Experiment 6)
 
 **Question.** Two copies of an agent live separate lives and are merged. What does the merged agent know of its skills before
 it has been tested?
@@ -249,7 +259,8 @@ evidence of both copies as if independent; keep one copy's record only.
 
 ![Coverage after a merge](figures/fig5_merge.png)
 
-*Figure 2. The whole shortfall is in one skill.*
+*Figure 2. Left: round 1. Right: round 2 (section 3.5), the library with ten tested cases and the ten cases alone. In both rounds the library's whole shortfall is in one skill.
+The ten cases alone hold there, with intervals about three times as wide.*
 
 **Verdict: fail.** The merged agent has the notes of both copies and avoids outdated notes on 66% of turns, where the copies manage 58
 and 56%. No rule that only carries old records across a link can foresee a gain that neither copy had. Three things
@@ -258,8 +269,46 @@ belong beside this:
 - The rule for shared evidence did its job: the common past was counted once in every library answer, and twice in every answer of the
   first rival.
 - The second half of the pass line was met (0 of 3,200 claims too large) but **cannot detect what it is for**. The rival that
-  counts the past twice meets it too.
+  counts the past twice meets it too. Round 2 replaced this check.
 - With an empty store that rival held exactly as often as the library, with narrower intervals. By the pre-registered rule this counts against the library.
+
+### 3.5 After a merge, round 2: first tested on a few cases (WP7; Experiment 6)
+
+**Question.** Do the intervals hold if the merged agent is first tested on a few cases, and is the shared past counted once?
+
+**What is new.** After round 1, Goertzel decided two changes: the merged agent is first tested on a few cases, and the check on double counting
+now asks that *no case stands under two names in one answer*. The rest was fixed before the first run: ten cases for each skill (0, 5, 20 and 50 beside it),
+drawn at random and never used as outcomes; 24 new forks; the ten cases enter as a plain new record, which Rule 4 pools with the carried
+one. The rivals get the same ten cases, and there is a third: the ten cases alone, without any past.
+
+**Pass line**, for both stores: intervals hold 85% of the time; no case under two names; width at most two thirds of that of the ten cases
+alone, so that wide intervals cannot win.
+
+| Held, of 200 each, with 10 cases | in-view | no-outdated | on-subject | some-needed | All 800 | Mean width |
+|---|---|---|---|---|---|---|
+| Library, a's store kept | 191 | 5 | 192 | 186 | **574 (0.718)** | 0.139 |
+| Library, empty store | 173 | 24 | 200 | 189 | **586 (0.733)** | 0.147 |
+| As if independent, a's store | 184 | 0 | 171 | 189 | 544 | 0.130 |
+| As if independent, empty store | 172 | 10 | 199 | 191 | 572 | 0.139 |
+| One copy's record, a's store | 195 | 14 | 186 | 189 | 584 | 0.175 |
+| One copy's record, empty store | 189 | 46 | 200 | 191 | 626 | 0.194 |
+| Ten cases alone, a's store | 175 | 185 | 187 | 189 | 736 (0.920) | 0.429 |
+| Ten cases alone, empty store | 175 | 184 | 190 | 186 | 735 (0.919) | 0.432 |
+
+**Verdict: fail. The test did not repair the merge.** Without it the library held 577 and 584 of 800 on these forks; ten cases changed that by -3 and
++2. When the forks are resampled, the library reaches 0.85 in 0 and 1 of 200 resamples,
+and the ten cases alone in 199 and 199.
+
+- **The shortfall is in no-outdated only.** The other three skills meet the line, though with 24 forks not with certainty.
+- **The past does harm in that skill.** The merged agents avoided outdated notes in 0.67 and 0.64 of the cases (kept, empty). The carried record says 0.46. The ten cases see
+  the change, but pooling goes by weight and the past weighs far more, so the answer moves only to 0.48. Even fifty cases bring it to 0.53 and 0.52,
+  and the library to 587 and 625 of 800.
+- **The ten cases alone cover better, at a price.** They meet the coverage line, but their intervals are about three times as wide, which says little about the agent.
+- **In the other three skills the past is worth having.** There the library held 569 and 562 of 600 and the ten cases alone 551 and 551, with
+  intervals about a third as wide for the library.
+- **The shared past is counted once.** The new check found no case under two names in 11,200 library answers, and found one in all
+  11,200 of the rival that enters the past twice. So this check, unlike round 1's, detects what it is for.
+- Rule 5 (Retest) in place of the plain record, a side question, held less often still: 497 and 512 of 800.
 
 ## 4. Are the forecasts better than simple rivals?
 
@@ -315,7 +364,7 @@ turn before, their age, how many share words with the user) is learned on 12 con
 ![Credence against frequency](figures/fig4_which_version.png)
 
 *Figure 4. Credence against how often it was right. Calibrated credences lie on the dotted line. Points with fewer than ten credences are
-left out, which includes all of the discounted rule's credences in the shaded band.*
+left out, and the line is broken there. That includes all of the discounted rule's credences in the shaded band.*
 
 **Verdict: fail.** The agent is overconfident. The first suspicion was that correlated turns and features were counted as
 independent. Round 2 tested this on 24 new conversations. The discount did not calibrate the credences; it moved nearly all of them out of
@@ -370,6 +419,46 @@ spare, at least a third of the replays are saved. P3: after twenty declarations,
 declarations saved 2 of the 37 and let one bad version through.
 
 **Verdict: fail.** The library is safe here mostly because it almost always asks for the replay. P1 therefore says little about its judgement.
+
+### 5.3 Would a record for each kind of declaration save more? (follow-up to WP4)
+
+**Question.** In WP4 all declarations share one record, though "no change" was right 20 of 21 times and "improves" 4 of 12. Does the library ask for
+fewer unneeded replays, without letting bad versions through, if each kind has its own record?
+
+**Method.** An option in the library, off by default, gives each kind its own rate, counted by history. A kind with a short record borrows from the others, as far as
+kinds are alike. The rule and a forecast were committed before the code. WP4 was then run again with the option on and off, and both ways were tried on made-up histories
+in which the true reliability of each kind is known.
+
+**Result on the recorded histories: no difference.** This is a description and not a test, because these histories suggested the idea.
+
+| 130 steps, 41 histories | Option off | Option on |
+|---|---|---|
+| Replays rightly saved, of 37 steps with margin (28 not needed) | 1 | 1 |
+| Bad versions let through | 0 | 0 |
+
+Of 1,390 forecasts 17 changed, and no decision did. What blocks the savings is mostly the margin: only 11 of the 130 steps have a usable margin on every group of cases, and 20 of
+the 21 "no change" steps have a group with none. No rate for declarations can change that.
+
+**No independent histories.** No new history with results case by case has been committed since WP4. The rule fixed beforehand asks for at least 29 suitable steps from at least 6 new
+histories.
+
+**Result on made-up histories: a trade-off.** Margin 0.2, one declaration for each history. *Slip*: percent of steps where the replay was skipped and the version was below its line.
+*Saved*: percent of the unneeded replays that were skipped.
+
+| Setting | On: slip / saved | Off: slip / saved | Slips, on less off |
+|---|---|---|---|
+| Kinds differ; "no change", right 95% of the time | 2.1 / 54.2 | 0.5 / 14.2 | +1.6 |
+| Kinds differ; "touches some", 75% | 3.9 / 22.0 | 0.7 / 3.2 | +3.2 |
+| Kinds differ; "improves", 35% | 10.1 / 18.7 | 15.6 / 30.5 | -5.5 |
+| All kinds alike, 70% | 3.1 / 13.5 | 2.5 / 10.4 | +0.7 |
+| Short record, kind worse than the others | 23.7 / 46.1 | 38.8 / 76.9 | -15.1 |
+| A reliable kind turns bad, first ten declarations after | 33.5 / 84.1 | 5.5 / 12.9 | +28.0 |
+
+The option saves many more replays for a kind that is reliable, and is more careful with one known to be poor. It pays with more slips, most of all when a reliable kind turns bad.
+It does not protect against a kind with no record at all: when the other kinds are reliable and the new one is not, about 4 steps in 10 slip, on or off.
+
+**Recommendation: leave it off.** Two conditions for switching it on were set beforehand: enough new histories with more savings and no more slips, and no added slips on the made-up
+histories where kinds are alike, records are short, or a kind turns bad. Neither is met.
 
 ## 6. What happened with real memory
 
@@ -449,7 +538,9 @@ The lines come from the programme [2], written after Goertzel's pilot. Each task
 | WP5 | `3433091` | 19th, 09:00 |
 | WP6 round 1 | `867b9a5` (rebased copy of `1f74f41`) | 18th, 14:52 |
 | WP6 round 2 | `4aeeeeb` (rebased copy of `4fdf66a`) | 18th, 16:56, **after round 1's results** |
-| WP7 | `6375356` | 18th, 13:58 |
+| WP7 round 1 | `6375356` | 18th, 13:58 |
+| WP7 round 2 | `8b715b1` | 29th, 03:54, **after round 1's results** |
+| Declarations by kind | `669d038` (rule and forecast) | 29th, 03:49, **after WP4's results** |
 | WP10 | none as a separate file; each forecast is hashed before it is settled | n/a |
 | Judge | `6c7601e`, the bar in `JUDGE_DESIGN.md`, before any call | 19th, 05:53 |
 
@@ -471,6 +562,10 @@ The lines come from the programme [2], written after Goertzel's pilot. Each task
 | 12 | WP10 | Rerun after review, with journals cut at the switch and rule-A labels only | 14 of 15 is from the rerun |
 | 13 | Judge | Repeats came from accidental duplicate runs, not the five planned | 27 cases repeated instead of 5 |
 | 14 | WP3 | **Which rivals count**: the pre-registration said "Ben's four" rivals but named three. Which ones the flag "beats every rival" covers was settled after the results were seen. Both readings are stored: true for the rivals tabled in 4.1, false if the plain-rate law, registered as "printed beside", is included | Verdict unchanged: WP3 fails on the intervals under either reading |
+| 15 | WP7 | **Second round**, on new forks, after the first failed: the merged agent is first tested on ten cases | Still fails, 0.72 and 0.73 |
+| 16 | WP7 | **The check on double counting was restated** for round 2: no case under two names in one answer, instead of no more evidence claimed than there is | The library meets both. Only the new check catches the rival that counts twice |
+| 17 | WP7 | Also new in round 2: a third rival (the ten cases alone) and a pass line on width. The cases behind the links and the test are kept apart, and all copies of a resampled fork stay on one side | The new rival shows that the past does harm in no-outdated |
+| 18 | WP4 | **Declarations scored by kind**, an option suggested by WP4's results and rerun on the same histories | No decision changed. Descriptive only; WP4 still fails |
 
 Anyone who distrusts change 1 should read WP2 as failed for the three new skills. The case for it is that cases from one conversation are not
 independent, which the programme said beforehand. The case against it is the order of events.
@@ -484,9 +579,10 @@ independent, which the programme said beforehand. The case against it is the ord
    steady the average but add no conversations.
 4. **Pass lines drawn with the pilot in view.** The programme says so itself. In-view was the pilot's skill.
 5. **Post-hoc choices.** See section 7. The counting unit is the main one.
-6. **Reused conversations.** WP2 round 2 and most of WP5.
+6. **Reused data.** WP2 round 2 and most of WP5 reuse conversations. Declarations by kind were rerun on the histories that suggested them.
 7. **One agent, one component, one library version.** Nothing is known about other memories, or changes to code rather than settings.
-8. **Coverage is not usefulness.** A wide interval holds easily. Width was part of the pass line only in WP2.
+8. **Coverage is not usefulness.** A wide interval holds easily. Width was part of the pass line only in WP2 and in round 2 of WP7. There the ten cases alone show the difference: they
+   hold, and say little.
 9. **Safety by refusal.** In WP4 no bad version passed mainly because almost none was let through.
 10. **Many comparisons.** There are dozens of skills, changes and bins. The verdicts rest on the pre-registered lines; single cells in the tables should
     not be read as findings.
@@ -495,7 +591,8 @@ independent, which the programme said beforehand. The case against it is the ord
 
 ## 9. Three weaknesses of the library, and open questions for Ben Goertzel
 
-The library was never changed. The first two changes below were proposed by the tasks; none has been tried.
+Questions 1, 3 and 4 were put in the first version of this report. Goertzel answered them on 29 December, in Question 1 for the first half only, and the answers have been tried.
+Question 2 has no recorded answer. Question 5 is new. No experiment changed what the library does by default.
 
 ### 9.1 The contract rule is too cautious, and can be too bold (WP4)
 
@@ -505,10 +602,11 @@ its lower end, so two lucky declarations out of two count as certainty.
 
 *Proposed.* (a) Keep a record for each kind of declaration. (b) Use the lower end of the link's interval.
 
-*Caution.* (a) would save more tests and (b) would save fewer. The net effect is unknown. The kinds were compared after the results were
-seen, so a test needs new histories.
+*What was tried.* (a) is now an option in the library (section 5.3). On the recorded histories it saves nothing more, because the margin is what is missing. On made-up histories it saves more and
+slips more. It stays off until there are new histories to test it on. (b) was not approved and has not been tried. It bears on the slips in section 5.3, which come largely from
+counting a short record as much as a long one.
 
-> **Question 1.** Should declarations be scored by kind, and should the Contract rule use the lower end of a link?
+> **Question 1.** Should declarations be scored by kind? **Answered: yes, try it. Result: leave it off.** Should the Contract rule use the lower end of a link? *Not approved; not tried.*
 
 ### 9.2 Credence in one's own version is overconfident (WP6 part 2)
 
@@ -517,18 +615,30 @@ seen, so a test needs new histories.
 *Proposed.* Let the profile carry how much it varies between conversations, measured on held-out conversations, as the confidence that Rule 10 uses. This rests
 on the untested reading in section 4.2. 
 
-> **Question 2.** Should there be a third round with such a profile?
+> **Question 2.** Should there be a third round with such a profile? *No answer recorded.*
 
-### 9.3 Old records cannot foresee what a merge adds (WP7)
+### 9.3 Old records cannot foresee what a merge adds, and outvote a test that sees it (WP7)
 
-*What was seen.* The merged agent beats both copies on no-outdated, and the library's interval stays near the copies' old rates: 0 and 3 of 200 held.
+*What was seen.* The merged agent beats both copies on no-outdated, and the library's interval stays near the copies' old rates: 0 and 3 of 200 held in round 1. In round 2 ten
+tested cases showed the change, but were outweighed when pooled with the past: 5 and 24 of 200. Rule 4 assumes that what it pools is about the same rate, and here it is not.
 
-*Proposed.* No library rule is at hand that would repair this. The task put forward changes to the experiment instead:
+*Answered.* After round 1 the task had put forward two changes to the experiment. Both were accepted and are in round 2 (section 3.5):
 
 > **Question 3.** Should the second half of the pass line become "no case stands behind two identifiers in an answer"? The present wording cannot detect double counting.
+> **Answered: yes. Result: the new check works, and the library passes it.**
 
 > **Question 4.** Should the merged agent be given a few judged cases, so that Retest applies, or should skills that the merge itself changes be left out? The second makes
 > the line easier to pass by leaving out the hard part, and a report would have to say so.
+> **Answered: give it a few judged cases. Result: this does not repair the failure.**
+
+*Open.* The past helps in three skills and does harm in the one that the merge changes. Two ways to deal with that, neither tried:
+
+- *Compare before pooling.* If the test and the carried record disagree, widen or drop the carried record. The weak point: ten cases seldom show a change from 0.46 to 0.65 clearly, so
+  this needs more cases, or a rule that discounts the past by default.
+- *Drop the past* for the skills that a merge can change, and rely on the test alone. This costs intervals about three times as wide. Which skills these are must be settled beforehand and not from
+  these outcomes.
+
+> **Question 5 (open).** For skills that a merge changes, should the library compare the test with the past before pooling, or drop the past? Either needs a new round on new forks.
 
 ## 10. What a test on real memory would need
 
@@ -563,11 +673,18 @@ Reviewed results are named by task.
 | 3.3 | agreement after a rollback; 15 of 25 | `R/wp6/REPORT.md`, section 5 | no: read from the report |
 | 3.4 | all counts of 200 and their sums | `R/wp7/*_byconv_ledger.jsonl` | yes, `WP7.*` |
 | 3.4 | 66, 58, 56%; 0 of 3,200; double use | `R/wp7/REPORT.md`, section 5 | no: read from the report |
+| 3.5 | held and widths in the table, totals for 0 to 50 cases, the other three skills, credences and outcomes in no-outdated, Rule 5, double counting | `R/wp7r2/*_ledger.jsonl.gz` | yes, `WP7r2.*` |
+| 3.5 | 0, 1, 199 and 199 of 200 resamples | `R/wp7r2/resample.json` | yes, `WP7r2.*.resamples`, **from the committed resampling** |
 | 4.1 | gains with intervals, laws held | `R/wp3/e2_synthetic.json` | yes, `WP3.*`, **from the committed summary**: the laws themselves need PeTTa |
 | 4.1 | still sure, look-ups, change comparisons | `R/wp3/e2_synthetic.json`, `R/wp3/TABLE.md` | no: read from the files |
 | 4.2 | every row of the table | `R/wp6/part2_ledger.jsonl.gz`, `R/wp6/round2/part2_round2_ledger.jsonl.gz` | yes, `WP6.2.*` |
 | 5.2 | steps, slips, saved, not needed, interval of declarations | `R/wp4/e3_ledger_strict.jsonl` | yes, `WP4.*`; the list of histories with margin and the belief 32 of 45 are taken from `R/wp4/REPORT.md` |
 | 5.2, 9.1 | 32 of 45, by kind, the declaration rival | `R/wp4/REPORT.md`, `R/wp4/e3_replays_strict.txt` | no: read from the report |
+| 5.3 | steps, saved, slips, forecasts and decisions changed | `R/wp4_kinds/e3_ledger_by-kind_strict.jsonl`, `R/wp4/e3_ledger_strict.jsonl` | yes, `K.*` |
+| 5.3 | 11 of 130 and 20 of 21 steps by margin | `R/wp4_kinds/e3_by-kind_strict.txt` | yes, `K.*`, **from the committed table** |
+| 5.3 | made-up histories | `harness/experiments/wp4_kinds/synthetic.py`, `R/wp4_kinds/synthetic.txt` | yes, `K.*`: run again, the same output |
+| 5.3 | no new histories; 29 steps from 6 histories | `R/wp4_kinds/REPORT.md`, section 4, and `RULE.md`, section 3 | no: a search and a rule, read from the report |
+| 2, 5.3 | results the same with the option off, 112 tests | `R/wp4_kinds/REPORT.md`, section 1 | no: needs PeTTa |
 | 6.1 | turns by kind, cases left | `R/people/frozen_1440_classes.json`, `R/people/counts.json` | yes, `P.*` |
 | 6.1 | withdrawn figures | `R/wp1/REPORT.md`, `R/wp3/e2_real_thin.json` | no: withdrawn |
 | 6.2 | 98 of 1,000, kappa 0.83, 27 repeats | `R/needed/judge40/judge40_all_jobs.jsonl` | yes, `J.*` |
@@ -580,7 +697,7 @@ Reviewed results are named by task.
 
 - **The 54 messages.** The records they were counted in hold private text and stay on the machine they came from. The repository has only counts by day. The audit's reviewer could not recount them either.
 - **The class of each frozen turn.** The classes are committed, but the texts they were decided on are not.
-- **The library's answers.** The ledgers hold them. Producing them again needs SWI-Prolog and PeTTa, which this machine lacks, so this report did not do so.
+- **The library's answers.** The ledgers hold them. Producing them again needs SWI-Prolog and PeTTa, and this report did not do so.
 - **The judge's labels.** The model has no deterministic setting.
 
 ## 12. Related work
@@ -602,7 +719,7 @@ Only sources opened for this report are described. For papers [4] to [7] this wa
 
 **The numbers and figures of this report** (Python 3.10 or later with numpy, scipy and, for the figures, matplotlib; no model, no network):
 
-    python3 selfpln/report/check.py       # about a minute; exit code 1 if a number differs
+    python3 selfpln/report/check.py       # a few minutes; exit code 1 if a number differs
     python3 selfpln/report/figures.py     # writes selfpln/report/figures/*.png
 
 **The experiments.** These need SWI-Prolog, PeTTa at `76ae601f`, and a clean checkout of `wmtm` at the commit each report names. Start with `selfpln/REPRODUCE.md`, which gives versions and commands for the library tests and Goertzel's own
@@ -613,16 +730,30 @@ experiments.
 | WP2 | `R/wp2/REPORT.md`, `R/wp2/round2/REPORT.md` | `harness/experiments/e1_one_change.py`, `e1_resample.py` |
 | WP3 | `R/wp3/REPORT.md` | `harness/experiments/e2_wp3.py`, `wp3_table.py` |
 | WP4 | `R/wp4/REPORT.md` | `harness/experiments/wp4/` |
+| WP4, declarations by kind | `R/wp4_kinds/REPORT.md` | `harness/experiments/wp4/`, `wp4_kinds/` |
 | WP5 | `R/wp5/REPORT.md` | `harness/experiments/wp5/` |
 | WP6 | `R/wp6/REPORT.md`, `R/wp6/round2/REPORT.md` | `harness/experiments/wp6/` |
-| WP7 | `R/wp7/REPORT.md` | `harness/experiments/e6_two_lives.py`, `e6_summary.py` |
+| WP7 round 1 | `R/wp7/REPORT.md` | `harness/experiments/e6_two_lives.py`, `e6_summary.py` |
+| WP7 round 2 | `R/wp7r2/REPORT.md` | `harness/experiments/e6_retest.sh`, `e6_retest.py` |
 | WP10 | `watch/REPORT.md` | `watch/watch.py` |
 
 The frozen real states and message texts are private and are not in the repository. WP1 cannot be repeated without them.
 
+**The library version.** Main has library 1.2. The script of WP7 round 2 checks for version 1.1 and stops on main as it is; run it from commit `e2eed62`, which has 1.1.
+
+**Checksum files that no longer match on main.** Run `sha256sum -c SHA256SUMS` in the folder of each file. Three of them report failures. None of the failing files is a ledger or a table of results.
+
+| File, below `selfpln/` | Fails | Why |
+|---|---|---|
+| `SHA256SUMS` | 9 of 82 | 4 are the PDF and LaTeX files of [1] and [2], which were left out of the repository on purpose. 5 are harness files of the first import (`collect.py`, `e1_one_change.py`, `agent.py`, `ledger.py`, `test_harness.py`) that WP2, WP3, WP6 and WP7 extended |
+| `harness/results/wp2/SHA256SUMS` | 5 of 43 | It lists harness files as they were in round 1 of WP2 (`collect.py`, `e1_one_change.py`, `e1_resample.py`, `agent.py`, `test_harness.py`). Later work extended them. All 43 match at `50a66e1` |
+| `harness/results/people/SHA256SUMS` | 1 of 6 | `REPORT.md` was corrected later (`5d90249`) and the list was not made again. All 6 match at `ff891c8` |
+
+The other lists below `selfpln/` match in full. The paths in `harness/needed/SHA256SUMS` start at `harness/`, so check it from there.
+
 ## Sources and credit
 
-The theory, the library, the harness, the synthetic runs and the programme are Ben Goertzel's. The experiments of WP0 to WP10 were run by the hive's worker agents and checked by its reviewer. This report adds no experiment.
+The theory, the library, the harness, the synthetic runs and the programme are Ben Goertzel's. The experiments of WP0 to WP10 and the option for declarations by kind are the work of the hive's worker agents and checked by its reviewer. This report adds no experiment.
 
 1. B. Goertzel. *Self-Epistemic PLN via Probabilistic Distinction Calculus.* Manuscript, December 2026. Not public.
 2. B. Goertzel. *Self-Epistemic PLN for an Agent with Working Medium-Term Memory.* Research draft, December 2026. Not public.
