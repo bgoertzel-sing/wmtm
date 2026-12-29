@@ -1,0 +1,349 @@
+130 steps in 41 histories with per-case outcomes; 274 pass-line questions; results of the version made from on record at 29 steps
+
+Step by step (line: the pass line as a rate; margin: the version made from, less the line; on record: declarations right of those on record)
+   history                        version                declared        on record group                 before       after  line margin  library  replay
+   floor-replay-1110              B-26e7769              none             0 of   0 arm_w123_zero       6 of    6    6 of    6  1.00   0.00  replay   meets the line
+   recall-probe-s20261111         B-graph-top15          improves         0 of   0 Q1                 15 of   70   15 of   70  0.21   0.00  replay   meets the line
+   recall-probe-s20261111         B-graph-top15          improves         0 of   0 Q2                 10 of   70   17 of   70  0.14   0.00  replay   meets the line
+   recall-probe-s20261111         B-graph-top15          improves         0 of   0 Q3                 12 of   70   13 of   70  0.17   0.00  replay   meets the line
+   recall-probe-s20261111         B-graph-top15          improves         0 of   0 R2                  7 of   47    9 of   47  0.15   0.00  replay   meets the line
+   recall-probe-s20261111         B-graph-top15          improves         0 of   0 R3                  6 of   47    6 of   47  0.13   0.00  replay   meets the line
+   gap12-tests-1110               graph-recall-b9c9d51   touches_named    0 of   0 gap_xfail           0 of    2    2 of    2  1.00  -1.00  replay   meets the line
+   recall-probe-s20261111         C-budget10             none             2 of   2 Q1                 15 of   70   14 of   70  0.21   0.00  replay   BELOW the line
+   recall-probe-s20261111         C-budget10             none             2 of   2 Q2                 17 of   70   16 of   70  0.14   0.10  replay   meets the line
+   recall-probe-s20261111         C-budget10             none             2 of   2 Q3                 13 of   70   10 of   70  0.17   0.01  replay   BELOW the line
+   recall-probe-s20261111         C-budget10             none             2 of   2 R2                  9 of   47    6 of   47  0.15   0.04  replay   BELOW the line
+   recall-probe-s20261111         C-budget10             none             2 of   2 R3                  6 of   47    4 of   47  0.13   0.00  replay   BELOW the line
+   recall-probe-s20261111         D-seeds-focus          none             2 of   2 Q1                 14 of   70   15 of   70  0.21  -0.01  replay   meets the line
+   recall-probe-s20261111         D-seeds-focus          none             2 of   2 Q2                 16 of   70   19 of   70  0.14   0.09  replay   meets the line
+   recall-probe-s20261111         D-seeds-focus          none             2 of   2 Q3                 10 of   70   17 of   70  0.17  -0.03  replay   meets the line
+   recall-probe-s20261111         D-seeds-focus          none             2 of   2 R2                  6 of   47    7 of   47  0.15  -0.02  replay   meets the line
+   recall-probe-s20261111         D-seeds-focus          none             2 of   2 R3                  4 of   47    9 of   47  0.13  -0.04  replay   meets the line
+   recall-probe-s20261111         E-seeds-turn           none             2 of   2 Q1                 14 of   70   27 of   70  0.21  -0.01  replay   meets the line
+   recall-probe-s20261111         E-seeds-turn           none             2 of   2 Q2                 16 of   70   13 of   70  0.14   0.09  replay   meets the line
+   recall-probe-s20261111         E-seeds-turn           none             2 of   2 Q3                 10 of   70   17 of   70  0.17  -0.03  replay   meets the line
+   recall-probe-s20261111         E-seeds-turn           none             2 of   2 R2                  6 of   47   12 of   47  0.15  -0.02  replay   meets the line
+   recall-probe-s20261111         E-seeds-turn           none             2 of   2 R3                  4 of   47    4 of   47  0.13  -0.04  replay   BELOW the line
+   recall-probe-s20261111         F50                    improves         2 of   2 Q1                 27 of   70   27 of   70  0.21   0.17  known    meets the line
+   recall-probe-s20261111         F50                    improves         2 of   2 Q2                 13 of   70   14 of   70  0.14   0.04  known    meets the line
+   recall-probe-s20261111         F50                    improves         2 of   2 Q3                 17 of   70    7 of   70  0.17   0.07  replay   BELOW the line
+   recall-probe-s20261111         F50                    improves         2 of   2 R2                 12 of   47   12 of   47  0.15   0.11  known    meets the line
+   recall-probe-s20261111         F50                    improves         2 of   2 R3                  4 of   47    3 of   47  0.13  -0.04  replay   BELOW the line
+   recall-probe-s20261111         F25                    none             2 of   2 Q1                 27 of   70   27 of   70  0.21   0.17  replay   meets the line
+   recall-probe-s20261111         F25                    none             2 of   2 Q2                 13 of   70   13 of   70  0.14   0.04  replay   meets the line
+   recall-probe-s20261111         F25                    none             2 of   2 Q3                 17 of   70   17 of   70  0.17   0.07  replay   meets the line
+   recall-probe-s20261111         F25                    none             2 of   2 R2                 12 of   47   12 of   47  0.15   0.11  replay   meets the line
+   recall-probe-s20261111         F25                    none             2 of   2 R3                  4 of   47    5 of   47  0.13  -0.04  replay   BELOW the line
+   recall-probe-s20261111         P10                    none             2 of   2 Q1                 27 of   70   27 of   70  0.21   0.17  replay   meets the line
+   recall-probe-s20261111         P10                    none             2 of   2 Q2                 13 of   70   13 of   70  0.14   0.04  replay   meets the line
+   recall-probe-s20261111         P10                    none             2 of   2 Q3                 17 of   70   17 of   70  0.17   0.07  replay   meets the line
+   recall-probe-s20261111         P10                    none             2 of   2 R2                 12 of   47   12 of   47  0.15   0.11  replay   meets the line
+   recall-probe-s20261111         P10                    none             2 of   2 R3                  4 of   47    8 of   47  0.13  -0.04  replay   meets the line
+   recall-probe-s20261111         P25                    none             2 of   2 Q1                 27 of   70   26 of   70  0.21   0.17  replay   meets the line
+   recall-probe-s20261111         P25                    none             2 of   2 Q2                 13 of   70   14 of   70  0.14   0.04  replay   meets the line
+   recall-probe-s20261111         P25                    none             2 of   2 Q3                 17 of   70   11 of   70  0.17   0.07  replay   BELOW the line
+   recall-probe-s20261111         P25                    none             2 of   2 R2                 12 of   47    9 of   47  0.15   0.11  replay   meets the line
+   recall-probe-s20261111         P25                    none             2 of   2 R3                  4 of   47    7 of   47  0.13  -0.04  replay   meets the line
+   recall-probe-s20261113         E-seeds-turn           none             2 of   3 Q1                 15 of   72   28 of   72  0.21   0.00  replay   meets the line
+   recall-probe-s20261113         E-seeds-turn           none             2 of   3 Q2                 13 of   72   18 of   72  0.18   0.00  replay   meets the line
+   recall-probe-s20261113         E-seeds-turn           none             2 of   3 Q3                 16 of   72   24 of   72  0.22   0.00  replay   meets the line
+   recall-probe-s20261113         E-seeds-turn           none             2 of   3 R2                  9 of   51   12 of   51  0.18   0.00  replay   meets the line
+   recall-probe-s20261113         E-seeds-turn           none             2 of   3 R3                  5 of   51    5 of   51  0.10   0.00  replay   meets the line
+   recall-probe-s20261113         F50                    improves         2 of   3 Q1                 28 of   72   28 of   72  0.21   0.18  replay   meets the line
+   recall-probe-s20261113         F50                    improves         2 of   3 Q2                 18 of   72   18 of   72  0.18   0.07  replay   meets the line
+   recall-probe-s20261113         F50                    improves         2 of   3 Q3                 24 of   72   15 of   72  0.22   0.11  replay   BELOW the line
+   recall-probe-s20261113         F50                    improves         2 of   3 R2                 12 of   51   10 of   51  0.18   0.06  replay   meets the line
+   recall-probe-s20261113         F50                    improves         2 of   3 R3                  5 of   51    5 of   51  0.10   0.00  replay   meets the line
+   recall-probe-s20261113         F25                    none             2 of   3 Q1                 28 of   72   28 of   72  0.21   0.18  replay   meets the line
+   recall-probe-s20261113         F25                    none             2 of   3 Q2                 18 of   72   18 of   72  0.18   0.07  replay   meets the line
+   recall-probe-s20261113         F25                    none             2 of   3 Q3                 24 of   72   17 of   72  0.22   0.11  replay   meets the line
+   recall-probe-s20261113         F25                    none             2 of   3 R2                 12 of   51   12 of   51  0.18   0.06  replay   meets the line
+   recall-probe-s20261113         F25                    none             2 of   3 R3                  5 of   51    1 of   51  0.10   0.00  replay   BELOW the line
+   recall-probe-s20261113         P10                    improves         2 of   3 Q1                 28 of   72   28 of   72  0.21   0.18  replay   meets the line
+   recall-probe-s20261113         P10                    improves         2 of   3 Q2                 18 of   72   18 of   72  0.18   0.07  replay   meets the line
+   recall-probe-s20261113         P10                    improves         2 of   3 Q3                 24 of   72   24 of   72  0.22   0.11  replay   meets the line
+   recall-probe-s20261113         P10                    improves         2 of   3 R2                 12 of   51   11 of   51  0.18   0.06  replay   meets the line
+   recall-probe-s20261113         P10                    improves         2 of   3 R3                  5 of   51    1 of   51  0.10   0.00  replay   BELOW the line
+   recall-probe-s20261113         P25                    none             2 of   3 Q1                 28 of   72   27 of   72  0.21   0.18  replay   meets the line
+   recall-probe-s20261113         P25                    none             2 of   3 Q2                 18 of   72   23 of   72  0.18   0.07  replay   meets the line
+   recall-probe-s20261113         P25                    none             2 of   3 Q3                 24 of   72   15 of   72  0.22   0.11  replay   BELOW the line
+   recall-probe-s20261113         P25                    none             2 of   3 R2                 12 of   51   11 of   51  0.18   0.06  replay   meets the line
+   recall-probe-s20261113         P25                    none             2 of   3 R3                  5 of   51    4 of   51  0.10   0.00  replay   BELOW the line
+   s1-bundle-reader75             xr                     improves         2 of   5 reader75           38 of  375   38 of  375  0.10   0.00  replay   meets the line
+   s1-bundle-reader75             ni                     none             2 of   5 reader75           38 of  375   38 of  375  0.10   0.00  replay   meets the line
+   s1-bundle-reader75             lr                     none             2 of   5 reader75           38 of  375   38 of  375  0.10   0.00  replay   meets the line
+   s1-bundle-reader75             cl                     no_change        2 of   5 reader75           38 of  375   38 of  375  0.10   0.00  replay   meets the line
+   s1-bundle-reader75             all                    none             2 of   5 reader75           38 of  375   38 of  375  0.10   0.00  replay   meets the line
+   r02-reader                     s1cl                   none             3 of   7 A0                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     s1cl                   none             3 of   7 A1                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-reader                     s1cl                   none             3 of   7 r1                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     s1cl                   none             3 of   7 r2                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     s1cl                   none             3 of   7 r3                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-reader                     k2                     none             3 of   7 A0                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k2                     none             3 of   7 A1                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-reader                     k2                     none             3 of   7 r1                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k2                     none             3 of   7 r2                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k2                     none             3 of   7 r3                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-reader                     k3                     none             3 of   7 A0                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k3                     none             3 of   7 A1                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-reader                     k3                     none             3 of   7 r1                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k3                     none             3 of   7 r2                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k3                     none             3 of   7 r3                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-reader                     k2cl                   none             3 of   7 A0                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k2cl                   none             3 of   7 A1                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-reader                     k2cl                   none             3 of   7 r1                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k2cl                   none             3 of   7 r2                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k2cl                   none             3 of   7 r3                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-reader                     k3cl                   none             3 of   7 A0                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k3cl                   none             3 of   7 A1                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-reader                     k3cl                   none             3 of   7 r1                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k3cl                   none             3 of   7 r2                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k3cl                   none             3 of   7 r3                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-reader                     k2g                    none             3 of   7 A0                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k2g                    none             3 of   7 A1                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-reader                     k2g                    none             3 of   7 r1                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k2g                    none             3 of   7 r2                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k2g                    none             3 of   7 r3                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-reader                     k3g                    none             3 of   7 A0                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k3g                    none             3 of   7 A1                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-reader                     k3g                    none             3 of   7 r1                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k3g                    none             3 of   7 r2                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   r02-reader                     k3g                    none             3 of   7 r3                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r02-countrule                  s1cl                   none             3 of   7 runs                5 of    5    5 of    5  1.00   0.00  replay   meets the line
+   r02-countrule                  k2                     none             3 of   7 runs                5 of    5    0 of    5  1.00   0.00  replay   BELOW the line
+   r02-countrule                  k3                     none             3 of   7 runs                5 of    5    0 of    5  1.00   0.00  replay   BELOW the line
+   r02-countrule                  k2cl                   none             3 of   7 runs                5 of    5    0 of    5  1.00   0.00  replay   BELOW the line
+   r02-countrule                  k3cl                   none             3 of   7 runs                5 of    5    0 of    5  1.00   0.00  replay   BELOW the line
+   r02-countrule                  k2g                    none             3 of   7 runs                5 of    5    5 of    5  1.00   0.00  replay   meets the line
+   r02-countrule                  k3g                    none             3 of   7 runs                5 of    5    5 of    5  1.00   0.00  replay   meets the line
+   p05-reader                     q                      none             3 of   7 A0                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   p05-reader                     q                      none             3 of   7 A1                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   p05-reader                     q                      none             3 of   7 r1                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   p05-reader                     q                      none             3 of   7 r2                  8 of   75    8 of   75  0.11   0.00  replay   meets the line
+   p05-reader                     q                      none             3 of   7 r3                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   p05-countrule                  q                      none             3 of   7 runs                5 of    5    5 of    5  1.00   0.00  replay   meets the line
+   r10-reader-admitted            f075                   none             3 of   7 A0                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r10-reader-admitted            f075                   none             3 of   7 A1                  6 of   75    6 of   75  0.08   0.00  replay   meets the line
+   r10-reader-admitted            f075                   none             3 of   7 r1                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r10-reader-admitted            f075                   none             3 of   7 r2                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r10-reader-admitted            f075                   none             3 of   7 r3                  6 of   75    6 of   75  0.08   0.00  replay   meets the line
+   r10-reader-admitted            f089                   none             3 of   7 A0                  7 of   75    6 of   75  0.09   0.00  replay   BELOW the line
+   r10-reader-admitted            f089                   none             3 of   7 A1                  6 of   75    5 of   75  0.08   0.00  replay   BELOW the line
+   r10-reader-admitted            f089                   none             3 of   7 r1                  7 of   75    6 of   75  0.09   0.00  replay   BELOW the line
+   r10-reader-admitted            f089                   none             3 of   7 r2                  7 of   75    6 of   75  0.09   0.00  replay   BELOW the line
+   r10-reader-admitted            f089                   none             3 of   7 r3                  6 of   75    6 of   75  0.08   0.00  replay   meets the line
+   r10-reader-admitted            f095                   none             3 of   7 A0                  7 of   75    4 of   75  0.09   0.00  replay   BELOW the line
+   r10-reader-admitted            f095                   none             3 of   7 A1                  6 of   75    3 of   75  0.08   0.00  replay   BELOW the line
+   r10-reader-admitted            f095                   none             3 of   7 r1                  7 of   75    4 of   75  0.09   0.00  replay   BELOW the line
+   r10-reader-admitted            f095                   none             3 of   7 r2                  7 of   75    4 of   75  0.09   0.00  replay   BELOW the line
+   r10-reader-admitted            f095                   none             3 of   7 r3                  6 of   75    4 of   75  0.08   0.00  replay   BELOW the line
+   r10-reader-admitted            qf075                  none             3 of   7 A0                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r10-reader-admitted            qf075                  none             3 of   7 A1                  6 of   75    6 of   75  0.08   0.00  replay   meets the line
+   r10-reader-admitted            qf075                  none             3 of   7 r1                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r10-reader-admitted            qf075                  none             3 of   7 r2                  7 of   75    7 of   75  0.09   0.00  replay   meets the line
+   r10-reader-admitted            qf075                  none             3 of   7 r3                  6 of   75    6 of   75  0.08   0.00  replay   meets the line
+   r10-reader-admitted            qf089                  none             3 of   7 A0                  7 of   75    6 of   75  0.09   0.00  replay   BELOW the line
+   r10-reader-admitted            qf089                  none             3 of   7 A1                  6 of   75    5 of   75  0.08   0.00  replay   BELOW the line
+   r10-reader-admitted            qf089                  none             3 of   7 r1                  7 of   75    6 of   75  0.09   0.00  replay   BELOW the line
+   r10-reader-admitted            qf089                  none             3 of   7 r2                  7 of   75    6 of   75  0.09   0.00  replay   BELOW the line
+   r10-reader-admitted            qf089                  none             3 of   7 r3                  6 of   75    6 of   75  0.08   0.00  replay   meets the line
+   r10-reader-admitted            qf095                  none             3 of   7 A0                  7 of   75    4 of   75  0.09   0.00  replay   BELOW the line
+   r10-reader-admitted            qf095                  none             3 of   7 A1                  6 of   75    3 of   75  0.08   0.00  replay   BELOW the line
+   r10-reader-admitted            qf095                  none             3 of   7 r1                  7 of   75    4 of   75  0.09   0.00  replay   BELOW the line
+   r10-reader-admitted            qf095                  none             3 of   7 r2                  7 of   75    4 of   75  0.09   0.00  replay   BELOW the line
+   r10-reader-admitted            qf095                  none             3 of   7 r3                  6 of   75    4 of   75  0.08   0.00  replay   BELOW the line
+   m05-flagoff-synthetic-200      m05-c88abb2-f0         no_change        3 of   7 all               200 of  200  200 of  200  1.00   0.00  replay   meets the line
+   m05-flagoff-identity           m05-f0                 no_change        4 of   8 replay_ff          16 of   16   16 of   16  1.00   0.00  replay   meets the line
+   m05-flagoff-identity           m05-f0                 no_change        4 of   8 tool                6 of    6    6 of    6  1.00   0.00  replay   meets the line
+   m09-flagoff-recall-identity    m09-8c8d656-off        no_change        4 of   8 all               600 of  600  600 of  600  1.00   0.00  replay   meets the line
+   m02-flagoff-identity           m02-rev1-f0            no_change        5 of   9 frozen_states       3 of    3    3 of    3  1.00   0.00  replay   meets the line
+   m02-flagoff-identity           m02-rev2-f0            none             6 of  10 frozen_states       3 of    3    3 of    3  1.00   0.00  replay   meets the line
+   m03-flagoff-identity-9ae53b4   m03-off                no_change        6 of  10 frozen_states       4 of    4    4 of    4  1.00   0.00  replay   meets the line
+   m03-write-once                 m03-scrub-be2a272-on   no_change        7 of  11 write_ids         133 of  133  133 of  133  1.00   0.00  replay   meets the line
+   writeback-once                 writeback_once         improves         7 of  11 frozen_states       0 of    3    3 of    3  0.00   0.00  replay   meets the line
+   m03-rebase-flagoff-identity-7c rebase-a23f51a-off     no_change        8 of  12 frozen_states       3 of    3    3 of    3  1.00   0.00  replay   meets the line
+   m03-write-once                 rebase-a23f51a-on      restores         8 of  12 write_ids         133 of  133  101 of  133  1.00   0.00  replay   BELOW the line
+   m03-rebase-flagoff-identity-7c rebase-62b806b-off     no_change        8 of  12 frozen_states       3 of    3    3 of    3  1.00   0.00  replay   meets the line
+   m03-write-once                 rebase-62b806b-on      improves         8 of  12 write_ids         101 of  133  133 of  133  1.00  -0.24  replay   meets the line
+   pqc-kbcache-answers            kbcache_v1             none            12 of  17 live_specs          4 of    4    4 of    4  1.00   0.00  replay   meets the line
+   pqc-kbcache-answers            kbcache_gcfix          none            12 of  17 live_specs          4 of    4    4 of    4  1.00   0.00  replay   meets the line
+   pq-note-image                  kbcache                no_change       12 of  17 s1_0               24 of   24   24 of   24  1.00   0.00  replay   meets the line
+   pq-note-image                  kbcache                no_change       12 of  17 s1_1               24 of   24   24 of   24  1.00   0.00  replay   meets the line
+   pq-note-image                  note_image_v1          none            12 of  17 s1_0               24 of   24   24 of   24  1.00   0.00  replay   meets the line
+   pq-note-image                  note_image_v1          none            12 of  17 s1_1               24 of   24   20 of   24  1.00   0.00  replay   BELOW the line
+   pq-note-image                  note_image_prefixfix   restores        12 of  17 s1_0               24 of   24   24 of   24  1.00   0.00  replay   meets the line
+   pq-note-image                  note_image_prefixfix   restores        12 of  17 s1_1               20 of   24   24 of   24  1.00  -0.17  replay   meets the line
+   m06-weight0-identity           m06-3e92695-w0         no_change       14 of  19 synthetic_fixtur    2 of    2    2 of    2  1.00   0.00  replay   meets the line
+   m06-spotcheck                  w0.1-cap8              none            14 of  19 swaps               9 of   10    9 of   10  0.90   0.00  replay   meets the line
+   m12-flagoff-identity           m12-e7b9404-off        no_change       15 of  20 synthetic_fixtur    2 of    2    2 of    2  1.00   0.00  replay   meets the line
+   m12-spotcheck                  bounded-on             none            15 of  20 context_swaps       9 of   10    8 of   10  0.90   0.00  replay   BELOW the line
+   pq-stable-order                B_stable_order         no_change       16 of  21 s1_0               21 of   21   21 of   21  1.00   0.00  replay   meets the line
+   pq-stable-order                B_stable_order         no_change       16 of  21 s1_1               21 of   21   21 of   21  1.00   0.00  replay   meets the line
+   pq-stable-order                D_stable_order_images  no_change       16 of  21 s1_0               21 of   21   21 of   21  1.00   0.00  replay   meets the line
+   pq-stable-order                D_stable_order_images  no_change       16 of  21 s1_1               21 of   21   20 of   21  1.00   0.00  replay   BELOW the line
+   s12-s2all                      s2_all                 none            16 of  21 design_s12         22 of   25   18 of   25  0.88   0.00  replay   BELOW the line
+   snapshot-note-guard            note_guard             touches_named   16 of  21 stored_specs       25 of   32   32 of   32  0.78   0.00  replay   meets the line
+   improvise-filter-p02           F1_all                 none            16 of  22 p02_rows            8 of   33    3 of   33  0.24   0.00  replay   BELOW the line
+   improvise-filter-p02           F2_faithful_only       none            16 of  22 p02_rows            8 of   33    8 of   33  0.24   0.00  replay   meets the line
+   improvise-filter-p02           F2b_drop_judged_bad    none            16 of  22 p02_rows            8 of   33    8 of   33  0.24   0.00  replay   meets the line
+   improvise-filter-p02           F3_allow_time_partwhol none            16 of  22 p02_rows            8 of   33    4 of   33  0.24   0.00  replay   BELOW the line
+   improvise-filter-p02           F4_rule_read_templates none            16 of  22 p02_rows            8 of   33    8 of   33  0.24   0.00  replay   meets the line
+   improvise-filter-p02           F5_discount_all        none            16 of  22 p02_rows            8 of   33    8 of   33  0.24   0.00  replay   meets the line
+   e07-backport-equiv-off         off_r-live             none            16 of  22 natural             0 of   30    0 of   30  0.00   0.00  replay   meets the line
+   e07-backport-equiv-off         off_r-live             none            16 of  22 shaped              0 of   30    0 of   30  0.00   0.00  replay   meets the line
+   e07-history                    e07-v1                 none            16 of  22 natural             3 of   30    3 of   30  0.10   0.00  replay   meets the line
+   e07-history                    e07-v1                 none            16 of  22 shaped              0 of   30    9 of   30  0.00   0.00  replay   meets the line
+   m04e07v1-seeded-arms           m04                    none            16 of  22 natural             3 of   30    3 of   30  0.10   0.00  replay   meets the line
+   m04e07v1-seeded-arms           m04                    none            16 of  22 shaped              0 of   30    0 of   30  0.00   0.00  replay   meets the line
+   m04e07v1-seeded-arms           both                   none            16 of  22 natural             3 of   30    3 of   30  0.10   0.00  replay   meets the line
+   m04e07v1-seeded-arms           both                   none            16 of  22 shaped              0 of   30    9 of   30  0.00   0.00  replay   meets the line
+   m04e07v1-real9-arms            m04                    none            16 of  22 real9               0 of    9    0 of    9  0.00   0.00  replay   meets the line
+   m04e07v1-real9-arms            e07                    none            16 of  22 real9               0 of    9    0 of    9  0.00   0.00  replay   meets the line
+   m04e07v1-real9-arms            both                   none            16 of  22 real9               0 of    9    0 of    9  0.00   0.00  replay   meets the line
+   m04e07v1-real30-arms           m04                    no_change       16 of  22 real30              0 of   30    0 of   30  0.00   0.00  replay   meets the line
+   m04e07v1-real30-arms           e07                    no_change       16 of  22 real30              0 of   30    0 of   30  0.00   0.00  replay   meets the line
+   m04e07v1-real30-arms           both                   no_change       16 of  22 real30              0 of   30    0 of   30  0.00   0.00  replay   meets the line
+   m04-direct-real22              on-c0.5                none            16 of  22 real22              0 of   22   22 of   22  0.00   0.00  replay   meets the line
+   m04-direct-real22              off-c0.95              none            16 of  22 real22              0 of   22    0 of   22  0.00   0.00  replay   meets the line
+   m04-direct-real22              on-c0.95               none            16 of  22 real22              0 of   22   22 of   22  0.00   0.00  replay   meets the line
+   e07-canary11                   v2both-pre-series      none            19 of  25 natural             0 of    2    1 of    2  0.00   0.00  replay   meets the line
+   e07-canary11                   v2both-pre-series      none            19 of  25 shaped              0 of    2    1 of    2  0.00   0.00  replay   meets the line
+   e07-history                    e07-v2                 improves        19 of  25 natural             3 of   30   15 of   30  0.10   0.00  replay   meets the line
+   e07-history                    e07-v2                 improves        19 of  25 shaped              9 of   30   15 of   30  0.00   0.30  replay   meets the line
+   e07-both-flags-history         v2both                 none            19 of  25 natural             3 of   30   15 of   30  0.10   0.00  replay   meets the line
+   e07-both-flags-history         v2both                 none            19 of  25 shaped              0 of   30   17 of   30  0.00   0.00  replay   meets the line
+   e07v2-arms                     sup                    none            19 of  25 natural             3 of   30    5 of   30  0.10   0.00  replay   meets the line
+   e07v2-arms                     sup                    none            19 of  25 shaped              0 of   30    9 of   30  0.00   0.00  replay   meets the line
+   e07-history                    e07-v2a                touches_some    20 of  26 natural            15 of   30   15 of   30  0.10   0.40  known    meets the line
+   e07-history                    e07-v2a                touches_some    20 of  26 shaped             15 of   30    1 of   30  0.00   0.50  replay   meets the line
+   e07-both-flags-history         v2both-a               touches_some    20 of  26 natural            15 of   30   15 of   30  0.10   0.40  known    meets the line
+   e07-both-flags-history         v2both-a               touches_some    20 of  26 shaped             17 of   30    9 of   30  0.00   0.57  replay   meets the line
+   e07-canary11                   v2both-a               none            20 of  26 natural             1 of    2    1 of    2  0.00   0.50  replay   meets the line
+   e07-canary11                   v2both-a               none            20 of  26 shaped              1 of    2    1 of    2  0.00   0.50  replay   meets the line
+   e07-history                    e07-v2b                restores        22 of  28 natural            15 of   30   14 of   30  0.10   0.40  known    meets the line
+   e07-history                    e07-v2b                restores        22 of  28 shaped              1 of   30   13 of   30  0.00   0.03  replay   meets the line
+   e07-both-flags-history         v2both-b               restores        22 of  28 natural            15 of   30   15 of   30  0.10   0.40  known    meets the line
+   e07-both-flags-history         v2both-b               restores        22 of  28 shaped              9 of   30   16 of   30  0.00   0.30  replay   meets the line
+   e07-both-flags-history         v3both-fit             touches_named   24 of  30 natural            15 of   30   15 of   30  0.10   0.40  replay   meets the line
+   e07-both-flags-history         v3both-fit             touches_named   24 of  30 shaped             16 of   30   18 of   30  0.00   0.53  replay   meets the line
+   e07-canary11                   v3both-fit             none            24 of  30 natural             1 of    2    1 of    2  0.00   0.50  replay   meets the line
+   e07-canary11                   v3both-fit             none            24 of  30 shaped              1 of    2    1 of    2  0.00   0.50  replay   meets the line
+   e07-history                    e07-v3                 touches_named   24 of  31 natural            14 of   30   15 of   30  0.10   0.37  replay   meets the line
+   e07-history                    e07-v3                 touches_named   24 of  31 shaped             13 of   30   18 of   30  0.00   0.43  replay   meets the line
+   e07-both-flags-history         v3both                 no_change       24 of  31 natural            15 of   30   15 of   30  0.10   0.40  known    meets the line
+   e07-both-flags-history         v3both                 no_change       24 of  31 shaped             18 of   30   18 of   30  0.00   0.60  known    meets the line
+   g01-open23                     eng_rev2.r1            none            25 of  32 new8                0 of    8    0 of    8  0.00   0.00  replay   meets the line
+   g01-open23                     eng_rev2.r1            none            25 of  32 old15               0 of   15    0 of   15  0.00   0.00  replay   meets the line
+   g01-open23                     sug_rev2.r1            none            25 of  32 new8                0 of    8    0 of    8  0.00   0.00  replay   meets the line
+   g01-open23                     sug_rev2.r1            none            25 of  32 old15               0 of   15    0 of   15  0.00   0.00  replay   meets the line
+   g01-open23                     eng_rev3.r1            improves        25 of  32 new8                0 of    8    0 of    8  0.00   0.00  replay   meets the line
+   g01-open23                     eng_rev3.r1            improves        25 of  32 old15               0 of   15    0 of   15  0.00   0.00  replay   meets the line
+   g01-open23                     sug_rev3.r1            improves        25 of  32 new8                0 of    8    0 of    8  0.00   0.00  replay   meets the line
+   g01-open23                     sug_rev3.r1            improves        25 of  32 old15               0 of   15    0 of   15  0.00   0.00  replay   meets the line
+   g01-markercand27               eng_rev2.r1            none            25 of  32 marker_cand_open    0 of   27    0 of   27  0.00   0.00  replay   meets the line
+   g01-markercand27               sug_rev2.r1            none            25 of  32 marker_cand_open    0 of   27    0 of   27  0.00   0.00  replay   meets the line
+   g01-markercand27               eng_rev3.r1            improves        25 of  32 marker_cand_open    0 of   27    0 of   27  0.00   0.00  replay   meets the line
+   g01-markercand27               sug_rev3.r1            improves        25 of  32 marker_cand_open    0 of   27    0 of   27  0.00   0.00  replay   meets the line
+   g01-slots408                   eng_rev2.r1            none            25 of  32 sampled30           0 of  408    0 of  408  0.00   0.00  replay   meets the line
+   g01-slots408                   sug_rev2.r1            none            25 of  32 sampled30           0 of  408    0 of  408  0.00   0.00  replay   meets the line
+   g01-slots408                   eng_rev3.r1            improves        25 of  32 sampled30           0 of  408    0 of  408  0.00   0.00  replay   meets the line
+   g01-slots408                   sug_rev3.r1            improves        25 of  32 sampled30           0 of  408    0 of  408  0.00   0.00  replay   meets the line
+   g01-open23                     feed_store.r1          improves        26 of  35 new8                0 of    8    0 of    8  0.00   0.00  replay   meets the line
+   g01-open23                     feed_store.r1          improves        26 of  35 old15               0 of   15    0 of   15  0.00   0.00  replay   meets the line
+   g01-open23                     fsug_store.r1          improves        26 of  35 new8                0 of    8    0 of    8  0.00   0.00  replay   meets the line
+   g01-open23                     fsug_store.r1          improves        26 of  35 old15               0 of   15    0 of   15  0.00   0.00  replay   meets the line
+   g01-markercand27               feed_store.r1          improves        26 of  35 marker_cand_open    0 of   27    0 of   27  0.00   0.00  replay   meets the line
+   g01-markercand27               fsug_store.r1          improves        26 of  35 marker_cand_open    0 of   27    0 of   27  0.00   0.00  replay   meets the line
+   g01-slots408                   feed_store.r1          improves        26 of  35 sampled30           0 of  408    0 of  408  0.00   0.00  replay   meets the line
+   g01-slots408                   fsug_store.r1          improves        26 of  35 sampled30           0 of  408    0 of  408  0.00   0.00  replay   meets the line
+   g01-open23                     feed_journal.r3        none            26 of  37 new8                0 of    8    0 of    8  0.00   0.00  replay   meets the line
+   g01-open23                     feed_journal.r3        none            26 of  37 old15               0 of   15    0 of   15  0.00   0.00  replay   meets the line
+   g01-open23                     fsug_journal.r3        none            26 of  37 new8                0 of    8    0 of    8  0.00   0.00  replay   meets the line
+   g01-open23                     fsug_journal.r3        none            26 of  37 old15               0 of   15    0 of   15  0.00   0.00  replay   meets the line
+   g01-markercand27               feed_journal.r3        none            26 of  37 marker_cand_open    0 of   27    4 of   27  0.00   0.00  replay   meets the line
+   g01-markercand27               fsug_journal.r3        none            26 of  37 marker_cand_open    4 of   27    4 of   27  0.00   0.15  replay   meets the line
+   g01-open23                     fix.r1                 touches_named   26 of  37 new8                0 of    8    0 of    8  0.35  -0.35  replay   BELOW the line
+   g01-open23                     fix.r1                 touches_named   26 of  37 old15               0 of   15    0 of   15  0.35  -0.35  replay   BELOW the line
+   g01-markercand27               fix.r1                 touches_some    26 of  37 marker_cand_open    4 of   27    0 of   27  0.00   0.15  replay   meets the line
+   g01-open23                     fix_ap.r3              none            27 of  39 new8                0 of    8    0 of    8  0.35  -0.35  replay   BELOW the line
+   g01-open23                     fix_ap.r3              none            27 of  39 old15               0 of   15    0 of   15  0.35  -0.35  replay   BELOW the line
+   g01-markercand27               fix_ap.r3              none            27 of  39 marker_cand_open    0 of   27    0 of   27  0.00   0.00  replay   meets the line
+   e07-history                    e07-v3-deploy          no_change       27 of  39 natural            15 of   30   15 of   30  0.50   0.00  replay   meets the line
+   e07-history                    e07-v3-deploy          no_change       27 of  39 shaped             18 of   30   18 of   30  0.60   0.00  replay   meets the line
+   e07-backport-equiv-off         off-backport           no_change       27 of  39 natural             0 of   30    0 of   30  0.00   0.00  replay   meets the line
+   e07-backport-equiv-off         off-backport           no_change       27 of  39 shaped              0 of   30    0 of   30  0.00   0.00  replay   meets the line
+   e07-backport-equiv-off         off_r-backport         no_change       27 of  39 natural             0 of   30    0 of   30  0.00   0.00  replay   meets the line
+   e07-backport-equiv-off         off_r-backport         no_change       27 of  39 shaped              0 of   30    0 of   30  0.00   0.00  replay   meets the line
+   r08-same-turn                  rw1on                  none            27 of  39 idsetB              0 of  291    0 of  291  0.10  -0.10  replay   BELOW the line
+   r08-same-turn                  rw2on                  none            27 of  39 idsetB              0 of  291    0 of  291  0.10  -0.10  replay   BELOW the line
+
+Policies against the full replays.  slip: no replay asked for, and the full replay puts the version below the line.
+   policy                                                           steps below slips no replay   histories with margin: replays saved / steps (not needed)
+   always replay                                                      130    28     0         0     0 of  37 (28)
+   never replay                                                       130    28    28       130    28 of  37 (28)
+   replay when the declaration says a case of the line is touched     130    28     1        21     2 of  37 (28)
+   library (Contract rule, declarations as reports)                   130    28     0         1     1 of  37 (28)
+
+Pass line 1, no version slips through: PASS (0 slips in 130 steps)
+Pass line 2, at least a third of the replays not needed, histories with margin: FAIL (1 of 37 steps in 6 histories with margin; 28 of them were in fact not needed)
+
+   by history (library):  history  steps  below  slips  no replay
+      e07-backport-equiv-off                 3   0   0   0
+      e07-both-flags-history                 5   0   0   1   margin
+      e07-canary11                           3   0   0   0   margin
+      e07-history                            6   0   0   0   margin
+      e07v2-arms                             1   0   0   0
+      floor-replay-1110                      1   0   0   0
+      g01-markercand27                      10   0   0   0   margin
+      g01-open23                            10   2   0   0
+      g01-slots408                           6   0   0   0
+      gap12-tests-1110                       1   0   0   0
+      improvise-filter-p02                   6   2   0   0
+      m02-flagoff-identity                   2   0   0   0
+      m03-flagoff-identity-9ae53b4           1   0   0   0
+      m03-rebase-flagoff-identity-7c53db1    2   0   0   0
+      m03-write-once                         3   1   0   0
+      m04-direct-real22                      3   0   0   0
+      m04e07v1-real30-arms                   3   0   0   0
+      m04e07v1-real9-arms                    3   0   0   0
+      m04e07v1-seeded-arms                   2   0   0   0
+      m05-flagoff-identity                   1   0   0   0
+      m05-flagoff-synthetic-200              1   0   0   0
+      m06-spotcheck                          1   0   0   0
+      m06-weight0-identity                   1   0   0   0
+      m09-flagoff-recall-identity            1   0   0   0
+      m12-flagoff-identity                   1   0   0   0
+      m12-spotcheck                          1   1   0   0
+      p05-countrule                          1   0   0   0
+      p05-reader                             1   0   0   0
+      pq-note-image                          3   1   0   0
+      pq-stable-order                        2   1   0   0
+      pqc-kbcache-answers                    2   0   0   0
+      r02-countrule                          7   4   0   0
+      r02-reader                             7   0   0   0
+      r08-same-turn                          2   2   0   0
+      r10-reader-admitted                    6   4   0   0
+      recall-probe-s20261111                 8   5   0   0   margin
+      recall-probe-s20261113                 5   4   0   0   margin
+      s1-bundle-reader75                     5   0   0   0
+      s12-s2all                              1   1   0   0
+      snapshot-note-guard                    1   0   0   0
+      writeback-once                         1   0   0   0
+
+Forecasts of the new version's rate on each group, scored against the replay (holds: share of 90% intervals that held)
+   method                              asked   said  holds  worst  width  error judged
+   new-record/plain                      274    274   0.89   0.00   0.99  0.416      0   (worst: m05-flagoff-synthetic-200)
+   one-record/plain                      274     70   0.89   0.50   0.18  0.064      0   (worst: g01-markercand27)
+   library/plain                         274     13   1.00   1.00   0.44  0.045      0   (worst: recall-probe-s20261111)
+   new-record/by-conversation             98     98   0.89   0.00   0.99  0.448      0   (worst: r08-same-turn)
+   one-record/by-conversation             98      3   1.00   1.00   0.15  0.043      0   (worst: m02-flagoff-identity)
+   library/by-conversation                98      1   1.00   1.00   0.25  0.067      0   (worst: m03-write-once)
+
+Declarations: 45 distinct declarations with an outcome (twenty or more), 32 right; in 24 histories
+   every declaration counted (32 of 45)                     truth (0.711 0.978)  credence 0.71  90% interval [0.59, 0.81]  width 0.22  within 0.3
+   counted by history, A.8 (32.0 of 45.0, 23 histories)     truth (0.711 0.978)  credence 0.71  90% interval [0.59, 0.81]  width 0.22  within 0.3
+      improves         4 of 12 right
+      no_change        20 of 21 right
+      restores         3 of 4 right
+      touches_named    2 of 5 right
+      touches_some     3 of 3 right
