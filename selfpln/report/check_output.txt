@@ -51,6 +51,55 @@ ok   WP4.margin.not_needed                                      28  report     2
 ok   WP4.margin.saved                                            1  report      1  recomputed wp4/e3_ledger_strict.jsonl
 ok   WP4.declared.low                                       0.5913  report   0.59  summary    wp4/REPORT.md (belief 32 of 45)
 ok   WP4.declared.high                                      0.8110  report   0.81  summary    wp4/REPORT.md (belief 32 of 45)
+ok   K.steps                                                   130  report    130  recomputed wp4_kinds/e3_ledger_by-kind_strict.jsonl
+ok   K.margin.steps                                             37  report     37  recomputed wp4_kinds/e3_ledger_by-kind_strict.jsonl
+ok   K.margin.not_needed                                        28  report     28  recomputed wp4_kinds/e3_ledger_by-kind_strict.jsonl
+ok   K.margin.saved                                              1  report      1  recomputed wp4_kinds/e3_ledger_by-kind_strict.jsonl
+ok   K.skipped                                                   1  report      1  recomputed wp4_kinds/e3_ledger_by-kind_strict.jsonl
+ok   K.slips                                                     0  report      0  recomputed wp4_kinds/e3_ledger_by-kind_strict.jsonl
+ok   K.forecasts                                              1390  report   1390  recomputed wp4_kinds/e3_ledger_by-kind_strict.jsonl
+ok   K.changed                                                  17  report     17  recomputed wp4_kinds/e3_ledger_by-kind_strict.jsonl
+ok   K.decisions.changed                                         0  report      0  recomputed wp4_kinds/e3_ledger_by-kind_strict.jsonl
+ok   K.table.steps                                             130  report    130  summary    wp4_kinds/e3_by-kind_strict.txt
+ok   K.usable.margin                                            11  report     11  summary    wp4_kinds/e3_by-kind_strict.txt
+ok   K.no_change.steps                                          21  report     21  summary    wp4_kinds/e3_by-kind_strict.txt
+ok   K.no_change.blocked                                        20  report     20  summary    wp4_kinds/e3_by-kind_strict.txt
+ok   K.synthetic.rerun.identical                              True  report   True  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.no-change.on.slip                             2.1000  report    2.1  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.no-change.on.saved                           54.2000  report   54.2  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.no-change.off.slip                            0.5000  report    0.5  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.no-change.off.saved                          14.2000  report   14.2  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.no-change.slips.more                          1.6000  report    1.6  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.touches-some.on.slip                          3.9000  report    3.9  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.touches-some.on.saved                        22.0000  report   22.0  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.touches-some.off.slip                         0.7000  report    0.7  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.touches-some.off.saved                        3.2000  report    3.2  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.touches-some.slips.more                       3.2000  report    3.2  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.improves.on.slip                             10.1000  report   10.1  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.improves.on.saved                            18.7000  report   18.7  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.improves.off.slip                            15.6000  report   15.6  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.improves.off.saved                           30.5000  report   30.5  recomputed wp4_kinds/synthetic.txt
+ok   K.differ.improves.slips.more                          -5.5000  report   -5.5  recomputed wp4_kinds/synthetic.txt
+ok   K.same.on.slip                                         3.1000  report    3.1  recomputed wp4_kinds/synthetic.txt
+ok   K.same.on.saved                                       13.5000  report   13.5  recomputed wp4_kinds/synthetic.txt
+ok   K.same.off.slip                                        2.5000  report    2.5  recomputed wp4_kinds/synthetic.txt
+ok   K.same.off.saved                                      10.4000  report   10.4  recomputed wp4_kinds/synthetic.txt
+ok   K.same.slips.more                                      0.7000  report    0.7  recomputed wp4_kinds/synthetic.txt
+ok   K.sparse-worse.on.slip                                23.7000  report   23.7  recomputed wp4_kinds/synthetic.txt
+ok   K.sparse-worse.on.saved                               46.1000  report   46.1  recomputed wp4_kinds/synthetic.txt
+ok   K.sparse-worse.off.slip                               38.8000  report   38.8  recomputed wp4_kinds/synthetic.txt
+ok   K.sparse-worse.off.saved                              76.9000  report   76.9  recomputed wp4_kinds/synthetic.txt
+ok   K.sparse-worse.slips.more                            -15.1000  report  -15.1  recomputed wp4_kinds/synthetic.txt
+ok   K.sparse-worse.none-on-record.on.slip                 41.5000  report   41.5  recomputed wp4_kinds/synthetic.txt
+ok   K.sparse-worse.none-on-record.on.saved                80.3000  report   80.3  recomputed wp4_kinds/synthetic.txt
+ok   K.sparse-worse.none-on-record.off.slip                39.7000  report   39.7  recomputed wp4_kinds/synthetic.txt
+ok   K.sparse-worse.none-on-record.off.saved               79.0000  report   79.0  recomputed wp4_kinds/synthetic.txt
+ok   K.sparse-worse.none-on-record.slips.more               1.8000  report    1.8  recomputed wp4_kinds/synthetic.txt
+ok   K.turns-bad.21-30.on.slip                             33.5000  report   33.5  recomputed wp4_kinds/synthetic.txt
+ok   K.turns-bad.21-30.on.saved                            84.1000  report   84.1  recomputed wp4_kinds/synthetic.txt
+ok   K.turns-bad.21-30.off.slip                             5.5000  report    5.5  recomputed wp4_kinds/synthetic.txt
+ok   K.turns-bad.21-30.off.saved                           12.9000  report   12.9  recomputed wp4_kinds/synthetic.txt
+ok   K.turns-bad.21-30.slips.more                          28.0000  report   28.0  recomputed wp4_kinds/synthetic.txt
 ok   WP5.seasons                                                12  report     12  recomputed wp5/out/rows_by_conversation.jsonl
 ok   WP5.changes                                                40  report     40  recomputed wp5/out/rows_by_conversation.jsonl
 ok   WP5.coverage                                           0.8875  report  0.888  recomputed wp5/out/rows_by_conversation.jsonl
@@ -107,6 +156,96 @@ ok   WP7.keep.as if independent.some-needed                    193  report    19
 ok   WP7.empty.as if independent.some-needed                   193  report    193  recomputed wp7/e6_some-needed_byconv_ledger.jsonl
 ok   WP7.keep.one copy.some-needed                             200  report    200  recomputed wp7/e6_some-needed_byconv_ledger.jsonl
 ok   WP7.empty.one copy.some-needed                            198  report    198  recomputed wp7/e6_some-needed_byconv_ledger.jsonl
+ok   WP7r2.keep.credence.0.no-outdated                      0.4626  report   0.46  recomputed wp7r2/no-outdated_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.credence.10.no-outdated                     0.4801  report   0.48  recomputed wp7r2/no-outdated_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.credence.50.no-outdated                     0.5287  report   0.53  recomputed wp7r2/no-outdated_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.outcome.no-outdated                         0.6745  report   0.67  recomputed wp7r2/no-outdated_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.credence.0.no-outdated                     0.4618  report   0.46  recomputed wp7r2/no-outdated_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.credence.10.no-outdated                    0.4773  report   0.48  recomputed wp7r2/no-outdated_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.credence.50.no-outdated                    0.5195  report   0.52  recomputed wp7r2/no-outdated_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.outcome.no-outdated                        0.6363  report   0.64  recomputed wp7r2/no-outdated_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.library.10.in-view                             191  report    191  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.library.10.no-outdated                           5  report      5  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.library.10.on-subject                          192  report    192  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.library.10.some-needed                         186  report    186  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.library.10.in-view                            173  report    173  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.library.10.no-outdated                         24  report     24  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.library.10.on-subject                         200  report    200  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.library.10.some-needed                        189  report    189  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.as if independent.10.in-view                   184  report    184  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.as if independent.10.no-outdated                 0  report      0  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.as if independent.10.on-subject                171  report    171  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.as if independent.10.some-needed               189  report    189  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.as if independent.10.in-view                  172  report    172  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.as if independent.10.no-outdated               10  report     10  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.as if independent.10.on-subject               199  report    199  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.as if independent.10.some-needed              191  report    191  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.one copy.10.in-view                            195  report    195  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.one copy.10.no-outdated                         14  report     14  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.one copy.10.on-subject                         186  report    186  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.one copy.10.some-needed                        189  report    189  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.one copy.10.in-view                           189  report    189  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.one copy.10.no-outdated                        46  report     46  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.one copy.10.on-subject                        200  report    200  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.one copy.10.some-needed                       191  report    191  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.retested alone.10.in-view                      175  report    175  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.retested alone.10.no-outdated                  185  report    185  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.retested alone.10.on-subject                   187  report    187  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.retested alone.10.some-needed                  189  report    189  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.retested alone.10.in-view                     175  report    175  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.retested alone.10.no-outdated                 184  report    184  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.retested alone.10.on-subject                  190  report    190  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.retested alone.10.some-needed                 186  report    186  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.library.0.all                                  577  report    577  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.library.5.all                                  576  report    576  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.library.10.all                                 574  report    574  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.library.20.all                                 575  report    575  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.library.50.all                                 587  report    587  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.library.0.all                                 584  report    584  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.library.5.all                                 586  report    586  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.library.10.all                                586  report    586  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.library.20.all                                597  report    597  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.library.50.all                                625  report    625  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.as if independent.10.all                       544  report    544  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.as if independent.10.all                      572  report    572  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.one copy.10.all                                584  report    584  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.one copy.10.all                               626  report    626  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.retested alone.10.all                          736  report    736  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.retested alone.50.all                          732  report    732  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.retested alone.10.all                         735  report    735  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.retested alone.50.all                         740  report    740  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.Rule 5.10.all                                  497  report    497  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.Rule 5.10.all                                 512  report    512  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.library.10.width                            0.1385  report  0.139  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.library.10.width                           0.1472  report  0.147  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.as if independent.10.width                  0.1295  report   0.13  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.as if independent.10.width                 0.1386  report  0.139  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.one copy.10.width                           0.1749  report  0.175  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.one copy.10.width                          0.1936  report  0.194  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.retested alone.10.width                     0.4292  report  0.429  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.retested alone.10.width                    0.4323  report  0.432  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.library.50.width                            0.1189  report  0.119  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.library.50.width                           0.1254  report  0.125  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.retested alone.50.width                     0.2150  report  0.215  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.retested alone.50.width                    0.2176  report  0.218  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.width.ratio                                 0.3228  report   0.32  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.width.ratio                                0.3404  report   0.34  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.library.10.other three                         569  report    569  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.keep.retested alone.10.other three                  551  report    551  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.library.10.other three                        562  report    562  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.empty.retested alone.10.other three                 551  report    551  recomputed wp7r2/*_byconv_ledger.jsonl.gz
+ok   WP7r2.library.answers                                   11200  report  11200  recomputed wp7r2/*_ledger.jsonl.gz
+ok   WP7r2.library.twice                                         0  report      0  recomputed wp7r2/*_ledger.jsonl.gz
+ok   WP7r2.as if independent.answers                         11200  report  11200  recomputed wp7r2/*_ledger.jsonl.gz
+ok   WP7r2.as if independent.twice                           11200  report  11200  recomputed wp7r2/*_ledger.jsonl.gz
+ok   WP7r2.keep.library.resamples                              200  report    200  summary    wp7r2/resample.json
+ok   WP7r2.keep.library.resamples.met                            0  report      0  summary    wp7r2/resample.json
+ok   WP7r2.empty.library.resamples                             200  report    200  summary    wp7r2/resample.json
+ok   WP7r2.empty.library.resamples.met                           1  report      1  summary    wp7r2/resample.json
+ok   WP7r2.keep.retested alone.resamples                       200  report    200  summary    wp7r2/resample.json
+ok   WP7r2.keep.retested alone.resamples.met                   199  report    199  summary    wp7r2/resample.json
+ok   WP7r2.empty.retested alone.resamples                      200  report    200  summary    wp7r2/resample.json
+ok   WP7r2.empty.retested alone.resamples.met                  199  report    199  summary    wp7r2/resample.json
 ok   WP10.forecasts                                             15  report     15  recomputed watch/evidence/rerun1_ruleA/held_table.md
 ok   WP10.held                                                  14  report     14  recomputed watch/evidence/rerun1_ruleA/held_table.md
 ok   J.calls                                                    67  report     67  recomputed needed/judge40/judge40_all_jobs.jsonl
@@ -126,4 +265,4 @@ ok   P.days.sum                                                 54  report     5
 ok   P.persons                                                   2  report      2  recomputed people/counts.json
 ok   P.ruleA.all.parser                                       True  report   True  summary    people/counts.json
 ok   P.ruleA.cases.parser                                     True  report   True  summary    people/counts.json
-128 numbers checked, 0 differ
+267 numbers checked, 0 differ

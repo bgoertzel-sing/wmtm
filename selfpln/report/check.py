@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Recompute the report's headline numbers from the committed data, and compare them with what the report says.
 
-    python3 selfpln/report/check.py            (needs numpy and scipy; about a minute; no model, no PeTTa, no network)
+    python3 selfpln/report/check.py            (needs numpy and scipy; a few minutes; no model, no PeTTa, no network)
 
 Each line gives an id (used in the report's trace table), the recomputed value, the reported value and the file read.
 Exit code 1 if any line differs.  Kinds: "recomputed" = counted again from ledgers or rows; "summary" = read or averaged
 from a committed summary, because the step before it needs PeTTa and the library.
 """
-import collections, gzip, json, os, sys
+import collections, contextlib, gzip, io, json, os, re, sys
 from functools import lru_cache
 import numpy as np
 
@@ -20,6 +20,7 @@ held = lru_cache(None)(lambda T, k, n: bool(_holds(T, k, n)))
 width = lru_cache(None)(lambda T: tv.interval(T)[1] - tv.interval(T)[0])
 SKILLS = ('in-view', 'no-outdated', 'on-subject', 'some-needed')
 NOT_IN_PILOT = 'statement-corrections-on'                                 # the 15th change; the line is over the pilot's 14
+WITH_MARGIN = {'e07-history', 'e07-both-flags-history', 'e07-canary11', 'g01-markercand27', 'recall-probe-s20261111', 'recall-probe-s20261113'}   # as wp4/REPORT.md lists them
 ROWS = []
 
 
@@ -91,10 +92,40 @@ def wp4():
     need = {s: any(r['k'] == 0 for r in F) for s, F in S.items()}; skip = {s: all(r['truth'] is not None for r in F) for s, F in S.items()}
     check('WP4.steps', len(S), 130, p); check('WP4.below', sum(need.values()), 28, p)
     check('WP4.skipped', sum(skip.values()), 1, p); check('WP4.slips', sum(need[s] and skip[s] for s in S), 0, p)
-    margin = {'e07-history', 'e07-both-flags-history', 'e07-canary11', 'g01-markercand27', 'recall-probe-s20261111', 'recall-probe-s20261113'}   # as wp4/REPORT.md lists them
-    M = [s for s in S if s[0] in margin]
+    M = [s for s in S if s[0] in WITH_MARGIN]
     check('WP4.margin.steps', len(M), 37, p); check('WP4.margin.not_needed', sum(not need[s] for s in M), 28, p); check('WP4.margin.saved', sum(skip[s] and not need[s] for s in M), 1, p)
     lo, hi = tv.interval((.711, .978)); check('WP4.declared.low', lo, .59, 'wp4/REPORT.md (belief 32 of 45)', 'summary'); check('WP4.declared.high', hi, .81, 'wp4/REPORT.md (belief 32 of 45)', 'summary')
+
+
+def wp4_kinds():
+    """Declarations scored by kind: the option on, against WP4's own ledger (the option off)."""
+    p = 'wp4_kinds/e3_ledger_by-kind_strict.jsonl'; S = collections.defaultdict(list); on = settled(p); off = settled('wp4/e3_ledger_strict.jsonl')
+    for r in on:
+        if r['method'] == 'library-contract': S[r['history'], r['step'], r['version']].append(r)
+    need = {s: any(r['k'] == 0 for r in F) for s, F in S.items()}; skip = {s: all(r['truth'] is not None for r in F) for s, F in S.items()}
+    M = [s for s in S if s[0] in WITH_MARGIN]
+    check('K.steps', len(S), 130, p); check('K.margin.steps', len(M), 37, p); check('K.margin.not_needed', sum(not need[s] for s in M), 28, p)
+    check('K.margin.saved', sum(skip[s] and not need[s] for s in M), 1, p); check('K.skipped', sum(skip.values()), 1, p); check('K.slips', sum(need[s] and skip[s] for s in S), 0, p)
+    key = lambda r: (r['method'], r['question'], r['history'], r['step'], r['version'], r['group']); A, B = ({key(r): r['truth'] for r in X} for X in (off, on)); assert A.keys() == B.keys() and len(A) == len(on)
+    check('K.forecasts', len(on), 1390, p); check('K.changed', sum(A[q] != B[q] for q in A), 17, p); check('K.decisions.changed', sum((A[q] is None) != (B[q] is None) for q in A if q[0] == 'library-contract'), 0, p)
+    p = 'wp4_kinds/e3_by-kind_strict.txt'; G = collections.defaultdict(list)                   # margins to two decimals; the smallest usable one is above 0.01
+    for l in open(os.path.join(RES, p)):
+        m = re.match(r'   (\S+)\s+(\S+)\s+(\S+)\s+\d+ of\s+\d+ .* (-?\d+\.\d\d)  (?:known|replay) ', l)
+        if m: G[m[1], m[2]].append((m[3], float(m[4])))
+    check('K.table.steps', len(G), 130, p, 'summary'); check('K.usable.margin', sum(all(x > 0 for _, x in g) for g in G.values()), 11, p, 'summary')
+    N = [g for g in G.values() if g[0][0] == 'no_change']; check('K.no_change.steps', len(N), 21, p, 'summary'); check('K.no_change.blocked', sum(any(x <= 0 for _, x in g) for g in N), 20, p, 'summary')
+    # the made-up histories are run again: pure Python, a fixed seed, about half a minute
+    sys.path.insert(0, os.path.join(SELF, 'harness', 'experiments', 'wp4_kinds')); import synthetic
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): synthetic.run()
+    p = 'wp4_kinds/synthetic.txt'; text = buf.getvalue(); check('K.synthetic.rerun.identical', text == open(os.path.join(RES, p)).read(), True, p)
+    said = {'differ.no-change': ('differ           no-change     1 per hist, margin 0.20', 2.1, 54.2, .5, 14.2, 1.6), 'differ.touches-some': ('differ           touches-some  1 per hist, margin 0.20', 3.9, 22.0, .7, 3.2, 3.2),
+            'differ.improves': ('differ           improves      1 per hist, margin 0.20', 10.1, 18.7, 15.6, 30.5, -5.5), 'same': ('same             no-change     1 per hist, margin 0.20', 3.1, 13.5, 2.5, 10.4, .7),
+            'sparse-worse': ('sparse, worse    no-change     1 per hist, margin 0.20', 23.7, 46.1, 38.8, 76.9, -15.1), 'sparse-worse.none-on-record': ('sparse, worse    no-change     1/hist,  0 old, 0.20', 41.5, 80.3, 39.7, 79.0, 1.8),
+            'turns-bad.21-30': ('turns bad         1 per hist, margin 0.20, decl. 21-30', 33.5, 84.1, 5.5, 12.9, 28.0)}
+    for name, (start, *want) in said.items():
+        v = [float(x) for x in re.findall(r'-?\d+\.\d', next(l for l in text.splitlines() if l.startswith(start))[len(start):])]
+        for a, x, y in zip(('on.slip', 'on.saved', 'off.slip', 'off.saved', 'slips.more'), (*v[:4], v[8]), want): check(f'K.{name}.{a}', x, y, p)
 
 
 def wp5():
@@ -132,6 +163,44 @@ def wp7():
         for (v, m), want in said.items(): check(f'WP7.{v}.{m}.{s}', sum(held(T(r), r['k'], r['n']) for r in F if r['variant'] == v and r['method'] == m), want[i], p)
 
 
+def wp7r2():
+    """Experiment 6 round 2: the merged agent is first tested on n cases."""
+    table = {('keep', 'library', 10): (191, 5, 192, 186), ('empty', 'library', 10): (173, 24, 200, 189), ('keep', 'as if independent', 10): (184, 0, 171, 189), ('empty', 'as if independent', 10): (172, 10, 199, 191),
+             ('keep', 'one copy', 10): (195, 14, 186, 189), ('empty', 'one copy', 10): (189, 46, 200, 191), ('keep', 'retested alone', 10): (175, 185, 187, 189), ('empty', 'retested alone', 10): (175, 184, 190, 186)}
+    total = {('keep', 'library'): {0: 577, 5: 576, 10: 574, 20: 575, 50: 587}, ('empty', 'library'): {0: 584, 5: 586, 10: 586, 20: 597, 50: 625},
+             ('keep', 'as if independent'): {10: 544}, ('empty', 'as if independent'): {10: 572}, ('keep', 'one copy'): {10: 584}, ('empty', 'one copy'): {10: 626},
+             ('keep', 'retested alone'): {10: 736, 50: 732}, ('empty', 'retested alone'): {10: 735, 50: 740}, ('keep', 'Rule 5'): {10: 497}, ('empty', 'Rule 5'): {10: 512}}
+    wide = {('keep', 'library', 10): .139, ('empty', 'library', 10): .147, ('keep', 'as if independent', 10): .13, ('empty', 'as if independent', 10): .139, ('keep', 'one copy', 10): .175, ('empty', 'one copy', 10): .194,
+            ('keep', 'retested alone', 10): .429, ('empty', 'retested alone', 10): .432, ('keep', 'library', 50): .119, ('empty', 'library', 50): .125, ('keep', 'retested alone', 50): .215, ('empty', 'retested alone', 50): .218}
+    H, W, twice, src = {}, {}, collections.Counter(), 'wp7r2/*_byconv_ledger.jsonl.gz'
+    for s in SKILLS:
+        for mode in ('byconv', 'plain'):
+            p = f'wp7r2/{s}_{mode}_ledger.jsonl.gz'; G = collections.defaultdict(list)
+            for r in settled(p):                                          # double counting: the past under both of its identifiers in one answer
+                c = {e.rsplit('-', 1)[0] for e in r['evidence']}; twice[r['method'], 'n'] += 1; twice[r['method'], 'twice'] += {'pasta', 'pastb'} <= c; G[r['variant'], r['method'], r['retested']].append(r)
+            if mode == 'plain': continue
+            for q, X in G.items(): H[(*q, s)] = sum(held(T(r), r['k'], r['n']) for r in X); W[(*q, s)] = float(np.mean([width(T(r)) for r in X]))
+            if s == 'no-outdated':
+                mean = lambda r: r['truth'][0] * r['truth'][1] + (1 - r['truth'][1]) / 2
+                for v, said, out in (('keep', {0: .46, 10: .48, 50: .53}, .67), ('empty', {0: .46, 10: .48, 50: .52}, .64)):
+                    for n, c in said.items(): check(f'WP7r2.{v}.credence.{n}.{s}', float(np.mean([mean(r) for r in G[v, 'library', n]])), c, p)
+                    check(f'WP7r2.{v}.outcome.{s}', float(np.mean([r['k'] / r['n'] for r in G[v, 'library', 10]])), out, p)
+    for (v, m, n), want in table.items():
+        for s, x in zip(SKILLS, want): check(f'WP7r2.{v}.{m}.{n}.{s}', H[v, m, n, s], x, src)
+    for (v, m), D in total.items():
+        for n, x in D.items(): check(f'WP7r2.{v}.{m}.{n}.all', sum(H[v, m, n, s] for s in SKILLS), x, src)
+    w = lambda v, m, n: float(np.mean([W[v, m, n, s] for s in SKILLS]))
+    for (v, m, n), x in wide.items(): check(f'WP7r2.{v}.{m}.{n}.width', w(v, m, n), x, src)
+    for v, x in (('keep', .32), ('empty', .34)): check(f'WP7r2.{v}.width.ratio', w(v, 'library', 10) / w(v, 'retested alone', 10), x, src)
+    for v, a, b in (('keep', 569, 551), ('empty', 562, 551)):
+        for m, x in (('library', a), ('retested alone', b)): check(f'WP7r2.{v}.{m}.10.other three', sum(H[v, m, 10, s] for s in SKILLS if s != 'no-outdated'), x, src)
+    src = 'wp7r2/*_ledger.jsonl.gz'
+    for m, x in (('library', 0), ('as if independent', 11200)): check(f'WP7r2.{m}.answers', twice[m, 'n'], 11200, src); check(f'WP7r2.{m}.twice', twice[m, 'twice'], x, src)
+    p = 'wp7r2/resample.json'; B = json.load(open(os.path.join(RES, p)))['held']
+    for v, m, x in (('keep', 'library', 0), ('empty', 'library', 1), ('keep', 'retested alone', 199), ('empty', 'retested alone', 199)):
+        X = np.array(B[f'{v}|{m}|10'])[:, -1]; check(f'WP7r2.{v}.{m}.resamples', len(X), 200, p, 'summary'); check(f'WP7r2.{v}.{m}.resamples.met', int((X >= .85 - 1e-9).sum()), x, p, 'summary')
+
+
 def wp10():
     d = os.path.join(SELF, 'watch', 'evidence', 'rerun1_ruleA'); H = N = 0
     for l in open(os.path.join(d, 'held_table.md')):
@@ -162,7 +231,7 @@ def people():
     check('P.ruleA.all.parser', d['labels_A_all'] == {'parser': 41}, True, p, 'summary'); check('P.ruleA.cases.parser', d['labels_A_turn_ge_70'] == {'parser': 25}, True, p, 'summary')
 
 
-PARTS = [wp2, wp3, wp4, wp5, wp6, wp7, wp10, judge, people]
+PARTS = [wp2, wp3, wp4, wp4_kinds, wp5, wp6, wp7, wp7r2, wp10, judge, people]
 
 
 def main():

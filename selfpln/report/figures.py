@@ -50,17 +50,23 @@ def who():
         F = c.settled(p)
         for m, col in ms:
             q = np.array([r['truth'][0] for r in F if r['method'] == m]); k = np.array([r['k'] for r in F if r['method'] == m]); b = np.minimum((q * 10).astype(int), 9)
-            I = [i for i in range(10) if (b == i).sum() >= 10]; ax.plot([q[b == i].mean() for i in I], [k[b == i].mean() for i in I], 'o-', ms=3, color=col, label=m)
+            at = lambda x, i: x[b == i].mean() if (b == i).sum() >= 10 else np.nan      # a dropped bin breaks the line: nothing is drawn across it
+            ax.plot([at(q, i) for i in range(10)], [at(k, i) for i in range(10)], 'o-', ms=3, color=col, label=m)
         ax.plot([0, 1], [0, 1], color=LINE, ls=':', lw=1); ax.axvspan(.7, .9, color='#eeeeee', zorder=0); ax.set_title(t, fontsize=10); ax.set_xlabel('credence given to a setting'); ax.legend(fontsize=7, loc='upper left')
     axes[0].set_ylabel('how often it was the true one'); save(f, 'fig4_which_version')
 
 
 def merge():
-    f, ax = plt.subplots(figsize=(6, 3)); x = np.arange(4)
+    f, (ax, bx) = plt.subplots(1, 2, figsize=(9, 3.4), sharey=True); x = np.arange(4)
     for j, (v, col) in enumerate((('keep', BLUE), ('empty', GREY))):
         h = [np.mean([c.held(c.T(r), r['k'], r['n']) for r in c.settled(f'wp7/e6_{s}_byconv_ledger.jsonl') if r['variant'] == v and r['method'] == 'library']) for s in c.SKILLS]
         ax.bar(x + (j - .5) * .38, h, .36, color=col, label="merged agent keeps one copy's store" if v == 'keep' else 'merged agent starts with an empty store')
-    ax.axhline(.85, color=LINE, ls='--', lw=1); ax.set_xticks(x, c.SKILLS); ax.set_ylabel('share of 90% intervals\nthat held'); ax.set_ylim(0, 1.25); ax.legend(fontsize=7, loc='upper left', ncol=2); save(f, 'fig5_merge')
+    R = {s: c.settled(f'wp7r2/{s}_byconv_ledger.jsonl.gz') for s in c.SKILLS}
+    for j, (v, m, col) in enumerate((('keep', 'library', BLUE), ('empty', 'library', GREY), ('keep', 'retested alone', RED), ('empty', 'retested alone', '#e0a8a6'))):
+        X = [[r for r in R[s] if (r['variant'], r['method'], r['retested']) == (v, m, 10)] for s in c.SKILLS]; w = np.mean([np.mean([c.width(c.T(r)) for r in Y]) for Y in X])
+        bx.bar(x + (j - 1.5) * .2, [np.mean([c.held(c.T(r), r['k'], r['n']) for r in Y]) for Y in X], .19, color=col, label=f"{'library' if m == 'library' else '10 cases alone'}, {'store kept' if v == 'keep' else 'empty store'}: width {w:.2f}")
+    for a, t in ((ax, 'Round 1: no test after the merge'), (bx, 'Round 2: 10 cases tested first')): a.axhline(.85, color=LINE, ls='--', lw=1); a.set_xticks(x, c.SKILLS, fontsize=8); a.set_title(t, fontsize=10); a.set_ylim(0, 1.3); a.set_yticks(np.arange(6) / 5)
+    ax.set_ylabel('share of 90% intervals\nthat held'); ax.legend(fontsize=7, loc='upper left'); bx.legend(fontsize=6, loc='upper left', ncol=2, columnspacing=1, handlelength=1.5); save(f, 'fig5_merge')
 
 
 if __name__ == '__main__':
