@@ -23,14 +23,14 @@ def skills():
     for ax, i, line, title in ((axes[0], 1, .85, 'Mean over 14 changes'), (axes[1], 2, .80, 'Worst change')):
         for j, (k, col, lab) in enumerate((('plain', GREY, 'counted by case'), ('byconv', BLUE, 'counted by conversation'))):
             ax.bar(x + (j - .5) * .38, [d[i] / (100 if i == 2 else 1) for d in D[k]], .36, color=col, label=lab)
-        ax.axhline(line, color=LINE, ls='--', lw=1); ax.text(3.45, line + .01, f'line {line:.2f}', ha='right', fontsize=8); ax.set_xticks(x, c.SKILLS); ax.set_title(title, fontsize=10); ax.set_ylim(.4, 1.02)
-    axes[0].set_ylabel('share of 90% intervals that held'); axes[0].legend(fontsize=8, loc='lower left'); save(f, 'fig1_skills')
+        ax.axhline(line, color=LINE, ls='--', lw=1); ax.text(3.45, line + .01, f'line {line:.2f}', ha='right', fontsize=8); ax.set_xticks(x, c.SKILLS); ax.set_title(title, fontsize=10); ax.set_ylim(.4, 1.12)
+    axes[0].set_ylabel('share of 90% intervals that held'); axes[0].legend(fontsize=7, loc='upper left', ncol=2); save(f, 'fig1_skills')
 
 
 def remembering():
     d = json.load(open(os.path.join(c.RES, 'wp3/e2_synthetic.json'))); f, (a, b) = plt.subplots(1, 2, figsize=(8, 3.2)); H = d['holds']; K = list(H); x = np.arange(len(K))
     a.bar(x - .19, [H[k]['every_case'] for k in K], .36, color=GREY, label='counted by case'); a.bar(x + .19, [H[k]['by_conversation'] for k in K], .36, color=BLUE, label='counted by conversation')
-    a.axhline(.85, color=LINE, ls='--', lw=1); a.set_xticks(x, [k.replace('-', '\n') for k in K]); a.set_xlabel('turns ahead; note comes up now?'); a.set_ylabel('share of 90% intervals that held'); a.set_ylim(0, 1.02); a.legend(fontsize=7, loc='lower left')
+    a.axhline(.85, color=LINE, ls='--', lw=1); a.set_xticks(x, [k.replace('-', '\n') for k in K]); a.set_xlabel('turns ahead; note comes up now?'); a.set_ylabel('share of 90% intervals that held'); a.set_ylim(0, 1.2); a.legend(fontsize=7, loc='upper left', ncol=2)
     M = d['single_note_60']['margins']; R = ['base rate', 'in store now', '3-turn chain', '(a) STI logistic']; y = np.arange(len(R))
     m = np.array([M[r]['by_conversation'] for r in R]); ci = np.array([M[r]['by_conversation_ci'] for r in R])
     b.errorbar(m, y, xerr=[m - ci[:, 0], ci[:, 1] - m], fmt='o', color=BLUE, capsize=3); b.axvline(0, color=LINE, lw=1); b.set_yticks(y, ['base rate', 'in store now', '3-turn chain', 'activation logistic']); b.set_ylim(-.5, 3.5); b.set_xlabel('gain in log score over the rival (nats, 95%)'); save(f, 'fig2_remembering')
