@@ -69,7 +69,7 @@ invented conversations. WP numbers are those of the programme.
 | WP7 | What does a merged agent know of itself? | 24 forks, merge, 4 skills | Held ≥ 0.85; no more evidence claimed than there is | 576 and 577 of 800 (0.72); 0 over-claims | **Fail** |
 | WP8 | What is the agent's word worth? | Needs a language model and a budget | n/a | n/a | **Not run** |
 | WP9 | Does it pay? | Comes after WP3, WP5 and WP8 | n/a | n/a | **Not run** |
-| WP10 | Can switches of the live agent be forecast? | Watcher on copies, 3 past switches, 5 skills | Tried on three past switches; person responsible agrees to its use | 14 of 15 forecasts held; labelled skills had no cases | **Mechanics work**; partial, nothing about real users |
+| WP10 | Can switches of the live agent be forecast? | Watcher on copies, 3 past switches, 5 skills | First stage: at least 20 switches or commits forecast in advance; 80% of intervals held; no requirement broken without the Contract rule having asked for a check | 3 past switches of the 20, one of them informative; 14 of 15 forecasts held; Contract rule not evaluated; labelled skills had no cases | **Line not reached**; the mechanics work, nothing about real users |
 | Judge | Can a language model label which notes were needed? | One model on 40 cases, 25 notes each | Agreement with a person: kappa ≥ 0.6 and precision ≥ 0.8 | No human labels exist; the 40 cases are machine prompts | **No verdict** (cases withdrawn) |
 
 ---
@@ -225,7 +225,7 @@ notes are shown and on the four skills, up to 60 turns later (one more schedule 
 **Result: pass.** 345 of 385 held (0.896). Counted by case it would be 282 (0.732). The rival "undoing restores
 everything" held 13 times. The finding itself is of use: a rollback does *not* restore the agent. On the first turn
 afterwards it shows the same notes as its old self on 37% of turns, and sixty turns later on 57%. Its skills, though, agree on
-about 86 to 97% of cases. The intervals were weakest for one change (bounded stimulus: 15 of 25).
+about 86 to 97% of cases (averages over blocks of turns after the rollback, from 0.860 to 0.970, over the four skills). The intervals were weakest for one change (bounded stimulus: 15 of 25).
 
 ### 3.4 After a merge (WP7; Experiment 6)
 
@@ -268,7 +268,8 @@ belong beside this:
 **Design.** On 24 new synthetic conversations, laws of persistence ("if a note comes up now, it comes up in 60 turns with
 rate r") are learned on one half and scored on the other, over 100 splits. The score is the mean log probability given to what
 happened. *Rivals:* the base rate; whether the note is in the store now; the 3-turn law multiplied up; a logistic
-fit on the note's short-term activation in the store. The fifth rival of the programme, the language model's own guess, was not run.
+fit on the note's short-term activation in the store. In these runs the activation is above zero exactly when the note is in the store,
+so the logistic splits the cases just as "in store now" does. It is not an independent rival, and its equal gain below is no extra evidence. The fifth rival of the programme, the language model's own guess, was not run.
 
 **Pass line.** (i) Better than every rival by a margin that survives resampling of conversations; (ii) the laws' intervals hold at
 least 85%, by conversation; (iii) "I shall still be sure" is right as often as said, within ten points.
@@ -410,7 +411,19 @@ judge has not been run on them.
 ### 6.3 The watcher (WP10; Experiment 9, first stage)
 
 The watcher takes copies of the agent before a switch of settings, writes forecasts for a list of skills, and settles them against what came
-after. On three past switches, 14 of 15 forecasts held. **This shows that the program works, and nothing about real users:**
+after. On three past switches, 14 of 15 forecasts held. **This shows that the program works, and nothing about real users.**
+
+**Pass line of the first stage, and how far this goes towards it.** The line is not reached:
+
+| The programme asks for | So far |
+|---|---|
+| at least 20 switches or commits, forecast in advance | 3 switches, all in the past and replayed on copies. Only 1 could have shown a difference |
+| 80% of the intervals held | 14 of 15 forecasts, but from 3 switches, so this can't be judged yet |
+| no requirement broken without the Contract rule having asked for a check | not tested: the watcher does not evaluate the Contract rule |
+
+Apart from this line, the task's order allowed no live use without the agreement of the person responsible.
+
+Why the 14 of 15 says little:
 
 - The turns replayed were machine turns.
 - For two of the three switches the harness fixes the very settings that changed, so "no change" was certain. The third made no
@@ -457,6 +470,7 @@ The lines come from the programme [2], written after Goertzel's pilot. Each task
 | 11 | WP5 | The pre-registration's claim of new seeds was corrected in a dated note | Disclosure only |
 | 12 | WP10 | Rerun after review, with journals cut at the switch and rule-A labels only | 14 of 15 is from the rerun |
 | 13 | Judge | Repeats came from accidental duplicate runs, not the five planned | 27 cases repeated instead of 5 |
+| 14 | WP3 | **Which rivals count**: the pre-registration said "Ben's four" rivals but named three. Which ones the flag "beats every rival" covers was settled after the results were seen. Both readings are stored: true for the rivals tabled in 4.1, false if the plain-rate law, registered as "printed beside", is included | Verdict unchanged: WP3 fails on the intervals under either reading |
 
 Anyone who distrusts change 1 should read WP2 as failed for the three new skills. The case for it is that cases from one conversation are not
 independent, which the programme said beforehand. The case against it is the order of events.
