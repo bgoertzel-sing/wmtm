@@ -1,0 +1,129 @@
+ok   WP2.in-view.changes                                        14  report     14  recomputed wp2/round2/e1_in-view_byconv_ledger.jsonl.gz
+ok   WP2.in-view.mean                                       0.9150  report  0.915  recomputed wp2/round2/e1_in-view_byconv_ledger.jsonl.gz
+ok   WP2.in-view.worst                                          87  report     87  recomputed wp2/round2/e1_in-view_byconv_ledger.jsonl.gz
+ok   WP2.in-view.width                                      0.4778  report   0.48  recomputed wp2/round2/e1_in-view_byconv_ledger.jsonl.gz
+ok   WP2.in-view.control.mean                               0.8657  report  0.866  recomputed wp2/round2/e1_in-view_plain_ledger.jsonl.gz
+ok   WP2.in-view.control.worst                                  79  report     79  recomputed wp2/round2/e1_in-view_plain_ledger.jsonl.gz
+ok   WP2.no-outdated.changes                                    14  report     14  recomputed wp2/round2/e1_no-outdated_byconv_ledger.jsonl.gz
+ok   WP2.no-outdated.mean                                   0.9293  report  0.929  recomputed wp2/round2/e1_no-outdated_byconv_ledger.jsonl.gz
+ok   WP2.no-outdated.worst                                      87  report     87  recomputed wp2/round2/e1_no-outdated_byconv_ledger.jsonl.gz
+ok   WP2.no-outdated.width                                  0.5891  report   0.59  recomputed wp2/round2/e1_no-outdated_byconv_ledger.jsonl.gz
+ok   WP2.no-outdated.control.mean                           0.8129  report  0.813  recomputed wp2/round2/e1_no-outdated_plain_ledger.jsonl.gz
+ok   WP2.no-outdated.control.worst                              67  report     67  recomputed wp2/round2/e1_no-outdated_plain_ledger.jsonl.gz
+ok   WP2.no-outdated.round1.mean                            0.7786  report  0.779  recomputed wp2/e1_no-outdated_ledger.jsonl.gz
+ok   WP2.no-outdated.round1.worst                               51  report     51  recomputed wp2/e1_no-outdated_ledger.jsonl.gz
+ok   WP2.on-subject.changes                                     14  report     14  recomputed wp2/round2/e1_on-subject_byconv_ledger.jsonl.gz
+ok   WP2.on-subject.mean                                    0.9071  report  0.907  recomputed wp2/round2/e1_on-subject_byconv_ledger.jsonl.gz
+ok   WP2.on-subject.worst                                       80  report     80  recomputed wp2/round2/e1_on-subject_byconv_ledger.jsonl.gz
+ok   WP2.on-subject.width                                   0.5920  report   0.59  recomputed wp2/round2/e1_on-subject_byconv_ledger.jsonl.gz
+ok   WP2.on-subject.control.mean                            0.8071  report  0.807  recomputed wp2/round2/e1_on-subject_plain_ledger.jsonl.gz
+ok   WP2.on-subject.control.worst                               73  report     73  recomputed wp2/round2/e1_on-subject_plain_ledger.jsonl.gz
+ok   WP2.on-subject.round1.mean                             0.8057  report  0.806  recomputed wp2/e1_on-subject_ledger.jsonl.gz
+ok   WP2.on-subject.round1.worst                                68  report     68  recomputed wp2/e1_on-subject_ledger.jsonl.gz
+ok   WP2.some-needed.changes                                    14  report     14  recomputed wp2/round2/e1_some-needed_byconv_ledger.jsonl.gz
+ok   WP2.some-needed.mean                                   0.9193  report  0.919  recomputed wp2/round2/e1_some-needed_byconv_ledger.jsonl.gz
+ok   WP2.some-needed.worst                                      83  report     83  recomputed wp2/round2/e1_some-needed_byconv_ledger.jsonl.gz
+ok   WP2.some-needed.width                                  0.6635  report   0.66  recomputed wp2/round2/e1_some-needed_byconv_ledger.jsonl.gz
+ok   WP2.some-needed.control.mean                           0.7479  report  0.748  recomputed wp2/round2/e1_some-needed_plain_ledger.jsonl.gz
+ok   WP2.some-needed.control.worst                              63  report     63  recomputed wp2/round2/e1_some-needed_plain_ledger.jsonl.gz
+ok   WP2.some-needed.round1.mean                            0.7171  report  0.717  recomputed wp2/e1_some-needed_ledger.jsonl.gz
+ok   WP2.some-needed.round1.worst                               55  report     55  recomputed wp2/e1_some-needed_ledger.jsonl.gz
+ok   WP3.held                                               0.8488  report  0.849  summary    wp3/e2_synthetic.json
+ok   WP3.held.plain                                         0.4775  report   0.48  summary    wp3/e2_synthetic.json
+ok   WP3.base rate.margin                                   0.2746  report  0.275  summary    wp3/e2_synthetic.json
+ok   WP3.base rate.low                                      0.2531  report  0.253  summary    wp3/e2_synthetic.json
+ok   WP3.base rate.high                                     0.2968  report  0.297  summary    wp3/e2_synthetic.json
+ok   WP3.in store now.margin                                0.2573  report  0.257  summary    wp3/e2_synthetic.json
+ok   WP3.in store now.low                                   0.2310  report  0.231  summary    wp3/e2_synthetic.json
+ok   WP3.in store now.high                                  0.2840  report  0.284  summary    wp3/e2_synthetic.json
+ok   WP3.3-turn chain.margin                                0.2064  report  0.206  summary    wp3/e2_synthetic.json
+ok   WP3.3-turn chain.low                                   0.1832  report  0.183  summary    wp3/e2_synthetic.json
+ok   WP3.3-turn chain.high                                  0.2311  report  0.231  summary    wp3/e2_synthetic.json
+ok   WP3.(a) STI logistic.margin                            0.2574  report  0.257  summary    wp3/e2_synthetic.json
+ok   WP3.(a) STI logistic.low                               0.2330  report  0.233  summary    wp3/e2_synthetic.json
+ok   WP3.(a) STI logistic.high                              0.2823  report  0.282  summary    wp3/e2_synthetic.json
+ok   WP4.steps                                                 130  report    130  recomputed wp4/e3_ledger_strict.jsonl
+ok   WP4.below                                                  28  report     28  recomputed wp4/e3_ledger_strict.jsonl
+ok   WP4.skipped                                                 1  report      1  recomputed wp4/e3_ledger_strict.jsonl
+ok   WP4.slips                                                   0  report      0  recomputed wp4/e3_ledger_strict.jsonl
+ok   WP4.margin.steps                                           37  report     37  recomputed wp4/e3_ledger_strict.jsonl
+ok   WP4.margin.not_needed                                      28  report     28  recomputed wp4/e3_ledger_strict.jsonl
+ok   WP4.margin.saved                                            1  report      1  recomputed wp4/e3_ledger_strict.jsonl
+ok   WP4.declared.low                                       0.5913  report   0.59  summary    wp4/REPORT.md (belief 32 of 45)
+ok   WP4.declared.high                                      0.8110  report   0.81  summary    wp4/REPORT.md (belief 32 of 45)
+ok   WP5.seasons                                                12  report     12  recomputed wp5/out/rows_by_conversation.jsonl
+ok   WP5.changes                                                40  report     40  recomputed wp5/out/rows_by_conversation.jsonl
+ok   WP5.coverage                                           0.8875  report  0.888  recomputed wp5/out/rows_by_conversation.jsonl
+ok   WP5.first20                                            0.9083  report  0.908  recomputed wp5/out/rows_by_conversation.jsonl
+ok   WP5.last20                                             0.8667  report  0.867  recomputed wp5/out/rows_by_conversation.jsonl
+ok   WP5.accuracy.policy                                    0.8187  report  0.819  recomputed wp5/out/rows_by_conversation.jsonl
+ok   WP5.accuracy.one record                                0.7646  report  0.765  recomputed wp5/out/rows_by_conversation.jsonl
+ok   WP5.accuracy.new record 25                             0.6188  report  0.619  recomputed wp5/out/rows_by_conversation.jsonl
+ok   WP5.accuracy.new record 50                             0.6375  report  0.637  recomputed wp5/out/rows_by_conversation.jsonl
+ok   WP5.accuracy.full replay                               0.9062  report  0.906  recomputed wp5/out/rows_by_conversation.jsonl
+ok   WP5.accuracy.plain majority                            0.7792  report  0.779  recomputed wp5/out/rows_by_conversation.jsonl
+ok   WP5.accuracy.always keep                               0.7646  report  0.765  recomputed wp5/out/rows_by_conversation.jsonl
+ok   WP5.plain.first20                                      0.9042  report  0.904  recomputed wp5/out/rows_plain.jsonl
+ok   WP5.plain.last20                                       0.8458  report  0.846  recomputed wp5/out/rows_plain.jsonl
+ok   WP6.2.round1.Rule 10, by conversation.true                 46  report     46  recomputed wp6/part2_ledger.jsonl.gz
+ok   WP6.2.round1.Rule 10, by conversation.n                   144  report    144  recomputed wp6/part2_ledger.jsonl.gz
+ok   WP6.2.round1.full likelihood.true                          61  report     61  recomputed wp6/part2_ledger.jsonl.gz
+ok   WP6.2.round1.full likelihood.n                            127  report    127  recomputed wp6/part2_ledger.jsonl.gz
+ok   WP6.2.round2.Rule 10, discounted.true                       8  report      8  recomputed wp6/round2/part2_round2_ledger.jsonl.gz
+ok   WP6.2.round2.Rule 10, discounted.n                          8  report      8  recomputed wp6/round2/part2_round2_ledger.jsonl.gz
+ok   WP6.2.round2.Rule 10, round 1 mode.true                    14  report     14  recomputed wp6/round2/part2_round2_ledger.jsonl.gz
+ok   WP6.2.round2.Rule 10, round 1 mode.n                       50  report     50  recomputed wp6/round2/part2_round2_ledger.jsonl.gz
+ok   WP6.2.round2.full likelihood.true                          31  report     31  recomputed wp6/round2/part2_round2_ledger.jsonl.gz
+ok   WP6.2.round2.full likelihood.n                            103  report    103  recomputed wp6/round2/part2_round2_ledger.jsonl.gz
+ok   WP6.2.round2.full likelihood, turns discounted.true        29  report     29  recomputed wp6/round2/part2_round2_ledger.jsonl.gz
+ok   WP6.2.round2.full likelihood, turns discounted.n           82  report     82  recomputed wp6/round2/part2_round2_ledger.jsonl.gz
+ok   WP6.3.link, by conversation.n                             385  report    385  recomputed wp6/part3_ledger.jsonl.gz
+ok   WP6.3.link, by conversation.held                          345  report    345  recomputed wp6/part3_ledger.jsonl.gz
+ok   WP6.3.link, plain.n                                       385  report    385  recomputed wp6/part3_ledger.jsonl.gz
+ok   WP6.3.link, plain.held                                    282  report    282  recomputed wp6/part3_ledger.jsonl.gz
+ok   WP6.3.rollback restores everything.n                      385  report    385  recomputed wp6/part3_ledger.jsonl.gz
+ok   WP6.3.rollback restores everything.held                    13  report     13  recomputed wp6/part3_ledger.jsonl.gz
+ok   WP7.keep.library.in-view                                  185  report    185  recomputed wp7/e6_in-view_byconv_ledger.jsonl
+ok   WP7.empty.library.in-view                                 179  report    179  recomputed wp7/e6_in-view_byconv_ledger.jsonl
+ok   WP7.keep.as if independent.in-view                        184  report    184  recomputed wp7/e6_in-view_byconv_ledger.jsonl
+ok   WP7.empty.as if independent.in-view                       182  report    182  recomputed wp7/e6_in-view_byconv_ledger.jsonl
+ok   WP7.keep.one copy.in-view                                 197  report    197  recomputed wp7/e6_in-view_byconv_ledger.jsonl
+ok   WP7.empty.one copy.in-view                                198  report    198  recomputed wp7/e6_in-view_byconv_ledger.jsonl
+ok   WP7.keep.library.no-outdated                                0  report      0  recomputed wp7/e6_no-outdated_byconv_ledger.jsonl
+ok   WP7.empty.library.no-outdated                               3  report      3  recomputed wp7/e6_no-outdated_byconv_ledger.jsonl
+ok   WP7.keep.as if independent.no-outdated                      0  report      0  recomputed wp7/e6_no-outdated_byconv_ledger.jsonl
+ok   WP7.empty.as if independent.no-outdated                     2  report      2  recomputed wp7/e6_no-outdated_byconv_ledger.jsonl
+ok   WP7.keep.one copy.no-outdated                               2  report      2  recomputed wp7/e6_no-outdated_byconv_ledger.jsonl
+ok   WP7.empty.one copy.no-outdated                              8  report      8  recomputed wp7/e6_no-outdated_byconv_ledger.jsonl
+ok   WP7.keep.library.on-subject                               197  report    197  recomputed wp7/e6_on-subject_byconv_ledger.jsonl
+ok   WP7.empty.library.on-subject                              200  report    200  recomputed wp7/e6_on-subject_byconv_ledger.jsonl
+ok   WP7.keep.as if independent.on-subject                     184  report    184  recomputed wp7/e6_on-subject_byconv_ledger.jsonl
+ok   WP7.empty.as if independent.on-subject                    200  report    200  recomputed wp7/e6_on-subject_byconv_ledger.jsonl
+ok   WP7.keep.one copy.on-subject                              192  report    192  recomputed wp7/e6_on-subject_byconv_ledger.jsonl
+ok   WP7.empty.one copy.on-subject                             200  report    200  recomputed wp7/e6_on-subject_byconv_ledger.jsonl
+ok   WP7.keep.library.some-needed                              194  report    194  recomputed wp7/e6_some-needed_byconv_ledger.jsonl
+ok   WP7.empty.library.some-needed                             195  report    195  recomputed wp7/e6_some-needed_byconv_ledger.jsonl
+ok   WP7.keep.as if independent.some-needed                    193  report    193  recomputed wp7/e6_some-needed_byconv_ledger.jsonl
+ok   WP7.empty.as if independent.some-needed                   193  report    193  recomputed wp7/e6_some-needed_byconv_ledger.jsonl
+ok   WP7.keep.one copy.some-needed                             200  report    200  recomputed wp7/e6_some-needed_byconv_ledger.jsonl
+ok   WP7.empty.one copy.some-needed                            198  report    198  recomputed wp7/e6_some-needed_byconv_ledger.jsonl
+ok   WP10.forecasts                                             15  report     15  recomputed watch/evidence/rerun1_ruleA/held_table.md
+ok   WP10.held                                                  14  report     14  recomputed watch/evidence/rerun1_ruleA/held_table.md
+ok   J.calls                                                    67  report     67  recomputed needed/judge40/judge40_all_jobs.jsonl
+ok   J.cases                                                    40  report     40  recomputed needed/judge40/judge40_all_jobs.jsonl
+ok   J.pairs                                                  1000  report   1000  recomputed needed/judge40/judge40_all_jobs.jsonl
+ok   J.needed                                                   98  report     98  recomputed needed/judge40/judge40_all_jobs.jsonl
+ok   J.repeat.pairs                                            675  report    675  recomputed needed/judge40/judge40_all_jobs.jsonl
+ok   J.kappa                                                0.8277  report   0.83  recomputed needed/judge40/judge40_all_jobs.jsonl
+ok   P.turns                                                  1440  report   1440  recomputed people/frozen_1440_classes.json
+ok   P.parser                                                 1143  report   1143  recomputed people/frozen_1440_classes.json
+ok   P.ingress                                                  17  report     17  recomputed people/frozen_1440_classes.json
+ok   P.person.turns                                              7  report      7  recomputed people/frozen_1440_classes.json
+ok   P.unique                                                   54  report     54  summary    people/counts.json
+ok   P.judge40.parser                                           39  report     39  summary    people/counts.json
+ok   P.judge40.ingress                                           1  report      1  summary    people/counts.json
+ok   P.days.sum                                                 54  report     54  recomputed people/counts.json
+ok   P.persons                                                   2  report      2  recomputed people/counts.json
+ok   P.ruleA.all.parser                                       True  report   True  summary    people/counts.json
+ok   P.ruleA.cases.parser                                     True  report   True  summary    people/counts.json
+128 numbers checked, 0 differ
