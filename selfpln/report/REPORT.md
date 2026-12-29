@@ -424,7 +424,7 @@ A constructed control, with corrections planted in the notes, shows that the wat
 
 ### 7.1 When each pass line was fixed
 
-The lines come from the programme [2], written after Goertzel's pilot. Each task committed its reading of them. Times are commit times, UTC, December 2026.
+The lines come from the programme [2], written after Goertzel's pilot. Each task committed its reading of them. Times are git author times, UTC, December 2026; for the two rebased commits this is the time before the rebase.
 
 | Work | Pre-registration | Time |
 |---|---|---|
@@ -559,7 +559,7 @@ Reviewed results are named by task.
 | 6.2 | 98 of 1,000, kappa 0.83, 27 repeats | `R/needed/judge40/judge40_all_jobs.jsonl` | yes, `J.*` |
 | 6.2 | 54 messages, 2 people | `R/people/counts.json` | only the sums: see below |
 | 6.3 | 14 of 15 | `watch/evidence/rerun1_ruleA/held_table.md` | yes, `WP10.*` |
-| 7.1 | commit times | `git log` | no: `git log --format=%cd` |
+| 7.1 | commit times | `git log` | no: `git log --format=%ad` |
 | 10 | 1,350 pairs, hours, cost, state saved for 2 | `harness/needed/people54/REPORT.md` | no: estimates |
 
 **What cannot be recomputed from the repository:**
