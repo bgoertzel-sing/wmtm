@@ -28,7 +28,7 @@ messages from 2 people were found. Nothing here shows that the library works on 
   second round, after evidence was counted by conversation instead of by case. That decision came after three of the
   four skills had failed. The second round used the same conversations, and two of the four passes are narrow.
 - Over seasons of 40 changes, a policy that uses only the library's answers made 82 percent of its keep-or-undo decisions
-  correctly. Making a new record with about twice as many tests gave 64 percent. Always keeping the change gave 77 percent.
+  correctly. Making a new record with about twice as many tests gave 64 percent. Always keeping the change gave 76 percent.
 - After a change is undone, the library forecasts well how far the agent is back to its old self (90 percent held).
 - The library forecasts clearly better than its rivals whether a note will come up again.
 
@@ -47,8 +47,8 @@ nothing about real users. Two planned experiments, on what the agent's own word 
 have not been run.
 
 **What is needed next.** A test on real memory needs messages from people with trustworthy labels of which notes were
-needed. The 54 messages allow a coarse check at most, and only of these 2 people. Three decisions are open for Ben Goertzel, all about how
-the library or its pass lines should change (section 9).
+needed. The 54 messages allow a coarse check at most, and only of these 2 people. Four decisions are open for Ben Goertzel: one change to the
+library, whether to try a third round on overconfidence, and two about the merge experiment (section 9).
 
 ## All work packages at a glance
 
@@ -501,7 +501,9 @@ seen, so a test needs new histories.
 *What was seen.* Overconfidence in both rounds, also in the rival that does not assume independence. Discounting for dependence is not the cure.
 
 *Proposed.* Let the profile carry how much it varies between conversations, measured on held-out conversations, as the confidence that Rule 10 uses. This rests
-on the untested reading in section 4.2. Whether to run a third round for it is also Ben's decision.
+on the untested reading in section 4.2. 
+
+> **Question 2.** Should there be a third round with such a profile?
 
 ### 9.3 Old records cannot foresee what a merge adds (WP7)
 
@@ -509,9 +511,9 @@ on the untested reading in section 4.2. Whether to run a third round for it is a
 
 *Proposed.* No library rule is at hand that would repair this. The task put forward changes to the experiment instead:
 
-> **Question 2.** Should the second half of the pass line become "no case stands behind two identifiers in an answer"? The present wording cannot detect double counting.
+> **Question 3.** Should the second half of the pass line become "no case stands behind two identifiers in an answer"? The present wording cannot detect double counting.
 
-> **Question 3.** Should the merged agent be given a few judged cases, so that Retest applies, or should skills that the merge itself changes be left out? The second makes
+> **Question 4.** Should the merged agent be given a few judged cases, so that Retest applies, or should skills that the merge itself changes be left out? The second makes
 > the line easier to pass by leaving out the hard part, and a report would have to say so.
 
 ## 10. What a test on real memory would need
