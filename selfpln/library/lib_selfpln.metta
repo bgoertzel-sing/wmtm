@@ -4,6 +4,7 @@
 ; Version 1.1, 17 December 2026.  Corrects the rule retest, which now also needs the old version's results on the cases
 ; that changed, and the function FromLaw near 0 and 1.  Of several results SelfPLN.Ask now takes the narrowest, not the
 ; most confident.  Its effort no longer doubles with every version in a chain, and chains may be 40 rules deep, not 12.
+; Version 1.2, 29 December 2026, adds the option declarations-by-kind (Truth_Declared), off unless it is turned on.
 ; Load after lib_pln (trueagi-io/PLN).  Same conventions: truth values (stv strength confidence), horizon 1,
 ; evidence weight w = c/(1-c), and (Sentence (statement truth) evidence) atoms.
 ;
@@ -256,6 +257,61 @@
 (= (Counted $yes $n) (stv (/ (* 1.0 $yes) $n) (Truth_w2c (* 1.0 $n))))
 (= (Know $T) (max 0.0 (- (Credence $T) (* 1.64 (Deviation $T)))))
 (= (CannotRuleOut $T) (min 1.0 (+ (Credence $T) (* 1.64 (Deviation $T)))))
+
+;; ---------------------------------------------------------------------- how often declarations are right (version 1.2)
+; $record is what became of earlier declarations: for each kind, right and total in each history it was made in, as in
+;   ((no-change ((3 3) (1 2))) (improves ((1 4))))
+; (Truth_Declared $kind $record) is the truth of (Implication (Reports $S) $S) for a new declaration of kind $kind.
+; As in version 1.1 all declarations are counted together, unless the option is turned on:
+;   !(add-atom &self (SelfPLN.Option declarations-by-kind))
+; Then a kind has its own rate, and borrows from the other kinds as far as kinds are alike.  The rule and its reasons:
+; harness/results/wp4_kinds/RULE.md.  The record must not be empty.
+(= (SelfPLN.HasOption $name) (not (== (collapse (match &self (SelfPLN.Option $name) $name)) ())))
+(= (Truth_Declared $kind $record)
+   (if (SelfPLN.HasOption declarations-by-kind) (Truth_ByKind $kind $record) (Truth_AllKinds $record)))
+
+(= (SelfPLN.Sum $xs) (foldl-atom $xs 0 +))
+(= (SelfPLN.Mean $xs) (/ (* 1.0 (SelfPLN.Sum $xs)) (length $xs)))
+(= (SelfPLN.Histories $entry) (second-from-pair $entry))
+(= (SelfPLN.Rate $pair) (/ (* 1.0 (first-from-pair $pair)) (second-from-pair $pair)))
+(= (Truth_AllKinds $record)
+   (let $all (foldl-atom (map-atom $record SelfPLN.Histories) () append)
+        (Counted (SelfPLN.Sum (map-atom $all first-from-pair)) (SelfPLN.Sum (map-atom $all second-from-pair)))))
+
+; How much rates differ beyond chance: their variance, less what chance explains at these sizes and the overall rate $p.
+(= (SelfPLN.Between $rates $sizes $p)
+   (let* (($m (SelfPLN.Mean $rates))
+          ($var (/ (SelfPLN.Sum (map-atom $rates $r (* (- $r $m) (- $r $m)))) (- (length $rates) 1.0)))
+          ($chance (SelfPLN.Mean (map-atom $sizes $n (/ (* $p (- 1.0 $p)) $n)))))
+         (max 0.0 (- $var $chance))))
+
+; One kind: (right total) in independent declarations.  From a single history it is worth one.
+(= (SelfPLN.KindCount $entry)
+   (let* (($h (SelfPLN.Histories $entry))
+          ($n (* 1.0 (SelfPLN.Sum (map-atom $h second-from-pair))))
+          ($p (/ (SelfPLN.Sum (map-atom $h first-from-pair)) $n)) ($pq (* $p (- 1.0 $p))))
+         (if (== (length $h) 1)
+             ($p 1.0)
+             (if (<= $pq 0.0)
+                 ((* $p $n) $n)
+                 (let* (($between (SelfPLN.Between (map-atom $h SelfPLN.Rate) (map-atom $h second-from-pair) $p))
+                        ($w (/ $pq (+ (/ $pq $n) (/ $between (length $h))))))
+                       ((* $p $w) $w))))))
+
+(= (Truth_ByKind $kind $record)
+   (if (< (length $record) 2)
+       (Truth_AllKinds $record)
+       (let* (($own (filter-atom $record $e (== (first-from-pair $e) $kind)))
+              ($others (map-atom (filter-atom $record $e (not (== (first-from-pair $e) $kind))) SelfPLN.KindCount))
+              ($mine (map-atom $own SelfPLN.KindCount)) ($all (append $mine $others))
+              ($sizes (map-atom $all second-from-pair))
+              ($q (/ (SelfPLN.Sum (map-atom $all first-from-pair)) (SelfPLN.Sum $sizes))) ($pq (* $q (- 1.0 $q)))
+              ($n (SelfPLN.Sum (map-atom $others second-from-pair)))
+              ($p0 (/ (SelfPLN.Sum (map-atom $others first-from-pair)) $n))
+              ($between (SelfPLN.Between (map-atom $all SelfPLN.Rate) $sizes $q))
+              ($n0 (if (<= $pq 0.0) $n (/ $pq (+ (/ $pq $n) (+ (/ $between (length $others)) $between))))))
+             (Counted (+ (SelfPLN.Sum (map-atom $mine first-from-pair)) (* $p0 $n0))
+                      (+ (SelfPLN.Sum (map-atom $mine second-from-pair)) $n0)))))
 
 ;; ====================================================================== PART 3. CHAINING OVER AN ATOMSPACE
 ; Evidence is a sorted list of identifiers.

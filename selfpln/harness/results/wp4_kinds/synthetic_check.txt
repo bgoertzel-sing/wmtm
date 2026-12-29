@@ -1,0 +1,2 @@
+all together: 150 questions, 17 known; decisions that differ 0, largest difference in rate 0.0e+00
+by kind: 150 questions, 23 known; decisions that differ 0, largest difference in rate 5.6e-17

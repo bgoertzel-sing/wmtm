@@ -3,6 +3,13 @@
 All of these came out of trying the library on the working memory of an Omega agent (WMTM). The details are in
 Section 1.4 of the paper and Section 5 of the WMTM document.
 
+## Library: `lib_selfpln.metta`, version 1.2 (29 December 2026)
+
+**Option `declarations-by-kind`, off by default.** `Truth_Declared` gives the truth of a declaration from the record of
+earlier ones. With the option off it counts all declarations together, as before. With it on, each kind of declaration
+has its own rate and borrows from the other kinds as far as kinds are alike. Nothing else in the library changed. The
+rule is in `harness/results/wp4_kinds/RULE.md`, the tests of it in `REPORT.md` there. 12 library tests added (124).
+
 ## Library: `lib_selfpln.metta`, version 1.1
 
 **Rule `retest` corrected.** It assumed that the old version did as well on the cases a rewrite changed as on all

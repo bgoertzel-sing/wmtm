@@ -382,3 +382,26 @@
 !(test (length (collapse (SelfPLN.Ask &episode (Implication (Being $v) task)))) 5)
 !(test (length (collapse (let ($T $E $proof) (SelfPLN.Ask &episode (Implication (Being $v) task))
                               (if (> (Know $T) 0.65) $T (empty))))) 4)
+
+;; ------------------------------------------------------------------ declarations by kind (version 1.2)
+; the option is off unless it is turned on: all declarations count together, 7 right of 12
+(= (declared) ((no-change ((3 3) (1 2))) (improves ((1 4) (2 3)))))
+!(test (SelfPLN.HasOption declarations-by-kind) False)
+!(test (== (Truth_Declared no-change (declared)) (Counted 7 12)) True)
+!(test (== (Truth_Declared restores (declared)) (Counted 7 12)) True)
+; the parts of the rule: one history is worth one declaration; A.8 for several
+!(test (SelfPLN.KindCount (improves ((1 4)))) (0.25 1.0))
+!(test (SelfPLN.KindCount (no-change ((3 3) (2 2)))) (5.0 5.0))
+!(add-atom &self (SelfPLN.Option declarations-by-kind))
+!(test (SelfPLN.HasOption declarations-by-kind) True)
+; with one kind on record there is nothing to compare
+!(test (== (Truth_Declared no-change ((improves ((1 4) (2 3))))) (Counted 3 7)) True)
+; kinds that are all alike and always right are counted together
+!(test (closeT (Truth_Declared no-change ((no-change ((3 3) (2 2))) (improves ((4 4) (1 1))))) (stv 1.0 0.9091)) True)
+; kinds that differ: each keeps close to its own rate, and a kind without a record gets little confidence
+(= (apart) ((no-change ((10 10) (10 10))) (improves ((1 10) (1 10)))))
+!(test (let (stv $s $c) (Truth_Declared no-change (apart)) (> $s 0.9)) True)
+!(test (let (stv $s $c) (Truth_Declared improves (apart)) (< $s 0.2)) True)
+!(test (let (stv $s $c) (Truth_Declared restores (apart)) (< $c 0.6)) True)
+!(remove-atom &self (SelfPLN.Option declarations-by-kind))
+!(test (== (Truth_Declared no-change (declared)) (Counted 7 12)) True)
